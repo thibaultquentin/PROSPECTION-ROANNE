@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'baraque à frites 2.0 — Friterie food truck à Roanne | Frites, burgers, sandwichs du Nord</title>
+<meta name="description" content="L'baraque à frites 2.0, friterie food truck place Louis Flandre à Roanne : frites croustillantes, burgers, sandwichs et spécialités du Nord. Sur place en terrasse ou à emporter, événements privés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "L'baraque à frites 2.0",
+  "servesCuisine": ["Friterie", "Burgers", "Spécialités du Nord"],
+  "telephone": "+33670820568",
+  "email": "lbaraqueafrite2.0@orange.fr",
+  "address": {"@type": "PostalAddress", "streetAddress": "Place Louis Flandre (parking)", "postalCode": "42300", "addressLocality": "Roanne", "addressCountry": "FR"},
+  "areaServed": "Roanne",
+  "priceRange": "€",
+  "paymentAccepted": "Espèces, sans contact, Visa, Mastercard, Maestro, carte ticket restaurant",
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Friday","Saturday"], "opens": "11:00", "closes": "21:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "15:00", "closes": "21:30"}
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   CHARTE — reprise du camion (fresque bleu roi, frites jaunes,
+   touches rouges) et du site actuel (Montserrat).
+   Couleurs relevées à l'œil sur les photos du camion :
+   à ajuster en quelques lignes si le client fournit ses codes.
+   ============================================================ */
+:root{
+  --bleu: #1d3fb8;        /* fond de la fresque */
+  --bleu-nuit: #0c1f6e;   /* ombres de la fresque */
+  --bleu-clair: #3a63e6;
+  --jaune: #ffd60a;       /* lettrage + frites */
+  --jaune-pale: #fff3b0;
+  --rouge: #e3262f;       /* points rouges (ketchup) */
+  --creme: #fffbea;
+  --encre: #0b1440;
+  --font-titre: "Ultra", Georgia, serif;   /* lettrage type « western » du camion */
+  --font-texte: "Montserrat", system-ui, sans-serif; /* police du site actuel */
+  --rayon: 18px;
+  --ease: cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-texte);color:var(--encre);background:var(--creme);line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px;border-radius:6px}
+
+.demo{background:var(--encre);color:var(--jaune-pale);font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(12,31,110,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;gap:1rem}
+.logo{font-family:var(--font-titre);color:var(--jaune);font-size:1.35rem;text-decoration:none;text-shadow:3px 3px 0 var(--encre);white-space:nowrap}
+.logo small{font-family:var(--font-texte);font-weight:800;font-size:.7rem;background:var(--rouge);color:#fff;padding:.1rem .4rem;border-radius:6px;margin-left:.3rem;vertical-align:middle;text-shadow:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none}
+.nav ul a{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:3px;background:var(--jaune);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav ul a:hover::after{transform:scaleX(1)}
+.status{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;color:#fff;background:rgba(255,255,255,.1);padding:.35rem .75rem;border-radius:99px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa}
+.status.open .dot{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 1.8s infinite}
+.status.closed .dot{background:var(--rouge)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;text-decoration:none;border:none;cursor:pointer;border-radius:99px;padding:.85rem 1.5rem;font-family:inherit;font-size:1rem;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.96)}
+.btn-jaune{background:var(--jaune);color:var(--encre);box-shadow:0 6px 0 #c9a600}
+.btn-jaune:hover{box-shadow:0 9px 0 #c9a600}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 6px 0 #9d1218}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.burger-btn{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;background:radial-gradient(120% 90% at 70% 40%,var(--bleu-clair),var(--bleu) 45%,var(--bleu-nuit));color:#fff;overflow:hidden;padding:4.5rem 1.2rem 6rem}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-family:var(--font-titre);font-weight:400;color:var(--jaune);font-size:clamp(2.6rem,6.5vw,5.4rem);line-height:1;text-shadow:5px 5px 0 var(--encre),9px 9px 0 rgba(0,0,0,.18)}
+.hero h1 span{display:block;font-size:.42em;color:#fff;text-shadow:3px 3px 0 var(--encre);margin-top:.6rem}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);margin:1.4rem 0 .4rem;max-width:34ch}
+.hero .hosts{font-weight:700;color:var(--jaune-pale)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.hero-photo{position:relative;transform:rotate(2deg)}
+.hero-photo img{width:100%;max-height:520px;object-fit:cover;object-position:top;border-radius:var(--rayon);border:6px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.hero-photo .tag{position:absolute;left:-18px;bottom:28px;background:var(--rouge);color:#fff;font-weight:800;padding:.6rem 1rem;border-radius:12px;transform:rotate(-6deg);box-shadow:0 10px 20px rgba(0,0,0,.3);font-size:.95rem}
+.fries{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fry{position:absolute;width:150px;height:22px;background:linear-gradient(180deg,#fff27a,var(--jaune) 45%,#e0b400);border-radius:4px;box-shadow:6px 8px 0 rgba(12,31,110,.55);opacity:.9}
+.ketchup{position:absolute;width:22px;height:14px;background:var(--rouge);border-radius:50%;opacity:.9}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:70px;z-index:3}
+
+/* SECTIONS */
+section{padding:5rem 1.2rem}
+.wrap{max-width:1180px;margin:auto}
+.kicker{display:inline-block;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--rouge);margin-bottom:.6rem}
+h2{font-family:var(--font-titre);font-weight:400;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.05;color:var(--bleu-nuit)}
+.sub{max-width:60ch;margin-top:.8rem;color:#33406e}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* INFOS RAPIDES */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:-4.2rem;position:relative;z-index:5}
+.qcard{background:#fff;border-radius:var(--rayon);padding:1.4rem;box-shadow:0 14px 34px rgba(12,31,110,.12);border-top:6px solid var(--jaune)}
+.qcard:nth-child(2){border-top-color:var(--rouge)}
+.qcard:nth-child(3){border-top-color:var(--bleu)}
+.qcard h3{font-size:1rem;font-weight:800;margin-bottom:.4rem;color:var(--bleu-nuit)}
+.qcard p{font-size:.92rem}
+.section-quick{padding-top:0}
+
+/* COMMANDE */
+#commande{background:var(--bleu);color:#fff;position:relative;overflow:hidden}
+#commande h2{color:var(--jaune);text-shadow:4px 4px 0 var(--encre)}
+#commande .sub{color:#dfe6ff}
+#commande .kicker{color:var(--jaune-pale)}
+.order{display:grid;grid-template-columns:1.6fr 1fr;gap:1.6rem;margin-top:2.2rem;align-items:start}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.tab{background:rgba(255,255,255,.1);color:#fff;border:2px solid transparent;padding:.5rem 1rem;border-radius:99px;font-weight:700;font-family:inherit;cursor:pointer;font-size:.88rem;transition:background .2s,transform .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:var(--jaune);color:var(--encre)}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.item{background:#fff;color:var(--encre);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;animation:pop .45s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.item h4{font-weight:800;font-size:1rem;display:flex;justify-content:space-between;gap:.5rem}
+.item p{font-size:.82rem;color:#4b557c;flex:1}
+.item .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.3rem}
+.add{border:none;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer;border-radius:99px;padding:.45rem .8rem;background:var(--jaune-pale);color:var(--encre);transition:transform .2s var(--ease),background .2s}
+.add:hover{background:var(--jaune);transform:scale(1.05)}
+.add:active{transform:scale(.92)}
+.add.alt{background:#e7ecff}
+.add.alt:hover{background:#c9d5ff}
+.basket{background:#fff;color:var(--encre);border-radius:var(--rayon);padding:1.4rem;position:sticky;top:90px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.basket h3{font-family:var(--font-titre);font-weight:400;font-size:1.4rem;color:var(--bleu);display:flex;justify-content:space-between;align-items:center}
+.count{font-family:var(--font-texte);background:var(--rouge);color:#fff;font-weight:800;font-size:.8rem;border-radius:99px;padding:.15rem .6rem}
+.count.bump{animation:bump .4s var(--ease)}
+@keyframes bump{50%{transform:scale(1.35)}}
+.lines{list-style:none;margin:1rem 0;max-height:300px;overflow:auto}
+.lines li{display:flex;justify-content:space-between;gap:.6rem;font-size:.88rem;padding:.5rem 0;border-bottom:1px dashed #d7dcf0;align-items:center}
+.lines .q{display:flex;align-items:center;gap:.3rem}
+.lines button{width:26px;height:26px;border-radius:50%;border:none;background:#eef1ff;cursor:pointer;font-weight:800}
+.empty{font-size:.88rem;color:#6a7398;padding:1rem 0}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin:.6rem 0 1rem}
+.basket .btn{width:100%;justify-content:center;margin-top:.5rem}
+.note{font-size:.75rem;color:#6a7398;margin-top:.7rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--encre);color:var(--jaune);padding:.8rem 1.3rem;border-radius:99px;font-weight:700;z-index:99;transition:transform .35s var(--ease)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* SAUCES */
+.sauces{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
+.sauce{background:#fff;border:2px solid var(--bleu);color:var(--bleu-nuit);font-weight:700;font-size:.85rem;padding:.45rem .9rem;border-radius:99px;transition:transform .25s var(--ease),background .2s}
+.sauce:hover{transform:rotate(-3deg) scale(1.08);background:var(--jaune)}
+.sauce.maison{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.nord{background:var(--jaune);border-radius:var(--rayon);padding:2rem;position:relative;box-shadow:10px 10px 0 var(--bleu)}
+.nord h3{font-family:var(--font-titre);font-weight:400;font-size:1.6rem;color:var(--bleu-nuit);margin-bottom:.8rem}
+.nord ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.nord li{background:rgba(255,255,255,.65);padding:.3rem .7rem;border-radius:8px;font-weight:700;font-size:.85rem}
+
+/* EVENEMENTS */
+#evenements{background:var(--bleu-nuit);color:#fff}
+#evenements h2{color:var(--jaune)}
+#evenements .sub{color:#d3dbff}
+.evt{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+form.evt-form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--rayon);padding:1.6rem;display:grid;gap:.8rem}
+.evt-form label{font-size:.8rem;font-weight:700;display:grid;gap:.3rem}
+.evt-form input,.evt-form select,.evt-form textarea{font-family:inherit;font-size:.95rem;padding:.7rem .8rem;border-radius:10px;border:none;background:#fff;color:var(--encre)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pay{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.pay span{border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:.3rem .65rem;font-size:.8rem}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;margin-top:2rem}
+.hours{list-style:none;background:#fff;border-radius:var(--rayon);padding:1.4rem;box-shadow:0 14px 34px rgba(12,31,110,.1)}
+.hours li{display:flex;justify-content:space-between;padding:.55rem .4rem;border-bottom:1px solid #eef0f8;font-size:.95rem}
+.hours li.today{background:var(--jaune-pale);border-radius:8px;font-weight:800}
+.hours li span:last-child{font-weight:600}
+.coords{margin-top:1.2rem;display:grid;gap:.5rem;font-size:.95rem}
+.coords a{font-weight:700;color:var(--bleu)}
+.map{border-radius:var(--rayon);overflow:hidden;min-height:360px;box-shadow:0 14px 34px rgba(12,31,110,.15);border:5px solid #fff}
+.map iframe{width:100%;height:100%;min-height:360px;border:0}
+
+footer{background:var(--encre);color:#c9d0f0;padding:2.5rem 1.2rem;font-size:.82rem}
+footer .wrap{display:grid;gap:.8rem}
+footer strong{color:var(--jaune)}
+
+.sticky-call{display:none}
+
+@media (max-width:900px){
+  .nav ul,.nav .status{display:none}
+  .burger-btn{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bleu-nuit);padding:1rem 1.4rem;gap:1rem}
+  .hero-inner,.order,.split,.evt,.contact{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr;margin-top:-3rem}
+  .items{grid-template-columns:1fr}
+  .basket{position:static}
+  .hero-photo{transform:none;margin-top:1rem}
+  .hero-photo .tag{left:10px}
+  .row2{grid-template-columns:1fr}
+  .sticky-call{display:flex;position:fixed;bottom:14px;right:14px;z-index:60;background:var(--rouge);color:#fff;border-radius:99px;padding:.85rem 1.2rem;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de refonte du site de L'baraque à frites 2.0</div>
+
+<header id="top">
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="#accueil" class="logo">L'baraque à frites<small>2.0</small></a>
+    <ul>
+      <li><a href="#commande">Notre menu</a></li>
+      <li><a href="#sauces">Sauces &amp; Nord</a></li>
+      <li><a href="#evenements">Événements privés</a></li>
+      <li><a href="#contact">Nous contacter</a></li>
+    </ul>
+    <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-txt">Horaires</span></div>
+    <button class="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false" id="burger">☰</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="fries" id="fries" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="reveal">
+      <h1>L'baraque à frites<span>Friterie food truck à Roanne</span></h1>
+      <p class="lead">Des frites croustillantes, des burgers délicieux et bien plus encore. Sur place en terrasse ou à emporter, place Louis Flandre.</p>
+      <p class="hosts">Betty et Serge sont heureux de vous accueillir.</p>
+      <div class="hero-cta">
+        <a href="#commande" class="btn btn-jaune">Composer ma commande</a>
+        <a href="tel:+33670820568" class="btn btn-ghost">06 70 82 05 68</a>
+      </div>
+    </div>
+    <figure class="hero-photo reveal">
+      <img src="https://cdn.website.dish.co/media/c7/16/9248093/L-baraque-a-frites-2-0-Screenshot-2025-0602-210424-jpg.jpg" alt="Le camion de L'baraque à frites, fresque bleue avec cornet de frites" width="1200" height="1404" loading="eager">
+      <figcaption class="tag">Place Louis Flandre · Roanne</figcaption>
+    </figure>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 30 S 1200 70 1440 25 V70 H0Z" fill="#fffbea"/></svg>
+</section>
+
+<section class="section-quick">
+  <div class="wrap quick">
+    <div class="qcard reveal"><h3>Mardi, mercredi, vendredi, samedi</h3><p>De 11h00 à 21h30 — le jeudi de 15h00 à 21h30.</p></div>
+    <div class="qcard reveal"><h3>Sur place ou à emporter</h3><p>Terrasse sur place, ou commande à emporter par téléphone au 06 70 82 05 68.</p></div>
+    <div class="qcard reveal"><h3>Pour tous les goûts</h3><p>Burgers, sandwichs, tacos, box, salades, gamme végé, menus étudiant et enfant.</p></div>
+  </div>
+</section>
+
+<section id="commande">
+  <div class="wrap">
+    <span class="kicker">Notre menu</span>
+    <h2>Composez votre commande</h2>
+    <p class="sub">Le menu complet, avec les prix de la carte actuelle. Ajoutez ce qui vous fait envie, le total se calcule tout seul, puis appelez pour passer commande : vous n'avez plus qu'à lire votre récapitulatif.</p>
+
+    <div class="order">
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="items" id="items" role="tabpanel"></div>
+      </div>
+      <aside class="basket" aria-label="Ma commande">
+        <h3>Ma commande <span class="count" id="count">0</span></h3>
+        <ul class="lines" id="lines"></ul>
+        <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+        <a href="tel:+33670820568" class="btn btn-rouge" id="call">Appeler pour commander</a>
+        <button class="btn btn-jaune" id="copy" type="button">Copier le récapitulatif</button>
+        <p class="note">Total indicatif calculé d'après la carte actuelle. Le paiement se fait au camion : espèces, sans contact, cartes bancaires, carte ticket restaurant.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sauces">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="kicker">Sauces &amp; spécialités</span>
+      <h2>Une sauce pour chaque frite</h2>
+      <p class="sub">Les classiques, les piquantes, et les sauces fromagères maison : cheddar emmental, bleu d'Auvergne, maroilles.</p>
+      <div class="sauces" id="sauce-list"></div>
+    </div>
+    <div class="nord reveal">
+      <h3>Nos viandes du Nord</h3>
+      <p style="margin-bottom:1rem">En sandwich ou en américain, comme là-haut.</p>
+      <ul>
+        <li>Fricadelle</li><li>Mexicanos</li><li>Tzigane</li><li>Bicky Crispy</li><li>Bicky Original</li><li>Belcanto</li><li>Spicy Hot</li><li>Grizly</li><li>Poulycroc</li><li>Viandelle</li><li>Filet américain</li><li>Cheese crack</li>
+      </ul>
+      <p style="margin-top:1rem;font-weight:700">Et côté Loire : le Montbrison, à la fourme de Montbrison.</p>
+    </div>
+  </div>
+</section>
+
+<section id="evenements">
+  <div class="wrap evt">
+    <div class="reveal">
+      <span class="kicker" style="color:var(--jaune-pale)">Événements privés</span>
+      <h2>Le camion vient à votre fête</h2>
+      <p class="sub">Vous souhaitez organiser un événement ? Anniversaire, fête de famille, soirée d'entreprise : décrivez votre projet, Betty et Serge vous répondent.</p>
+      <div class="pay"><span>Espèces</span><span>Sans contact</span><span>VISA</span><span>Mastercard</span><span>Maestro</span><span>Carte ticket restaurant</span></div>
+    </div>
+    <form class="evt-form reveal" id="evt-form">
+      <div class="row2">
+        <label>Votre nom<input name="nom" required></label>
+        <label>Téléphone<input name="tel" type="tel" required></label>
+      </div>
+      <div class="row2">
+        <label>Date souhaitée<input name="date" type="date"></label>
+        <label>Nombre de personnes<input name="pers" type="number" min="1" placeholder="ex. 40"></label>
+      </div>
+      <label>Type d'événement
+        <select name="type"><option>Anniversaire</option><option>Fête de famille</option><option>Événement d'entreprise</option><option>Association / club</option><option>Autre</option></select>
+      </label>
+      <label>Lieu et précisions<textarea name="msg" rows="3" placeholder="Commune, horaires, envies particulières…"></textarea></label>
+      <button class="btn btn-jaune" type="submit">Envoyer ma demande</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker">Nous contacter</span>
+    <h2>On vous attend place Louis Flandre</h2>
+    <div class="contact">
+      <div class="reveal">
+        <ul class="hours" id="hours"></ul>
+        <div class="coords">
+          <span>Parking Louis Flandre, 42300 Roanne</span>
+          <a href="tel:+33670820568">06 70 82 05 68</a>
+          <a href="mailto:lbaraqueafrite2.0@orange.fr">lbaraqueafrite2.0@orange.fr</a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Plan : place Louis Flandre, Roanne" loading="lazy" src="https://maps.google.com/maps?q=Place%20Louis%20Flandre%2C%2042300%20Roanne&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a href="tel:+33670820568" class="sticky-call">Appeler</a>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <div class="wrap">
+    <div><strong>L'baraque à frites 2.0</strong> — Parking Louis Flandre, 42300 Roanne · 06 70 82 05 68</div>
+    <div>Maquette de démonstration réalisée à partir des informations publiques du site actuel (textes, horaires, carte et prix du menu en PDF). Prix indicatifs non contractuels. Photo du camion : photo réelle publiée par l'établissement. Les frites animées sont un simple dessin en CSS. Couleurs relevées sur la fresque du camion, ajustables. Le formulaire d'événement et le panier ne transmettent rien dans cette maquette.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== Carte : reprise exacte du menu PDF actuel ===== */
+const MENU = {
+  "Burgers": [
+    {n:"Le Géant", d:"Steak, cheddar, salades, tomates, oignons, cornichons", p:7.5, m:11.5},
+    {n:"Le Chicken", d:"Escalope de poulet pané, cheddar, salades, tomates, oignons, cornichons", p:7.5, m:11.5},
+    {n:"Le Bicky", d:"Crispy ou Original, cheddar, salades, tomates, oignons, cornichons", p:7.5, m:11.5},
+    {n:"Le Royal", d:"Œuf sur le plat, cheddar, bacon — steak ou poulet pané", p:9, m:13},
+    {n:"Le Chti", d:"Maroilles — steak ou poulet pané", p:9, m:13},
+    {n:"Le Savoyard", d:"Reblochon, lard — steak ou poulet pané", p:9, m:13},
+    {n:"Le Montagnard", d:"Jambon cru, raclette — steak ou poulet pané", p:9, m:13},
+    {n:"Le Chèvre", d:"Chèvre, cheddar — steak ou poulet pané", p:9, m:13},
+    {n:"Le Montbrison", d:"Fourme de Montbrison, cheddar — steak ou poulet pané", p:9, m:13},
+    {n:"Le Bleu", d:"Bleu d'Auvergne, cheddar — steak ou poulet pané", p:9, m:13},
+    {n:"Burger du Chef", d:"Double steak, 4 tranches de raclette, galette de pomme de terre", p:15, m:18.5, mLabel:"+ frites + boisson"}
+  ],
+  "Sandwich · Tacos · Américain": [
+    {n:"Nos viandes", d:"Steak, poulet, merguez, kebab, saucisse, nuggets, tenders, frites de poulet, chicken, jambon, cordon bleu", p:7, m:10.5, pLabel:"Sandwich/tacos", mLabel:"Américain"},
+    {n:"Viandes du Nord", d:"Fricadelle, mexicanos, tzigane, bicky, belcanto, spicy hot, grizly, poulycroc, viandelle…", p:7.5, m:11, pLabel:"Sandwich", mLabel:"Américain"},
+    {n:"Mexicanos XXL / Fricadelle XXL", d:"La version géante", p:8.5, m:12.5, pLabel:"Sandwich", mLabel:"Américain"},
+    {n:"Le Chti", d:"Steak, maroilles, salades, tomates, oignons", p:9, m:12, pLabel:"Sandwich/tacos", mLabel:"Américain"},
+    {n:"Le Texan", d:"Steak, œuf, bacon, cheddar, salades, tomates, oignons", p:9, m:12, pLabel:"Sandwich/tacos", mLabel:"Américain"},
+    {n:"Le Vosgien", d:"Crème fraîche, lardons, gruyère, oignons", p:9, m:12, pLabel:"Sandwich/tacos", mLabel:"Américain"},
+    {n:"L'Espagnol", d:"Steak ou merguez, chorizo, salades, tomates, oignons", p:9, m:12, pLabel:"Sandwich/tacos", mLabel:"Américain"},
+    {n:"Panini à composer", d:"Viande et fromage au choix", p:5.5}
+  ],
+  "Box & menus": [
+    {n:"Box", d:"Viande au choix, frites, sauce fromagère au choix", p:7},
+    {n:"Menu étudiant", d:"Sandwich, panini, tacos ou box + frites, compote, boisson", p:8},
+    {n:"Menu enfant", d:"Mini burger, nuggets, frites de poulet ou hot dog + frites, compote, Capri-Sun ou eau", p:6.5},
+    {n:"Salade", d:"Thon, poulet, crabe ou saumon — œuf, tomates cerises, croûtons, tartare", p:6.5},
+    {n:"Pan bagnat", d:"Thon, poulet, crabe ou saumon", p:7}
+  ],
+  "Végé": [
+    {n:"Burger végétarien", d:"Œuf, cheddar, salades, tomates, oignons", p:7.5, m:10, mLabel:"avec frites"},
+    {n:"Sandwich végétarien", d:"Œuf, cheddar, salades, tomates, oignons", p:7, m:10, mLabel:"avec frites"},
+    {n:"Tacos végétarien", d:"Œuf, cheddar, salades, tomates, oignons", p:7, m:9, mLabel:"avec frites"}
+  ],
+  "Frites & extras": [
+    {n:"Petite frite", d:"", p:2},{n:"Moyenne frite", d:"", p:3},{n:"Grande frite", d:"", p:5},
+    {n:"Sauce fromagère maison", d:"Cheddar emmental, bleu d'Auvergne ou maroilles", p:1.5},
+    {n:"Supplément viande", d:"", p:2.5},{n:"Supplément fromage", d:"", p:1.5}
+  ],
+  "Boissons & desserts": [
+    {n:"Soda 33 cl", d:"Coca, Orangina, Fanta, Schweppes, Sprite, Ice Tea, Oasis…", p:2},
+    {n:"Bière Chti", d:"Blonde ou ambrée", p:3.5},{n:"Café", d:"", p:1.2},{n:"Chocolat chaud", d:"", p:2.5},
+    {n:"Crêpe ou gaufre sucre", d:"", p:2},{n:"Crêpe ou gaufre garnie", d:"Nutella, spéculoos, caramel ou confiture", p:2.5},
+    {n:"Panini Nutella", d:"", p:2.5},{n:"Muffin, cookie ou donut", d:"", p:2.5}
+  ]
+};
+const SAUCES = ["Burger","Samouraï","Blanche","Barbecue","Oignon poivron","Andalouse","Ketchup","Mayo","Algérienne","Hannibal","Curry","Moutarde","Pommes frites","Tuche","Chti","Brazil","Hot pili pili","Harissa","Tartare","Poivre","Piccalilli"];
+
+const eur = v => v.toFixed(2).replace(".", ",") + " €";
+const $ = s => document.querySelector(s);
+const basket = new Map();
+
+const tabs = $("#tabs"), items = $("#items");
+Object.keys(MENU).forEach((cat,i)=>{
+  const b=document.createElement("button");
+  b.className="tab"; b.role="tab"; b.textContent=cat; b.setAttribute("aria-selected", i===0);
+  b.onclick=()=>{ tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected","false")); b.setAttribute("aria-selected","true"); render(cat); };
+  tabs.appendChild(b);
+});
+function render(cat){
+  items.innerHTML="";
+  MENU[cat].forEach((it,i)=>{
+    const el=document.createElement("article"); el.className="item"; el.style.animationDelay=(i*40)+"ms";
+    const base = it.pLabel||"Seul";
+    el.innerHTML=`<h4><span>${it.n}</span><span>${eur(it.p)}</span></h4><p>${it.d||"&nbsp;"}</p><div class="acts"></div>`;
+    const acts=el.querySelector(".acts");
+    const a1=document.createElement("button"); a1.className="add"; a1.textContent=`+ ${base} · ${eur(it.p)}`;
+    a1.onclick=()=>add(`${it.n}${it.m?" ("+base.toLowerCase()+")":""}`, it.p);
+    acts.appendChild(a1);
+    if(it.m){ const lab = it.mLabel || "Menu frites + boisson";
+      const a2=document.createElement("button"); a2.className="add alt"; a2.textContent=`+ ${lab} · ${eur(it.m)}`;
+      a2.onclick=()=>add(`${it.n} (${lab.toLowerCase()})`, it.m); acts.appendChild(a2); }
+    items.appendChild(el);
+  });
+}
+function add(name, price){
+  const cur=basket.get(name)||{q:0,p:price}; cur.q++; basket.set(name,cur); draw();
+  toast(`${name} ajouté`);
+  const c=$("#count"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+}
+function draw(){
+  const ul=$("#lines"); ul.innerHTML=""; let tot=0, n=0;
+  if(!basket.size){ ul.innerHTML='<li class="empty">Votre commande est vide. Choisissez dans le menu à gauche.</li>'; }
+  basket.forEach((v,k)=>{
+    tot+=v.q*v.p; n+=v.q;
+    const li=document.createElement("li");
+    li.innerHTML=`<span>${k}</span><span class="q"><button aria-label="Retirer">−</button>${v.q}<button aria-label="Ajouter">+</button> <strong>${eur(v.q*v.p)}</strong></span>`;
+    const [m,p]=li.querySelectorAll("button");
+    m.onclick=()=>{ v.q--; if(!v.q) basket.delete(k); draw(); };
+    p.onclick=()=>{ v.q++; draw(); };
+    ul.appendChild(li);
+  });
+  $("#total").textContent=eur(tot); $("#count").textContent=n;
+}
+function recap(){
+  let t="Commande L'baraque à frites :\n"; let tot=0;
+  basket.forEach((v,k)=>{ t+=`${v.q} x ${k}\n`; tot+=v.q*v.p; });
+  return t+`Total indicatif : ${eur(tot)}`;
+}
+$("#copy").onclick=()=>{
+  if(!basket.size){ toast("Ajoutez d'abord quelque chose"); return; }
+  (navigator.clipboard?navigator.clipboard.writeText(recap()):Promise.reject()).then(()=>toast("Récapitulatif copié")).catch(()=>toast("Récapitulatif prêt : "+basket.size+" ligne(s)"));
+};
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),1800); }
+render(Object.keys(MENU)[0]); draw();
+
+/* Sauces */
+const sl=$("#sauce-list");
+SAUCES.forEach(s=>{ const e=document.createElement("span"); e.className="sauce"; e.textContent=s; sl.appendChild(e); });
+["Cheddar emmental","Bleu d'Auvergne","Maroilles"].forEach(s=>{ const e=document.createElement("span"); e.className="sauce maison"; e.textContent=s+" (maison)"; sl.appendChild(e); });
+
+/* Horaires + statut ouvert/fermé en direct */
+const H={0:null,1:null,2:[11,0,21,30],3:[11,0,21,30],4:[15,0,21,30],5:[11,0,21,30],6:[11,0,21,30]};
+const J=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const now=new Date(), d=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+const hl=$("#hours");
+[1,2,3,4,5,6,0].forEach(i=>{
+  const h=H[i]; const li=document.createElement("li"); if(i===d) li.className="today";
+  li.innerHTML=`<span>${J[i]}</span><span>${h?`${h[0]}h${String(h[1]).padStart(2,"0")} – ${h[2]}h${h[3]}`:"Fermé"}</span>`; hl.appendChild(li);
+});
+const h=H[d], st=$("#status"), sx=$("#status-txt");
+if(h && mins>=h[0]*60+h[1] && mins<h[2]*60+h[3]){ st.classList.add("open"); sx.textContent="Ouvert jusqu'à 21h30"; }
+else { st.classList.add("closed"); let k=d, txt="Fermé";
+  for(let s=0;s<7;s++){ const day=(d+s)%7, hh=H[day]; if(hh && (s>0 || mins<hh[0]*60)){ txt=`Fermé · ouvre ${s===0?"aujourd'hui":s===1?"demain":J[day].toLowerCase()} à ${hh[0]}h`; break; } }
+  sx.textContent=txt; }
+
+/* Formulaire événement -> mail pré-rempli */
+$("#evt-form").onsubmit=e=>{
+  e.preventDefault(); const f=new FormData(e.target);
+  const body=`Nom : ${f.get("nom")}\nTéléphone : ${f.get("tel")}\nDate : ${f.get("date")}\nPersonnes : ${f.get("pers")}\nType : ${f.get("type")}\n\n${f.get("msg")}`;
+  toast("Démo : votre demande s'ouvrirait dans votre messagerie");
+  setTimeout(()=>{ location.href=`mailto:lbaraqueafrite2.0@orange.fr?subject=${encodeURIComponent("Demande d'événement privé")}&body=${encodeURIComponent(body)}`; },900);
+};
+
+/* Frites volantes (clin d'œil à la fresque du camion) */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fr=$("#fries"); const pieces=[];
+for(let i=0;i<9;i++){ const f=document.createElement("div"); f.className="fry";
+  const x=Math.random()*100, y=Math.random()*100, r=-35+Math.random()*70, s=.5+Math.random()*.8;
+  f.style.left=x+"%"; f.style.top=y+"%"; f.style.transform=`rotate(${r}deg) scale(${s})`; f.style.opacity=.55+Math.random()*.4;
+  fr.appendChild(f); pieces.push({el:f,r,s,sp:.2+Math.random()*.6}); }
+for(let i=0;i<7;i++){ const k=document.createElement("div"); k.className="ketchup"; k.style.left=Math.random()*100+"%"; k.style.top=Math.random()*100+"%"; k.style.opacity=.5; fr.appendChild(k); }
+if(!reduce){
+  let mx=0,my=0;
+  addEventListener("mousemove",e=>{ mx=(e.clientX/innerWidth-.5); my=(e.clientY/innerHeight-.5); });
+  (function loop(t){ const y=scrollY;
+    pieces.forEach((p,i)=>{ p.el.style.transform=`translate(${mx*40*p.sp}px, ${my*30*p.sp - y*p.sp*.25 + Math.sin(t/900+i)*6}px) rotate(${p.r}deg) scale(${p.s})`; });
+    requestAnimationFrame(loop); })(0);
+}
+
+/* Reveal au scroll + header */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>$("header").classList.toggle("scrolled",scrollY>10),{passive:true});
+$("#burger").onclick=()=>{ const n=$("#nav"); n.classList.toggle("open"); $("#burger").setAttribute("aria-expanded",n.classList.contains("open")); };
+document.querySelectorAll(".nav ul a").forEach(a=>a.onclick=()=>$("#nav").classList.remove("open"));
+</script>
+</body>
+</html>
