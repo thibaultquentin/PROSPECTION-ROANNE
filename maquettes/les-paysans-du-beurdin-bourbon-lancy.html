@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Paysans du Beurdin — Magasin de producteurs à Bourbon-Lancy</title>
+<meta name="description" content="Magasin de producteurs à Bourbon-Lancy : viandes, fromages, légumes, œufs, épicerie et boissons de plus de trente exploitations locales, place de la République.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — reprise du site actuel (lespaysansdubeurdin.fr)
+   Bleu nuit #003257, fond blanc, gris clair #f2f2f2,
+   polices DM Sans (texte) + Roboto Condensed (titres).
+   Le logo et les codes couleur officiels n'ont pas pu être
+   récupérés : valeurs approchées, ajustables ici.
+   ========================================================= */
+:root{
+  --bleu:#003257;        /* couleur principale du site actuel */
+  --bleu-2:#0a4673;
+  --encre:#222222;
+  --gris:#6b6b6b;
+  --fond:#ffffff;
+  --fond-2:#f2f2f2;
+  --ligne:#e3e6ea;
+  --accent:#e9eef3;      /* bleu très pâle dérivé */
+  --ok:#2f7d4a;          /* vert « ouvert » (signal, pas identité) */
+  --font:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-titre:"Roboto Condensed","DM Sans",Arial,sans-serif;
+  --r:14px;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--encre);background:var(--fond);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bleu-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-titre);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--bleu)}
+h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3rem);text-transform:uppercase}
+.kicker{font-family:var(--font-titre);text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;color:var(--bleu-2);display:inline-flex;align-items:center;gap:.6em;margin-bottom:.8rem}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:.8em 1.4em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--bleu);cursor:pointer;font-family:var(--font);font-size:1rem;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:active{transform:scale(.96)}
+.btn--plein{background:var(--bleu);color:#fff}
+.btn--plein:hover{background:var(--bleu-2)}
+.btn--ligne{background:transparent;color:var(--bleu)}
+.btn--ligne:hover{background:var(--bleu);color:#fff}
+.btn--blanc{background:#fff;color:var(--bleu);border-color:#fff}
+
+/* Bandeau démo */
+.demo{background:var(--bleu);color:#dfe8f0;font-size:.78rem;text-align:center;padding:.45em 1em}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(0,50,87,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{font-family:var(--font-titre);font-weight:700;text-transform:uppercase;color:var(--bleu);text-decoration:none;line-height:1;font-size:1.15rem}
+.logo small{display:block;font-weight:400;font-size:.72rem;letter-spacing:.2em;color:var(--gris);margin-top:4px}
+.nav ul{display:flex;list-style:none;gap:22px}
+.nav ul a{white-space:nowrap}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--bleu);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.statut{display:inline-flex;align-items:center;gap:.5em;font-size:.85rem;font-weight:700;padding:.45em .9em;border-radius:999px;background:var(--fond-2);white-space:nowrap}
+.statut i{width:9px;height:9px;border-radius:50%;background:#b04a3a}
+.statut.ouvert i{background:var(--ok);box-shadow:0 0 0 0 rgba(47,125,74,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,125,74,0)}100%{box-shadow:0 0 0 0 rgba(47,125,74,0)}}
+.statut{}
+@media(max-width:1180px){.statut{display:none}}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--bleu);margin:6px 10px}
+@media(max-width:900px){
+  .nav ul{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;gap:18px;border-bottom:1px solid var(--ligne);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .3s var(--ease),visibility .3s}
+  .nav ul.open{opacity:1;visibility:visible;transform:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 60px;background:linear-gradient(180deg,#fff 0%,var(--accent) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,1.4rem + 4.4vw,4.6rem);text-transform:uppercase}
+.hero h1 em{font-style:normal;display:block;color:var(--bleu-2);font-weight:400}
+.hero p.lead{font-size:1.15rem;margin:1.2rem 0 1.8rem;max-width:34em;color:#33424f}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visu{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r);overflow:hidden;box-shadow:0 30px 60px rgba(0,50,87,.18)}
+.hero-visu img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.hero-visu.in img{transform:scale(1)}
+.badge-photo{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;padding:.25em .6em;border-radius:6px;letter-spacing:.03em}
+.hero-adresse{position:absolute;right:-8px;bottom:28px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 14px 30px rgba(0,50,87,.15);font-size:.9rem;line-height:1.35}
+.hero-adresse b{color:var(--bleu);font-family:var(--font-titre);text-transform:uppercase}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-visu{max-width:420px;aspect-ratio:1/1}.hero-adresse{right:8px}}
+
+/* Bandeau défilant */
+.defile{background:var(--bleu);color:#fff;overflow:hidden;padding:16px 0;font-family:var(--font-titre);text-transform:uppercase;letter-spacing:.08em}
+.defile-track{display:flex;gap:40px;width:max-content;animation:defile 40s linear infinite}
+.defile span{white-space:nowrap;display:inline-flex;gap:40px;align-items:center}
+.defile span::after{content:"✦";opacity:.5}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:96px 0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.intro p{color:#3a4652;margin-bottom:1em}
+.piliers{display:grid;gap:14px}
+.pilier{display:flex;gap:16px;padding:20px;border:1px solid var(--ligne);border-radius:var(--r);transition:border-color .3s,transform .3s var(--ease)}
+.pilier:hover{border-color:var(--bleu);transform:translateX(6px)}
+.pilier .ico{flex:0 0 46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:var(--bleu)}
+.pilier h3{font-size:1.15rem;margin-bottom:.2em;text-transform:uppercase}
+.pilier p{margin:0;font-size:.95rem}
+@media(max-width:900px){.intro{grid-template-columns:1fr}}
+
+/* Rayons */
+.rayons-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px}
+.filtres button{border:1px solid var(--ligne);background:#fff;border-radius:999px;padding:.55em 1.1em;font-family:var(--font);font-size:.9rem;cursor:pointer;min-height:42px;transition:all .25s}
+.filtres button[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.grid-rayons{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rayon{background:var(--fond-2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s,opacity .3s}
+.rayon:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,50,87,.12)}
+.rayon.masque{display:none}
+.rayon .img{position:relative;aspect-ratio:3/2;overflow:hidden}
+.rayon .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.rayon:hover .img img{transform:scale(1.06)}
+.rayon .vide{aspect-ratio:3/2;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#e8ecf0 0 12px,#f2f4f6 12px 24px);color:var(--gris);font-size:.85rem;text-align:center;padding:10px}
+.rayon .txt{padding:20px;flex:1;display:flex;flex-direction:column}
+.rayon h3{font-size:1.3rem;text-transform:uppercase;margin-bottom:.4em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.tag{font-size:.82rem;background:#fff;border:1px solid var(--ligne);border-radius:999px;padding:.25em .75em;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.tag:hover{border-color:var(--bleu)}
+.tag.pris{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.tag.pris::before{content:"✓ "}
+.rayon .hint{margin-top:auto;font-size:.8rem;color:var(--gris)}
+@media(max-width:960px){.grid-rayons{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid-rayons{grid-template-columns:1fr}}
+
+/* Outil panier */
+.outil{background:var(--bleu);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+.outil::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.08);right:-160px;top:-200px}
+.outil h2{color:#fff}
+.outil p{color:#cfdce8}
+.etapes{counter-reset:e;list-style:none;margin:22px 0 0;display:grid;gap:12px}
+.etapes li{counter-increment:e;display:flex;gap:12px;align-items:flex-start;color:#dfe8f0;font-size:.95rem}
+.etapes li::before{content:counter(e);flex:0 0 28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.carte-panier{background:#fff;color:var(--encre);border-radius:20px;padding:26px;position:relative;z-index:1}
+.carte-panier h3{text-transform:uppercase;font-size:1.2rem;margin-bottom:12px}
+.liste{list-style:none;min-height:70px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.liste li{background:var(--accent);color:var(--bleu);border-radius:999px;padding:.3em .5em .3em .9em;font-size:.88rem;display:flex;align-items:center;gap:4px;animation:pop .35s var(--ease)}
+.liste li button{border:0;background:none;cursor:pointer;width:26px;height:26px;border-radius:50%;color:var(--bleu);font-size:1rem}
+.liste li button:hover{background:#fff}
+.liste .vide-liste{background:none;color:var(--gris);padding:0;font-size:.9rem}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.ajout{display:flex;gap:8px;margin-bottom:18px}
+.ajout input{flex:1;min-height:44px;border:1px solid var(--ligne);border-radius:10px;padding:0 12px;font-family:var(--font);font-size:.95rem}
+label.l{display:block;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--bleu);margin:6px 0 8px;font-family:var(--font-titre)}
+.creneaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:18px}
+.creneaux button{border:1px solid var(--ligne);background:#fff;border-radius:10px;padding:8px;font-family:var(--font);cursor:pointer;text-align:left;font-size:.82rem;line-height:1.3;min-height:52px;transition:all .2s}
+.creneaux button b{display:block;font-size:.9rem;color:var(--bleu)}
+.creneaux button[aria-pressed="true"]{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.creneaux button[aria-pressed="true"] b{color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions .btn{font-size:.9rem;min-height:44px;padding:.6em 1.1em}
+.resume{font-size:.88rem;color:var(--gris);margin-top:12px;min-height:1.4em}
+@media(max-width:900px){.outil{grid-template-columns:1fr;padding:32px 22px}}
+
+/* Horaires */
+.infos{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.horaires{border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
+.horaires div{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--ligne);font-size:.98rem}
+.horaires div:last-child{border-bottom:0}
+.horaires div.auj{background:var(--accent);font-weight:700;color:var(--bleu)}
+.horaires div.ferme span:last-child{color:var(--gris)}
+.contact-bloc{background:var(--fond-2);border-radius:var(--r);padding:30px}
+.contact-bloc p{margin-bottom:.9em}
+.contact-bloc a{color:var(--bleu);font-weight:700}
+.contact-bloc a.btn--plein{color:#fff}
+.carte{margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--ligne);aspect-ratio:16/9}
+.carte iframe{width:100%;height:100%;border:0}
+@media(max-width:900px){.infos{grid-template-columns:1fr}}
+
+/* Poiscaille */
+.encart{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px dashed var(--bleu);border-radius:var(--r);padding:26px 30px;margin-top:40px}
+.encart h3{text-transform:uppercase;font-size:1.3rem}
+.encart p{margin:0;color:#3a4652;max-width:46em}
+
+/* Footer */
+footer{background:#161c22;color:#b8c2cc;padding:56px 0 30px;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer h4{color:#fff;font-family:var(--font-titre);text-transform:uppercase;margin-bottom:10px;letter-spacing:.06em}
+footer a{color:#fff}
+.mention{border-top:1px solid #2b333b;padding-top:20px;font-size:.8rem;color:#8a96a2}
+@media(max-width:800px){footer .cols{grid-template-columns:1fr}}
+
+/* Barre mobile */
+.barre-mobile{display:none}
+@media(max-width:700px){
+  .barre-mobile{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .barre-mobile a{flex:1;justify-content:center;min-height:46px;font-size:.92rem}
+  body{padding-bottom:80px}
+}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"GroceryStore",
+  "name":"Les Paysans du Beurdin",
+  "description":"Magasin de producteurs : produits de plus d'une trentaine d'exploitations locales.",
+  "url":"https://www.lespaysansdubeurdin.fr",
+  "telephone":"+33767172405",
+  "email":"paysansdubeurdin@gmail.com",
+  "address":{"@type":"PostalAddress","streetAddress":"11 place de la République","postalCode":"71140","addressLocality":"Bourbon-Lancy","addressCountry":"FR"},
+  "geo":{"@type":"GeoCoordinates","latitude":46.6202709,"longitude":3.7720342},
+  "areaServed":"Bourbon-Lancy",
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"15:00","closes":"18:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"09:00","closes":"12:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"15:00","closes":"18:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:30"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de refonte du site des Paysans du Beurdin</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Les Paysans du Beurdin<small>Bourbon-Lancy</small></a>
+    <ul id="menu">
+      <li><a href="#magasin">Le magasin</a></li>
+      <li><a href="#produits">Nos produits</a></li>
+      <li><a href="#panier">Préparer ma venue</a></li>
+      <li><a href="#infos">Horaires &amp; accès</a></li>
+    </ul>
+    <span class="statut" id="statut" aria-live="polite"><i></i><span>…</span></span>
+    <a class="btn btn--plein" href="tel:+33767172405">07 67 17 24 05</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker rv">Magasin de producteurs</span>
+      <h1 class="rv d1">Les Paysans du Beurdin <em>Bourbon-Lancy</em></h1>
+      <p class="lead rv d2">Collectif d’agriculteurs locaux, uni dans une association. Au 11 place de la République, les produits de plus d’une trentaine d’exploitations, pratiquant une agriculture éthique et responsable, labellisée bio ou non.</p>
+      <div class="cta rv d3">
+        <a class="btn btn--plein" href="#produits">Voir ce qu’on trouve au magasin</a>
+        <a class="btn btn--ligne" href="#infos">Horaires &amp; accès</a>
+      </div>
+    </div>
+    <div class="hero-visu rv d2" id="heroVisu">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1100&q=70&auto=format&fit=crop" alt="Légumes frais de saison">
+      <span class="badge-photo">Photo d’illustration</span>
+      <div class="hero-adresse"><b>11 place de la République</b><br>71140 Bourbon-Lancy</div>
+    </div>
+  </div>
+</section>
+
+<div class="defile" aria-hidden="true">
+  <div class="defile-track">
+    <span>Viandes</span><span>Fromages</span><span>Légumes</span><span>Œufs</span><span>Pains &amp; viennoiseries</span><span>Confitures</span><span>Miels</span><span>Vins &amp; bières</span><span>Escargots</span><span>Pleurotes</span><span>Dépôt Poiscaille</span>
+    <span>Viandes</span><span>Fromages</span><span>Légumes</span><span>Œufs</span><span>Pains &amp; viennoiseries</span><span>Confitures</span><span>Miels</span><span>Vins &amp; bières</span><span>Escargots</span><span>Pleurotes</span><span>Dépôt Poiscaille</span>
+  </div>
+</div>
+
+<section id="magasin">
+  <div class="wrap intro">
+    <div>
+      <span class="kicker rv">Découvrir</span>
+      <h2 class="rv d1">Le circuit court, au cœur de la ville</h2>
+      <p class="rv d2" style="margin-top:1.2rem">Le magasin a pour vocation de promouvoir les circuits courts, de renforcer le lien avec ses clients et de proposer des produits diversifiés, de qualité et à prix juste.</p>
+      <p class="rv d2">Viandes, fromages, légumes, épicerie, boissons : tout vient d’exploitations proches, réunies en association pour vendre directement, sans intermédiaire.</p>
+      <div class="rv d3" style="margin-top:1.6rem;border-radius:var(--r);overflow:hidden">
+        <div class="vide" style="aspect-ratio:16/9;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#e8ecf0 0 12px,#f2f4f6 12px 24px);color:var(--gris);font-size:.9rem;text-align:center;padding:10px">Photo de la boutique et des producteurs<br>— à fournir par le magasin —</div>
+      </div>
+    </div>
+    <div class="piliers">
+      <div class="pilier rv d1"><div class="ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+        <div><h3>Plus de 30 exploitations</h3><p>Des fermes locales réunies dans un même magasin.</p></div></div>
+      <div class="pilier rv d2"><div class="ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><path d="M12 6v8M8 10h8"/></svg></div>
+        <div><h3>Éthique et responsable</h3><p>Une agriculture respectueuse, labellisée bio ou non.</p></div></div>
+      <div class="pilier rv d3"><div class="ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s3 1.5 3 4.5"/></svg></div>
+        <div><h3>Un collectif d’agriculteurs</h3><p>Une association gérée par les producteurs eux-mêmes.</p></div></div>
+      <div class="pilier rv d3"><div class="ico" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div><h3>Des prix justes</h3><p>Pour le client comme pour le producteur.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="produits" style="background:var(--fond-2)">
+  <div class="wrap">
+    <div class="rayons-head">
+      <div>
+        <span class="kicker rv">Nos produits</span>
+        <h2 class="rv d1">Ce qu’on trouve au magasin</h2>
+        <p class="rv d2" style="margin-top:.6rem;color:#3a4652">Touchez un produit pour l’ajouter à votre liste de courses.</p>
+      </div>
+      <div class="filtres rv d2" role="group" aria-label="Filtrer les rayons">
+        <button aria-pressed="true" data-f="tout">Tout</button>
+        <button aria-pressed="false" data-f="frais">Frais</button>
+        <button aria-pressed="false" data-f="epicerie">Épicerie</button>
+        <button aria-pressed="false" data-f="boissons">Boissons</button>
+      </div>
+    </div>
+
+    <div class="grid-rayons" id="rayons">
+      <article class="rayon rv" data-cat="frais">
+        <div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=800&q=70&auto=format&fit=crop" alt="Viandes"><span class="badge-photo">Photo d’illustration</span></div>
+        <div class="txt"><h3>Viandes</h3><div class="tags"><button class="tag">Bœuf</button><button class="tag">Porc</button><button class="tag">Agneau</button><button class="tag">Volailles</button><button class="tag">Poulet rôti</button><button class="tag">Escargots</button></div><p class="hint">Poulets rôtis certains jours.</p></div>
+      </article>
+      <article class="rayon rv d1" data-cat="frais">
+        <div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=800&q=70&auto=format&fit=crop" alt="Fromages"><span class="badge-photo">Photo d’illustration</span></div>
+        <div class="txt"><h3>Fromages &amp; laitages</h3><div class="tags"><button class="tag">Fromage de vache</button><button class="tag">Fromage de chèvre</button><button class="tag">Fromage de brebis</button><button class="tag">Lait</button><button class="tag">Glaces</button></div></div>
+      </article>
+      <article class="rayon rv d2" data-cat="frais">
+        <div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1524593166156-312f362cada0?w=800&q=70&auto=format&fit=crop" alt="Légumes"><span class="badge-photo">Photo d’illustration</span></div>
+        <div class="txt"><h3>Légumes, fruits &amp; œufs</h3><div class="tags"><button class="tag">Légumes</button><button class="tag">Fruits</button><button class="tag">Œufs</button><button class="tag">Pleurotes</button><button class="tag">Fruits secs</button></div><p class="hint">Selon la saison.</p></div>
+      </article>
+      <article class="rayon rv" data-cat="epicerie">
+        <div class="vide">Photo des pains et viennoiseries<br>— à fournir —</div>
+        <div class="txt"><h3>Boulangerie</h3><div class="tags"><button class="tag">Pains</button><button class="tag">Viennoiseries</button><button class="tag">Biscuits</button><button class="tag">Farines</button></div></div>
+      </article>
+      <article class="rayon rv d1" data-cat="epicerie">
+        <div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1471943311424-646960669fbc?w=800&q=70&auto=format&fit=crop" alt="Pot de miel"><span class="badge-photo">Photo d’illustration</span></div>
+        <div class="txt"><h3>Épicerie</h3><div class="tags"><button class="tag">Confitures</button><button class="tag">Miels</button><button class="tag">Sirops</button><button class="tag">Conserves</button><button class="tag">Moutardes</button><button class="tag">Légumineuses</button><button class="tag">Pâtes</button><button class="tag">Huiles</button><button class="tag">Vinaigres</button><button class="tag">Sel de Guérande</button><button class="tag">Café</button><button class="tag">Tisanes</button></div></div>
+      </article>
+      <article class="rayon rv d2" data-cat="boissons">
+        <div class="vide">Photo des vins, bières et jus<br>— à fournir —</div>
+        <div class="txt"><h3>Boissons</h3><div class="tags"><button class="tag">Vins</button><button class="tag">Bières</button><button class="tag">Jus de fruits</button></div></div>
+      </article>
+      <article class="rayon rv" data-cat="epicerie">
+        <div class="vide">Photo des cosmétiques et accessoires en laine<br>— à fournir —</div>
+        <div class="txt"><h3>Et aussi…</h3><div class="tags"><button class="tag">Cosmétiques</button><button class="tag">Accessoires en laine</button></div></div>
+      </article>
+    </div>
+
+    <div class="encart rv">
+      <div><h3>Dépôt Poiscaille</h3><p>Le magasin est point de dépôt Poiscaille : poisson de pêche française et durable, à récupérer pendant les horaires d’ouverture.</p></div>
+      <a class="btn btn--ligne" href="#infos">Voir les horaires</a>
+    </div>
+  </div>
+</section>
+
+<section id="panier">
+  <div class="wrap">
+    <div class="outil">
+      <div>
+        <span class="kicker" style="color:#cfdce8">Préparer ma venue</span>
+        <h2>Ma liste pour le Beurdin</h2>
+        <p style="margin-top:1rem">Le magasin n’ouvre que quatre jours par semaine : préparez votre liste, choisissez quand passer, et gardez un rappel dans votre agenda.</p>
+        <ol class="etapes">
+          <li>Ajoutez des produits depuis les rayons, ou tapez-les vous-même.</li>
+          <li>Choisissez un moment de passage parmi les prochaines ouvertures.</li>
+          <li>Ajoutez le rappel à votre agenda, ou appelez le magasin pour vérifier une disponibilité.</li>
+        </ol>
+      </div>
+      <div class="carte-panier">
+        <h3>Ma liste</h3>
+        <ul class="liste" id="liste" aria-live="polite"></ul>
+        <form class="ajout" id="formAjout">
+          <label for="champ" class="sr" style="position:absolute;left:-9999px">Ajouter un produit</label>
+          <input id="champ" placeholder="Ajouter un produit…" autocomplete="off">
+          <button class="btn btn--plein" style="min-height:44px;padding:0 1em">+</button>
+        </form>
+        <span class="l">Quand passer ?</span>
+        <div class="creneaux" id="creneaux" role="group" aria-label="Créneaux"></div>
+        <div class="actions">
+          <button class="btn btn--plein" id="btnIcs" type="button">Ajouter à mon agenda</button>
+          <button class="btn btn--ligne" id="btnCopier" type="button">Copier ma liste</button>
+          <a class="btn btn--ligne" href="tel:+33767172405">Appeler</a>
+        </div>
+        <p class="resume" id="resume"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infos" style="padding-top:20px">
+  <div class="wrap infos">
+    <div>
+      <span class="kicker rv">Horaires</span>
+      <h2 class="rv d1" style="margin-bottom:1.4rem">Quand venir</h2>
+      <div class="horaires rv d2" id="horaires"></div>
+    </div>
+    <div>
+      <span class="kicker rv">Accès &amp; contact</span>
+      <h2 class="rv d1" style="margin-bottom:1.4rem">Nous trouver</h2>
+      <div class="contact-bloc rv d2">
+        <p><b>Les Paysans du Beurdin</b><br>11 place de la République<br>71140 Bourbon-Lancy</p>
+        <p>Contact : Laetitia Chambosse<br><a href="tel:+33767172405">07 67 17 24 05</a><br><a href="mailto:paysansdubeurdin@gmail.com">paysansdubeurdin@gmail.com</a></p>
+        <a class="btn btn--plein" href="https://maps.google.com/maps?q=loc%3A46.62022%2C3.77203&z=17" target="_blank" rel="noopener">Itinéraire</a>
+        <div class="carte"><iframe title="Carte du magasin" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=3.7680%2C46.6185%2C3.7760%2C46.6220&layer=mapnik&marker=46.62027%2C3.77203"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Les Paysans du Beurdin</h4><p>Magasin de producteurs — collectif d’agriculteurs locaux, uni dans une association.<br>11 place de la République, 71140 Bourbon-Lancy</p></div>
+      <div><h4>Contact</h4><p><a href="tel:+33767172405">07 67 17 24 05</a><br><a href="mailto:paysansdubeurdin@gmail.com">paysansdubeurdin@gmail.com</a></p></div>
+      <div><h4>Suivre</h4><p><a href="https://www.facebook.com/profile.php?id=100091643558139" target="_blank" rel="noopener">Facebook</a></p></div>
+    </div>
+    <p class="mention">Maquette de démonstration, non contractuelle. Textes, horaires et liste de produits repris du site actuel et des fiches publiques du magasin (guide de l’Office de Tourisme de Bourbon-Lancy 2026, annuaires locaux) ; à valider. Les photos marquées « Photo d’illustration » proviennent d’Unsplash et seront remplacées par les vraies photos du magasin ; les emplacements « à fournir » attendent les photos de la boutique et des producteurs. Le logo et les codes couleur exacts n’ont pas pu être récupérés : le bleu et les polices reprennent le site actuel et restent ajustables.</p>
+  </div>
+</footer>
+
+<div class="barre-mobile">
+  <a class="btn btn--plein" href="tel:+33767172405">Appeler</a>
+  <a class="btn btn--ligne" href="#panier">Ma liste</a>
+</div>
+
+<script>
+(function(){
+  // Horaires réels : 0=dimanche … 6=samedi, plages en minutes
+  var H={3:[[900,1110]],4:[[540,750],[900,1110]],5:[[540,750],[900,1110]],6:[[540,750]]};
+  var JOURS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  function hm(m){var h=Math.floor(m/60),mm=m%60;return h+"h"+(mm?String(mm).padStart(2,"0"):"")}
+  var now=new Date(),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+
+  // Statut ouvert / fermé
+  var st=document.getElementById("statut"),open=(H[d]||[]).some(function(p){return m>=p[0]&&m<p[1]});
+  function prochaine(){for(var i=0;i<8;i++){var dd=(d+i)%7,pl=H[dd]||[];for(var j=0;j<pl.length;j++){if(i>0||pl[j][0]>m)return (i===0?"aujourd’hui":i===1?"demain":JOURS[dd].toLowerCase())+" à "+hm(pl[j][0])}}}
+  if(open){var fin=H[d].filter(function(p){return m>=p[0]&&m<p[1]})[0][1];st.classList.add("ouvert");st.lastChild.textContent="Ouvert jusqu’à "+hm(fin)}
+  else st.lastChild.textContent="Fermé · ouvre "+prochaine();
+
+  // Tableau horaires
+  var tab=document.getElementById("horaires"),ordre=[1,2,3,4,5,6,0];
+  ordre.forEach(function(j){var pl=H[j],el=document.createElement("div");if(j===d)el.className="auj";if(!pl)el.className+=" ferme";
+    el.innerHTML="<span>"+JOURS[j]+(j===d?" (aujourd’hui)":"")+"</span><span>"+(pl?pl.map(function(p){return hm(p[0])+" – "+hm(p[1])}).join(" · "):"Fermé")+"</span>";tab.appendChild(el)});
+
+  // Filtres rayons
+  var fb=document.querySelectorAll(".filtres button");
+  fb.forEach(function(b){b.addEventListener("click",function(){fb.forEach(function(x){x.setAttribute("aria-pressed",x===b)});var f=b.dataset.f;
+    document.querySelectorAll(".rayon").forEach(function(r){r.classList.toggle("masque",f!=="tout"&&r.dataset.cat!==f)})})});
+
+  // Liste
+  var liste=[],ul=document.getElementById("liste");
+  function rendu(){ul.innerHTML="";if(!liste.length){ul.innerHTML='<li class="vide-liste">Votre liste est vide — touchez un produit dans les rayons.</li>'}
+    liste.forEach(function(p){var li=document.createElement("li");li.textContent=p;var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","Retirer "+p);x.textContent="×";x.onclick=function(){toggle(p)};li.appendChild(x);ul.appendChild(li)});
+    document.querySelectorAll(".tag").forEach(function(t){t.classList.toggle("pris",liste.indexOf(t.textContent.replace("✓ ",""))>-1)});majResume()}
+  function toggle(p){var i=liste.indexOf(p);if(i>-1)liste.splice(i,1);else liste.push(p);rendu()}
+  document.querySelectorAll(".tag").forEach(function(t){t.addEventListener("click",function(){toggle(t.textContent)})});
+  document.getElementById("formAjout").addEventListener("submit",function(e){e.preventDefault();var c=document.getElementById("champ"),v=c.value.trim();if(v&&liste.indexOf(v)<0){liste.push(v);rendu()}c.value=""});
+
+  // Créneaux : prochaines ouvertures sur 8 jours
+  var cr=document.getElementById("creneaux"),choix=null,slots=[];
+  for(var i=0;i<9&&slots.length<6;i++){var dt=new Date(now);dt.setDate(now.getDate()+i);var pl=H[dt.getDay()]||[];
+    pl.forEach(function(p){if(i===0&&p[1]<=m)return;slots.push({date:new Date(dt),p:p})})}
+  slots=slots.slice(0,6);
+  slots.forEach(function(s,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");
+    var lab=JOURS[s.date.getDay()]+" "+s.date.getDate()+"/"+(s.date.getMonth()+1);
+    b.innerHTML="<b>"+lab+"</b>"+hm(s.p[0])+" – "+hm(s.p[1]);
+    b.onclick=function(){choix=s;cr.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});majResume()};cr.appendChild(b)});
+  function majResume(){var r=document.getElementById("resume");
+    r.textContent=(liste.length?liste.length+" produit"+(liste.length>1?"s":"")+" sur la liste":"Liste vide")+(choix?" · passage "+JOURS[choix.date.getDay()].toLowerCase()+" entre "+hm(choix.p[0])+" et "+hm(choix.p[1]):"")}
+  rendu();
+
+  function pad(n){return String(n).padStart(2,"0")}
+  function ics(s){var d=s.date,y=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+    var t1=y+"T"+pad(Math.floor(s.p[0]/60))+pad(s.p[0]%60)+"00",t2=y+"T"+pad(Math.floor(s.p[1]/60))+pad(s.p[1]%60)+"00";
+    return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Maquette Paysans du Beurdin//FR","BEGIN:VEVENT","UID:"+Date.now()+"@beurdin","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+      "DTSTART;TZID=Europe/Paris:"+t1,"DTEND;TZID=Europe/Paris:"+t2,"SUMMARY:Courses aux Paysans du Beurdin","LOCATION:11 place de la République\\, 71140 Bourbon-Lancy",
+      "DESCRIPTION:"+(liste.length?"Ma liste : "+liste.join("\\, "):"Passage au magasin de producteurs"),"END:VEVENT","END:VCALENDAR"].join("\r\n")}
+  document.getElementById("btnIcs").onclick=function(){var r=document.getElementById("resume");if(!choix){r.textContent="Choisissez d’abord un moment de passage.";return}
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics(choix)],{type:"text/calendar"}));a.download="courses-paysans-du-beurdin.ics";document.body.appendChild(a);a.click();a.remove();r.textContent="Rappel téléchargé : ouvrez-le pour l’ajouter à votre agenda."};
+  document.getElementById("btnCopier").onclick=function(){var r=document.getElementById("resume"),txt="Courses aux Paysans du Beurdin :\n- "+(liste.join("\n- ")||"(liste vide)");
+    try{navigator.clipboard.writeText(txt).then(function(){r.textContent="Liste copiée."},function(){r.textContent=txt})}catch(e){r.textContent=txt}};
+
+  // Menu mobile
+  var bg=document.getElementById("burger"),mn=document.getElementById("menu");
+  bg.onclick=function(){var o=mn.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+  mn.querySelectorAll("a").forEach(function(a){a.onclick=function(){mn.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
+
+  // Header au scroll + reveals
+  var hd=document.querySelector("header");addEventListener("scroll",function(){hd.classList.toggle("scrolled",scrollY>10)},{passive:true});
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px -6% 0px"});
+    setTimeout(function(){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")})},3500);
+    document.querySelectorAll(".rv,#heroVisu").forEach(function(el){io.observe(el)})}
+  else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+})();
+</script>
+</body>
+</html>
