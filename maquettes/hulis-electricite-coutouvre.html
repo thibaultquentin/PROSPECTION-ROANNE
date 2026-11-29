@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hulis Électricité — Électricien à Coutouvre et dans le Roannais | Photovoltaïque, bornes</title>
+<meta name="description" content="Hulis Électricité, électricien à Coutouvre : électricité générale, lignes de puissance et de communication, photovoltaïque et bornes de recharge dans le Roannais.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  HULIS ÉLECTRICITÉ — maquette de démonstration
+  Le site actuel (hulis.fr) ne répondait pas au moment de la conception (erreur 503) :
+  la charte exacte (logo, couleurs) n'a pas pu être relevée. Les couleurs ci-dessous
+  sont APPROCHÉES et regroupées ici pour être ajustées en quelques lignes.
+-->
+<style>
+:root{
+  /* --- Charte (approchée, à ajuster avec le logo réel) --- */
+  --ink:#0f1b2d;          /* bleu nuit : fonds, titres */
+  --ink-2:#18283f;
+  --volt:#f5b700;         /* jaune « tension » : accents, CTA */
+  --volt-soft:#fff4cc;
+  --sky:#3d8bfd;          /* bleu clair : liens, données */
+  --paper:#f6f7f9;
+  --line:#dfe3ea;
+  --text:#1d2533;
+  --muted:#5b6678;
+  /* --- Typo --- */
+  --f-title:"Archivo",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,sans-serif;
+  --r:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-title);line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px;border-radius:6px}
+
+/* bandeau démo */
+.demo-bar{background:var(--ink);color:#c9d3e3;font-size:.75rem;text-align:center;padding:.5rem 1rem}
+.demo-bar b{color:var(--volt);font-weight:600}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px) saturate(160%);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.top.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(15,27,45,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-title);font-weight:800;font-size:1.25rem;color:var(--ink);letter-spacing:-.01em}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo small{display:block;font-family:var(--f-body);font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.menu{display:flex;gap:28px;list-style:none}
+.menu a{text-decoration:none;font-weight:500;font-size:.93rem;color:var(--ink);position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--volt);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .3s,background .3s;min-height:46px}
+.btn:active{transform:scale(.96)}
+.btn-volt{background:var(--volt);color:var(--ink);box-shadow:0 8px 24px rgba(245,183,0,.35)}
+.btn-volt:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(245,183,0,.45)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--volt);color:var(--volt)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:110px 0 120px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--volt);font-weight:600}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 rgba(245,183,0,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(245,183,0,0)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
+.hero h1{color:#fff;font-size:clamp(2.5rem,1.6rem + 4vw,4.6rem);font-weight:800;margin:18px 0 22px}
+.hero h1 .hl{color:var(--volt);position:relative;white-space:nowrap}
+.hero p.lead{font-size:clamp(1.02rem,.95rem + .4vw,1.2rem);color:#c9d3e3;max-width:560px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px;font-size:.88rem;color:#9fb0c8}
+.hero-meta b{display:block;color:#fff;font-family:var(--f-title);font-size:1rem}
+.word{display:inline-block;opacity:0;transform:translateY(40%);animation:up .8s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* hero card : tableau électrique animé */
+.panel{background:linear-gradient(160deg,#1c2e49,#12213a);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:perspective(900px) rotateY(-6deg) rotateX(3deg);transition:transform .6s var(--ease)}
+.panel:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#9fb0c8;margin-bottom:18px;letter-spacing:.08em;text-transform:uppercase}
+.panel-head .live{color:#6ee7a8;display:flex;align-items:center;gap:6px}
+.panel-head .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#6ee7a8}
+.breakers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.brk{background:#0d1829;border:1px solid rgba(255,255,255,.07);border-radius:8px;height:86px;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0;transition:background .25s}
+.brk .lever{width:14px;height:26px;border-radius:4px;background:var(--volt);transition:transform .35s var(--ease),background .3s;transform:translateY(0)}
+.brk.off .lever{transform:translateY(22px);background:#475569}
+.brk small{font-size:.58rem;color:#7d8ea8;letter-spacing:.04em}
+.brk:hover{background:#13223a}
+.panel-foot{margin-top:18px;display:flex;justify-content:space-between;font-size:.8rem;color:#9fb0c8}
+.panel-foot b{color:var(--volt);font-family:var(--f-title);font-size:1.05rem}
+.panel-hint{font-size:.72rem;color:#7d8ea8;margin-top:10px;text-align:center}
+
+/* sections */
+section{padding:110px 0}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head .eyebrow{color:#b38600}
+.sec-head .eyebrow i{animation:none}
+.sec-head h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.2rem);margin:14px 0 16px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{position:relative;background:var(--paper);border-radius:var(--r);padding:30px 24px 28px;overflow:hidden;transition:transform .4s var(--ease),background .4s,color .4s}
+.svc::before{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--volt);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.svc:hover{transform:translateY(-6px);background:var(--ink);color:#c9d3e3}
+.svc:hover h3{color:#fff}
+.svc:hover::before{transform:scaleX(1)}
+.svc .ico{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;margin-bottom:22px;transition:background .4s}
+.svc:hover .ico{background:var(--volt)}
+.svc h3{font-size:1.2rem;margin-bottom:10px;transition:color .4s}
+.svc p{font-size:.93rem}
+.svc .num{position:absolute;top:18px;right:20px;font-family:var(--f-title);font-weight:800;font-size:.8rem;color:#b4bdcb}
+
+/* outil */
+.tool-sec{background:var(--paper)}
+.tool{display:grid;grid-template-columns:280px 1fr;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(15,27,45,.08);overflow:hidden;min-height:560px}
+.tabs{background:var(--ink);padding:26px 18px;display:flex;flex-direction:column;gap:8px}
+.tabs p{color:#7d8ea8;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin:4px 10px 10px}
+.tab{background:transparent;border:0;color:#c9d3e3;text-align:left;padding:14px 14px;border-radius:12px;font:500 .95rem var(--f-body);cursor:pointer;display:flex;gap:12px;align-items:center;transition:background .25s,color .25s}
+.tab:hover{background:rgba(255,255,255,.06)}
+.tab[aria-selected=true]{background:var(--volt);color:var(--ink);font-weight:600}
+.tab .t-ico{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.tab[aria-selected=true] .t-ico{background:rgba(15,27,45,.12)}
+.pane{padding:38px 42px;display:none;animation:fade .5s var(--ease)}
+.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pane h3{font-size:1.55rem;margin-bottom:6px}
+.pane .sub{color:var(--muted);margin-bottom:26px;font-size:.95rem}
+.q{margin-bottom:24px}
+.q label.ql{display:block;font-weight:600;font-size:.9rem;margin-bottom:10px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:.88rem;cursor:pointer;transition:all .2s;user-select:none;min-height:42px}
+.chip span:hover{border-color:var(--ink)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--volt);outline-offset:2px}
+.field{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.95rem;transition:border-color .2s}
+.field:focus{border-color:var(--ink);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary{margin-top:8px;background:var(--volt-soft);border-radius:14px;padding:20px 22px;font-size:.92rem;border-left:4px solid var(--volt)}
+.summary strong{font-family:var(--f-title)}
+.summary ul{list-style:none;margin:10px 0 16px}
+.summary li{padding:3px 0}
+.summary li::before{content:"→ ";color:#b38600;font-weight:700}
+.summary .actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,27,45,.25)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.range-wrap{display:flex;align-items:center;gap:16px}
+input[type=range]{flex:1;accent-color:var(--ink);height:28px}
+.rv{font-family:var(--f-title);font-weight:800;font-size:1.3rem;min-width:90px;text-align:right;color:var(--ink)}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.res{background:var(--paper);border-radius:14px;padding:18px}
+.res small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:6px}
+.res b{font-family:var(--f-title);font-size:1.6rem;color:var(--ink)}
+.res b em{font-style:normal;font-size:.85rem;color:var(--muted);font-weight:500}
+.sunbar{height:120px;display:flex;align-items:flex-end;gap:6px;margin-top:22px;padding:0 4px}
+.sunbar div{flex:1;background:linear-gradient(to top,var(--volt),#ffd75e);border-radius:6px 6px 0 0;transition:height .6s var(--ease);position:relative}
+.sunbar div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);margin-top:34px}
+.battery{margin-top:22px;height:46px;border:3px solid var(--ink);border-radius:10px;position:relative;padding:4px}
+.battery::after{content:"";position:absolute;right:-10px;top:12px;width:6px;height:16px;background:var(--ink);border-radius:0 3px 3px 0}
+.battery i{display:block;height:100%;width:20%;border-radius:5px;background:linear-gradient(90deg,#6ee7a8,#22c55e);transition:width 1.2s var(--ease)}
+
+/* approche / bande */
+.marquee{background:var(--volt);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:46px;animation:scroll 30s linear infinite;font-family:var(--f-title);font-weight:800;font-size:1.3rem;color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
+.marquee span::after{content:"⚡";margin-left:46px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:var(--line)}
+.steps .line-fill{position:absolute;top:27px;left:6%;height:2px;background:var(--volt);width:0;transition:width 1.8s var(--ease)}
+.step{position:relative;padding:0 18px;text-align:center}
+.step .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;margin:0 auto 20px;font-family:var(--f-title);font-weight:800;color:var(--ink);position:relative;z-index:1;transition:all .5s var(--ease)}
+.step.lit .dot{background:var(--volt);border-color:var(--volt)}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{font-size:.9rem;color:var(--muted)}
+
+/* à propos */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.placeholder{aspect-ratio:4/3;border-radius:22px;border:2px dashed #c3cbd8;background:repeating-linear-gradient(45deg,#f6f7f9,#f6f7f9 12px,#eef1f5 12px,#eef1f5 24px);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:20px}
+.placeholder b{display:block;font-family:var(--f-title);color:var(--ink);margin-bottom:4px}
+.facts{list-style:none;margin-top:26px;display:grid;gap:12px}
+.facts li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--paper);border-radius:12px;font-size:.95rem}
+.facts li svg{flex:none;margin-top:2px}
+
+/* contact */
+.contact{background:var(--ink);color:#c9d3e3;position:relative;overflow:hidden}
+.contact h2{color:#fff}
+.contact .sec-head p{color:#9fb0c8}
+.contact .sec-head .eyebrow{color:var(--volt)}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.c-card{background:var(--ink-2);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px;text-decoration:none;transition:transform .35s var(--ease),border-color .35s}
+.c-card:hover{transform:translateY(-5px);border-color:var(--volt)}
+.c-card small{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#7d8ea8;margin-bottom:10px}
+.c-card b{font-family:var(--f-title);font-size:1.2rem;color:#fff;word-break:break-word}
+.c-card p{margin-top:8px;font-size:.88rem}
+footer{background:#0a1322;color:#7d8ea8;font-size:.82rem;padding:40px 0}
+footer .f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer p{max-width:760px}
+
+/* reveal */
+.rv-up{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv-up.in{opacity:1;transform:none}
+
+/* mobile cta */
+.m-cta{display:none}
+
+@media (max-width:980px){
+  .hero-grid,.about{grid-template-columns:1fr}
+  .panel{transform:none}
+  .services{grid-template-columns:1fr 1fr}
+  .tool{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;padding:14px}
+  .tabs p{display:none}
+  .tab{flex:none}
+  .c-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:34px}
+  .steps::before,.steps .line-fill{display:none}
+}
+@media (max-width:760px){
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px;border-bottom:1px solid var(--line);gap:14px}
+  section{padding:76px 0}
+  .hero-grid{padding:70px 0 80px}
+  .services,.result,.row2{grid-template-columns:1fr}
+  .pane{padding:26px 20px}
+  .m-cta{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;gap:10px}
+  .m-cta a{flex:1;justify-content:center}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv-up{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Electrician",
+  "name":"Hulis Électricité",
+  "legalName":"JACQUET CYPRIEN (SARL)",
+  "telephone":"+33477661279",
+  "email":"cyprien.jacquet@hulis.fr",
+  "url":"https://www.hulis.fr/",
+  "address":{"@type":"PostalAddress","streetAddress":"715 chemin de la Toradière","postalCode":"42460","addressLocality":"Coutouvre","addressCountry":"FR"},
+  "areaServed":["Coutouvre","Roannais"],
+  "founder":{"@type":"Person","name":"Cyprien Jacquet"},
+  "knowsAbout":["Électricité générale","Lignes de puissance et de communication","Photovoltaïque","Bornes de recharge pour véhicules électriques"]
+}
+</script>
+</head>
+<body>
+
+<div class="demo-bar"><b>Maquette de démonstration</b> — proposition de site pour Hulis Électricité. Couleurs approchées, valeurs des simulateurs indicatives et non contractuelles.</div>
+
+<header class="top" id="top">
+  <nav class="wrap nav" aria-label="Navigation principale">
+    <a href="#accueil" class="logo" aria-label="Hulis Électricité, accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="22" viewBox="0 0 20 22"><path d="M12 0 1 13h7l-2 9 11-13h-7z" fill="#f5b700"/></svg>
+      </span>
+      <span>Hulis<small>Électricité · Coutouvre</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projet">Votre projet</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#entreprise">L'entreprise</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+33477661279" class="btn btn-volt">04 77 66 12 79</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil" style="padding:0">
+  <canvas id="wires" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>Électricien · Coutouvre, Roannais</span>
+      <h1 id="h1">Votre électricité, de la <span class="hl">prise</span> au <span class="hl">toit solaire</span>.</h1>
+      <p class="lead">Hulis Électricité réalise vos travaux d'électricité générale, vos lignes de puissance et de communication, vos installations photovoltaïques et vos bornes de recharge pour véhicule électrique.</p>
+      <div class="hero-ctas">
+        <a href="#projet" class="btn btn-volt">Préparer ma demande
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a>
+        <a href="tel:+33477661279" class="btn btn-ghost">Appeler l'entreprise</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>Cyprien Jacquet</b>Gérant</div>
+        <div><b>Coutouvre (42)</b>715 chemin de la Toradière</div>
+        <div><b>Adhérent BTP Loire</b>Fédération du bâtiment</div>
+      </div>
+    </div>
+    <div class="panel rv-up" aria-label="Tableau électrique interactif">
+      <div class="panel-head"><span>Tableau · démonstration</span><span class="live" id="live">Sous tension</span></div>
+      <div class="breakers" id="breakers"></div>
+      <div class="panel-foot"><span>Circuits actifs</span><b id="active">6 / 6</b></div>
+      <p class="panel-hint">Cliquez sur un disjoncteur pour le couper.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Électricité générale</span><span>Lignes de puissance</span><span>Réseaux de communication</span><span>Photovoltaïque</span><span>Bornes de recharge</span>
+  <span>Électricité générale</span><span>Lignes de puissance</span><span>Réseaux de communication</span><span>Photovoltaïque</span><span>Bornes de recharge</span>
+</div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head rv-up">
+      <span class="eyebrow"><i></i>Nos services</span>
+      <h2>Électricien dans le Roannais, du chantier neuf à l'énergie solaire</h2>
+      <p>Quatre domaines d'intervention, un seul interlocuteur du premier rendez-vous à la mise en service.</p>
+    </div>
+    <div class="services">
+      <article class="svc rv-up"><span class="num">01</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h2M14 8h2M8 13h2M14 13h2M9 17h6"/></svg></div>
+        <h3>Électricité générale</h3>
+        <p>Installation, rénovation et mise en conformité des installations électriques, en neuf comme en existant.</p></article>
+      <article class="svc rv-up"><span class="num">02</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M5 6h14M7 6l-3 6M17 6l3 6M4 12h6M14 12h6"/></svg></div>
+        <h3>Lignes de puissance &amp; communication</h3>
+        <p>Raccordements, alimentations et câblage des réseaux de communication de vos bâtiments.</p></article>
+      <article class="svc rv-up"><span class="num">03</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="6" r="3"/><path d="M12 0v1M18 6h1M5 6h1M3 21l3-9h12l3 9zM9 12l-1 9M15 12l1 9M4.5 16.5h15"/></svg></div>
+        <h3>Photovoltaïque</h3>
+        <p>Installations photovoltaïques pour produire et consommer votre propre électricité.</p></article>
+      <article class="svc rv-up"><span class="num">04</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2" width="10" height="20" rx="2"/><path d="M15 8h2a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V7l-2-2M10 7l-2 4h4l-2 4"/></svg></div>
+        <h3>Bornes de recharge</h3>
+        <p>Installation de bornes de recharge pour véhicule électrique, à domicile ou pour les professionnels.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="tool-sec" id="projet">
+  <div class="wrap">
+    <div class="sec-head rv-up">
+      <span class="eyebrow"><i></i>Votre projet</span>
+      <h2>Préparez votre demande en une minute</h2>
+      <p>Décrivez votre besoin, estimez un ordre de grandeur, et envoyez le tout à Hulis Électricité sans rien oublier.</p>
+    </div>
+
+    <div class="tool rv-up">
+      <div class="tabs" role="tablist" aria-label="Outils">
+        <p>Outils</p>
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><span class="t-ico">📋</span>Préparer ma demande</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1"><span class="t-ico">☀️</span>Estimer ma production solaire</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1"><span class="t-ico">🔌</span>Temps de recharge</button>
+      </div>
+
+      <!-- Pane 1 : demande -->
+      <div class="pane on" id="p1" role="tabpanel" aria-labelledby="t1">
+        <h3>Votre demande de devis</h3>
+        <p class="sub">Les informations essentielles, prêtes à être envoyées par mail.</p>
+        <div class="q"><label class="ql">Type de travaux</label>
+          <div class="chips" data-name="type">
+            <label class="chip"><input type="radio" name="type" value="Rénovation électrique" checked><span>Rénovation électrique</span></label>
+            <label class="chip"><input type="radio" name="type" value="Installation neuve"><span>Installation neuve</span></label>
+            <label class="chip"><input type="radio" name="type" value="Mise en conformité"><span>Mise en conformité</span></label>
+            <label class="chip"><input type="radio" name="type" value="Photovoltaïque"><span>Photovoltaïque</span></label>
+            <label class="chip"><input type="radio" name="type" value="Borne de recharge"><span>Borne de recharge</span></label>
+            <label class="chip"><input type="radio" name="type" value="Lignes / réseaux de communication"><span>Lignes / réseaux</span></label>
+          </div></div>
+        <div class="q"><label class="ql">Bâtiment</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="bat" value="Maison" checked><span>Maison</span></label>
+            <label class="chip"><input type="radio" name="bat" value="Appartement"><span>Appartement</span></label>
+            <label class="chip"><input type="radio" name="bat" value="Local professionnel"><span>Local professionnel</span></label>
+            <label class="chip"><input type="radio" name="bat" value="Bâtiment agricole"><span>Bâtiment agricole</span></label>
+          </div></div>
+        <div class="q"><label class="ql">Échéance souhaitée</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="del" value="Dès que possible"><span>Dès que possible</span></label>
+            <label class="chip"><input type="radio" name="del" value="Dans les 3 mois" checked><span>Dans les 3 mois</span></label>
+            <label class="chip"><input type="radio" name="del" value="Projet à plus long terme"><span>Plus tard</span></label>
+          </div></div>
+        <div class="q row2">
+          <div><label class="ql" for="commune">Commune du chantier</label><input class="field" id="commune" placeholder="ex. Charlieu"></div>
+          <div><label class="ql" for="nom">Votre nom</label><input class="field" id="nom" placeholder="Prénom Nom"></div>
+        </div>
+        <div class="q"><label class="ql" for="msg">Quelques mots sur le projet</label><textarea class="field" id="msg" rows="3" placeholder="ex. maison des années 70, tableau d'origine à remplacer"></textarea></div>
+        <div class="summary" aria-live="polite">
+          <strong>Récapitulatif</strong>
+          <ul id="recap"></ul>
+          <div class="actions">
+            <a class="btn btn-ink" id="sendMail" href="#">Envoyer par mail</a>
+            <a class="btn btn-line" href="tel:+33477661279">Appeler le 04 77 66 12 79</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pane 2 : solaire -->
+      <div class="pane" id="p2" role="tabpanel" aria-labelledby="t2">
+        <h3>Combien produirait votre toit ?</h3>
+        <p class="sub">Un ordre de grandeur pour une installation bien orientée dans la Loire, avant l'étude réelle de votre toiture.</p>
+        <div class="q"><label class="ql" for="kwc">Puissance de l'installation</label>
+          <div class="range-wrap"><input type="range" id="kwc" min="1" max="9" step="0.5" value="3"><span class="rv" id="kwcV">3 kWc</span></div></div>
+        <div class="q"><label class="ql">Orientation du toit</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="ori" value="1" checked><span>Sud</span></label>
+            <label class="chip"><input type="radio" name="ori" value="0.93"><span>Sud-Est / Sud-Ouest</span></label>
+            <label class="chip"><input type="radio" name="ori" value="0.8"><span>Est / Ouest</span></label>
+          </div></div>
+        <div class="result">
+          <div class="res"><small>Production annuelle estimée</small><b id="prod">—</b></div>
+          <div class="res"><small>Surface de panneaux, environ</small><b id="surf">—</b></div>
+          <div class="res"><small>Panneaux (≈ 450 Wc)</small><b id="pan">—</b></div>
+        </div>
+        <div class="sunbar" id="sunbar" aria-hidden="true"></div>
+        <p class="note">Hypothèse : environ 1 150 kWh produits par kWc et par an pour une orientation plein sud dans la Loire (ordre de grandeur des données d'ensoleillement publiques). La production réelle dépend de l'inclinaison, de l'ombrage et du matériel : seule une visite permet de la chiffrer.</p>
+      </div>
+
+      <!-- Pane 3 : borne -->
+      <div class="pane" id="p3" role="tabpanel" aria-labelledby="t3">
+        <h3>Combien de temps pour recharger ?</h3>
+        <p class="sub">Comparez une prise classique et une borne murale pour votre véhicule.</p>
+        <div class="q"><label class="ql" for="bat">Capacité de la batterie</label>
+          <div class="range-wrap"><input type="range" id="bat" min="20" max="100" step="5" value="50"><span class="rv" id="batV">50 kWh</span></div></div>
+        <div class="q"><label class="ql">Point de charge</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="pw" value="2.3"><span>Prise domestique · 2,3 kW</span></label>
+            <label class="chip"><input type="radio" name="pw" value="3.7"><span>Prise renforcée · 3,7 kW</span></label>
+            <label class="chip"><input type="radio" name="pw" value="7.4" checked><span>Borne · 7,4 kW</span></label>
+            <label class="chip"><input type="radio" name="pw" value="11"><span>Borne triphasée · 11 kW</span></label>
+          </div></div>
+        <div class="result">
+          <div class="res"><small>Recharge 20 → 80 %</small><b id="t2080">—</b></div>
+          <div class="res"><small>Recharge complète</small><b id="tfull">—</b></div>
+          <div class="res"><small>Autonomie récupérée / heure</small><b id="kmh">—</b></div>
+        </div>
+        <div class="battery" aria-hidden="true"><i id="batfill"></i></div>
+        <p class="note">Calcul théorique : énergie à recharger divisée par la puissance de charge, avec 10 % de pertes et une consommation moyenne de 17 kWh/100 km. La puissance réellement disponible dépend de votre abonnement et du chargeur embarqué du véhicule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="sec-head rv-up">
+      <span class="eyebrow"><i></i>Méthode</span>
+      <h2>Comment se déroule un chantier</h2>
+    </div>
+    <div class="steps" id="steps">
+      <span class="line-fill" id="lineFill"></span>
+      <div class="step"><div class="dot">1</div><h3>Premier échange</h3><p>Par téléphone ou par mail, vous décrivez votre besoin.</p></div>
+      <div class="step"><div class="dot">2</div><h3>Visite &amp; devis</h3><p>Le chantier est vu sur place avant tout chiffrage.</p></div>
+      <div class="step"><div class="dot">3</div><h3>Travaux</h3><p>Réalisation de l'installation selon le devis validé.</p></div>
+      <div class="step"><div class="dot">4</div><h3>Mise en service</h3><p>Essais, explications et remise des documents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="entreprise" style="background:var(--paper)">
+  <div class="wrap about">
+    <div class="placeholder rv-up"><div><b>Photo à fournir par le client</b>Chantier, véhicule ou équipe Hulis Électricité</div></div>
+    <div class="rv-up">
+      <span class="eyebrow" style="color:#b38600"><i style="animation:none"></i>L'entreprise</span>
+      <h2 style="font-size:clamp(2rem,1.4rem + 2.4vw,3rem);margin:14px 0 16px">Une entreprise d'électricité installée à Coutouvre</h2>
+      <p style="color:var(--muted)">Hulis Électricité est le nom commercial de la SARL dirigée par Cyprien Jacquet, basée à Coutouvre, au nord-est de Roanne.</p>
+      <ul class="facts">
+        <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#f5b700"/><path d="m6 10 3 3 5-6" stroke="#0f1b2d" stroke-width="2" fill="none"/></svg>Assurances responsabilité civile et décennale souscrites auprès de SMA BTP.</li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#f5b700"/><path d="m6 10 3 3 5-6" stroke="#0f1b2d" stroke-width="2" fill="none"/></svg>Adhérent de la Fédération du BTP de la Loire.</li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#f5b700"/><path d="m6 10 3 3 5-6" stroke="#0f1b2d" stroke-width="2" fill="none"/></svg>Un interlocuteur unique, du devis à la mise en service.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv-up">
+      <span class="eyebrow"><i></i>Contact</span>
+      <h2>Parlons de votre projet</h2>
+      <p>Un appel ou un mail suffit pour démarrer.</p>
+    </div>
+    <div class="c-grid">
+      <a class="c-card rv-up" href="tel:+33477661279"><small>Téléphone</small><b>04 77 66 12 79</b><p>Appel direct</p></a>
+      <a class="c-card rv-up" href="mailto:cyprien.jacquet@hulis.fr"><small>Mail</small><b>cyprien.jacquet@hulis.fr</b><p>Réponse par mail</p></a>
+      <a class="c-card rv-up" href="https://www.openstreetmap.org/search?query=715%20chemin%20de%20la%20Toradi%C3%A8re%2042460%20Coutouvre" target="_blank" rel="noopener"><small>Adresse</small><b>715 chemin de la Toradière</b><p>42460 Coutouvre</p></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap f">
+    <p>© Hulis Électricité — SARL JACQUET CYPRIEN, 715 chemin de la Toradière, 42460 Coutouvre. <br>Maquette de démonstration réalisée par Thibault Quentin, Roanne. Les couleurs sont approchées (le site actuel n'était pas accessible lors de la conception) et ajustables. Aucune photo réelle de l'entreprise n'a pu être récupérée : les emplacements photo sont à fournir par le client. Les simulateurs donnent des ordres de grandeur indicatifs, non contractuels.</p>
+    <a href="#top" style="color:#f5b700">Haut de page ↑</a>
+  </div>
+</footer>
+
+<div class="m-cta">
+  <a href="tel:+33477661279" class="btn btn-volt">Appeler</a>
+  <a href="#projet" class="btn btn-ink">Ma demande</a>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header */
+  const hdr = document.getElementById('top');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 10), {passive:true});
+  const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  /* titre : mots qui montent */
+  const h1 = document.getElementById('h1');
+  if (!reduce) {
+    let i = 0;
+    const wrapWords = node => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w.trim()) { frag.append(w); return; }
+            const s = document.createElement('span'); s.className = 'word'; s.textContent = w;
+            s.style.animationDelay = (0.08 * i++) + 's'; frag.append(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) wrapWords(n);
+      });
+    };
+    wrapWords(h1);
+  }
+
+  /* fond : fils électriques animés */
+  const cv = document.getElementById('wires'), ctx = cv.getContext('2d');
+  let W, H, lines = [], t = 0;
+  const size = () => {
+    const r = cv.getBoundingClientRect(); const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = r.width * d; H = cv.height = r.height * d;
+    lines = Array.from({length: 7}, (_, k) => ({y: H * (0.12 + k * 0.13), amp: 20 + k * 6, sp: 0.4 + k * 0.07, ph: k}));
+  };
+  size(); addEventListener('resize', size);
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    lines.forEach((l, k) => {
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 12) {
+        const y = l.y + Math.sin(x / 260 + l.ph) * l.amp * 0.5;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(125,142,168,.18)'; ctx.lineWidth = 1.5; ctx.stroke();
+      const px = ((t * l.sp * 3 + k * 300) % (W + 200)) - 100;
+      const py = l.y + Math.sin(px / 260 + l.ph) * l.amp * 0.5;
+      const g = ctx.createRadialGradient(px, py, 0, px, py, 26);
+      g.addColorStop(0, 'rgba(245,183,0,.95)'); g.addColorStop(1, 'rgba(245,183,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 26, 0, Math.PI * 2); ctx.fill();
+    });
+    t++;
+    if (!reduce) requestAnimationFrame(draw);
+  };
+  draw();
+
+  /* tableau électrique */
+  const names = ['Éclairage','Prises','Cuisine','Chauffage','VMC','Borne'];
+  const bk = document.getElementById('breakers'), act = document.getElementById('active'), live = document.getElementById('live');
+  names.forEach(n => {
+    const b = document.createElement('button'); b.className = 'brk'; b.type = 'button';
+    b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Circuit ' + n);
+    b.innerHTML = '<span class="lever"></span><small>' + n + '</small>';
+    b.onclick = () => { b.classList.toggle('off'); b.setAttribute('aria-pressed', !b.classList.contains('off')); upd(); };
+    bk.append(b);
+  });
+  const upd = () => {
+    const on = bk.querySelectorAll('.brk:not(.off)').length;
+    act.textContent = on + ' / ' + names.length;
+    live.textContent = on ? 'Sous tension' : 'Hors tension';
+    live.style.color = on ? '#6ee7a8' : '#f87171';
+  };
+
+  /* onglets */
+  const tabs = [...document.querySelectorAll('.tab')];
+  const select = tab => {
+    tabs.forEach(t => { const s = t === tab; t.setAttribute('aria-selected', s); t.tabIndex = s ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', s); });
+    tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => select(t);
+    t.onkeydown = e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length]); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length]); }
+    };
+  });
+
+  /* outil 1 : demande */
+  const val = n => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
+  const recap = document.getElementById('recap'), send = document.getElementById('sendMail');
+  const p1 = document.getElementById('p1');
+  const buildRecap = () => {
+    const c = document.getElementById('commune').value.trim(), nm = document.getElementById('nom').value.trim(), m = document.getElementById('msg').value.trim();
+    const items = [val('type') + ' · ' + val('bat'), 'Échéance : ' + val('del'), 'Commune : ' + (c || 'à préciser')];
+    if (m) items.push('Précisions : ' + m);
+    recap.innerHTML = items.map(x => '<li>' + x.replace(/</g, '&lt;') + '</li>').join('');
+    const body = 'Bonjour,\n\nJe souhaiterais un devis pour le projet suivant :\n- ' + items.join('\n- ') + '\n\n' + (nm ? nm + '\n' : '');
+    send.href = 'mailto:cyprien.jacquet@hulis.fr?subject=' + encodeURIComponent('Demande de devis — ' + val('type')) + '&body=' + encodeURIComponent(body);
+  };
+  p1.addEventListener('input', buildRecap); p1.addEventListener('change', buildRecap); buildRecap();
+
+  /* outil 2 : solaire */
+  const kwc = document.getElementById('kwc'), sunbar = document.getElementById('sunbar');
+  const months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  const share = [.035,.05,.08,.1,.115,.12,.125,.11,.09,.07,.04,.03];
+  sunbar.innerHTML = months.map(m => '<div style="height:4px"><span>' + m + '</span></div>').join('');
+  const fmt = n => Math.round(n).toLocaleString('fr-FR');
+  const solar = () => {
+    const k = +kwc.value, o = +val('ori') || 1, prod = k * 1150 * o;
+    document.getElementById('kwcV').textContent = k.toString().replace('.', ',') + ' kWc';
+    document.getElementById('prod').innerHTML = fmt(prod) + ' <em>kWh/an</em>';
+    document.getElementById('surf').innerHTML = fmt(k * 5) + ' <em>m²</em>';
+    document.getElementById('pan').innerHTML = Math.ceil(k * 1000 / 450) + ' <em>panneaux</em>';
+    const max = 9 * 1150 * .125;
+    [...sunbar.children].forEach((d, i) => d.style.height = Math.max(4, prod * share[i] / max * 110) + 'px');
+  };
+  document.getElementById('p2').addEventListener('input', solar); document.getElementById('p2').addEventListener('change', solar); solar();
+
+  /* outil 3 : borne */
+  const bat = document.getElementById('bat'), fill = document.getElementById('batfill');
+  const hm = h => { const H = Math.floor(h), M = Math.round((h - H) * 60); return H + ' h ' + String(M).padStart(2, '0'); };
+  const ev = () => {
+    const b = +bat.value, p = +val('pw') || 7.4;
+    document.getElementById('batV').textContent = b + ' kWh';
+    document.getElementById('t2080').textContent = hm(b * .6 / p * 1.1);
+    document.getElementById('tfull').textContent = hm(b / p * 1.1);
+    document.getElementById('kmh').innerHTML = fmt(p / 1.1 / 17 * 100) + ' <em>km</em>';
+    fill.style.width = '20%'; requestAnimationFrame(() => setTimeout(() => fill.style.width = Math.min(100, 20 + p * 7) + '%', 60));
+  };
+  document.getElementById('p3').addEventListener('input', ev); document.getElementById('p3').addEventListener('change', ev); ev();
+
+  /* révélations au scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll('.rv-up').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + 's'; io.observe(el); });
+
+  /* étapes qui s'allument */
+  const steps = document.getElementById('steps');
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    document.getElementById('lineFill').style.width = '88%';
+    steps.querySelectorAll('.step').forEach((s, i) => setTimeout(() => s.classList.add('lit'), reduce ? 0 : 400 + i * 420));
+    o.disconnect();
+  }), {threshold: .4}).observe(steps);
+})();
+</script>
+</body>
+</html>
