@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Coopé de Laprugne — Épicerie associative, produits locaux | Montagne Bourbonnaise</title>
+<meta name="description" content="Épicerie associative tenue par des bénévoles au cœur de Laprugne : produits locaux et régionaux, pain frais chaque matin, presse, livraison et infos touristiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — reprise du site actuel et du logo de la Coopé
+   (vert du logo, rouge de la pomme, vert olive et vert pâle
+   du site Site123, police Caladea déjà utilisée sur le site).
+   Ajuster ici si la Coopé fournit ses codes exacts.
+   ========================================================= */
+:root{
+  --vert:#6b8e23;          /* vert olive du site actuel (titres, boutons) */
+  --vert-logo:#7cb342;     /* vert clair du logo « La Coopé » (approché) */
+  --pomme:#c62a1e;         /* rouge de la pomme du logo (approché) */
+  --vert-pale:#eaf4d6;     /* fond vert pâle du site actuel */
+  --ambre:#ffbf00;         /* accent ambre du site actuel */
+  --encre:#1b262c;         /* texte foncé du site actuel */
+  --papier:#fbfcf6;
+  --gris:#5d6660;
+  --serif:'Caladea', Georgia, serif;
+  --sans:'Archivo', 'Arial Black', Arial, sans-serif; /* proche du lettrage gras du logo */
+  --r:18px;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);color:var(--encre);background:var(--papier);font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--sans);line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,1.4rem + 2.2vw,3.2rem);color:var(--vert)}
+.kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--pomme);font-weight:800;display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.7rem}
+.kicker::before{content:"";width:22px;height:3px;background:currentColor;border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-weight:800;font-size:.95rem;padding:.95rem 1.4rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-pomme{background:var(--pomme);color:#fff;box-shadow:0 10px 24px -10px rgba(198,42,30,.7)}
+.btn-vert{background:var(--vert);color:#fff}
+.btn-ghost{background:#fff;color:var(--encre);border:2px solid var(--encre)}
+:focus-visible{outline:3px solid var(--ambre);outline-offset:3px;border-radius:6px}
+
+/* bandeau démo */
+.demo{background:var(--encre);color:#e9efe2;font-size:.8rem;text-align:center;padding:.45rem 1rem;font-family:var(--sans);font-weight:600;letter-spacing:.02em}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,252,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(27,38,44,.08);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 30px -18px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0}
+.logo img{height:54px;width:auto}
+.menu{display:flex;gap:1.3rem;list-style:none;font-family:var(--sans);font-weight:700;font-size:.84rem;text-transform:uppercase;letter-spacing:.04em}
+.menu a{text-decoration:none;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--vert-logo);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--sans);font-size:.78rem;font-weight:700;background:var(--vert-pale);padding:.45rem .8rem;border-radius:999px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#999}
+.dot.open{background:#3aa33a;box-shadow:0 0 0 0 rgba(58,163,58,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(58,163,58,0)}100%{box-shadow:0 0 0 0 rgba(58,163,58,0)}}
+.burger{display:none;background:none;border:0;width:46px;height:46px;cursor:pointer}
+.burger span{display:block;width:24px;height:3px;background:var(--encre);margin:5px auto;border-radius:2px;transition:.3s}
+@media (max-width:980px){
+  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--papier);padding:90px 24px 30px;gap:1rem;font-size:1.1rem;transform:translateY(-110%);transition:transform .45s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .menu.open{transform:none}
+  .burger{display:block;z-index:60}
+  .nav .status{display:none}
+}
+
+/* hero */
+.hero{position:relative;padding:clamp(2rem,5vw,4.5rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,1.6rem + 4.4vw,5.4rem);color:var(--encre)}
+.hero h1 .v{color:var(--vert-logo)}
+.hero h1 .r{color:var(--pomme)}
+.hero .lead{font-size:clamp(1.1rem,1rem + .5vw,1.35rem);margin:1.2rem 0 1.8rem;max-width:34ch;color:var(--gris)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-media{position:relative;aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(27,38,44,.6)}
+.hero-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.loaded .hero-media img{transform:scale(1)}
+.apple{position:absolute;width:118px;height:118px;right:-14px;bottom:40px;border-radius:50%;background:var(--pomme);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--sans);font-weight:800;font-size:.8rem;line-height:1.15;padding:12px;transform:rotate(-8deg);box-shadow:0 14px 30px -12px rgba(198,42,30,.8);animation:bob 5s ease-in-out infinite}
+.apple::before{content:"";position:absolute;top:-14px;left:52%;width:22px;height:14px;background:var(--vert-logo);border-radius:0 100% 0 100%;transform:rotate(-20deg)}
+@keyframes bob{50%{transform:rotate(-3deg) translateY(-8px)}}
+.hero-strip{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.chip{font-family:var(--sans);font-weight:700;font-size:.8rem;background:#fff;border:1px solid rgba(27,38,44,.12);padding:.5rem .8rem;border-radius:999px}
+.word{display:inline-block;opacity:0;transform:translateY(.5em)}
+.loaded .word{animation:up .8s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-media{aspect-ratio:4/3;border-radius:140px 140px var(--r) var(--r)}.apple{width:96px;height:96px;right:8px;font-size:.7rem}}
+
+/* bandeau défilant */
+.ticker{background:var(--vert);color:#fff;overflow:hidden;padding:.9rem 0;font-family:var(--sans);font-weight:800;font-size:clamp(1rem,.9rem + .5vw,1.4rem);text-transform:uppercase}
+.ticker-track{display:flex;gap:2.5rem;width:max-content;animation:tick 38s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:2.5rem;white-space:nowrap}
+.ticker span::after{content:"●";color:var(--ambre);font-size:.6em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:clamp(3.5rem,7vw,6.5rem) 0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* à propos */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.about-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-photos img{border-radius:var(--r);height:100%;object-fit:cover;aspect-ratio:3/4}
+.about-photos img:first-child{transform:translateY(28px)}
+.about p{margin-top:1rem}
+.labels{display:flex;gap:1rem;align-items:center;margin-top:1.6rem;flex-wrap:wrap}
+.labels img{height:78px;width:auto;border-radius:10px;background:#fff;padding:4px}
+.labels small{color:var(--gris);max-width:28ch}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* outil */
+.tool{background:var(--vert-pale);position:relative}
+.tool-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.tool-head p{max-width:52ch;color:var(--gris)}
+.countdown{background:var(--encre);color:#fff;border-radius:var(--r);padding:1rem 1.3rem;font-family:var(--sans);min-width:260px}
+.countdown b{display:block;font-size:clamp(1.5rem,1.2rem + 1vw,2.2rem);color:var(--ambre);font-variant-numeric:tabular-nums}
+.countdown small{opacity:.8;font-weight:600}
+.panier{display:grid;grid-template-columns:1.25fr .75fr;gap:1.5rem;align-items:start}
+.panier>*{min-width:0}
+.card{background:#fff;border-radius:var(--r);padding:clamp(1.2rem,2.5vw,2rem);box-shadow:0 20px 40px -30px rgba(27,38,44,.45)}
+.step{font-family:var(--sans);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--vert);margin:1.6rem 0 .8rem;display:flex;align-items:center;gap:.6rem}
+.step:first-child{margin-top:0}
+.step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center;font-size:.8rem}
+.days{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:thin}
+.day{flex:0 0 auto;border:2px solid rgba(27,38,44,.12);background:#fff;border-radius:14px;padding:.6rem .9rem;text-align:center;cursor:pointer;font-family:var(--sans);min-width:84px;transition:.25s var(--ease)}
+.day b{display:block;font-size:1.4rem}
+.day small{font-weight:600;font-size:.72rem;text-transform:uppercase;color:var(--gris)}
+.day[aria-pressed="true"]{border-color:var(--vert);background:var(--vert);color:#fff;transform:translateY(-3px)}
+.day[aria-pressed="true"] small{color:#e5f0d0}
+.day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.items{display:grid;gap:.6rem}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:.9rem;align-items:center;padding:.55rem;border-radius:14px;border:1px solid rgba(27,38,44,.08);transition:background .25s}
+.item.has{background:var(--vert-pale);border-color:transparent}
+.item img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.item strong{font-family:var(--sans);font-size:.95rem;display:block}
+.item small{color:var(--gris);font-size:.82rem}
+.qty{display:flex;align-items:center;gap:.4rem}
+.qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--vert);background:#fff;color:var(--vert);font-size:1.2rem;font-weight:800;cursor:pointer;transition:.2s}
+.qty button:hover{background:var(--vert);color:#fff}
+.qty output{min-width:1.6ch;text-align:center;font-family:var(--sans);font-weight:800;font-size:1.1rem}
+.bump{animation:bump .35s var(--ease)}
+@keyframes bump{50%{transform:scale(1.35)}}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem}
+.cat{border:2px solid rgba(27,38,44,.14);background:#fff;border-radius:999px;padding:.5rem .9rem;font-family:var(--sans);font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s}
+.cat[aria-pressed="true"]{background:var(--pomme);border-color:var(--pomme);color:#fff}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid rgba(27,38,44,.14);border-radius:14px;padding:.8rem 1rem;background:#fff;margin-top:.7rem}
+textarea:focus,input:focus{border-color:var(--vert);outline:none}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mode{border:2px solid rgba(27,38,44,.14);border-radius:14px;padding:.8rem;cursor:pointer;background:#fff;text-align:left;font:inherit;transition:.2s}
+.mode strong{font-family:var(--sans);display:block;font-size:.92rem}
+.mode small{color:var(--gris);font-size:.8rem}
+.mode[aria-pressed="true"]{border-color:var(--vert);box-shadow:inset 0 0 0 1px var(--vert);background:var(--vert-pale)}
+.ticket{position:sticky;top:96px;background:#fff;border-radius:var(--r);padding:1.5rem;box-shadow:0 20px 40px -30px rgba(27,38,44,.45);border-top:8px solid var(--pomme)}
+.ticket h3{font-size:1.25rem;color:var(--encre)}
+.ticket .when{font-family:var(--sans);font-weight:700;color:var(--vert);margin:.3rem 0 1rem;font-size:.92rem}
+.ticket ul{list-style:none;border-top:2px dashed rgba(27,38,44,.15);border-bottom:2px dashed rgba(27,38,44,.15);padding:.8rem 0;margin-bottom:1rem;min-height:70px}
+.ticket li{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0;animation:up .4s var(--ease)}
+.ticket .empty{color:var(--gris);font-style:italic}
+.ticket .warn{background:#fff6d6;border-radius:12px;padding:.7rem .9rem;font-size:.86rem;margin-bottom:1rem}
+.ticket .actions{display:grid;gap:.6rem}
+.ticket .actions .btn{justify-content:center}
+.ticket .note{font-size:.78rem;color:var(--gris);margin-top:.8rem}
+@media (max-width:900px){.panier{grid-template-columns:1fr}.ticket{position:static}}
+
+/* produits */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 2rem}
+.filters button{border:0;background:var(--vert-pale);font-family:var(--sans);font-weight:700;font-size:.85rem;padding:.6rem 1rem;border-radius:999px;cursor:pointer;transition:.25s}
+.filters button[aria-pressed="true"]{background:var(--vert);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.prod{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 36px -28px rgba(27,38,44,.5);transition:transform .4s var(--ease),opacity .4s}
+.prod.hide{display:none}
+.prod:hover{transform:translateY(-6px)}
+.prod .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.prod:hover .ph img{transform:scale(1.07)}
+.prod .tag{position:absolute;top:12px;left:12px;background:var(--ambre);font-family:var(--sans);font-weight:800;font-size:.72rem;padding:.3rem .6rem;border-radius:999px;text-transform:uppercase}
+.illus{position:absolute;bottom:8px;right:8px;background:rgba(27,38,44,.75);color:#fff;font-size:.68rem;padding:.2rem .5rem;border-radius:6px;font-family:var(--sans)}
+.prod .tx{padding:1.1rem 1.2rem 1.3rem}
+.prod h3{font-size:1.15rem;color:var(--vert);margin-bottom:.4rem}
+.prod p{font-size:.95rem;color:var(--gris)}
+
+/* producteurs - carte des provenances */
+.origins{background:var(--encre);color:#f1f5ea;overflow:hidden}
+.origins h2{color:#fff}
+.origins-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.orig-list{list-style:none;display:grid;gap:.4rem;margin-top:1.5rem}
+.orig-list li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(255,255,255,.12);padding:.6rem 0;cursor:default;transition:padding .3s,color .3s}
+.orig-list li:hover,.orig-list li.on{color:var(--ambre);padding-left:.6rem}
+.orig-list span:last-child{font-family:var(--sans);font-size:.8rem;font-weight:700;opacity:.7;text-align:right}
+.mapbox{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 50%,rgba(124,179,66,.25),transparent 60%);border-radius:50%;border:1px dashed rgba(255,255,255,.2)}
+.mapbox .ring{position:absolute;inset:18%;border-radius:50%;border:1px dashed rgba(255,255,255,.15)}
+.mapbox .ring.r2{inset:36%}
+.pin{position:absolute;transform:translate(-50%,-50%);font-family:var(--sans);font-size:.72rem;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:.35rem;transition:transform .3s}
+.pin::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--vert-logo);box-shadow:0 0 0 4px rgba(124,179,66,.25)}
+.pin.on{transform:translate(-50%,-50%) scale(1.25);color:var(--ambre)}
+.pin.on::before{background:var(--ambre)}
+.pin.home::before{width:16px;height:16px;background:var(--pomme);box-shadow:0 0 0 6px rgba(198,42,30,.3)}
+@media (max-width:860px){.origins-grid{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.svc article{background:#fff;border-radius:var(--r);padding:1.5rem;border:1px solid rgba(27,38,44,.08);transition:transform .35s var(--ease),box-shadow .35s}
+.svc article:hover{transform:translateY(-5px);box-shadow:0 22px 40px -30px rgba(27,38,44,.6)}
+.svc .ic{width:54px;height:54px;border-radius:16px;background:var(--vert-pale);display:grid;place-items:center;margin-bottom:1rem}
+.svc h3{font-size:1.05rem;margin-bottom:.5rem}
+.svc p{font-size:.93rem;color:var(--gris)}
+@media (max-width:980px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* recettes */
+.rec-track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.5rem 0 1rem;scrollbar-width:thin}
+.rec{flex:0 0 min(300px,80vw);scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:0 18px 36px -28px rgba(27,38,44,.5);transition:transform .35s var(--ease)}
+.rec:hover{transform:rotate(-1deg) translateY(-4px)}
+.rec img{aspect-ratio:1;object-fit:cover;width:100%}
+.rec div{padding:1rem 1.1rem 1.2rem}
+.rec h3{font-size:1.05rem;color:var(--encre)}
+.rec small{color:var(--pomme);font-family:var(--sans);font-weight:700;font-size:.75rem}
+.rec p{font-size:.9rem;color:var(--gris);margin-top:.3rem}
+.rec-nav{display:flex;gap:.5rem}
+.rec-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--encre);background:#fff;font-size:1.2rem;cursor:pointer}
+
+/* témoignages */
+.quotes{background:var(--vert-pale);overflow:hidden}
+.q-wrap{position:relative;max-width:820px;margin:2rem auto 0;min-height:260px}
+.q{position:absolute;inset:0;opacity:0;transform:translateX(30px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.q.on{opacity:1;transform:none;pointer-events:auto}
+.q blockquote{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);line-height:1.45;font-style:italic}
+.q blockquote::before{content:"“";display:block;font-family:var(--sans);font-size:4rem;line-height:.6;color:var(--pomme)}
+.q cite{display:block;margin-top:1rem;font-style:normal;font-family:var(--sans);font-weight:700;font-size:.9rem;color:var(--vert)}
+.q-dots{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+.q-dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(27,38,44,.2);cursor:pointer;transition:.3s}
+.q-dots button.on{background:var(--vert);width:32px;border-radius:6px}
+@media (max-width:560px){.q-wrap{min-height:380px}}
+
+/* faq */
+.faq{max-width:860px;margin:2rem auto 0}
+details{border-bottom:1px solid rgba(27,38,44,.12);padding:1.1rem 0}
+summary{font-family:var(--sans);font-weight:800;font-size:1.02rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--pomme);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.7rem;color:var(--gris)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.contact .card h3{font-size:1.3rem;margin-bottom:1rem;color:var(--vert)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed rgba(27,38,44,.15)}
+.hours li.today{font-weight:700;color:var(--pomme)}
+.coord p{margin:.4rem 0}
+.coord a{font-weight:700}
+.photo-band{border-radius:var(--r);overflow:hidden;position:relative;min-height:320px}
+.photo-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+
+footer{background:var(--encre);color:#cfd8cc;padding:3rem 0 2rem;font-size:.9rem}
+footer .fgrid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:start}
+footer img{height:60px;background:#fff;border-radius:12px;padding:6px}
+footer .disc{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;opacity:.8}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none}
+@media (max-width:700px){.fab{display:inline-flex}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);opacity:0;background:var(--encre);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-family:var(--sans);font-weight:700;font-size:.9rem;z-index:80;transition:transform .45s var(--ease),opacity .45s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal,.word{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"GroceryStore",
+  "name":"La Coopé de Laprugne",
+  "description":"Épicerie associative gérée par des bénévoles, produits locaux et régionaux.",
+  "url":"https://www.la-coope-de-laprugne.com/",
+  "telephone":"+33663296824",
+  "email":"lacoopelaprugne@gmail.com",
+  "address":{"@type":"PostalAddress","streetAddress":"18 route de la Loge des Gardes","postalCode":"03250","addressLocality":"Laprugne","addressRegion":"Allier","addressCountry":"FR"},
+  "areaServed":["Laprugne","Montagne Bourbonnaise"],
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"16:00","closes":"19:00"}],
+  "paymentAccepted":"Carte bancaire, Visa, American Express, Apple Pay, Google Pay"
+}
+</script>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de refonte du site de La Coopé de Laprugne</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="La Coopé de Laprugne, accueil"><img src="https://files.cdn-files-a.com/uploads/9434530/400_filter_nobg_668ccfaa47a99.png" alt="La Coopé de Laprugne — épicerie associative, produits locaux et régionaux"></a>
+    <ul class="menu" id="menu">
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#pain">Réserver</a></li>
+      <li><a href="#produits">Nos produits</a></li>
+      <li><a href="#recettes">Recettes</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="status" id="status"><span class="dot"></span><span>…</span></span>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Épicerie associative · Montagne Bourbonnaise</span>
+      <h1><span class="word">La</span> <span class="word v">Coopé</span><br><span class="word">de</span> <span class="word r">Laprugne</span></h1>
+      <p class="lead">Produits locaux et régionaux, au cœur du village. Une épicerie tenue par des bénévoles passionnés, qui fait vivre les circuits courts.</p>
+      <div class="ctas">
+        <a href="#pain" class="btn btn-pomme">Réserver mon pain pour demain →</a>
+        <a href="#produits" class="btn btn-ghost">Voir nos produits</a>
+      </div>
+      <div class="hero-strip">
+        <span class="chip">Pain frais tous les matins</span>
+        <span class="chip">Fruits &amp; légumes livrés mardi et jeudi</span>
+        <span class="chip">Livraison gratuite à Laprugne</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://files.cdn-files-a.com/uploads/9434530/2000_669bb6b7e6e93.jpg" alt="Intérieur de La Coopé de Laprugne, rayons de produits régionaux" fetchpriority="high">
+      <div class="apple" aria-hidden="true">Aucun droit d'entrée</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+  <span>Fromages de chèvre du Mayet</span><span>Miels de montagne</span><span>Vins de la Côte roannaise</span><span>Bières de l'Allier</span><span>Charcuterie de La Monnerie</span><span>Pain de La Tuilière</span><span>Confitures bio</span><span>Presse régionale</span>
+</div></div>
+
+<section id="apropos">
+  <div class="wrap about">
+    <div class="about-photos reveal">
+      <img src="https://files.cdn-files-a.com/uploads/9434530/800_669bb6759e90a.jpg" alt="Le comptoir de la Coopé" loading="lazy">
+      <img src="https://files.cdn-files-a.com/uploads/9434530/800_66bae49933bfd_filter_66cc79dbc9bb2.jpg" alt="Rayons de la Coopé" loading="lazy">
+    </div>
+    <div class="reveal">
+      <span class="kicker">Qui sommes-nous ?</span>
+      <h2>Un petit coin de vie au centre du village</h2>
+      <p>La Coopé de Laprugne est une épicerie associative située au cœur du village de Laprugne, dans l'Allier, en Montagne Bourbonnaise. Elle est gérée par des bénévoles passionnés dont le but est de promouvoir et de vendre principalement des produits locaux et régionaux.</p>
+      <p>En favorisant les circuits courts et en soutenant les producteurs locaux, nous contribuons à un mode de consommation plus responsable et durable.</p>
+      <div class="labels">
+        <img src="https://files.cdn-files-a.com/uploads/9434530/400_66ee469d97783.jpg" alt="Allier Bourbonnais Savoir-Faire" loading="lazy">
+        <img src="https://files.cdn-files-a.com/uploads/9434530/400_669bb61a230f1_filter_669bb639009a4.jpg" alt="En Montagne Bourbonnaise, une tradition d'accueil" loading="lazy">
+        <small>La Coopé fait partie du réseau « Allier Bourbonnais Savoir-Faire ».</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTIL CENTRAL : réservation du pain + panier ============ -->
+<section class="tool" id="pain">
+  <div class="wrap">
+    <div class="tool-head reveal">
+      <div>
+        <span class="kicker">Nouveau · réservation en ligne</span>
+        <h2>Votre pain de demain,<br>réservé en 30 secondes</h2>
+        <p>Le pain et les viennoiseries arrivent chaque matin de chez l'artisan boulanger Peronnet de La Tuilière. Il est plus sûr de les réserver la veille avant 19h00 : choisissez votre jour, composez votre panier, et la Coopé reçoit votre demande directement.</p>
+      </div>
+      <div class="countdown" aria-live="polite"><small id="cdLabel">Réservation pour demain encore possible</small><b id="cd">--:--:--</b><small id="cdSub"></small></div>
+    </div>
+
+    <div class="panier">
+      <div class="card reveal">
+        <div class="step"><i>1</i>Jour de retrait</div>
+        <div class="days" id="days" role="group" aria-label="Choisir le jour"></div>
+
+        <div class="step"><i>2</i>Pain &amp; viennoiseries</div>
+        <div class="items" id="items"></div>
+
+        <div class="step"><i>3</i>Autre chose pour le panier ?</div>
+        <div class="cats" id="cats" role="group" aria-label="Rayons">
+          <button class="cat" aria-pressed="false">Fruits &amp; légumes</button>
+          <button class="cat" aria-pressed="false">Fromages &amp; laitages</button>
+          <button class="cat" aria-pressed="false">Viandes &amp; charcuteries</button>
+          <button class="cat" aria-pressed="false">Miels &amp; confitures</button>
+          <button class="cat" aria-pressed="false">Gâteaux</button>
+          <button class="cat" aria-pressed="false">Vins &amp; bières</button>
+          <button class="cat" aria-pressed="false">Journal du jour</button>
+        </div>
+        <textarea id="notes" rows="2" placeholder="Précisez si besoin : variété de pain, un fromage de chèvre, « La Montagne » du jour…"></textarea>
+
+        <div class="step"><i>4</i>Retrait ou livraison</div>
+        <div class="modes" id="modes">
+          <button class="mode" aria-pressed="true" data-m="retrait"><strong>Je passe à la Coopé</strong><small>9h–12h ou 16h–19h</small></button>
+          <button class="mode" aria-pressed="false" data-m="livraison"><strong>Livraison</strong><small>Gratuite à Laprugne · +5 € ailleurs</small></button>
+        </div>
+        <div id="livr" hidden>
+          <input type="text" id="commune" placeholder="Votre commune (ex. Laprugne)">
+          <small id="livrInfo" style="display:block;margin-top:.4rem;color:var(--gris)"></small>
+        </div>
+        <input type="text" id="nom" placeholder="Votre nom et téléphone">
+      </div>
+
+      <aside class="ticket reveal" aria-live="polite">
+        <h3>Mon panier Coopé</h3>
+        <div class="when" id="when">—</div>
+        <ul id="recap"><li class="empty">Ajoutez du pain ou un rayon…</li></ul>
+        <div class="warn" id="warn" hidden></div>
+        <div class="actions">
+          <a class="btn btn-pomme" id="sendMail" href="#">Envoyer par mail</a>
+          <a class="btn btn-vert" id="sendSms" href="#">Envoyer par SMS</a>
+        </div>
+        <p class="note">Pas de paiement en ligne : vous réglez sur place (CB, Visa, American Express, Apple Pay, Google Pay, quel que soit le montant). Aucun droit d'entrée, aucun abonnement.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="produits">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Nos produits</span>
+      <h2>Bien et mieux manger,<br>avec ce qui vient d'ici</h2>
+      <p style="max-width:60ch;margin-top:1rem;color:var(--gris)">Notre équipe est là pour vous conseiller et vous aider à trouver les bons produits qui proviennent de la région et qui sont fabriqués artisanalement.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les produits">
+      <button aria-pressed="true" data-f="all">Tout</button>
+      <button aria-pressed="false" data-f="frais">Frais</button>
+      <button aria-pressed="false" data-f="sucre">Sucré</button>
+      <button aria-pressed="false" data-f="cave">Cave</button>
+      <button aria-pressed="false" data-f="village">Le village</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="prod" data-c="frais"><div class="ph"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=70&auto=format&fit=crop" alt="Fruits et légumes" loading="lazy"><span class="tag">Mardi &amp; jeudi</span><span class="illus">Photo d'illustration</span></div><div class="tx"><h3>Fruits et légumes</h3><p>Tous les jours, des fruits et légumes frais provenant en grande majorité de France et de la région Auvergne, en respectant les saisons.</p></div></article>
+      <article class="prod" data-c="frais"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_669bb5be6e0e3.jpg" alt="Pains frais" loading="lazy"><span class="tag">Chaque matin</span></div><div class="tx"><h3>Pain frais et viennoiseries</h3><p>Le bon pain de l'artisan boulanger-pâtissier Peronnet de La Tuilière (42), croissants au beurre, pains aux raisins, chaussons aux pommes.</p></div></article>
+      <article class="prod" data-c="frais"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66cc7cde8cd86.jpg" alt="Fromages de chèvre" loading="lazy"></div><div class="tx"><h3>Fromages et laitages</h3><p>Yaourts « Lait délices de Lucie » d'Arronnes, chèvres du Mayet, de Ferrières ou de St-Clément, St-Nectaire fermier, tome d'Auvergne.</p></div></article>
+      <article class="prod" data-c="frais"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_68838341833be.jpg" alt="Saucissons" loading="lazy"></div><div class="tx"><h3>Viandes et charcuteries</h3><p>La charcuterie de la maison Fournet Fayard à La Monnerie (63) et les viandes de la boucherie Muzeaud au Mayet.</p></div></article>
+      <article class="prod" data-c="sucre"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66cc79521885c.jpg" alt="Miels de montagne" loading="lazy"></div><div class="tx"><h3>Miels, confitures et sirops</h3><p>Miels de montagne, de sapin, de châtaignier, d'acacia ; confitures bio, rhubarbe/gingembre, rose ou foin ; sirops d'ortie, de thym, de verveine.</p></div></article>
+      <article class="prod" data-c="sucre"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66cc795832178.jpg" alt="Jus de fruits" loading="lazy"></div><div class="tx"><h3>Jus de fruits et compotes</h3><p>Pommes, poires, abricots, pommes-cassis, pommes-myrtilles… des fruits de la région Rhône-Alpes, et des compotes de coings, abricots, framboises.</p></div></article>
+      <article class="prod" data-c="sucre"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_68838379b2963.jpg" alt="Confiseries" loading="lazy"></div><div class="tx"><h3>Chocolats et confiseries</h3><p>Avec les artisans du Mayet de Montagne, les « Vérités de Lapalisse » et les sucreries de la Confiserie Thermale à Cusset.</p></div></article>
+      <article class="prod" data-c="sucre"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_688383b262e7c.jpg" alt="Gâteaux et meringues" loading="lazy"></div><div class="tx"><h3>Gâteaux et pâtisseries</h3><p>Gâteaux de Thiers, de La Tuilière ou du Mayet de Montagne, sablés, meringues, et sorbets et crèmes glacées « faits maison ».</p></div></article>
+      <article class="prod" data-c="cave"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66cc7952249ab.jpg" alt="Bières Brew Vernet" loading="lazy"></div><div class="tx"><h3>Alcools et bières</h3><p>Vins de la Côte roannaise (domaine Desormières à Renaison), côtes du Forez de la cave Verdier Logel, bières Brew Vernet, Atelier de la Madeleine.</p></div></article>
+      <article class="prod" data-c="village"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66cc7dc575af3.jpg" alt="Presse et magazines" loading="lazy"></div><div class="tx"><h3>Librairie et cartes postales</h3><p>Journaux de la région, romans d'auteurs régionaux, cartes postales classiques ou en bois, artisanat de personnes du village.</p></div></article>
+      <article class="prod" data-c="village"><div class="ph"><img src="https://files.cdn-files-a.com/uploads/9434530/800_67da504a03aab.jpg" alt="Souvenirs de Laprugne" loading="lazy"></div><div class="tx"><h3>Souvenirs d'ici</h3><p>Nichoirs, cartes postales en bois, t-shirts de la Montagne Bourbonnaise et des Monts de la Madeleine.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="origins">
+  <div class="wrap origins-grid">
+    <div class="reveal">
+      <span class="kicker" style="color:var(--ambre)">D'où vient votre panier ?</span>
+      <h2>Les producteurs autour de la Coopé</h2>
+      <p style="margin-top:1rem;opacity:.85">Survolez un nom : la carte montre d'où il vient. Les lieux cités sont ceux présentés aujourd'hui sur le site de la Coopé.</p>
+      <ul class="orig-list" id="olist">
+        <li data-p="mayet"><span>Fromages de chèvre, boucherie Muzeaud, gâteaux</span><span>Le Mayet-de-Montagne</span></li>
+        <li data-p="arronnes"><span>Yaourts « Lait délices de Lucie »</span><span>Arronnes</span></li>
+        <li data-p="tuiliere"><span>Pain Peronnet, gâteaux</span><span>La Tuilière (42)</span></li>
+        <li data-p="renaison"><span>Vins du domaine Desormières</span><span>Renaison</span></li>
+        <li data-p="monnerie"><span>Charcuterie Fournet Fayard</span><span>La Monnerie (63)</span></li>
+        <li data-p="cusset"><span>Confiserie Thermale</span><span>Cusset</span></li>
+        <li data-p="lapalisse"><span>Les « Vérités de Lapalisse »</span><span>Lapalisse</span></li>
+      </ul>
+    </div>
+    <div class="mapbox reveal" id="map" aria-hidden="true">
+      <div class="ring"></div><div class="ring r2"></div>
+      <span class="pin home" style="left:50%;top:50%">Laprugne</span>
+      <span class="pin" data-p="mayet" style="left:33%;top:38%">Le Mayet</span>
+      <span class="pin" data-p="arronnes" style="left:24%;top:33%">Arronnes</span>
+      <span class="pin" data-p="tuiliere" style="left:64%;top:58%">La Tuilière</span>
+      <span class="pin" data-p="renaison" style="left:78%;top:30%">Renaison</span>
+      <span class="pin" data-p="monnerie" style="left:30%;top:80%">La Monnerie</span>
+      <span class="pin" data-p="cusset" style="left:14%;top:22%">Cusset</span>
+      <span class="pin" data-p="lapalisse" style="left:34%;top:9%">Lapalisse</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Services</span>
+      <h2>Plus qu'une épicerie</h2>
+    </div>
+    <div class="svc">
+      <article class="reveal"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b8e23" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><h3>Service livraisons</h3><p>Livraison gratuite pour les clients sans moyen de transport habitant Laprugne. Autres communes : supplément de 5 €, renseignez-vous à la Coopé.</p></article>
+      <article class="reveal"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b8e23" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div><h3>Presse régionale</h3><p>« La Montagne » chaque jour, « La Semaine de l'Allier » et « Le Pays Roannais » le jeudi, le magazine « Massif central ».</p></article>
+      <article class="reveal"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b8e23" stroke-width="2"><path d="M3 20l6-14 4 8 3-5 5 11z"/></svg></div><h3>Informations touristiques</h3><p>Randonnées, sites culturels, évènements : touristes et randonneurs trouvent toutes les infos sur la région à la Coopé.</p></article>
+      <article class="reveal"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b8e23" stroke-width="2"><path d="M4 5a2 2 0 012-2h5v18H6a2 2 0 01-2-2zM13 3h5a2 2 0 012 2v14a2 2 0 01-2 2h-5z"/></svg></div><h3>La boîte à livres</h3><p>Chacun peut déposer ou prendre des livres gratuitement : romans, BD, livres pour enfants, encyclopédies…</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="recettes" style="padding-top:0">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap" class="reveal">
+      <div><span class="kicker">Recettes de cuisine par les bénévoles</span><h2>Ça se mange comment ?</h2></div>
+      <div class="rec-nav"><button id="rp" aria-label="Recettes précédentes">←</button><button id="rn" aria-label="Recettes suivantes">→</button></div>
+    </div>
+    <div class="rec-track" id="rtrack">
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66f7a19ce4c36.jpg" alt="" loading="lazy"><div><small>Montagne Bourbonnaise</small><h3>Le Cian migé</h3><p>Une vieille recette de nos grands-mères en Montagne Bourbonnaise.</p></div></a>
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_6709f56b0443f.jpg" alt="" loading="lazy"><div><small>Bourbonnais</small><h3>Le pâté aux pommes de terre</h3><p>Une bonne recette bourbonnaise appréciée par toute la famille.</p></div></a>
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_6aa8f05d63ba4.jpg" alt="" loading="lazy"><div><small>La recette de Bernard</small><h3>Le gâteau de foies de volaille</h3><p>Selon celle de sa grand-mère, avec quenelles et coulis de tomates.</p></div></a>
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_66f7fe8a33381.jpg" alt="" loading="lazy"><div><small>Cueillette</small><h3>Les coulemelles panées</h3><p>Des champignons coulemelles en panure croustillante et dorée.</p></div></a>
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_6711e28a45e30.jpg" alt="" loading="lazy"><div><small>Automne</small><h3>Velouté de marrons au lard</h3><p>Une soupe réconfortante pour les soirées d'automne.</p></div></a>
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_6742c20d19219.jpg" alt="" loading="lazy"><div><small>Incontournable</small><h3>Le pot-au-feu de chez nous</h3><p>Bien choisir ses ingrédients et maîtriser la cuisson.</p></div></a>
+      <a class="rec" href="https://www.la-coope-de-laprugne.com/" target="_blank" rel="noopener"><img src="https://files.cdn-files-a.com/uploads/9434530/800_678dfc23e736d.jpg" alt="" loading="lazy"><div><small>Dessert</small><h3>Les crêpes « Suzette »</h3><p>Des crêpes légères avec de bons ingrédients traditionnels.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="quotes" id="temoignages">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="kicker">Témoignages</span><h2>Ils sont passés à la Coopé</h2></div>
+    <div class="q-wrap" id="qwrap">
+      <figure class="q on"><blockquote>Une coopérative discrète à ne surtout pas rater. Des produits excellents à des prix plus que raisonnables. Cette coopérative vaut vraiment le détour.</blockquote><cite>Madame Genest, de l'Yonne (89) — août 2024</cite></figure>
+      <figure class="q"><blockquote>Magnifique endroit, bravo aux bénévoles très gentils et agréables. Merci de tenir cette petite épicerie dans ce charmant village.</blockquote><cite>Audrey et Cyrille, de Cherbourg (50) — novembre 2024</cite></figure>
+      <figure class="q"><blockquote>Il ne faut pas rater la Coopé de Laprugne au centre du village, le miel de châtaignier y est délicieux. On reviendra !</blockquote><cite>M. et Mme Chalamel, de Haute-Savoie (74) — octobre 2023</cite></figure>
+      <figure class="q"><blockquote>Un endroit très agréable, des produits locaux variés et excellents. Ne pas oublier un accueil très sympathique.</blockquote><cite>Nicole et Félix, d'Argenteuil (95) — juillet 2023</cite></figure>
+    </div>
+    <div class="q-dots" id="qdots"></div>
+  </div>
+</section>
+
+<section id="aide">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="kicker">Comment pouvons-nous vous aider ?</span><h2>Vos questions</h2></div>
+    <div class="faq reveal">
+      <details open><summary>Puis-je régler mes courses par carte bancaire, et à partir de quel montant ?</summary><p>Oui : CB, Visa, American Express, Apple Pay et Google Pay, quel que soit le montant.</p></details>
+      <details><summary>Est-il possible de se faire envoyer des produits vus sur le site ?</summary><p>Oui. Miels, vins, gâteaux, compotes, confitures… nous pouvons vous les expédier. Contactez-nous par mail pour connaître le supplément d'envoi, qui varie selon le poids du colis.</p></details>
+      <details><summary>Faut-il régler un droit d'entrée pour acheter à la Coopé ?</summary><p>Non. Aucun droit d'entrée, aucun abonnement : tous les clients peuvent acheter les produits du magasin. Même les promos !</p></details>
+      <details><summary>Et si vous n'avez pas le produit que je cherche ?</summary><p>Demandez-le : nous interrogerons le producteur ou le fournisseur pour qu'il nous le fasse parvenir, et nous vous le vendrons dans la mesure du possible.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2rem"><span class="kicker">Contact</span><h2>Passez nous voir</h2></div>
+    <div class="contact">
+      <div class="card reveal coord">
+        <h3>La Coopé de Laprugne</h3>
+        <p>18, route de la Loge des Gardes<br>03250 Laprugne</p>
+        <p>Tél. <a href="tel:+33663296824">06 63 29 68 24</a></p>
+        <p><a href="mailto:lacoopelaprugne@gmail.com">lacoopelaprugne@gmail.com</a></p>
+        <ul class="hours" id="hours" style="margin-top:1.2rem">
+          <li data-d="2"><span>Mardi</span><span>9h–12h · 16h–19h</span></li>
+          <li data-d="3"><span>Mercredi</span><span>9h–12h · 16h–19h</span></li>
+          <li data-d="4"><span>Jeudi</span><span>9h–12h · 16h–19h</span></li>
+          <li data-d="5"><span>Vendredi</span><span>9h–12h · 16h–19h</span></li>
+          <li data-d="6"><span>Samedi</span><span>9h–12h · 16h–19h</span></li>
+          <li data-d="0"><span>Dimanche, lundi et jours fériés</span><span>Fermé</span></li>
+        </ul>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem">
+          <a class="btn btn-pomme" href="tel:+33663296824">Appeler</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=18+route+de+la+Loge+des+Gardes+03250+Laprugne" target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+      </div>
+      <div class="photo-band reveal"><img src="https://files.cdn-files-a.com/uploads/9434530/2000_6883867357a09.jpg" alt="Paysage de la Montagne Bourbonnaise" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<a href="#pain" class="btn btn-pomme fab">Réserver mon pain</a>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="https://files.cdn-files-a.com/uploads/9434530/400_filter_nobg_668ccfaa47a99.png" alt="La Coopé de Laprugne"><p style="margin-top:1rem;max-width:36ch">Épicerie associative — produits locaux et régionaux, au cœur de Laprugne, en Montagne Bourbonnaise.</p></div>
+      <div><p>18, route de la Loge des Gardes, 03250 Laprugne</p><p>06 63 29 68 24 · lacoopelaprugne@gmail.com</p><p>Mardi au samedi : 9h–12h et 16h–19h</p></div>
+    </div>
+    <p class="disc">Maquette de démonstration non contractuelle, réalisée à partir du site actuel de La Coopé de Laprugne. Textes, horaires, services, témoignages et photos de produits repris du site actuel ; la photo « Fruits et légumes » est une photo d'illustration libre de droits (Unsplash). Couleurs reprises du logo et du site, valeurs exactes approchées et ajustables. La réservation n'enregistre rien en ligne : elle prépare un mail ou un SMS adressé à la Coopé.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const EMAIL='lacoopelaprugne@gmail.com', TEL='+33663296824';
+  requestAnimationFrame(()=>document.body.classList.add('loaded'));
+  $$('.word').forEach((w,i)=>w.style.animationDelay=(i*0.12)+'s');
+
+  // header + menu
+  addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>10),{passive:true});
+  const burger=$('#burger'),menu=$('#menu');
+  burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+  $$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%4)*0.08)+'s';io.observe(el)});
+
+  // ticker duplicate
+  const tk=$('#ticker'); tk.innerHTML+=tk.innerHTML;
+
+  // ouverture en direct
+  const isOpenDay=d=>d>=2&&d<=6;
+  function openNow(n){const d=n.getDay(),m=n.getHours()*60+n.getMinutes();return isOpenDay(d)&&((m>=540&&m<720)||(m>=960&&m<1140))}
+  function status(){
+    const n=new Date(),o=openNow(n),st=$('#status');
+    st.querySelector('.dot').className='dot'+(o?' open':'');
+    st.lastElementChild.textContent=o?'Ouvert en ce moment':'Fermé · réservez en ligne';
+    $$('#hours li').forEach(li=>li.classList.toggle('today',+li.dataset.d===n.getDay()||(li.dataset.d==='0'&&(n.getDay()===0||n.getDay()===1))));
+  }
+  status(); setInterval(status,60000);
+
+  // jours de retrait : mardi -> samedi, réservation la veille avant 19h
+  const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  const daysEl=$('#days'); let chosen=null;
+  function deadline(d){const x=new Date(d);x.setDate(x.getDate()-1);x.setHours(19,0,0,0);return x}
+  function buildDays(){
+    daysEl.innerHTML='';const now=new Date();let first=null;
+    for(let i=0;i<9;i++){
+      const d=new Date();d.setHours(9,0,0,0);d.setDate(d.getDate()+i);
+      if(!isOpenDay(d.getDay()))continue;
+      const late=now>=deadline(d);
+      const b=document.createElement('button');b.className='day';b.type='button';
+      b.innerHTML='<small>'+J[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+M[d.getMonth()]+'</small>';
+      b.disabled=late; if(late)b.title='Réservation close (la veille avant 19h)';
+      b.setAttribute('aria-pressed','false');
+      b.onclick=()=>{chosen=d;$$('.day').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');render()};
+      daysEl.appendChild(b); if(!late&&!first){first=[b,d]}
+    }
+    if(first&&!chosen){chosen=first[1];first[0].setAttribute('aria-pressed','true')}
+  }
+  buildDays();
+
+  // compte à rebours vers la prochaine clôture
+  function tickCd(){
+    const now=new Date();let target=null,day=null;
+    for(let i=1;i<9;i++){const d=new Date();d.setHours(9,0,0,0);d.setDate(d.getDate()+i);if(!isOpenDay(d.getDay()))continue;const dl=deadline(d);if(dl>now){target=dl;day=d;break}}
+    if(!target)return;
+    const s=Math.floor((target-now)/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+    $('#cd').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+    $('#cdLabel').textContent='Il vous reste pour réserver le pain du';
+    $('#cdSub').textContent=fmtDay(day)+' (clôture la veille à 19h00)';
+  }
+  tickCd(); setInterval(tickCd,1000);
+
+  // articles (pas de prix : la Coopé ne les publie pas)
+  const ITEMS=[
+    {k:'pain',n:'Pain',s:'Précisez la variété dans la note',img:'https://files.cdn-files-a.com/uploads/9434530/400_669bb5be6e0e3.jpg'},
+    {k:'croissant',n:'Croissant au beurre',s:'Livré le matin même',img:'https://files.cdn-files-a.com/uploads/9434530/400_66bae412124db.jpg'},
+    {k:'raisins',n:'Pain aux raisins',s:'Livré le matin même',img:'https://files.cdn-files-a.com/uploads/9434530/400_67231bcf3c242.jpg'},
+    {k:'chausson',n:'Chausson aux pommes',s:'Livré le matin même',img:'https://files.cdn-files-a.com/uploads/9434530/400_66bae412124db.jpg'}
+  ];
+  const q={};const itemsEl=$('#items');
+  ITEMS.forEach(it=>{q[it.k]=0;
+    const row=document.createElement('div');row.className='item';
+    row.innerHTML='<img src="'+it.img+'" alt="" loading="lazy"><div><strong>'+it.n+'</strong><small>'+it.s+'</small></div><div class="qty"><button type="button" aria-label="Retirer '+it.n+'">−</button><output>0</output><button type="button" aria-label="Ajouter '+it.n+'">+</button></div>';
+    const [minus,plus]=row.querySelectorAll('button'),out=row.querySelector('output');
+    const upd=v=>{q[it.k]=Math.max(0,Math.min(30,v));out.textContent=q[it.k];out.classList.remove('bump');void out.offsetWidth;out.classList.add('bump');row.classList.toggle('has',q[it.k]>0);render()};
+    minus.onclick=()=>upd(q[it.k]-1);plus.onclick=()=>upd(q[it.k]+1);
+    itemsEl.appendChild(row);
+  });
+  $$('.cat').forEach(c=>c.onclick=()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');render()});
+  let mode='retrait';
+  $$('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#livr').hidden=mode!=='livraison';render()});
+  ['#notes','#commune','#nom'].forEach(s=>$(s).addEventListener('input',render));
+
+  function fmtDay(d){return ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]}
+  function render(){
+    const lines=[];
+    ITEMS.forEach(it=>{if(q[it.k])lines.push([it.n,'× '+q[it.k]])});
+    const cats=$$('.cat[aria-pressed="true"]').map(c=>c.textContent);
+    cats.forEach(c=>lines.push([c,'à voir']));
+    const r=$('#recap');
+    r.innerHTML=lines.length?lines.map(l=>'<li><span>'+l[0]+'</span><b>'+l[1]+'</b></li>').join(''):'<li class="empty">Ajoutez du pain ou un rayon…</li>';
+    $('#when').textContent=chosen?(mode==='retrait'?'Retrait le ':'Livraison le ')+fmtDay(chosen):'Choisissez un jour';
+    const com=$('#commune').value.trim(),w=$('#warn');
+    if(mode==='livraison'){
+      const local=/laprugne/i.test(com);
+      $('#livrInfo').textContent=com?(local?'Livraison gratuite à Laprugne.':'Hors Laprugne : supplément de 5 € (à confirmer avec la Coopé).'):'';
+      w.hidden=false;w.textContent='La livraison gratuite est réservée aux habitants de Laprugne sans moyen de transport ; ailleurs, 5 € de supplément.';
+    } else {w.hidden=true}
+    const body=['Bonjour,','', 'Je souhaite réserver pour le '+(chosen?fmtDay(chosen):'(jour à préciser)')+' ('+(mode==='retrait'?'retrait à la Coopé':'livraison à '+(com||'…'))+') :']
+      .concat(lines.map(l=>'- '+l[0]+' '+l[1]))
+      .concat($('#notes').value.trim()?['','Précisions : '+$('#notes').value.trim()]:[])
+      .concat(['',$('#nom').value.trim()||'(nom et téléphone)']).join('\n');
+    $('#sendMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Réservation Coopé — '+(chosen?fmtDay(chosen):''))+'&body='+encodeURIComponent(body);
+    $('#sendSms').href='sms:'+TEL+'?&body='+encodeURIComponent(body);
+  }
+  render();
+  ['#sendMail','#sendSms'].forEach(s=>$(s).addEventListener('click',e=>{
+    if(!$$('#recap li:not(.empty)').length){e.preventDefault();toast('Ajoutez au moins un article à votre panier')}
+  }));
+  function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+
+  // filtres produits
+  $$('#filters button').forEach(b=>b.onclick=()=>{
+    $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $$('#grid .prod').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f));
+  });
+
+  // carte provenances
+  $$('#olist li').forEach(li=>{
+    const on=v=>{$$('.pin[data-p="'+li.dataset.p+'"]').forEach(p=>p.classList.toggle('on',v));li.classList.toggle('on',v)};
+    li.onmouseenter=()=>on(true);li.onmouseleave=()=>on(false);li.onclick=()=>{$$('#olist li').forEach(x=>{x.classList.remove('on')});$$('.pin').forEach(p=>p.classList.remove('on'));on(true)};
+  });
+
+  // recettes
+  const rt=$('#rtrack');$('#rn').onclick=()=>rt.scrollBy({left:320,behavior:'smooth'});$('#rp').onclick=()=>rt.scrollBy({left:-320,behavior:'smooth'});
+
+  // témoignages
+  const qs=$$('.q'),dots=$('#qdots');let qi=0;
+  qs.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Témoignage '+(i+1));b.onclick=()=>show(i);dots.appendChild(b)});
+  function show(i){qi=i;qs.forEach((x,j)=>x.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+  show(0);setInterval(()=>show((qi+1)%qs.length),6500);
+})();
+</script>
+</body>
+</html>
