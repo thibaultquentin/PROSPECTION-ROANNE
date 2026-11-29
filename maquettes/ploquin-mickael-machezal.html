@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAS Ploquin Mickael — Chauffagiste et plombier à Machézal | Bois, PAC, chaudières</title>
+<meta name="description" content="Plombier chauffagiste à Machézal et alentours : poêles et chaudières bois, pompes à chaleur, chaudières à condensation, chauffe-eau thermodynamiques et plomberie.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   CHARTE — à ajuster en quelques lignes
+   L'entreprise n'a pas de site ni de charte publiée : couleurs
+   proposées (fonte / braise / eau), à remplacer par les vraies
+   couleurs du logo ou du véhicule si elles existent.
+   ========================================================== */
+:root{
+  --fonte:#1d2124;        /* noir fonte, fonds sombres */
+  --fonte-2:#2a2f33;
+  --braise:#c84a1c;       /* chaud : bois, flamme */
+  --braise-clair:#f08a4b;
+  --eau:#2c6a8f;          /* froid : eau, PAC */
+  --eau-clair:#7fb6d4;
+  --papier:#f4f1ec;       /* fond clair */
+  --texte:#1d2124;
+  --gris:#5d6468;
+  --ligne:#dcd6cc;
+  --titre:'Barlow Condensed',system-ui,sans-serif;
+  --corps:'Barlow',system-ui,sans-serif;
+  --r:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--corps);color:var(--texte);background:var(--papier);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);line-height:1.05;letter-spacing:.01em}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--braise-clair);outline-offset:3px;border-radius:4px}
+
+/* bandeau démo */
+.demo{background:var(--fonte);color:#cfd3d5;font-size:13px;text-align:center;padding:7px 12px}
+.demo strong{color:#fff}
+
+/* jauge chaud/froid liée au scroll */
+.jauge{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--eau),var(--braise))}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(244,241,236,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-color:var(--ligne)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--titre);font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.04em}
+.logo .pastille{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--eau),var(--braise),var(--eau));position:relative}
+.logo .pastille::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--papier)}
+.logo small{display:block;font-family:var(--corps);font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--gris)}
+.nav ul{display:flex;list-style:none;gap:26px;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--braise);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:var(--corps);transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-feu{background:var(--braise);color:#fff;box-shadow:0 8px 20px -8px rgba(200,74,28,.6)}
+.btn-feu:hover{background:#b23f15}
+.btn-ligne{border:1.5px solid currentColor;background:transparent}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;width:24px;margin:5px auto;background:var(--texte);transition:.3s}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 100px);display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:40px 0 70px}
+.hero .sur{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);font-weight:600;display:flex;align-items:center;gap:10px}
+.hero .sur::before{content:"";width:28px;height:2px;background:var(--braise)}
+.hero h1{font-size:clamp(46px,7.2vw,96px);text-transform:uppercase;margin:18px 0 22px;font-weight:700}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:monte .9s var(--ease) forwards}
+.hero h1 .l:nth-child(2) span{animation-delay:.12s}
+.hero h1 .l:nth-child(3) span{animation-delay:.24s}
+.hero h1 .chaud{color:var(--braise)}
+.hero h1 .froid{color:var(--eau)}
+@keyframes monte{to{transform:none}}
+.hero p.lead{font-size:19px;color:var(--gris);max-width:520px;opacity:0;animation:fondu .8s .5s forwards}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:fondu .8s .65s forwards}
+@keyframes fondu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-visuel{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--fonte);clip-path:inset(0 0 100% 0 round 22px);animation:devoile 1.2s .2s var(--ease) forwards}
+@keyframes devoile{to{clip-path:inset(0 0 0 0 round 22px)}}
+.hero-visuel img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:respire 14s ease-in-out infinite alternate}
+@keyframes respire{to{transform:scale(1.02)}}
+.hero-visuel .carte{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(29,33,36,.78);backdrop-filter:blur(8px);color:#fff;border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.hero-visuel .carte b{font-family:var(--titre);font-size:30px;color:var(--braise-clair)}
+.illus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 9px;border-radius:999px;letter-spacing:.03em;z-index:2}
+
+/* défilé métiers */
+.defile{background:var(--fonte);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.defile .piste{display:inline-flex;gap:46px;animation:defile 32s linear infinite;font-family:var(--titre);font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+.defile .piste span::after{content:"✦";margin-left:46px;color:var(--braise-clair)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.titre-sec{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.titre-sec h2{font-size:clamp(36px,5vw,60px);text-transform:uppercase;max-width:640px}
+.titre-sec p{max-width:420px;color:var(--gris)}
+.num{font-family:var(--titre);color:var(--braise);font-size:15px;letter-spacing:.2em;display:block;margin-bottom:10px}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.svc{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--ligne);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(29,33,36,.35)}
+.svc.grand{grid-column:span 3}
+.svc.moyen{grid-column:span 2}
+.svc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--fonte-2)}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.svc:hover .ph img{transform:scale(1.06)}
+.svc .ph.vide{display:grid;place-items:center;color:#9aa1a5;font-size:14px;background:repeating-linear-gradient(45deg,#2a2f33 0 12px,#262a2e 12px 24px)}
+.svc .corps{padding:22px 22px 24px}
+.svc h3{font-size:28px;text-transform:uppercase;margin-bottom:8px}
+.svc p{color:var(--gris);font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.tag.c{background:#fbe6db;color:#9a3510}.tag.f{background:#dcebf3;color:#1d4f6c}
+
+/* outil */
+.outil{background:var(--fonte);color:#fff;position:relative;overflow:hidden}
+.outil::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-260px;top:-260px;background:radial-gradient(circle,rgba(200,74,28,.35),transparent 65%);transition:background 1s}
+.outil.froid::before{background:radial-gradient(circle,rgba(44,106,143,.45),transparent 65%)}
+.outil .titre-sec p{color:#aab1b5}
+.outil-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;position:relative}
+.etapes{background:var(--fonte-2);border-radius:20px;padding:30px;border:1px solid #3a4044}
+.progress{display:flex;gap:6px;margin-bottom:26px}
+.progress i{flex:1;height:4px;border-radius:4px;background:#3a4044;transition:background .4s}
+.progress i.on{background:var(--braise-clair)}
+.etape{display:none;animation:fondu .45s var(--ease)}
+.etape.active{display:block}
+.etape h3{font-size:30px;text-transform:uppercase;margin-bottom:6px}
+.etape .aide{color:#aab1b5;font-size:15px;margin-bottom:20px}
+.choix{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.choix button{background:#23282b;border:1.5px solid #3a4044;color:#fff;text-align:left;border-radius:12px;padding:14px 16px;font:inherit;font-size:16px;cursor:pointer;min-height:56px;transition:border-color .2s,background .2s,transform .2s}
+.choix button:hover{border-color:var(--braise-clair);transform:translateY(-2px)}
+.choix button.sel{border-color:var(--braise-clair);background:#3a261d}
+.choix button small{display:block;color:#9aa1a5;font-size:13px;margin-top:2px}
+.nav-etapes{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.lien-retour{background:none;border:0;color:#aab1b5;font:inherit;cursor:pointer;text-decoration:underline;min-height:44px}
+.resultat{background:var(--papier);color:var(--texte);border-radius:20px;padding:30px;position:sticky;top:90px;align-self:start}
+.resultat h3{font-size:30px;text-transform:uppercase;margin-bottom:4px}
+.resultat .vide{color:var(--gris)}
+.piste-sol{border-top:1px solid var(--ligne);padding:16px 0}
+.piste-sol:first-of-type{border-top:0}
+.piste-sol b{font-family:var(--titre);font-size:22px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.piste-sol b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--braise)}
+.piste-sol.f b::before{background:var(--eau)}
+.piste-sol p{color:var(--gris);font-size:15px;margin-top:4px}
+.resultat .note{font-size:13px;color:var(--gris);margin-top:14px}
+.resultat .btn{margin-top:18px;width:100%;justify-content:center}
+
+/* déroulé */
+.deroule{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:e;position:relative}
+.deroule::before{content:"";position:absolute;top:27px;left:0;right:0;height:2px;background:var(--ligne)}
+.deroule .trait{position:absolute;top:27px;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--eau),var(--braise));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease)}
+.deroule.vu .trait{transform:scaleX(1)}
+.pas{padding-right:24px;position:relative}
+.pas .rond{width:56px;height:56px;border-radius:50%;background:var(--papier);border:2px solid var(--fonte);display:grid;place-items:center;font-family:var(--titre);font-size:22px;font-weight:700;margin-bottom:18px;position:relative;z-index:1}
+.pas h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.pas p{color:var(--gris);font-size:15px}
+
+/* avis */
+.avis{background:#fff;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.avis-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.note-big{font-family:var(--titre);font-size:120px;line-height:1;color:var(--braise)}
+.etoiles{color:#e3a008;font-size:24px;letter-spacing:3px}
+blockquote{font-family:var(--titre);font-size:clamp(30px,3.6vw,46px);line-height:1.1;text-transform:uppercase}
+blockquote::before{content:"« ";color:var(--braise)}
+blockquote::after{content:" »";color:var(--braise)}
+.source{margin-top:16px;color:var(--gris);font-size:15px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.carte-contact{background:var(--fonte);color:#fff;border-radius:22px;padding:36px}
+.carte-contact h3{font-size:34px;text-transform:uppercase;margin-bottom:18px}
+.ligne-c{display:flex;gap:14px;padding:16px 0;border-top:1px solid #3a4044;align-items:flex-start}
+.ligne-c:first-of-type{border-top:0}
+.ligne-c .ic{width:40px;height:40px;border-radius:10px;background:#2a2f33;display:grid;place-items:center;flex:none}
+.ligne-c .ic svg{width:20px;height:20px;stroke:var(--braise-clair);fill:none;stroke-width:2}
+.ligne-c small{color:#9aa1a5;display:block;font-size:13px}
+.ligne-c a{text-decoration:none;font-weight:600;font-size:19px}
+.ligne-c a:hover{color:var(--braise-clair)}
+form.devis{background:#fff;border:1px solid var(--ligne);border-radius:22px;padding:32px;display:grid;gap:14px}
+form.devis h3{font-size:30px;text-transform:uppercase}
+form.devis label{font-size:14px;font-weight:600;display:grid;gap:6px}
+form.devis input,form.devis select,form.devis textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--ligne);border-radius:10px;background:var(--papier);transition:border-color .2s}
+form.devis input:focus,form.devis select:focus,form.devis textarea:focus{border-color:var(--braise);outline:none}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg-ok{display:none;background:#e7f3ea;color:#1f5130;border-radius:10px;padding:12px 14px;font-size:15px}
+
+footer{background:var(--fonte);color:#aab1b5;padding:50px 0 30px;font-size:14px}
+footer .haut{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:28px}
+footer .logo{color:#fff}
+footer .logo .pastille::after{background:var(--fonte)}
+.mention{border-top:1px solid #3a4044;padding-top:20px;font-size:13px;line-height:1.7}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.vu{opacity:1;transform:none}
+
+.appel-mobile{display:none}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-visuel{aspect-ratio:4/3}
+  .services{grid-template-columns:1fr 1fr}
+  .svc.grand,.svc.moyen{grid-column:span 1}
+  .outil-grid,.avis-grid,.contact-grid{grid-template-columns:1fr}
+  .resultat{position:static}
+  .deroule{grid-template-columns:1fr 1fr;gap:30px}
+  .deroule::before,.deroule .trait{display:none}
+}
+@media (max-width:760px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.ouvert ul{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--papier);padding:20px 16px;gap:18px;border-bottom:1px solid var(--ligne)}
+  .services,.choix,.deux,.deroule{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .appel-mobile{display:flex;position:fixed;bottom:14px;left:16px;right:16px;z-index:55;justify-content:center}
+  footer{padding-bottom:90px}
+  .note-big{font-size:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"HVACBusiness",
+  "name":"SAS Ploquin Mickael",
+  "description":"Plombier chauffagiste : poêles, inserts et chaudières bois, pompes à chaleur, chaudières à condensation, chauffe-eau thermodynamiques, plomberie.",
+  "telephone":"+33620673111",
+  "email":"mickaelploquin@orange.fr",
+  "address":{"@type":"PostalAddress","streetAddress":"Le Bourg","postalCode":"42114","addressLocality":"Machézal","addressRegion":"Loire","addressCountry":"FR"},
+  "areaServed":["Machézal","et communes alentour"],
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"2","bestRating":"5"}
+}
+</script>
+</head>
+<body>
+<div class="jauge" id="jauge" aria-hidden="true"></div>
+<div class="demo"><strong>Maquette de démonstration</strong> — proposition de site pour SAS Ploquin Mickael, non publiée.</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="SAS Ploquin Mickael, accueil"><span class="pastille" aria-hidden="true"></span><span>Ploquin Mickael<small>Plomberie · Chauffage</small></span></a>
+    <ul id="menu">
+      <li><a href="#services">Nos métiers</a></li>
+      <li><a href="#outil">Votre projet</a></li>
+      <li><a href="#deroule">Intervention</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+33620673111" class="btn btn-feu">06 20 67 31 11</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="accueil">
+  <div class="wrap hero">
+    <div>
+      <span class="sur">Plombier chauffagiste · Machézal (Loire)</span>
+      <h1><span class="l"><span>Du feu de bois</span></span><span class="l"><span>à la <span class="froid">pompe</span></span></span><span class="l"><span class="chaud">à chaleur.</span></span></h1>
+      <p class="lead">Poêles et chaudières bois, pompes à chaleur, chaudières à condensation, chauffe-eau thermodynamiques et plomberie : un seul interlocuteur, installé à Machézal depuis 2016.</p>
+      <div class="actions">
+        <a href="#outil" class="btn btn-feu">Trouver la bonne solution →</a>
+        <a href="tel:+33620673111" class="btn btn-ligne">Appeler</a>
+      </div>
+    </div>
+    <div class="hero-visuel">
+      <span class="illus">Photo d'illustration</span>
+      <img src="https://images.unsplash.com/photo-1648332202349-a1ca4f99ee0c?w=1400&q=70&auto=format&fit=crop" alt="Flammes dans un foyer de poêle à bois" fetchpriority="high">
+      <div class="carte"><b>5/5</b><span>Note moyenne des avis publiés sur PagesJaunes (2 avis)</span></div>
+    </div>
+  </div>
+
+  <div class="defile" aria-hidden="true">
+    <div class="piste">
+      <span>Poêles & inserts bois</span><span>Chaudières bois</span><span>Pompes à chaleur</span><span>Chaudières à condensation</span><span>Chauffe-eau thermodynamiques</span><span>Plomberie</span>
+      <span>Poêles & inserts bois</span><span>Chaudières bois</span><span>Pompes à chaleur</span><span>Chaudières à condensation</span><span>Chauffe-eau thermodynamiques</span><span>Plomberie</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="titre-sec reveal">
+        <div><span class="num">01 — NOS MÉTIERS</span><h2>Chauffage, eau chaude et plomberie</h2></div>
+        <p>Installation et entretien des appareils au bois, au gaz, au fioul ou à l'électricité, et travaux de plomberie.</p>
+      </div>
+      <div class="services">
+        <article class="svc grand reveal">
+          <div class="ph"><span class="illus">Photo d'illustration</span><img loading="lazy" src="https://images.unsplash.com/photo-1597218859878-0e6cad008639?w=1000&q=70&auto=format&fit=crop" alt="Poêle à bois noir avec son conduit et une réserve de bûches"></div>
+          <div class="corps"><span class="tag c">Bois</span><h3>Poêles & inserts</h3><p>Pose de poêles et d'inserts à bois, raccordement et mise en service.</p></div>
+        </article>
+        <article class="svc grand reveal">
+          <div class="ph vide">Photo de chantier — à fournir par le client</div>
+          <div class="corps"><span class="tag c">Bois</span><h3>Chaudières bois</h3><p>Chauffage central au bois pour toute la maison, en remplacement ou en complément d'une installation existante.</p></div>
+        </article>
+        <article class="svc moyen reveal">
+          <div class="ph"><span class="illus">Photo d'illustration</span><img loading="lazy" src="https://images.unsplash.com/photo-1545259741-2ea3ebf61fa3?w=800&q=70&auto=format&fit=crop" alt="Thermostat d'ambiance mural"></div>
+          <div class="corps"><span class="tag f">Électricité</span><h3>Pompes à chaleur</h3><p>Installation de pompes à chaleur pour le chauffage de la maison.</p></div>
+        </article>
+        <article class="svc moyen reveal">
+          <div class="ph vide">Photo de chantier — à fournir par le client</div>
+          <div class="corps"><span class="tag c">Gaz · Fioul</span><h3>Chaudières à condensation</h3><p>Chaudières gaz ou fioul à condensation, et micro-cogénération.</p></div>
+        </article>
+        <article class="svc moyen reveal">
+          <div class="ph"><span class="illus">Photo d'illustration</span><img loading="lazy" src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=800&q=70&auto=format&fit=crop" alt="Canalisations et vannes de plomberie"></div>
+          <div class="corps"><span class="tag f">Eau</span><h3>Plomberie & eau chaude</h3><p>Plomberie, chauffe-eau et chauffe-eau thermodynamiques.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="outil" id="outil">
+    <div class="wrap">
+      <div class="titre-sec reveal">
+        <div><span class="num">02 — VOTRE PROJET</span><h2>Quelle solution pour votre maison ?</h2></div>
+        <p>Trois questions pour préparer votre demande. Les pistes affichées sont indicatives : le bon choix se fait après visite.</p>
+      </div>
+      <div class="outil-grid">
+        <div class="etapes">
+          <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <div class="etape active" data-q="actuel">
+            <h3>Vous chauffez aujourd'hui…</h3>
+            <p class="aide">Votre installation actuelle.</p>
+            <div class="choix">
+              <button type="button" data-v="fioul">Au fioul<small>chaudière existante</small></button>
+              <button type="button" data-v="gaz">Au gaz<small>chaudière existante</small></button>
+              <button type="button" data-v="elec">À l'électrique<small>radiateurs</small></button>
+              <button type="button" data-v="bois">Au bois<small>poêle, insert, chaudière</small></button>
+              <button type="button" data-v="neuf">Rien encore<small>construction, rénovation lourde</small></button>
+            </div>
+          </div>
+          <div class="etape" data-q="envie">
+            <h3>Ce qui compte pour vous</h3>
+            <p class="aide">Choisissez l'élément le plus important.</p>
+            <div class="choix">
+              <button type="button" data-v="auto">Ne pas m'en occuper<small>chauffage automatique</small></button>
+              <button type="button" data-v="flamme">Voir le feu<small>ambiance, chaleur du bois</small></button>
+              <button type="button" data-v="bois">J'ai du bois<small>ou un accès facile au bois</small></button>
+              <button type="button" data-v="eau">L'eau chaude<small>seulement le ballon</small></button>
+            </div>
+          </div>
+          <div class="etape" data-q="besoin">
+            <h3>Votre demande</h3>
+            <p class="aide">Ce que vous attendez de l'artisan.</p>
+            <div class="choix">
+              <button type="button" data-v="remplacer">Remplacer mon appareil</button>
+              <button type="button" data-v="completer">Ajouter un appoint</button>
+              <button type="button" data-v="entretien">Un entretien</button>
+              <button type="button" data-v="depannage">Une panne, une fuite</button>
+            </div>
+          </div>
+          <div class="nav-etapes"><button type="button" class="lien-retour" id="retour" hidden>← Étape précédente</button><span></span></div>
+        </div>
+        <aside class="resultat" aria-live="polite" id="resultat">
+          <span class="num">PISTES À ÉTUDIER</span>
+          <h3>Votre résumé</h3>
+          <p class="vide" id="vide">Répondez aux questions : les solutions installées par l'entreprise qui correspondent à votre situation s'afficheront ici.</p>
+          <div id="pistes"></div>
+          <p class="note" id="note" hidden>Pistes indicatives, à confirmer lors de la visite (surface, isolation, conduit, emplacement).</p>
+          <a href="#contact" class="btn btn-feu" id="envoyer" hidden>Envoyer ce résumé →</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="deroule">
+    <div class="wrap">
+      <div class="titre-sec reveal">
+        <div><span class="num">03 — INTERVENTION</span><h2>Comment ça se passe</h2></div>
+        <p>Les grandes étapes d'un projet, de votre premier appel à la mise en service.</p>
+      </div>
+      <div class="deroule reveal" id="frise">
+        <div class="trait"></div>
+        <div class="pas"><div class="rond">1</div><h3>Prise de contact</h3><p>Par téléphone ou par mail, avec le résumé de votre projet.</p></div>
+        <div class="pas"><div class="rond">2</div><h3>Visite</h3><p>Repérage sur place : pièce, conduit, réseau existant.</p></div>
+        <div class="pas"><div class="rond">3</div><h3>Devis</h3><p>Une proposition détaillée pour la solution retenue.</p></div>
+        <div class="pas"><div class="rond">4</div><h3>Pose & suivi</h3><p>Installation, mise en service, puis entretien de l'appareil.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis">
+    <div class="wrap avis-grid">
+      <div class="reveal">
+        <div class="note-big" data-compte="5">0</div>
+        <div class="etoiles" aria-label="5 étoiles sur 5">★★★★★</div>
+        <p class="source">Note moyenne sur PagesJaunes, 2 avis publiés.</p>
+      </div>
+      <div class="reveal">
+        <blockquote>Très professionnel, sérieux réactif et de bon conseil</blockquote>
+        <p class="source">Avis client publié sur PagesJaunes, mai 2023.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="titre-sec reveal">
+        <div><span class="num">04 — CONTACT</span><h2>Parlons de votre chauffage</h2></div>
+        <p>Pour un projet, un entretien ou une panne.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="carte-contact reveal">
+          <h3>SAS Ploquin Mickael</h3>
+          <div class="ligne-c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Téléphone</small><a href="tel:+33620673111">06 20 67 31 11</a></div></div>
+          <div class="ligne-c"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><small>Mail</small><a href="mailto:mickaelploquin@orange.fr">mickaelploquin@orange.fr</a></div></div>
+          <div class="ligne-c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Adresse</small><a href="https://www.google.com/maps/search/?api=1&query=Le+Bourg+42114+Mach%C3%A9zal" target="_blank" rel="noopener">Le Bourg, 42114 Machézal</a></div></div>
+        </div>
+        <form class="devis reveal" id="form" novalidate>
+          <h3>Demande de rappel</h3>
+          <div class="deux">
+            <label>Nom<input name="nom" autocomplete="name" required></label>
+            <label>Téléphone<input name="tel" type="tel" autocomplete="tel" required></label>
+          </div>
+          <label>Commune<input name="commune" autocomplete="address-level2"></label>
+          <label>Objet<select name="objet"><option>Projet de chauffage</option><option>Entretien</option><option>Dépannage / fuite</option><option>Eau chaude</option><option>Plomberie</option></select></label>
+          <label>Votre message<textarea name="message" id="message" rows="4" placeholder="Décrivez votre installation et votre besoin"></textarea></label>
+          <button class="btn btn-feu" type="submit">Préparer le mail →</button>
+          <p class="msg-ok" id="ok">Votre messagerie va s'ouvrir avec la demande pré-remplie.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a href="tel:+33620673111" class="btn btn-feu appel-mobile">Appeler le 06 20 67 31 11</a>
+
+<footer>
+  <div class="wrap">
+    <div class="haut">
+      <a href="#accueil" class="logo"><span class="pastille" aria-hidden="true"></span><span>Ploquin Mickael<small>Plomberie · Chauffage</small></span></a>
+      <p>Le Bourg, 42114 Machézal · <a href="tel:+33620673111">06 20 67 31 11</a> · <a href="mailto:mickaelploquin@orange.fr">mickaelploquin@orange.fr</a></p>
+    </div>
+    <p class="mention">Maquette de démonstration réalisée pour présenter une proposition de site internet — non contractuelle. L'entreprise n'ayant pas de site ni de charte graphique publiée, les couleurs et le logo sont proposés et ajustables. Photos marquées « Photo d'illustration » : banque d'images libres de droits (Unsplash) ; emplacements « à fournir par le client » : à remplacer par des photos de chantiers réels. L'outil « Votre projet » donne des pistes générales, sans prix ni engagement. Informations issues des annuaires publics (PagesJaunes, avis clients) et à confirmer avec l'entreprise.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+  const nav=document.getElementById('nav'),jauge=document.getElementById('jauge');
+  const onScroll=()=>{
+    const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    jauge.style.transform=`scaleX(${p})`;nav.classList.toggle('scrolled',h.scrollTop>10);
+  };
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const burger=document.getElementById('burger');
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('ouvert');burger.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('ouvert');burger.setAttribute('aria-expanded',false)}));
+
+  // révélations + compteur + frise
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;const el=e.target;el.classList.add('vu');io.unobserve(el);
+    const c=el.querySelector('[data-compte]');
+    if(c){let n=0;const fin=+c.dataset.compte;const t=setInterval(()=>{n++;c.textContent=n;if(n>=fin)clearInterval(t)},140)}
+  }),{threshold:.18});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+  // outil
+  const libelles={
+    actuel:{fioul:'Chauffage actuel : fioul',gaz:'Chauffage actuel : gaz',elec:'Chauffage actuel : électrique',bois:'Chauffage actuel : bois',neuf:'Pas encore de chauffage'},
+    envie:{auto:'Priorité : chauffage automatique',flamme:'Priorité : voir le feu',bois:'Priorité : utiliser du bois',eau:'Priorité : eau chaude'},
+    besoin:{remplacer:'Demande : remplacement',completer:'Demande : appoint',entretien:'Demande : entretien',depannage:'Demande : dépannage'}
+  };
+  const SOL={
+    pac:['f','Pompe à chaleur','Un chauffage central automatique, sans stockage de combustible.'],
+    cond:['c','Chaudière à condensation','Pour garder le gaz ou le fioul avec un appareil récent.'],
+    chb:['c','Chaudière bois','Le bois pour chauffer toute la maison via les radiateurs.'],
+    poele:['c','Poêle ou insert bois','La flamme dans la pièce de vie, en chauffage principal ou en appoint.'],
+    cet:['f','Chauffe-eau thermodynamique','Produire l\'eau chaude sanitaire à partir de l\'air.'],
+    ent:['c','Entretien de l\'appareil','Visite d\'entretien de votre installation existante.'],
+    dep:['f','Intervention de dépannage','Diagnostic de la panne ou de la fuite, puis réparation.']
+  };
+  const rep={};const etapes=[...document.querySelectorAll('.etape')];const barres=[...document.querySelectorAll('.progress i')];
+  let cur=0;const retour=document.getElementById('retour');const outil=document.getElementById('outil');
+  const montre=i=>{etapes.forEach((e,k)=>e.classList.toggle('active',k===i));barres.forEach((b,k)=>b.classList.toggle('on',k<=i));retour.hidden=i===0;cur=i};
+  etapes.forEach((et,i)=>et.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    et.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    rep[et.dataset.q]=b.dataset.v;calcule();
+    if(i<etapes.length-1)setTimeout(()=>montre(i+1),220);
+  })));
+  retour.addEventListener('click',()=>montre(Math.max(0,cur-1)));
+  function calcule(){
+    const l=[];const {actuel,envie,besoin}=rep;
+    if(besoin==='entretien')l.push('ent');
+    if(besoin==='depannage')l.push('dep');
+    if(besoin!=='entretien'&&besoin!=='depannage'){
+      if(envie==='eau')l.push('cet');
+      else if(envie==='flamme'||besoin==='completer')l.push('poele');
+      else if(envie==='bois')l.push('chb','poele');
+      else if(envie==='auto'){l.push('pac');if(actuel==='gaz'||actuel==='fioul')l.push('cond')}
+      if(!l.length&&actuel){if(actuel==='bois')l.push('chb','poele');else if(actuel==='elec')l.push('pac','poele');else if(actuel==='neuf')l.push('pac','chb');else l.push('cond','pac')}
+    }
+    outil.classList.toggle('froid',l.length&&SOL[l[0]][0]==='f');
+    const box=document.getElementById('pistes');
+    box.innerHTML=[...new Set(l)].map(k=>`<div class="piste-sol ${SOL[k][0]}"><b>${SOL[k][1]}</b><p>${SOL[k][2]}</p></div>`).join('');
+    const ok=l.length>0;document.getElementById('vide').hidden=ok;document.getElementById('note').hidden=!ok;document.getElementById('envoyer').hidden=!ok;
+    const resume=Object.keys(rep).map(k=>libelles[k][rep[k]]).join('\n')+(ok?'\nPistes : '+[...new Set(l)].map(k=>SOL[k][1]).join(', '):'');
+    document.getElementById('message').value=resume;
+  }
+
+  // formulaire -> mail pré-rempli
+  document.getElementById('form').addEventListener('submit',e=>{
+    e.preventDefault();const f=e.target;
+    const corps=`Nom : ${f.nom.value}\nTéléphone : ${f.tel.value}\nCommune : ${f.commune.value}\nObjet : ${f.objet.value}\n\n${f.message.value}`;
+    document.getElementById('ok').style.display='block';
+    location.href='mailto:mickaelploquin@orange.fr?subject='+encodeURIComponent('Demande : '+f.objet.value)+'&body='+encodeURIComponent(corps);
+  });
+})();
+</script>
+</body>
+</html>
