@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maisson — Traiteur et boutique gourmande en Beaujolais</title>
+<meta name="description" content="Maisson, artisan du goût à Belleville-en-Beaujolais depuis 1998 : traiteur pour mariages et événements, boutique gourmande, plateaux repas et carte des fêtes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE MAISSON — reprise du site actuel (maisson.fr)
+   Couleurs relevées dans la feuille de style du site :
+   noir #000, blanc #fff, magenta #ea148c (survol #bb1070),
+   gris #777 / #eee. Or de la "Collection festive" (carte PDF).
+   Typo : Lato (identique au site) ; "acre_medium" (titres du
+   site, police non publique) approchée par Montserrat.
+   ========================================================= */
+:root{
+  --noir:#000;
+  --encre:#111;
+  --blanc:#fff;
+  --magenta:#ea148c;
+  --magenta-fonce:#bb1070;
+  --gris:#777;
+  --gris-clair:#eee;
+  --or:#c9a54a;        /* or de la carte festive */
+  --or-clair:#e8cf8a;
+  --font-titre:"Montserrat", Arial, sans-serif;  /* remplace acre_medium */
+  --font-texte:"Lato", sans-serif;
+  --font-script:"Parisienne", cursive;          /* écriture de la carte festive */
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-texte);color:var(--encre);background:var(--blanc);line-height:1.6;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-titre);font-weight:600;letter-spacing:.02em;line-height:1.15}
+.kicker{font-family:var(--font-titre);text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;color:var(--magenta);font-weight:600}
+.dot{display:inline-block;width:.45em;height:.45em;border-radius:50%;background:var(--magenta);margin-left:.1em;vertical-align:baseline}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-titre);font-weight:600;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:1rem 1.6rem;border-radius:999px;border:2px solid var(--magenta);background:var(--magenta);color:#fff;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{background:var(--magenta-fonce);border-color:var(--magenta-fonce);transform:translateY(-2px);box-shadow:0 10px 24px rgba(234,20,140,.3)}
+.btn:active{transform:scale(.97)}
+.btn--ghost{background:transparent;border-color:#fff;color:#fff}
+.btn--ghost:hover{background:#fff;color:var(--noir);border-color:#fff;box-shadow:none}
+.btn--dark{background:var(--noir);border-color:var(--noir)}
+.btn--dark:hover{background:var(--magenta);border-color:var(--magenta)}
+
+/* Bandeau démo */
+.demo{background:var(--noir);color:#bbb;font-size:.78rem;text-align:center;padding:.45rem 16px;letter-spacing:.03em}
+.demo b{color:#fff}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.94);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid #222;transition:box-shadow .3s}
+header.site.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:78px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#aaa;margin-top:2px}
+.menu{display:flex;gap:1.6rem;list-style:none;font-family:var(--font-titre);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.menu a{text-decoration:none;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--magenta);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+.nav .btn{padding:.7rem 1.2rem;font-size:.75rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:.3s}
+@media (max-width:980px){
+  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#000;padding:1.5rem 16px 2rem;gap:1.1rem;transform:translateY(-120%);transition:transform .4s var(--ease);border-bottom:1px solid #222;z-index:-1}
+  .menu{visibility:hidden;opacity:0;transition:transform .4s var(--ease),opacity .3s,visibility .4s}
+  .menu.open{transform:none;visibility:visible;opacity:1}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+
+/* Hero Ken Burns (comme le site actuel) */
+.hero{position:relative;min-height:min(92vh,820px);display:grid;place-items:center;color:#fff;overflow:hidden;background:#000}
+.hero__slides{position:absolute;inset:0}
+.hero__slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease}
+.hero__slides img.on{opacity:.62;animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.12) translate(0,0)}to{transform:scale(1) translate(-1.5%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.1),rgba(0,0,0,.6))}
+.hero__in{position:relative;z-index:2;text-align:center;padding:5rem 16px}
+.hero__logo{width:110px;margin:0 auto 1.2rem;opacity:0;animation:up 1s .2s var(--ease) forwards}
+.hero h1{font-size:clamp(2.4rem,1.6rem + 4vw,5rem);font-weight:600;text-transform:uppercase;letter-spacing:.18em;opacity:0;animation:up 1s .4s var(--ease) forwards}
+.hero .script{font-family:var(--font-script);font-size:clamp(1.8rem,1.2rem + 2vw,3rem);color:#fff;display:block;margin-top:.2rem;opacity:0;animation:up 1s .6s var(--ease) forwards}
+.hero p{max-width:620px;margin:1.4rem auto 2.2rem;font-size:1.1rem;font-weight:300;opacity:0;animation:up 1s .8s var(--ease) forwards}
+.hero__cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:up 1s 1s var(--ease) forwards}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero__badge{position:relative;z-index:3;margin:2rem auto 0;display:inline-block;text-align:center;background:rgba(0,0,0,.6);border:1px solid var(--or);border-radius:14px;padding:.9rem 1.4rem;max-width:420px;opacity:0;animation:up 1s 1.2s var(--ease) forwards;font-size:.86rem;backdrop-filter:blur(6px)}
+.hero__badge strong{display:block;font-family:var(--font-script);font-size:1.5rem;color:var(--or-clair);font-weight:400}
+.hero__badge .cd{display:block;margin-top:.2rem;font-family:var(--font-titre);font-weight:700;font-size:1.05rem;color:#fff;letter-spacing:.04em}
+
+
+/* Marquee charte qualité */
+.charte{background:var(--noir);color:#fff;overflow:hidden;padding:1.1rem 0}
+.charte__track{display:flex;gap:3rem;width:max-content;animation:defile 28s linear infinite;font-family:var(--font-titre);text-transform:uppercase;letter-spacing:.2em;font-size:.85rem}
+.charte__track span{display:flex;align-items:center;gap:3rem;white-space:nowrap}
+.charte__track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--magenta)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:clamp(4rem,3rem + 4vw,7rem) 0}
+.head{max-width:720px;margin-bottom:2.8rem}
+.head h2{font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem);margin:.5rem 0 1rem;text-transform:uppercase;letter-spacing:.06em}
+.head p{color:#444}
+.center{text-align:center;margin-inline:auto}
+
+/* Univers Maisson */
+.univers{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{position:relative;border-radius:18px;overflow:hidden;min-height:340px;color:#fff;text-decoration:none;display:flex;align-items:flex-end;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.05) 60%);z-index:-1}
+.card:hover img{transform:scale(1.07)}
+.card__body{padding:1.4rem}
+.card h3{font-size:1.25rem;text-transform:uppercase;letter-spacing:.08em}
+.card p{font-size:.92rem;opacity:.88;margin-top:.3rem}
+.card .more{display:inline-block;margin-top:.8rem;font-family:var(--font-titre);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--magenta);padding-bottom:2px}
+.card:nth-child(1){grid-column:span 3;min-height:420px}
+.card:nth-child(2){grid-column:span 3;min-height:420px}
+.card:nth-child(3),.card:nth-child(4),.card:nth-child(5){grid-column:span 2}
+@media (max-width:860px){.univers{grid-template-columns:1fr 1fr}.card:nth-child(n){grid-column:span 1;min-height:280px}.card:nth-child(1){grid-column:span 2}}
+@media (max-width:520px){.univers{grid-template-columns:1fr}.card:nth-child(n){grid-column:span 1}}
+
+/* ===== OUTIL : COMMANDE DE FÊTES ===== */
+.fetes{background:#0a0a0a;color:#f3f0e8;position:relative;overflow:hidden}
+.fetes::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 12% 18%,rgba(201,165,74,.18),transparent 32%),
+  radial-gradient(circle at 88% 70%,rgba(234,20,140,.12),transparent 30%);pointer-events:none}
+.sparkle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--or-clair);opacity:0;animation:tw 4s infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.fetes .head h2{color:#fff}
+.fetes .head p{color:#c9c4b8}
+.fetes .script-title{font-family:var(--font-script);color:var(--or-clair);font-size:clamp(2.2rem,1.6rem + 2.4vw,3.4rem);font-weight:400;line-height:1}
+.deadlines{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
+.deadline{border:1px solid rgba(201,165,74,.5);border-radius:12px;padding:.7rem 1rem;font-size:.86rem;min-width:220px}
+.deadline b{font-family:var(--font-titre);color:var(--or-clair);letter-spacing:.06em}
+.deadline .cd{display:block;font-family:var(--font-titre);font-weight:700;color:#fff;font-size:1.05rem}
+.deadline.closed{opacity:.5}
+.cmd{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;position:relative}
+@media (max-width:980px){.cmd{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px;scrollbar-width:thin}
+.tab{flex:0 0 auto;background:transparent;color:#e8e2d4;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.6rem 1rem;font-family:var(--font-titre);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--or)}
+.tab[aria-selected="true"]{background:var(--or);border-color:var(--or);color:#000}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:1rem 1.1rem;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:border-color .25s,background .25s;animation:in .45s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.item.has{border-color:var(--or);background:rgba(201,165,74,.08)}
+.item h4{font-family:var(--font-titre);font-size:.95rem;font-weight:600;color:#fff;letter-spacing:.02em}
+.item h4 .price{color:var(--or-clair);margin-left:.4rem;white-space:nowrap}
+.item p{font-size:.85rem;color:#b8b2a4;margin-top:.2rem}
+.item .unit{font-size:.75rem;color:#8f897c;text-transform:uppercase;letter-spacing:.08em}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;transition:.2s}
+.qty button:hover{background:var(--magenta);border-color:var(--magenta)}
+.qty output{min-width:28px;text-align:center;font-family:var(--font-titre);font-weight:700}
+.item select{background:#111;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:.35rem .5rem;font-size:.8rem;margin-top:.5rem}
+.panier{position:sticky;top:100px;background:#fff;color:var(--encre);border-radius:20px;padding:1.5rem;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.panier h3{font-size:1.05rem;text-transform:uppercase;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
+.panier .count{background:var(--magenta);color:#fff;border-radius:999px;font-size:.75rem;padding:.15rem .6rem}
+.lines{list-style:none;margin:1rem 0;max-height:260px;overflow:auto;font-size:.88rem}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:.45rem 0;border-bottom:1px dashed #ddd}
+.lines li span:last-child{white-space:nowrap;font-weight:700}
+.lines .empty{color:var(--gris);border:0;justify-content:center;text-align:center;padding:1.2rem 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--font-titre);font-weight:700;font-size:1.5rem;margin:.6rem 0}
+.total small{font-size:.7rem;font-weight:500;color:var(--gris);display:block;letter-spacing:.05em}
+.panier label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gris);margin:1rem 0 .35rem;font-family:var(--font-titre)}
+.panier select,.panier input{width:100%;padding:.75rem;border:1px solid #ccc;border-radius:10px;font:inherit;font-size:.92rem}
+.panier .warn{font-size:.8rem;color:var(--magenta-fonce);margin-top:.4rem;min-height:1.2em}
+.panier .btn{width:100%;justify-content:center;margin-top:1rem}
+.panier .alt{display:block;text-align:center;margin-top:.8rem;font-size:.85rem}
+.panier .note{font-size:.72rem;color:var(--gris);margin-top:1rem;line-height:1.45}
+.bump{animation:bump .35s var(--ease)}
+@keyframes bump{50%{transform:scale(1.08)}}
+
+/* Traiteur */
+.traiteur{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,4rem);align-items:center}
+@media (max-width:860px){.traiteur{grid-template-columns:1fr}}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1.6rem}
+.svc{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:.7rem;font-family:var(--font-titre);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;line-height:1.25}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .7s var(--ease)}
+.svc::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),transparent 65%);z-index:-1}
+.svc{isolation:isolate}
+.svc:hover img{transform:scale(1.1)}
+.zones{display:flex;flex-wrap:wrap;gap:8px;margin:1.2rem 0 1.8rem}
+.zones span{border:1px solid #ddd;border-radius:999px;padding:.35rem .9rem;font-size:.85rem}
+.zones span:first-child{border-color:var(--magenta);color:var(--magenta);font-weight:700}
+.since{font-family:var(--font-titre);font-size:clamp(4rem,3rem + 4vw,7rem);font-weight:700;color:var(--gris-clair);line-height:1;letter-spacing:.02em}
+.since span{color:var(--magenta)}
+
+/* Duo */
+.duo{background:#f7f7f6}
+.duo__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+@media (max-width:860px){.duo__grid{grid-template-columns:1fr}}
+.duo__img{border-radius:20px;overflow:hidden;position:relative}
+.duo__img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.duo blockquote{font-family:var(--font-titre);font-size:clamp(1.25rem,1rem + 1vw,1.7rem);line-height:1.4;font-weight:500;border-left:4px solid var(--magenta);padding-left:1.2rem;margin:1.2rem 0 1.4rem}
+.duo p+p{margin-top:1rem}
+
+/* Livre d'or */
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.avis{grid-template-columns:1fr}}
+.avis figure{border:1px solid var(--gris-clair);border-radius:18px;padding:1.6rem;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.avis figure:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.avis figure::before{content:"“";position:absolute;top:-.2rem;right:1.2rem;font-size:5rem;color:var(--magenta);font-family:Georgia,serif;line-height:1}
+.avis blockquote{font-size:.98rem;color:#333}
+.avis figcaption{margin-top:1rem;font-size:.82rem;color:var(--gris)}
+.avis figcaption b{color:var(--encre);font-family:var(--font-titre);font-weight:600}
+.tag{display:inline-block;background:#fde6f2;color:var(--magenta-fonce);border-radius:999px;font-size:.7rem;padding:.15rem .6rem;text-transform:uppercase;letter-spacing:.08em;margin-left:.4rem}
+
+/* Infos pratiques */
+.infos{background:var(--noir);color:#fff}
+.infos__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:860px){.infos__grid{grid-template-columns:1fr}}
+.infos h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.18em;color:var(--magenta);margin-bottom:1rem}
+.infos a{text-decoration:none}
+.infos a:hover{color:var(--magenta)}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.95rem}
+.hours li.today{color:var(--magenta);font-weight:700}
+.big{font-family:var(--font-titre);font-size:1.5rem;font-weight:600;display:block;margin:.2rem 0}
+.open-state{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;margin-top:1rem;padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.08)}
+.open-state i{width:8px;height:8px;border-radius:50%;background:#777}
+.open-state.on i{background:#3ecf6b;box-shadow:0 0 0 4px rgba(62,207,107,.2)}
+footer{background:#000;color:#888;font-size:.8rem;padding:2rem 0 2.5rem;border-top:1px solid #222}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer p{max-width:780px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FoodEstablishment",
+  "name":"Maisson — Artisan du goût",
+  "description":"Traiteur, boutique gourmande, plateaux repas et réceptions en Beaujolais depuis 1998.",
+  "url":"https://www.maisson.fr",
+  "telephone":"+33474668260",
+  "email":"maisson@maisson.fr",
+  "address":{"@type":"PostalAddress","streetAddress":"114 rue des Mûres","postalCode":"69220","addressLocality":"Belleville-en-Beaujolais","addressCountry":"FR"},
+  "geo":{"@type":"GeoCoordinates","latitude":46.120122,"longitude":4.735541},
+  "areaServed":["Belleville-en-Beaujolais","Villefranche-sur-Saône","Mâcon","Bourg-en-Bresse","Lyon","Beaujolais"],
+  "founder":"Jean-Luc Maisson",
+  "foundingDate":"1998",
+  "sameAs":["https://www.facebook.com/maissontraiteur/","https://www.instagram.com/maissonartisandugout/"]
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — <b>Maisson, artisan du goût</b> · proposition de refonte, non officielle</div>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Maisson, accueil">
+      <img src="https://www.maisson.fr/_image/header/logo-maisson-fr.png" alt="Maisson">
+      <small>Artisan du goût</small>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#univers">Maisson</a></li>
+      <li><a href="#fetes">Carte des fêtes</a></li>
+      <li><a href="#traiteur">Traiteur</a></li>
+      <li><a href="#valeurs">Nos valeurs</a></li>
+      <li><a href="#livre-dor">Livre d'or</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#fetes">Commander</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="Accueil" style="padding:0">
+  <div class="hero__slides" id="slides">
+    <img src="https://www.maisson.fr/img/kenburns/fa28aeeefee944014dc30ad08dcef29c/427-maisson-traiteur-pour-vos-receptions-evenements-mariage-conscrits.jpg" alt="" class="on">
+    <img src="https://www.maisson-traiteur.fr/img/kenburns/10eb99c4ba66a28881c612c466267058/322-service-traiteur-de-qualite-pour-vos-repas-de-fetes-maisson-traiteur.jpg" alt="">
+    <img src="https://www.maisson.fr/img/kenburns/58b72e3ea50e5685c187a66abd7f5dcf/317-maisson-traiteur-pour-vos-receptions-evenements-mariage-conscrits.jpg" alt="">
+    <img src="https://www.maisson-traiteur.fr/img/kenburns/1dcaed76d9271e5afe4d550852954b03/323-service-traiteur-de-qualite-pour-vos-repas-de-fetes-maisson-traiteur.jpg" alt="">
+    <img src="https://www.maisson.fr/img/kenburns/493b0c9ff25db61e7d7fb6a522e55742/319-maisson-traiteur-pour-vos-receptions-evenements-mariage-conscrits.jpg" alt="">
+  </div>
+  <div class="hero__in">
+    <img class="hero__logo" src="https://www.maisson.fr/_image/maisson/logo-maisson-visuel.svg" alt="">
+    <h1>Maisson</h1>
+    <span class="script">Artisan du goût</span>
+    <p>Des produits d'exception au service du goût qui mettent tous vos sens en éveil. Traiteur, boutique gourmande et réceptions à Belleville-en-Beaujolais.</p>
+    <div class="hero__cta">
+      <a class="btn" href="#fetes">Composer ma commande de fêtes</a>
+      <a class="btn btn--ghost" href="#traiteur">Demander un devis traiteur</a>
+    </div>
+    <div class="hero__badge" aria-live="polite">
+    <strong>Collection festive 2026-2027</strong>
+    Commandes de Noël jusqu'au 20 décembre, 12h00
+    <span class="cd" data-deadline="2026-12-20T12:00:00+01:00">…</span>
+  </div>
+  </div>
+
+</section>
+
+<div class="charte" aria-label="Notre charte de qualité">
+  <div class="charte__track">
+    <span>Savoir-faire</span><span>Engagement</span><span>Écoute</span><span>Qualité</span><span>Fait maison</span><span>0 gaspillage</span>
+    <span>Savoir-faire</span><span>Engagement</span><span>Écoute</span><span>Qualité</span><span>Fait maison</span><span>0 gaspillage</span>
+  </div>
+</div>
+
+<section id="univers">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="kicker">Maisson, artisan du goût</span>
+      <h2>Le goût de l'excellence<span class="dot"></span></h2>
+      <p>Chez Maisson, nous cultivons le goût de l'excellence pour chaque produit. Nous travaillons des produits locaux, issus de circuits courts, faits maison. Nous avons à cœur de transmettre l'amour de notre métier dans chaque plat réalisé.</p>
+    </div>
+    <div class="univers">
+      <a class="card rv" href="#traiteur">
+        <img src="https://www.maisson.fr/img/default/60e16919bd4bfd8b5093b55329a19a68/290-maisson-traiteur-votre-traiteur-en-beaujolais.png" alt="Maisson Traiteur" loading="lazy">
+        <div class="card__body"><h3>Traiteur</h3><p>Mariages, événements professionnels, conscrits, événements privés.</p><span class="more">Découvrez Maisson Traiteur</span></div>
+      </a>
+      <a class="card rv d1" href="#contact">
+        <img src="https://www.maisson.fr/img/default/4c058164d77efae215a3d40081a773f4/406-maisson-boutique.jpg" alt="Boutique Gourmande Maisson" loading="lazy">
+        <div class="card__body"><h3>Boutique Gourmande</h3><p>Rue des Mûres, à Belleville-en-Beaujolais.</p><span class="more">Découvrez la Boutique</span></div>
+      </a>
+      <a class="card rv" href="https://www.maisson-restaurant.fr">
+        <img src="https://www.maisson.fr/img/default/5706188e1182a7bc27454bbf355fed8b/686-maisson-restaurant.jpg" alt="Maisson Restaurant" loading="lazy">
+        <div class="card__body"><h3>Restaurant</h3><span class="more">Découvrez Maisson Restaurant</span></div>
+      </a>
+      <a class="card rv d1" href="https://www.maisson-traiteur.fr/salles-reception.php">
+        <img src="https://www.maisson.fr/img/default/4b0abde0a693e7b0cca5a53177cdec77/293-maisson-reception-domaine-des-batieres.jpg" alt="Domaine des Bâtières" loading="lazy">
+        <div class="card__body"><h3>Réception</h3><p>Domaine des Bâtières et salles de réception.</p><span class="more">Découvrez Maisson Réception</span></div>
+      </a>
+      <a class="card rv d2" href="https://www.maisson-traiteur.fr/plateaux-repas/">
+        <img src="https://www.maisson-traiteur.fr/img/zoom/7e037f72514704e8efbf92bfb370d392/797-le-plaisir.jpg" alt="Plateau repas Le Plaisir" loading="lazy">
+        <div class="card__body"><h3>Plateaux Repas</h3><p>Commandez avant 17h pour le lendemain.</p><span class="more">Commander mon plateau</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTIL CENTRAL ============ -->
+<section class="fetes" id="fetes">
+  <div class="wrap" style="position:relative">
+    <div class="head rv">
+      <span class="kicker" style="color:var(--or-clair)">Carte traiteur</span>
+      <div class="script-title">Collection festive 2026-2027</div>
+      <h2 style="margin-top:.6rem">Composez votre commande<span class="dot"></span></h2>
+      <p>Toute la carte des fêtes, consultable sur téléphone : choisissez vos menus, vos pièces cocktails et vos desserts, le total se calcule au fur et à mesure, puis envoyez votre demande à la boutique avec le jour de retrait souhaité.</p>
+      <div class="deadlines">
+        <div class="deadline" data-dl="2026-12-20T12:00:00+01:00"><b>Commandes de Noël</b> jusqu'au 20 décembre, 12h00<span class="cd">…</span></div>
+        <div class="deadline" data-dl="2026-12-27T12:00:00+01:00"><b>Commandes de la Saint-Sylvestre</b> jusqu'au 27 décembre, 12h00<span class="cd">…</span></div>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="items" id="items" role="tabpanel"></div>
+      </div>
+      <aside class="panier" aria-label="Ma commande">
+        <h3>Ma commande <span class="count" id="count">0</span></h3>
+        <ul class="lines" id="lines"><li class="empty">Ajoutez des plats depuis la carte.</li></ul>
+        <div class="total"><div>Total estimé<small>TTC, selon la carte 2026-2027</small></div><span id="total">0,00 €</span></div>
+        <label for="retrait">Retrait à Belleville</label>
+        <select id="retrait">
+          <option value="Jeudi 24 décembre, entre 8h00 et 16h00" data-dl="2026-12-20T12:00:00+01:00">Jeudi 24 décembre · 8h00–16h00</option>
+          <option value="Vendredi 25 décembre, entre 8h00 et 11h00" data-dl="2026-12-20T12:00:00+01:00">Vendredi 25 décembre · 8h00–11h00</option>
+          <option value="Jeudi 31 décembre, entre 8h00 et 16h00" data-dl="2026-12-27T12:00:00+01:00">Jeudi 31 décembre · 8h00–16h00</option>
+        </select>
+        <div class="warn" id="warn"></div>
+        <label for="nom">Votre nom</label>
+        <input id="nom" autocomplete="name" placeholder="Nom et prénom">
+        <a class="btn" id="send" href="#">Envoyer ma demande</a>
+        <a class="alt" href="tel:+33474668260">ou appeler le 04 74 66 82 60</a>
+        <p class="note">Les poids sont donnés à titre indicatif et seront ajustés au moment du paiement. Plats préparés dans des contenants à usage unique ; consignes éventuelles indiquées sur la carte. Maisson se réserve le droit de modifier certaines élaborations selon les approvisionnements. Le client s'assure de la conformité de sa commande au retrait.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="traiteur">
+  <div class="wrap traiteur">
+    <div>
+      <div class="head rv" style="margin-bottom:0">
+        <span class="kicker">Maisson Traiteur</span>
+        <h2>Votre traiteur en Beaujolais<span class="dot"></span></h2>
+        <p>Depuis 1998, notre service Maisson traiteur organise toutes vos réceptions sur l'ensemble du terroir beaujolais. Nous élaborons sur mesure le menu qui vous accompagne dans vos repas de famille (buffets, mariages, fêtes de conscrits, vins d'honneur, brunchs) ou vos événements professionnels (cocktails, plateaux-repas, petits-déjeuners, buffets chauds ou froids, ateliers culinaires, cadeaux d'entreprise).</p>
+      </div>
+      <div class="zones rv d1"><span>Belleville-en-Beaujolais</span><span>Villefranche-sur-Saône</span><span>Mâcon</span><span>Bourg-en-Bresse</span><span>Lyon</span></div>
+      <div class="rv d2" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="mailto:maisson@maisson.fr?subject=Demande%20de%20devis%20traiteur">Demander un devis</a>
+        <a class="btn btn--dark" href="https://www.maisson-traiteur.fr/realisations/">Nos réalisations</a>
+      </div>
+    </div>
+    <div>
+      <div class="since rv">depuis <span>1998</span></div>
+      <div class="services">
+        <div class="svc rv"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/5779c73b26c4009104afd790c939ba47/442-petit-dejeuner-brunch.jpg" alt="" loading="lazy">Petit-déjeuner, brunch</div>
+        <div class="svc rv d1"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/7e0a56c2e6e25017a0501204a3aa113f/449-cocktail-buffet-aperitif-vin-dhonneur.jpg" alt="" loading="lazy">Cocktail, vin d'honneur</div>
+        <div class="svc rv d2"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/6e81360cc6befca51fb9ea2d6ae98c83/457-dejeuner-diner-repas-assis.jpg" alt="" loading="lazy">Repas assis</div>
+        <div class="svc rv"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/3ed7f88a0beca1b89882372403c1836f/466-buffet-froid-ou-chaud.jpg" alt="" loading="lazy">Buffet froid ou chaud</div>
+        <div class="svc rv d1"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/47401bb659949f256e77b2bcf1bee0ff/473-animations-culinaires.jpg" alt="" loading="lazy">Animations culinaires</div>
+        <div class="svc rv d2"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/55d0b171a4f955bc965f69b8f78c55ec/792-desserts.jpg" alt="" loading="lazy">Desserts</div>
+        <div class="svc rv"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/c4bafb49de748300aab84919def43099/371-cave.jpg" alt="" loading="lazy">Cave</div>
+        <div class="svc rv d1"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/b239acc0460c54a814965fd3de8d4350/375-plateau-repas-panier-pique-nique.jpg" alt="" loading="lazy">Plateau repas, pique-nique</div>
+        <div class="svc rv d2"><img src="https://www.maisson-traiteur.fr/img/galerie-vignette/d63bdc8b9948f777a720a3d36fe6ec34/483-services-et-location.jpg" alt="" loading="lazy">Services et location</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="duo" id="valeurs">
+  <div class="wrap duo__grid">
+    <div class="duo__img rv"><img src="https://www.maisson-traiteur.fr/img/default/aea6c04dac6fd471f4f420ea73d1bbb6/313-traiteur-gt-decouvrez-votre-traiteur.jpg" alt="Maisson traiteur" loading="lazy"></div>
+    <div class="rv d1">
+      <span class="kicker">Nos valeurs</span>
+      <h2 style="font-size:clamp(1.8rem,1.3rem + 2vw,2.6rem);text-transform:uppercase;letter-spacing:.06em;margin-top:.5rem">Le bon au service du goût</h2>
+      <blockquote>L'art de recevoir, l'esprit de famille et la convivialité restent au cœur de notre approche gastronomique.</blockquote>
+      <p>Artisan pâtissier, traiteur, boucher et charcutier, Jean-Luc Maisson réunit autour de lui des producteurs, des fournisseurs et des éleveurs qui parlent le même langage que lui. Depuis son laboratoire culinaire, il coupe et découpe, désosse, ficelle, barde, assaisonne puis goûte.</p>
+      <p>En boutique, Anne oriente dans le choix des produits et l'organisation des événements. Tous les plats sont élaborés à partir de produits frais, dans le laboratoire culinaire de Belleville-en-Beaujolais.</p>
+    </div>
+  </div>
+</section>
+
+<section id="livre-dor">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="kicker">Livre d'or</span>
+      <h2>La satisfaction de nos clients est une priorité</h2>
+      <p>Extraits de témoignages publiés sur le livre d'or de maisson.fr.</p>
+    </div>
+    <div class="avis">
+      <figure class="rv"><blockquote>De la prise de contact jusqu'à l'événement tout était parfait. Une équipe réactive, un professionnalisme hors norme, et surtout une accessibilité parfaite !</blockquote><figcaption><b>Aurore et Anthony</b><span class="tag">Mariage</span><br>07/06/2024</figcaption></figure>
+      <figure class="rv d1"><blockquote>Nous sommes ravis d'avoir choisi la maison Maisson pour fêter Noël. Les menus étaient délicieux et très faciles à réchauffer ! Les 14 convives se sont régalés !</blockquote><figcaption><b>Janine</b><span class="tag">Événements privés</span><br>26/12/2022</figcaption></figure>
+      <figure class="rv d2"><blockquote>Tout était parfait aussi bien pour le vin d'honneur que le repas : raffiné, copieux, original, les animations plancha et wok ont fait sensation !</blockquote><figcaption><b>Nastasia</b><span class="tag">Mariage</span><br>16/10/2022</figcaption></figure>
+    </div>
+    <p class="center rv" style="margin-top:2rem;text-align:center"><a class="btn btn--dark" href="https://www.maisson.fr/avis/">Lire tout le livre d'or</a></p>
+  </div>
+</section>
+
+<section class="infos" id="contact">
+  <div class="wrap infos__grid">
+    <div class="rv">
+      <h3>Boutique Gourmande</h3>
+      <span class="big">114 rue des Mûres</span>
+      69220 Belleville-en-Beaujolais<br>
+      <a href="https://www.google.com/maps/search/?api=1&query=Maisson+114+rue+des+M%C3%BBres+69220+Belleville-en-Beaujolais" style="display:inline-block;margin-top:1rem;border-bottom:2px solid var(--magenta)">Itinéraire</a>
+      <p style="margin-top:1.4rem;font-size:.9rem;color:#bbb">Période des fêtes : ouverture en non-stop du 22 décembre au 3 janvier. Fermeture le 1<sup>er</sup> janvier. Les 24 et 31 décembre, de 8h00 à 18h00 ; le 25 décembre, de 8h00 à 11h30.</p>
+    </div>
+    <div class="rv d1">
+      <h3>Horaires</h3>
+      <ul class="hours" id="hours">
+        <li data-d="1"><span>Lundi</span><span>Fermé</span></li>
+        <li data-d="2"><span>Mardi</span><span>7h30 – 19h00</span></li>
+        <li data-d="3"><span>Mercredi</span><span>7h30 – 19h00</span></li>
+        <li data-d="4"><span>Jeudi</span><span>7h30 – 19h00</span></li>
+        <li data-d="5"><span>Vendredi</span><span>7h30 – 19h00</span></li>
+        <li data-d="6"><span>Samedi</span><span>7h30 – 19h00</span></li>
+        <li data-d="0"><span>Dimanche</span><span>8h00 – 12h00</span></li>
+      </ul>
+      <span class="open-state" id="openState"><i></i><span>…</span></span>
+    </div>
+    <div class="rv d2">
+      <h3>Contact</h3>
+      <a class="big" href="tel:+33474668260">04 74 66 82 60</a>
+      <a href="mailto:maisson@maisson.fr">maisson@maisson.fr</a>
+      <p style="margin-top:1rem;font-size:.9rem;color:#bbb">Par téléphone, sauf le lundi.</p>
+      <p style="margin-top:1.2rem;display:flex;gap:1rem">
+        <a href="https://www.facebook.com/maissontraiteur/">Facebook</a>
+        <a href="https://www.instagram.com/maissonartisandugout/">Instagram</a>
+        <a href="https://www.linkedin.com/company/maisson-traiteur/about/">LinkedIn</a>
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#ccc">Maquette de démonstration</b> réalisée à titre de proposition, non contractuelle. Plats et prix repris de la carte traiteur « Collection festive 2026-2027 » publiée par Maisson (indicatifs ; poids ajustés au retrait). Toutes les photos proviennent des sites maisson.fr et maisson-traiteur.fr. Couleurs relevées sur le site actuel ; la police de titre d'origine est approchée et reste ajustable. Horaires hors fêtes à confirmer. Témoignages extraits du livre d'or de maisson.fr.</p>
+    <p>© Maisson — SARL Maisson Jean-Luc</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Données : carte traiteur Collection festive 2026-2027 ---------- */
+const CARTE = [
+ {id:"menus",nom:"Menus de fêtes",note:"Minimum 2 personnes par menu — prix par personne",items:[
+  {n:"Instant Douceur",p:25,u:"par personne",min:2,d:"Terrine de sandre, saumon et écrevisses · Chapon fermier dans son jus et quelques marrons · Gratin dauphinois · Bûche au choix"},
+  {n:"Reflet de Saison",p:28.5,u:"par personne",min:2,d:"Duo de saumon et ceviche d'Haddock citron yuzu · Tournedos de magret de canard sauce Apicius · Fondant de butternut, purée de céleri et petits légumes · Bûche au choix"},
+  {n:"Harmonie des Saveurs",p:36,u:"par personne",min:2,d:"Ballotine de chapon fermier aux morilles et vin jaune · Rosace de rouget beurre blanc au Nouilly · Pavé de cerf sauce poivrade · Écrasé de patates douces et châtaignes · Bûche au choix"},
+  {n:"Atelier des Délices",p:38,u:"par personne",min:2,d:"Mise en bouche · Noix de St Jacques sur risotto de céleri crémeux cresson · Duo de bœuf confit et foie gras · Morilles fondantes sur polenta crémeuse · Bûche au choix"},
+  {n:"Signature Gourmande",p:43,u:"par personne",min:2,d:"Opéra foie gras gelée d'hibiscus · Médaillon de lotte à l'Armoricaine · Grenadin de veau crème de cèpes · Poêlée de légumes oubliés · Bûche au choix"},
+  {n:"Menu Petit Lutin",p:16,u:"par enfant",d:"Mini pâté croûte · Filet de poulet à la crème · Crêpes vonnassiennes · Moelleux au chocolat"}]},
+ {id:"cocktail",nom:"Pièces cocktails",items:[
+  {n:"Plateau Prestige (20 pièces)",p:49,d:"Mini-roll jambon crème à la tartufata, homard slider, croque langoustine algue wakamé, brioche foie gras"},
+  {n:"Plateau Charcuteries festives (500 g)",p:23,d:"Saucisson sec, terrine de perdreau et fruits secs, cervelas truffé, mini pâté croûte"},
+  {n:"Plateau de Blinis (20 pièces)",p:30,d:"Boudin blanc morilles, saumon gravlax, St Jacques yuzu, magret de canard fumé chutney griotte"},
+  {n:"Plateau de Canapés (20 pièces)",p:29,d:"Cervelas truffé crème pistache, topinambour œuf de caille, Domaine de Bresse poire, arlequin d'huître"},
+  {n:"Coffret de Verrines (12 pièces)",p:35,d:"Panna cotta sapin et saucisse fumée, tartare de thon, crémeux de girolles, potimarron foie gras"},
+  {n:"Plateau Bouchées chaudes (20 pièces)",p:39,d:"Mini briochette St Jacques, toast brioché magret, mini gaufre duxelle, croque-monsieur Comté truffe, bouchée escargot"},
+  {n:"Feuilletés salés (32 pièces)",p:18,d:"Assortiment saucisse, tomate, saumon, pruneau…"},
+  {n:"Plateau Mini vol au vent (20 pièces)",p:38,d:"St Jacques beurre de clémentine, foie gras poire caramélisée, saucisson vin rouge, ris de veau morilles"},
+  {n:"Feuilletés aux escargots (la douzaine)",p:18,d:"Au beurre persillé (beurre de Bresse AOP Étrez)"},
+  {n:"Coffret froid « Maisson » (50 pièces)",p:95,d:"Pâtés croûte, canapés, blinis, sliders de homard, verrines…"},
+  {n:"Coffret chaud « Maisson » (60 pièces)",p:79,d:"Quiches, pizzas, toasts briochés, mini gaufres, bouchées escargot, feuilletés, mini vols au vent"}]},
+ {id:"froid",nom:"Poissons & entrées froides",items:[
+  {n:"Coquille noix de St Jacques",p:10.5,u:"pièce",d:"Médaillon de langouste, gelée d'herbes et hespéridés"},
+  {n:"Duo de saumon et ceviche d'Haddock",p:6.9,u:"pièce",d:"Citron yuzu et fines herbes"},
+  {n:"Charlotte de crabe aux agrumes et avocat",p:5.8,u:"pièce"},
+  {n:"Pressé de noix de St Jacques et saumon fumé",p:7.5,u:"pièce"},
+  {n:"L'écrin des rivières",p:6.5,u:"pièce",d:"Filet de truite, yuzu"},
+  {n:"½ queue de langouste de Cuba",p:27,u:"pièce"},
+  {n:"Marbré de foie gras",p:8,u:"pièce",d:"Et magret de canard fumé pain d'épices"},
+  {n:"Opéra foie gras gelée d'hibiscus",p:8.5,u:"pièce"},
+  {n:"Huîtres ouvertes – Fines de Claire n°3",p:19.5,u:"douzaine",d:"Sur assiette (citron, vinaigre d'échalote)"}]},
+ {id:"chaud",nom:"Hors d'œuvres & viandes",items:[
+  {n:"L'incontournable coquille St Jacques",p:12,u:"portion"},
+  {n:"Noix de St Jacques sur risotto céleri crémeux cresson",p:14,u:"portion"},
+  {n:"Médaillon de lotte à l'Armoricaine",p:13,u:"portion"},
+  {n:"Rosace de rouget beurre blanc au Nouilly",p:9.5,u:"portion"},
+  {n:"Poulet de Bresse aux morilles",p:17,u:"portion",d:"À la crème de Bresse AOP Étrez"},
+  {n:"Tournedos de magret de canard sauce aigre-douce Apicius",p:12,u:"portion"},
+  {n:"Fondant de dinde fermière farcie",p:14,u:"portion",d:"Aux marrons et butternut, sauce truffe"},
+  {n:"Filet de bœuf en croûte aux morilles",p:20,u:"portion"},
+  {n:"Grenadin de veau crème de cèpes",p:13,u:"portion"},
+  {n:"Pavé de cerf sauce poivrade",p:13.5,u:"portion"},
+  {n:"Civet de marcassin pure tradition",p:11,u:"portion"},
+  {n:"Le chapon fermier dans son jus (8 pers.)",p:120,u:"pièce",d:"Accompagné de quelques marrons. Cuit et découpé"}]},
+ {id:"legumes",nom:"Légumes",items:[
+  {n:"Gratin dauphinois",p:3.8,u:"portion"},
+  {n:"Gratin de cardons à la moelle",p:5.5,u:"portion"},
+  {n:"Crêpes vonnassiennes (3 pièces)",p:3.1,u:"portion"},
+  {n:"Morilles fondantes sur polenta crémeuse",p:5,u:"portion"},
+  {n:"Écrasé de patates douces et châtaignes",p:3.8,u:"portion"},
+  {n:"Poêlée de légumes oubliés",p:4.1,u:"portion"},
+  {n:"Pommes dauphines (10 pièces)",p:8}]},
+ {id:"desserts",nom:"Desserts & fromages",items:[
+  {n:"Bûche individuelle",p:5.8,u:"pièce",parfum:true},
+  {n:"Bûche 4 personnes",p:23.2,parfum:true},
+  {n:"Bûche 6 personnes",p:34.8,parfum:true},
+  {n:"La Sepia — Signature édition limitée (6 pers.)",p:42,d:"Croustillant noix de pécan feuilletine, biscuit caramel noix de pécan, crémeux noix de pécan thé noir, caramel mou"},
+  {n:"Plateau de mignardises (20 pièces)",p:36},
+  {n:"Coffret de 9 chocolats",p:10},
+  {n:"Plateau de fromages (8/10 pers., 1 kg)",p:38.5,d:"St Marcellin, Brillat Savarin, Comté, Morbier, chèvre saveurs du jardin"},
+  {n:"Baguette de campagne ou multigraines",p:1.5}]}
+];
+const PARFUMS=["L'Élégance chocolatée","L'Écrin","L'Odyssée","La Carmin","L'Équinoxe"];
+
+const eur=v=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const state={}; // key -> {qty, parfum}
+const allItems={};
+CARTE.forEach(c=>c.items.forEach((it,i)=>{it.key=c.id+"-"+i;allItems[it.key]=it;}));
+
+const tabsEl=document.getElementById("tabs"),itemsEl=document.getElementById("items");
+function renderTabs(active){
+  tabsEl.innerHTML="";
+  CARTE.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="tab";b.role="tab";b.textContent=c.nom;
+    b.setAttribute("aria-selected",c.id===active);
+    b.onclick=()=>{renderTabs(c.id);renderItems(c.id);};
+    tabsEl.appendChild(b);
+  });
+}
+function renderItems(id){
+  const c=CARTE.find(x=>x.id===id);
+  itemsEl.innerHTML=c.note?`<p style="font-size:.82rem;color:#c9a54a;letter-spacing:.06em;text-transform:uppercase;font-family:var(--font-titre)">${c.note}</p>`:"";
+  c.items.forEach((it,i)=>{
+    const s=state[it.key]||{qty:0,parfum:PARFUMS[0]};
+    const div=document.createElement("div");
+    div.className="item"+(s.qty?" has":"");
+    div.style.animationDelay=(i*40)+"ms";
+    div.innerHTML=`<div><h4>${it.n}<span class="price">${eur(it.p)}</span></h4>
+      ${it.u?`<span class="unit">${it.u}</span>`:""}${it.d?`<p>${it.d}</p>`:""}
+      ${it.parfum?`<select aria-label="Parfum">${PARFUMS.map(p=>`<option ${p===s.parfum?"selected":""}>${p}</option>`).join("")}</select>`:""}</div>
+      <div class="qty"><button aria-label="Retirer">−</button><output>${s.qty}</output><button aria-label="Ajouter">+</button></div>`;
+    const [minus,plus]=div.querySelectorAll("button"),out=div.querySelector("output"),sel=div.querySelector("select");
+    const set=q=>{
+      if(it.min&&q>0&&q<it.min)q=(q>(state[it.key]?.qty||0))?it.min:0;
+      state[it.key]={qty:Math.max(0,q),parfum:sel?sel.value:null};
+      out.textContent=state[it.key].qty;div.classList.toggle("has",state[it.key].qty>0);update();
+    };
+    plus.onclick=()=>set((state[it.key]?.qty||0)+1);
+    minus.onclick=()=>set((state[it.key]?.qty||0)-1);
+    if(sel)sel.onchange=()=>set(state[it.key]?.qty||0);
+    itemsEl.appendChild(div);
+  });
+}
+const linesEl=document.getElementById("lines"),totalEl=document.getElementById("total"),countEl=document.getElementById("count");
+function update(){
+  let t=0,n=0;linesEl.innerHTML="";
+  Object.entries(state).forEach(([k,s])=>{
+    if(!s.qty)return;const it=allItems[k];t+=it.p*s.qty;n+=s.qty;
+    const li=document.createElement("li");
+    li.innerHTML=`<span>${s.qty} × ${it.n}${s.parfum?" — "+s.parfum:""}</span><span>${eur(it.p*s.qty)}</span>`;
+    linesEl.appendChild(li);
+  });
+  if(!n)linesEl.innerHTML='<li class="empty">Ajoutez des plats depuis la carte.</li>';
+  totalEl.textContent=eur(t);countEl.textContent=n;
+  totalEl.classList.remove("bump");void totalEl.offsetWidth;totalEl.classList.add("bump");
+  checkRetrait();
+}
+const retrait=document.getElementById("retrait"),warn=document.getElementById("warn");
+function checkRetrait(){
+  const dl=new Date(retrait.selectedOptions[0].dataset.dl);
+  warn.textContent=Date.now()>dl?"Les commandes pour ce retrait sont closes : contactez directement la boutique.":"";
+}
+retrait.onchange=checkRetrait;
+document.getElementById("send").onclick=e=>{
+  e.preventDefault();
+  const lignes=Object.entries(state).filter(([,s])=>s.qty).map(([k,s])=>`- ${s.qty} x ${allItems[k].n}${s.parfum?" ("+s.parfum+")":""} : ${eur(allItems[k].p*s.qty)}`);
+  if(!lignes.length){warn.textContent="Votre commande est vide.";return;}
+  const nom=document.getElementById("nom").value.trim();
+  const body=`Bonjour,\n\nJe souhaite passer la commande suivante (Collection festive 2026-2027) :\n\n${lignes.join("\n")}\n\nTotal estimé : ${totalEl.textContent}\nRetrait souhaité : ${retrait.value}\n\n${nom?nom+"\n":""}`;
+  location.href="mailto:contact@maisson.fr?subject="+encodeURIComponent("Commande de fêtes"+(nom?" – "+nom:""))+"&body="+encodeURIComponent(body);
+};
+renderTabs("menus");renderItems("menus");
+
+/* ---------- Comptes à rebours ---------- */
+function cd(el,dl){
+  const ms=new Date(dl)-Date.now();
+  if(ms<=0){el.textContent="Commandes closes";el.closest(".deadline")?.classList.add("closed");return;}
+  const j=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  el.textContent=`Encore ${j} j ${h} h ${String(m).padStart(2,"0")} min`;
+}
+function tick(){
+  document.querySelectorAll(".hero__badge .cd").forEach(el=>cd(el,el.dataset.deadline));
+  document.querySelectorAll(".deadline").forEach(d=>cd(d.querySelector(".cd"),d.dataset.dl));
+}
+tick();setInterval(tick,30000);
+
+/* ---------- Ken Burns ---------- */
+const sl=[...document.querySelectorAll("#slides img")];let si=0;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{sl[si].classList.remove("on");si=(si+1)%sl.length;sl[si].classList.add("on");},7000);
+
+/* ---------- Paillettes (section fêtes) ---------- */
+const f=document.getElementById("fetes");
+for(let i=0;i<26;i++){const s=document.createElement("span");s.className="sparkle";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=(Math.random()*4)+"s";f.appendChild(s);}
+
+/* ---------- Horaires : jour courant + ouvert/fermé ---------- */
+(function(){
+  const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+  document.querySelector(`#hours li[data-d="${d}"]`)?.classList.add("today");
+  const open=(d>=2&&d<=6&&h>=7.5&&h<19)||(d===0&&h>=8&&h<12);
+  const os=document.getElementById("openState");os.classList.toggle("on",open);
+  os.querySelector("span").textContent=open?"Boutique ouverte en ce moment":"Boutique fermée en ce moment";
+})();
+
+/* ---------- Header, menu, reveal ---------- */
+const hd=document.querySelector("header.site");
+addEventListener("scroll",()=>hd.classList.toggle("scrolled",scrollY>20),{passive:true});
+const bg=document.getElementById("burger"),mn=document.getElementById("menu");
+bg.onclick=()=>{const o=mn.classList.toggle("open");bg.setAttribute("aria-expanded",o);};
+mn.querySelectorAll("a").forEach(a=>a.onclick=()=>{mn.classList.remove("open");bg.setAttribute("aria-expanded",false);});
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+}else document.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));
+</script>
+</body>
+</html>
