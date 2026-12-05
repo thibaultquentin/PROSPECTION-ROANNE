@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Porc Brionnais — Charcuterie fermière à Chassigny-sous-Dun</title>
+<meta name="description" content="Porcs et poulets élevés et transformés à la ferme à Chassigny-sous-Dun : viandes, charcuteries, verrines. Magasin à la ferme et marchés du Brionnais et du Beaujolais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CHARTE — reprise du site actuel gaecleporcbrionnais.fr
+   Rouge et ocre relevés dans la feuille de style du site,
+   rose = couleur du cochon du logo, polices Boogaloo + Poppins.
+   Ajustable ici en quelques lignes.
+   ============================================================ */
+:root{
+  --rouge:#a52c23;        /* couleur principale du site actuel */
+  --rouge-fonce:#7d1f18;
+  --ocre:#e5a462;         /* couleur secondaire du site actuel */
+  --rose:#f7c5c8;         /* rose du logo / accents du site */
+  --noir:#140b09;         /* fond noir du logo */
+  --creme:#fbf5ee;
+  --texte:#2a1d1a;
+  --gris:#6f625e;
+  --titre:'Boogaloo', cursive;
+  --corps:'Poppins', system-ui, sans-serif;
+  --r:18px;
+  --ombre:0 18px 40px -18px rgba(60,20,10,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--corps);color:var(--texte);background:var(--creme);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.titre{font-family:var(--titre);font-weight:400;letter-spacing:.5px;line-height:1.05}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.demo{background:var(--noir);color:#f3dcc4;font-size:.78rem;text-align:center;padding:6px 12px}
+.demo b{color:var(--ocre)}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(20,11,9,.92);backdrop-filter:blur(10px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:78px}
+.nav .logo img{height:62px;width:auto;transition:transform .4s}
+.nav .logo:hover img{transform:rotate(-3deg) scale(1.04)}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{display:block;color:#f6e6d6;text-decoration:none;font-size:.9rem;padding:8px 12px;border-radius:999px;position:relative;transition:background .25s,color .25s}
+.menu a:hover,.menu a.actif{background:var(--rouge);color:#fff}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:var(--corps);font-weight:600;font-size:.95rem;border-radius:999px;padding:13px 22px;text-decoration:none;transition:transform .2s var(--spring,cubic-bezier(.34,1.56,.64,1)),box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 10px 24px -10px var(--rouge)}
+.btn-rouge:hover{background:var(--rouge-fonce)}
+.btn-ocre{background:var(--ocre);color:var(--noir)}
+.btn-ligne{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn-ligne:hover{border-color:var(--ocre);color:var(--ocre)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer;width:44px;height:44px}
+
+/* ---------- Héros ---------- */
+.hero{position:relative;min-height:calc(100vh - 110px);display:grid;align-items:center;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-6%;background:url("https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/ferme.jpg") center/cover;z-index:-2;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translate(-1%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,11,9,.88) 0%,rgba(20,11,9,.6) 45%,rgba(165,44,35,.25) 100%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:60px 0 90px}
+.sur{display:inline-flex;gap:10px;align-items:center;background:rgba(229,164,98,.16);border:1px solid rgba(229,164,98,.5);color:var(--ocre);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:500}
+.sur .pt{width:8px;height:8px;border-radius:50%;background:#7bd389;box-shadow:0 0 0 0 rgba(123,211,137,.7);animation:pulse 2s infinite}
+.sur .pt.ferme{background:#e57373;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(123,211,137,0)}100%{box-shadow:0 0 0 0 rgba(123,211,137,0)}}
+.hero h1{font-size:clamp(3rem,2rem + 5vw,6.2rem);margin:18px 0 10px}
+.hero h1 .l{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:mot .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mot{to{opacity:1;transform:none}}
+.hero h1 em{font-style:normal;color:var(--ocre)}
+.hero p.lead{font-size:clamp(1rem,.9rem + .5vw,1.25rem);max-width:560px;color:#f3e6da;font-weight:300}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-photo{position:relative;justify-self:center;width:min(380px,100%)}
+.hero-photo .cadre{border-radius:28px;overflow:hidden;transform:rotate(3deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:6px solid var(--creme);animation:flotte 6s ease-in-out infinite}
+@keyframes flotte{50%{transform:rotate(1deg) translateY(-10px)}}
+.hero-photo img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-photo .badge{position:absolute;left:-26px;bottom:30px;background:var(--rouge);color:#fff;font-family:var(--titre);font-size:1.5rem;padding:14px 18px;border-radius:16px;transform:rotate(-6deg);box-shadow:var(--ombre);line-height:1}
+.hero-photo .badge small{display:block;font-family:var(--corps);font-size:.72rem;opacity:.85;margin-top:4px}
+.scroll-ind{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;opacity:.75;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-ind span{width:2px;height:34px;background:linear-gradient(var(--ocre),transparent);animation:descend 1.8s infinite}
+@keyframes descend{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Bandeau défilant ---------- */
+.ruban{background:var(--rouge);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--titre);font-size:1.5rem}
+.ruban .piste{display:inline-flex;gap:46px;animation:defile 32s linear infinite}
+.ruban .piste span::after{content:"✦";margin-left:46px;color:var(--ocre)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(70px,9vw,120px) 0}
+.eyebrow{color:var(--rouge);font-weight:600;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.h2{font-size:clamp(2.3rem,1.6rem + 3vw,3.8rem);margin:8px 0 18px;color:var(--noir)}
+.h2 em{font-style:normal;color:var(--rouge)}
+.intro{max-width:640px;color:var(--gris)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.vu{opacity:1;transform:none}
+
+/* Présentation */
+.presentation{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.collage{position:relative;height:520px}
+.collage figure{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:var(--ombre);border:5px solid #fff}
+.collage figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.collage figure:hover img{transform:scale(1.06)}
+.collage .c1{width:62%;height:68%;left:0;top:0}
+.collage .c2{width:50%;height:52%;right:0;top:22%;z-index:2}
+.collage .c3{width:44%;height:36%;left:12%;bottom:0;z-index:3}
+.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.chiffre{background:#fff;border-radius:16px;padding:18px 12px;text-align:center;box-shadow:0 10px 26px -18px rgba(0,0,0,.4)}
+.chiffre b{display:block;font-family:var(--titre);font-size:2.4rem;color:var(--rouge);line-height:1}
+.chiffre span{font-size:.8rem;color:var(--gris)}
+.garanties{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.garanties span{background:var(--rose);color:var(--rouge-fonce);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:500}
+
+/* Équipe */
+.equipe{background:var(--noir);color:#f3e6da;position:relative;overflow:hidden}
+.equipe .h2{color:#fff}
+.equipe .intro{color:#cdbcae}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.membre{background:linear-gradient(160deg,#2a1714,#1a0f0d);border:1px solid rgba(229,164,98,.2);border-radius:22px;padding:30px 26px;position:relative;transition:transform .4s,border-color .4s}
+.membre:hover{transform:translateY(-6px);border-color:var(--ocre)}
+.membre .ico{width:58px;height:58px;border-radius:16px;background:var(--rouge);display:grid;place-items:center;font-size:1.7rem;margin-bottom:18px}
+.membre h3{font-size:2rem;color:#fff}
+.membre .role{color:var(--ocre);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.membre p{margin-top:12px;font-size:.93rem;color:#d7c6b8}
+.photo-afournir{margin-top:30px;border:2px dashed rgba(229,164,98,.45);border-radius:18px;padding:22px;text-align:center;color:#cdbcae;font-size:.88rem}
+
+/* Histoire */
+.frise{position:relative;margin-top:50px;display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:18px;overflow-x:auto;padding:30px 4px 20px;scroll-snap-type:x mandatory}
+.frise::before{content:"";position:absolute;left:0;right:0;top:56px;height:3px;background:linear-gradient(90deg,var(--ocre),var(--rouge))}
+.etape{scroll-snap-align:start;position:relative;padding-top:56px}
+.etape::before{content:"";position:absolute;top:18px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--rouge);transition:transform .3s}
+.etape:hover::before{transform:scale(1.4);background:var(--ocre)}
+.etape b{font-family:var(--titre);font-size:2rem;color:var(--rouge);display:block;line-height:1}
+.etape p{font-size:.86rem;color:var(--gris);margin-top:6px}
+
+/* Produits */
+.familles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.famille{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;box-shadow:var(--ombre);isolation:isolate}
+.famille img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.famille::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,11,9,.92));z-index:-1}
+.famille:hover img{transform:scale(1.1)}
+.famille .txt{position:absolute;left:20px;right:20px;bottom:20px}
+.famille h3{font-size:2rem}
+.famille p{font-size:.85rem;color:#f1dfd0;max-height:0;overflow:hidden;transition:max-height .5s}
+.famille:hover p,.famille:focus p{max-height:120px}
+.famille .fl{display:inline-block;margin-top:8px;font-size:.82rem;color:var(--ocre);font-weight:600}
+
+/* ---------- Outil : préparer ma commande ---------- */
+.commande{background:linear-gradient(180deg,var(--creme),#f6e7d8)}
+.outil{display:grid;grid-template-columns:1.45fr .9fr;gap:26px;margin-top:40px;align-items:start}
+.catalogue{background:#fff;border-radius:24px;box-shadow:var(--ombre);padding:22px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filtres button{border:1.5px solid #ead7c6;background:#fff;border-radius:999px;padding:8px 14px;font-family:var(--corps);font-size:.83rem;cursor:pointer;transition:all .2s}
+.filtres button.on{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+.recherche{width:100%;border:1.5px solid #ead7c6;border-radius:14px;padding:12px 16px;font-family:var(--corps);font-size:.95rem;margin-bottom:12px}
+.recherche:focus{outline:none;border-color:var(--ocre);box-shadow:0 0 0 4px rgba(229,164,98,.25)}
+.liste{max-height:560px;overflow:auto;padding-right:6px}
+.liste h4{font-family:var(--titre);font-weight:400;font-size:1.5rem;color:var(--rouge);margin:18px 0 6px;position:sticky;top:0;background:#fff;padding:4px 0;z-index:1}
+.ligne{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 8px;border-radius:12px;transition:background .2s}
+.ligne:hover{background:#fbf2ea}
+.ligne.choisi{background:#fdebec}
+.ligne .nom{font-size:.92rem;font-weight:500}
+.ligne .nom small{display:inline-block;margin-left:6px;background:var(--ocre);color:var(--noir);font-size:.65rem;font-weight:600;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.ligne .prix{font-size:.85rem;color:var(--gris);white-space:nowrap}
+.qte{display:flex;align-items:center;gap:4px}
+.qte button{width:32px;height:32px;border-radius:50%;border:0;background:#f3e1d1;color:var(--rouge-fonce);font-size:1.1rem;cursor:pointer;transition:transform .15s,background .2s}
+.qte button:hover{background:var(--ocre)}
+.qte button:active{transform:scale(.88)}
+.qte output{min-width:62px;text-align:center;font-size:.82rem;font-weight:600}
+.panier{position:sticky;top:96px;background:var(--noir);color:#f3e6da;border-radius:24px;padding:24px;box-shadow:var(--ombre)}
+.panier h3{font-size:2rem;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.panier h3 .nb{font-family:var(--corps);font-size:.8rem;background:var(--rouge);border-radius:999px;padding:4px 10px}
+.panier ul{list-style:none;margin:14px 0;max-height:220px;overflow:auto}
+.panier li{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);animation:entre .35s ease}
+@keyframes entre{from{opacity:0;transform:translateX(14px)}}
+.panier .vide{color:#a8968a;font-size:.88rem;padding:10px 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 4px}
+.total b{font-family:var(--titre);font-size:2.6rem;color:var(--ocre);font-weight:400}
+.total.bump b{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.note{font-size:.75rem;color:#a8968a}
+.panier label{display:block;font-size:.8rem;margin:14px 0 6px;color:#d7c6b8}
+.panier select,.panier input{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#221512;color:#fff;padding:11px 12px;font-family:var(--corps);font-size:.9rem}
+.creneau{margin-top:10px;background:rgba(229,164,98,.12);border:1px solid rgba(229,164,98,.35);border-radius:12px;padding:10px 12px;font-size:.85rem;color:#f3dcc4}
+.panier .btn{width:100%;justify-content:center;margin-top:16px}
+.msg-ok{display:none;margin-top:12px;font-size:.85rem;color:#9fe0aa}
+
+/* Points de vente */
+.pdv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.carte-pdv{background:#fff;border-radius:20px;padding:24px;box-shadow:0 14px 30px -22px rgba(0,0,0,.5);border-top:5px solid var(--ocre);transition:transform .35s}
+.carte-pdv:hover{transform:translateY(-5px)}
+.carte-pdv.principal{border-top-color:var(--rouge);grid-row:span 2;background:linear-gradient(170deg,#fff 60%,#fdebec)}
+.carte-pdv h3{font-size:1.7rem;color:var(--noir)}
+.carte-pdv .type{font-size:.75rem;font-weight:600;color:var(--rouge);text-transform:uppercase;letter-spacing:1px}
+.carte-pdv p{font-size:.88rem;color:var(--gris);margin-top:8px}
+.carte-pdv .h{margin-top:10px;font-size:.86rem}
+.etat{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:999px}
+.etat.ouvert{background:#e2f5e5;color:#2c7a3c}
+.etat.ferme{background:#f6e3e1;color:var(--rouge)}
+
+/* Contact */
+.contact{background:var(--rouge);color:#fff;position:relative;overflow:hidden}
+.contact .h2{color:#fff}
+.contact .h2 em{color:var(--ocre)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.coord{display:grid;gap:14px;margin-top:20px}
+.coord a,.coord div{display:flex;gap:14px;align-items:center;text-decoration:none;background:rgba(0,0,0,.16);padding:16px 18px;border-radius:16px;transition:background .25s}
+.coord a:hover{background:rgba(0,0,0,.3)}
+.coord .i{font-size:1.4rem}
+.coord small{display:block;opacity:.75;font-size:.78rem}
+.carte-map{border-radius:24px;overflow:hidden;border:6px solid rgba(255,255,255,.2);aspect-ratio:4/3}
+.carte-map iframe{width:100%;height:100%;border:0;filter:saturate(.8)}
+.label-ferme{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:.88rem;opacity:.95}
+.label-ferme img{height:56px;background:#fff;border-radius:10px;padding:4px}
+
+footer{background:var(--noir);color:#bfa999;font-size:.84rem;padding:40px 0 30px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+.foot img{height:70px}
+.mention{margin-top:26px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:.76rem;color:#8f7b6e}
+
+.flottant{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--rouge);color:#fff;border-radius:999px;padding:14px 20px;font-weight:600;text-decoration:none;box-shadow:0 14px 30px -10px rgba(165,44,35,.8);display:flex;gap:8px;align-items:center;transform:translateY(120px);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.flottant.vu{transform:none}
+.flottant .c{background:var(--ocre);color:var(--noir);border-radius:999px;padding:0 8px;font-size:.8rem}
+
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px;border-radius:6px}
+
+@media (max-width:980px){
+  .menu{position:fixed;inset:110px 0 auto 0;flex-direction:column;background:var(--noir);padding:16px;transform:translateY(-140%);transition:transform .4s}
+  .menu.ouvert{transform:none}
+  .burger{display:block}
+  .nav-cta .btn{display:none}
+  .hero-grid,.presentation,.outil,.contact-grid{grid-template-columns:1fr}
+  .hero-photo{display:none}
+  .trio,.pdv{grid-template-columns:1fr}
+  .carte-pdv.principal{grid-row:auto}
+  .familles{grid-template-columns:repeat(2,1fr)}
+  .chiffres{grid-template-columns:repeat(2,1fr)}
+  .collage{height:400px}
+  .panier{position:static}
+}
+@media (max-width:520px){.familles{grid-template-columns:1fr}.famille{aspect-ratio:4/3}.ligne{grid-template-columns:1fr auto}.ligne .prix{grid-column:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero h1 .l{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Store",
+  "name":"GAEC Le Porc Brionnais",
+  "description":"Élevage de porcs et de poulets, atelier de découpe et fabrication de charcuteries à la ferme, vente directe.",
+  "url":"https://www.gaecleporcbrionnais.fr/",
+  "telephone":"+33688173528",
+  "email":"contact@gaecleporcbrionnais.fr",
+  "image":"https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/logo-d_une-entreprise-de-Vente-de-produits-fermiers-locaux-%C3%A0-Chassigny-sous-Dun-removebg-preview.png",
+  "address":{"@type":"PostalAddress","streetAddress":"346 route de Saint-Maurice","postalCode":"71170","addressLocality":"Chassigny-sous-Dun","addressRegion":"Saône-et-Loire","addressCountry":"FR"},
+  "geo":{"@type":"GeoCoordinates","latitude":46.25027,"longitude":4.287441},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"09:00","closes":"12:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Thursday","Friday"],"opens":"14:00","closes":"18:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"12:00"}
+  ],
+  "areaServed":["Chassigny-sous-Dun","Chauffailles","Sud Brionnais","Gleizé","Messimy","Montceaux-l'Étoile","Saint-Georges-de-Reneins"],
+  "sameAs":["https://www.facebook.com/profile.php?id=100083193105799"]
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration réalisée pour le <b>GAEC Le Porc Brionnais</b> — prix repris du site actuel, indicatifs et non contractuels.</div>
+
+<header id="haut">
+  <div class="wrap nav">
+    <a href="#accueil" class="logo" aria-label="Accueil GAEC Le Porc Brionnais"><img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/logo-d_une-entreprise-de-Vente-de-produits-fermiers-locaux-%C3%A0-Chassigny-sous-Dun-removebg-preview.png" alt="Logo GAEC Le Porc Brionnais"></a>
+    <ul class="menu" id="menu">
+      <li><a href="#presentation">Présentation</a></li>
+      <li><a href="#elevage">Élevage</a></li>
+      <li><a href="#produits">Porcs et poulets</a></li>
+      <li><a href="#commande">Tarifs &amp; commande</a></li>
+      <li><a href="#points-de-vente">Nos points de vente</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-rouge" href="tel:+33688173528">📞 06 88 17 35 28</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil" style="padding:0">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="sur" id="statut"><span class="pt"></span><span id="statut-txt">Magasin à la ferme</span></span>
+      <h1 id="titre-hero">Porcs et poulets <em>de chez nous</em></h1>
+      <p class="lead">Des viandes locales, des charcuteries, des verrines, des œufs… En Saône-et-Loire, au GAEC Le Porc Brionnais, à Chassigny-sous-Dun.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-rouge" href="#commande">Préparer ma commande →</a>
+        <a class="btn btn-ligne" href="#points-de-vente">Où nous trouver</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="cadre"><img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/325492431_652233969988052_6422692601322950141_n.jpg" alt="Saucissons en séchage à la ferme"></div>
+      <div class="badge">Depuis 1850<small>5 générations sur la ferme</small></div>
+    </div>
+  </div>
+  <div class="scroll-ind" aria-hidden="true">Découvrir<span></span></div>
+</section>
+
+<div class="ruban" aria-hidden="true"><div class="piste">
+  <span>Élevés à la ferme</span><span>Transformés sur place</span><span>Charcuteries sans conservateurs</span><span>Céréales de l'exploitation</span><span>Vente directe</span>
+  <span>Élevés à la ferme</span><span>Transformés sur place</span><span>Charcuteries sans conservateurs</span><span>Céréales de l'exploitation</span><span>Vente directe</span>
+</div></div>
+
+<section id="presentation">
+  <div class="wrap presentation">
+    <div class="collage reveal">
+      <figure class="c1"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/293516959_138211945555017_84833934394290785_n.jpg" alt="Jambons en séchage"></figure>
+      <figure class="c2"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/306845797_128026683313768_8710105458186537198_n.jpg" alt="Plateau de charcuteries de la ferme"></figure>
+      <figure class="c3"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/281411062_115597144483164_3295107793747981254_n.jpg" alt="Charcuteries sèches tranchées"></figure>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Présentation</span>
+      <h2 class="h2">Vente de produits fermiers <em>à Chassigny-sous-Dun</em></h2>
+      <p>Créé en 1998, le GAEC Le Porc Brionnais est spécialisé dans la production et la vente de produits fermiers locaux. Nous nous inscrivons dans une démarche de qualité en nourrissant nos animaux avec des graines de lin riches en Oméga 3.</p>
+      <p style="margin-top:12px">Nos porcs sont nourris exclusivement avec les céréales cultivées sur l'exploitation, et nos charcuteries sont fabriquées de façon artisanale, sans conservateurs.</p>
+      <div class="chiffres">
+        <div class="chiffre"><b data-compte="1850">1850</b><span>installation de la ferme</span></div>
+        <div class="chiffre"><b data-compte="5">5</b><span>générations</span></div>
+        <div class="chiffre"><b data-compte="60">60</b><span>truies en 6 bandes</span></div>
+        <div class="chiffre"><b data-compte="3">3</b><span>associés</span></div>
+      </div>
+      <div class="garanties"><span>✓ Des conseils avisés</span><span>✓ Un large choix de produits fermiers</span><span>✓ Un excellent rapport qualité-prix</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="equipe" id="elevage">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--ocre)">Présentation de notre équipe</span>
+    <h2 class="h2">De la naissance <em style="color:var(--ocre)">à l'assiette</em></h2>
+    <p class="intro">Trois associés complémentaires, chacun apportant son expertise à notre exploitation polyvalente.</p>
+    <div class="trio">
+      <article class="membre reveal"><div class="ico">🐖</div><span class="role">Élevage</span><h3>Jonathan</h3><p>Se consacre à l'élevage porcin, de la naissance à l'engraissement, pour une viande tendre aux saveurs authentiques.</p></article>
+      <article class="membre reveal"><div class="ico">🔪</div><span class="role">Atelier de découpe</span><h3>Valérie</h3><p>Veille à la qualité et à la précision dans la transformation de nos porcs, et assure le suivi des poulets élevés à la ferme.</p></article>
+      <article class="membre reveal"><div class="ico">🌾</div><span class="role">Ventes &amp; cultures</span><h3>Baptiste</h3><p>S'occupe de la gestion des ventes et de la culture des céréales qui nourrissent nos animaux.</p></article>
+    </div>
+    <div class="photo-afournir">Emplacement photo de l'équipe ou de l'élevage — à fournir par la ferme</div>
+
+    <div class="frise" aria-label="L'histoire de la ferme">
+      <div class="etape"><b>1850</b><p>Louis Lazare, originaire de Varennes-sous-Dun, s'installe avec sa femme.</p></div>
+      <div class="etape"><b>1905</b><p>Louis André, son fils, continue l'exploitation.</p></div>
+      <div class="etape"><b>1931</b><p>Charles reprend, rénove et agrandit la ferme.</p></div>
+      <div class="etape"><b>1963</b><p>Installation de Robert et de son épouse Yvonne.</p></div>
+      <div class="etape"><b>1998</b><p>Création du GAEC, Bernard reste sur l'exploitation.</p></div>
+      <div class="etape"><b>2002</b><p>Embauche d'Anthony, après son BTS en apprentissage à la ferme.</p></div>
+      <div class="etape"><b>2010</b><p>Création de l'atelier de découpe.</p></div>
+      <div class="etape"><b>2023</b><p>Reprise par Jonathan, Valérie et Baptiste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="produits">
+  <div class="wrap">
+    <span class="eyebrow">Porcs et poulets</span>
+    <h2 class="h2">Producteurs de viandes <em>locales</em></h2>
+    <p class="intro">Tous nos animaux sont élevés dans un environnement sain, puis transformés directement au sein du GAEC.</p>
+    <div class="familles">
+      <a href="#commande" data-cat="porc" class="famille reveal"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/281641118_115598221149723_941842995560320235_n.jpg" alt="Viandes de porc et brochettes"><div class="txt"><h3>Viandes porcines</h3><p>Pièces à poêler, rôtis, grillades, joues de porc…</p><span class="fl">Voir les prix →</span></div></a>
+      <a href="#commande" data-cat="fraiche" class="famille reveal"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/295234171_140901535286058_2343148526336827724_n.jpg" alt="Saucisses fraîches"><div class="txt"><h3>Charcuteries</h3><p>Saucissons, pavés, saucisses aux choux, fraîches, cuites ou sèches.</p><span class="fl">Voir les prix →</span></div></a>
+      <a href="#commande" data-cat="poulet" class="famille reveal"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/Vente-de-produits-fermiers-locaux-%C3%A0-Chassigny-sous-Dun.jpg" alt="Poules en plein air"><div class="txt"><h3>Volailles</h3><p>Poulets entiers ou découpés, élevés en plein air à la ferme.</p><span class="fl">Voir les prix →</span></div></a>
+      <a href="#commande" data-cat="verrine" class="famille reveal"><img loading="lazy" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/325652013_450829543791681_8791804502788287679_n.jpg" alt="Pâtés en croûte de la ferme"><div class="txt"><h3>Verrines &amp; pâtés</h3><p>Fritons, rillettes, pâtés de campagne, terrines…</p><span class="fl">Voir les prix →</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="commande" id="commande">
+  <div class="wrap">
+    <span class="eyebrow">Tarifs &amp; commande</span>
+    <h2 class="h2">Préparez votre panier, <em>on s'occupe de la découpe</em></h2>
+    <p class="intro">Tous nos tarifs en un coup d'œil. Choisissez vos produits et les quantités, le total s'affiche tout de suite, puis envoyez votre demande à la ferme avec le point de retrait qui vous arrange.</p>
+
+    <div class="outil">
+      <div class="catalogue">
+        <input class="recherche" id="recherche" type="search" placeholder="Rechercher : filet mignon, rillettes, saucisson…" aria-label="Rechercher un produit">
+        <div class="filtres" id="filtres" role="tablist"></div>
+        <div class="liste" id="liste" aria-live="polite"></div>
+      </div>
+
+      <aside class="panier" aria-label="Votre panier">
+        <h3>Mon panier <span class="nb" id="nb">0 article</span></h3>
+        <ul id="panier-liste"><li class="vide">Votre panier est vide — ajoutez des produits avec le bouton +.</li></ul>
+        <div class="total" id="total"><span>Total estimé</span><b id="total-v">0,00 €</b></div>
+        <p class="note">Poids ajusté à la découpe : le montant exact est donné au retrait.</p>
+
+        <label for="retrait">Où souhaitez-vous récupérer votre commande ?</label>
+        <select id="retrait"></select>
+        <div class="creneau" id="creneau"></div>
+
+        <label for="nom">Votre nom et votre téléphone</label>
+        <input id="nom" type="text" placeholder="Nom — 06 …" autocomplete="name">
+
+        <button class="btn btn-ocre" id="envoyer">Envoyer ma demande à la ferme</button>
+        <p class="msg-ok" id="ok">Votre messagerie s'ouvre avec le récapitulatif prêt à envoyer.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="points-de-vente">
+  <div class="wrap">
+    <span class="eyebrow">Nos points de vente</span>
+    <h2 class="h2">Où trouver <em>nos produits</em> ?</h2>
+    <p class="intro">Retrouvez nos produits fermiers dans notre magasin, à la ferme d'Epinay, chez Croqu'Saison et sur les marchés de Messimy, de Montceaux-l'Étoile et de Saint-Georges-de-Reneins.</p>
+    <div class="pdv" id="pdv"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--ocre)">Contact</span>
+      <h2 class="h2">Posez-nous <em>vos questions</em></h2>
+      <p>Contactez-nous pour plus de renseignements sur les produits locaux disponibles dans notre ferme.</p>
+      <div class="coord">
+        <a href="tel:+33688173528"><span class="i">📞</span><span><small>Téléphone</small>06 88 17 35 28</span></a>
+        <a href="mailto:contact@gaecleporcbrionnais.fr"><span class="i">✉️</span><span><small>E-mail</small>contact@gaecleporcbrionnais.fr</span></a>
+        <a href="https://www.google.fr/maps/place/346+Rte+de+St+Maurice,+71170+Chassigny-Sous-Dun,+France" target="_blank" rel="noopener"><span class="i">📍</span><span><small>Magasin à la ferme</small>346 route de Saint-Maurice, 71170 Chassigny-sous-Dun</span></a>
+        <div><span class="i">🕘</span><span><small>Horaires de vente à la ferme</small>Jeudi et vendredi : 9 h – 12 h et 14 h – 18 h 30 · Samedi : 8 h – 12 h</span></div>
+      </div>
+      <div class="label-ferme"><img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/logo%20bienvenue%20%C3%A0%20la%20ferme.png" alt="Bienvenue à la ferme"><span>Ferme membre du réseau Bienvenue à la ferme. Visite de l'élevage possible sur rendez-vous.</span></div>
+    </div>
+    <div class="carte-map reveal">
+      <iframe title="Plan d'accès au magasin à la ferme" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.2675%2C46.2420%2C4.3075%2C46.2590&amp;layer=mapnik&amp;marker=46.25027%2C4.287441"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/74771/logo-d_une-entreprise-de-Vente-de-produits-fermiers-locaux-%C3%A0-Chassigny-sous-Dun-removebg-preview.png" alt="GAEC Le Porc Brionnais">
+      <div>Élevage : Jonathan Comte<br>Fabrication, découpe et vente : Valérie Verchère<br>Vente : Baptiste Monfray</div>
+      <div>346 route de Saint-Maurice<br>71170 Chassigny-sous-Dun<br><a href="https://www.facebook.com/profile.php?id=100083193105799" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <p class="mention">© GAEC Le Porc Brionnais — Maquette de démonstration, non contractuelle. Textes, prix, horaires et photos repris du site actuel de la ferme (gaecleporcbrionnais.fr) ; les prix sont indicatifs et à confirmer. Couleurs et polices relevées sur le site actuel, ajustables. Photo de l'équipe à fournir par la ferme. L'envoi de commande ouvre simplement la messagerie de l'internaute : aucun paiement en ligne.</p>
+  </div>
+</footer>
+
+<a href="#commande" class="flottant" id="flottant">🧺 Mon panier <span class="c" id="flottant-c">0</span></a>
+
+<script>
+(function(){
+/* ---------- Données : tarifs du site actuel ---------- */
+const CATS={porc:"Viandes de porc",poulet:"Viande de poulet",fraiche:"Charcuteries fraîches",cuite:"Charcuteries cuites",seche:"Charcuteries sèches",verrine:"Verrines",abats:"Abats de porc",ete:"Produits d'été"};
+const P=[
+// [catégorie, nom, prix, unité ('kg' | 'pc'), été?]
+["poulet","Aile de poulet",8.80,"kg"],["poulet","Cuisse de poulet",15.10,"kg"],["poulet","Filet de poulet",18.40,"kg"],["poulet","Foie de poulet",12.35,"kg"],["poulet","Gésier de poulet",10,"kg"],["poulet","Poulet",9.35,"kg"],["poulet","Poulet découpé",10.75,"kg"],["poulet","Rillettes de poulet",21.25,"kg"],["poulet","Poulet en gelée",18.15,"kg"],
+["porc","Araignée",18.80,"kg"],["porc","Cotis",7.15,"kg"],["porc","Côte",10.55,"kg"],["porc","Filet mignon",18.70,"kg"],["porc","Grillade",10.95,"kg"],["porc","Grillade plate",12.55,"kg"],["porc","Jambonneau",7.25,"kg"],["porc","Jambon sans os",5.70,"kg"],["porc","Joues de porc",18.80,"kg"],["porc","Paupiette savoyarde",15.50,"kg"],["porc","Poitrine avec os",7.35,"kg"],["porc","Poitrine salée",10,"kg"],["porc","Poitrine en tranche",8.90,"kg"],["porc","Rôti échine",13.30,"kg"],["porc","Rôti longe",11.35,"kg"],["porc","Rôti épaule",11.35,"kg"],["porc","Rôti savoyard",18.70,"kg"],["porc","Rouelle",10.75,"kg"],["porc","Sauté",12.15,"kg"],["porc","Jambon avec os",5.30,"kg"],
+["fraiche","Saucisson à cuire",13.35,"kg"],["fraiche","Saucisse nature",11.55,"kg"],["fraiche","Saucisse à choux",12.45,"kg"],["fraiche","Saucisse aux herbes",12.45,"kg"],["fraiche","Merguez",12.45,"kg"],["fraiche","Saucisse piment, thym citron, tomme ou échalote",12.45,"kg",1],["fraiche","Chair à saucisse",10.85,"kg"],["fraiche","Farce à tomate",11.95,"kg"],["fraiche","Saucisse fumée",17.85,"kg"],["fraiche","Crépinette",12.55,"kg"],["fraiche","Chorizo à griller",13.70,"kg",1],["fraiche","Pavé de porc",13.70,"kg"],["fraiche","Pavé thym citron",13.70,"kg"],["fraiche","Saucisson pistache",15.50,"kg"],["fraiche","Sabodet",13.60,"kg"],["fraiche","Saucisson champignon",15.50,"kg"],["fraiche","Paupiette olive",13.30,"kg"],["fraiche","Rôti farci olive",15.70,"kg"],
+["cuite","Andouillette",14.90,"kg"],["cuite","Bacon fumé",20,"kg"],["cuite","Boudin blanc",19.20,"kg"],["cuite","Boudin noir",13.10,"kg"],["cuite","Choucroute cuite",4.40,"kg"],["cuite","Cotis cuit",9.20,"kg"],["cuite","Épaule cuite",16.25,"kg"],["cuite","Fromage de tête",14.80,"kg"],["cuite","Gratons",22.95,"kg"],["cuite","Jambon cuit ou à l'ancienne",21.50,"kg"],["cuite","Jambon persillé",21.85,"kg"],["cuite","Jambonneau cuit",10,"kg"],["cuite","Knack",15.20,"kg"],["cuite","Langue de porc en gelée",14.10,"kg"],["cuite","Mortadelle",14.70,"kg"],["cuite","Mousse de foie de porc au porto",16.25,"kg"],["cuite","Pâté de campagne",14.70,"kg"],["cuite","Pâté de campagne aux cèpes",16.15,"kg"],["cuite","Pâté de campagne aux noisettes",16.15,"kg"],["cuite","Pâté en croûte",17.15,"kg"],["cuite","Pâté croûte apéro",18.70,"kg"],["cuite","Pâté croûte façon Richelieu",19.70,"kg"],["cuite","Poitrine au gêne",14.10,"kg"],["cuite","Poitrine cuite",11.95,"kg"],["cuite","Poitrine fumée",15.20,"kg"],["cuite","Rôti cuit",16.55,"kg"],["cuite","Rôti farci",16.15,"kg"],["cuite","Rondelet de tête",14.90,"kg"],["cuite","Saucisson au gêne",17.35,"kg"],["cuite","Salade de museau",16.55,"kg"],["cuite","Saucisse cuite",14.90,"kg"],["cuite","Saucisson brioche",17.05,"kg"],["cuite","Saucisse montagnarde",17.65,"kg"],["cuite","Talon de jambon",15.85,"kg"],["cuite","Tête roulée",15.50,"kg"],
+["seche","Chorizo",28.15,"kg"],["seche","Échine séchée tranchée",34.40,"kg"],["seche","Jambon sec tranché",34.40,"kg"],["seche","Noix de jambon tranchée",35.40,"kg"],["seche","Pavé sec",26.75,"kg"],["seche","Saucisse sèche",26.85,"kg"],["seche","Saucisson sec",23.05,"kg"],
+["verrine","Friton 180 g",4.60,"pc"],["verrine","Friton 350 g",6.95,"pc"],["verrine","Fromage de tête 180 g",4.60,"pc"],["verrine","Fromage de tête 350 g",6.50,"pc"],["verrine","Jambonneau en gelée",6.55,"pc"],["verrine","Mousse de foie au porto 180 g",4.60,"pc"],["verrine","Pâté de campagne 180 g",4.60,"pc"],["verrine","Pâté de campagne 350 g",6.95,"pc"],["verrine","Pâté de campagne aux cèpes 180 g",4.90,"pc"],["verrine","Pâté de campagne aux noix 180 g",4.90,"pc"],["verrine","Pâté de campagne aux olives 180 g",4.90,"pc"],["verrine","Rillettes de porc 180 g",4.60,"pc"],["verrine","Rillettes de porc 350 g",6.95,"pc"],["verrine","Rillettes de poulet 180 g",5.20,"pc"],["verrine","Rillettes de poulet 350 g",8.60,"pc"],["verrine","Sauté à la tomate 350 g",6.95,"pc"],["verrine","Pâté de tête 180 g",4.60,"pc"],["verrine","Pâté de tête 350 g",6.55,"pc"],["verrine","Terrine de volaille 180 g",5.20,"pc"],
+["abats","Foie",7.75,"kg"],["abats","Pied de porc",1,"pc"],["abats","Queue",1,"pc"],["abats","Rognon",7.34,"kg"],["abats","Cervelle",2.50,"pc"],["abats","Tête entière",5,"pc"],
+["ete","Brochette",18.45,"kg",1],["ete","Côte marinée",15.10,"kg",1],["ete","Poitrine marinée",10.95,"kg",1],["ete","Ribs mariné",8.30,"kg",1],["ete","Colis barbecue (3 kg de saucisses, 1 kg de côte, 1 kg de poitrine marinée)",55,"pc",1]
+].map((p,i)=>({id:i,cat:p[0],nom:p[1],prix:p[2],u:p[3],ete:!!p[4]}));
+
+const euro=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const panier={}; // id -> quantité (kg par pas de 0,25 ou pièces)
+let filtre="tout";
+
+const filtresEl=document.getElementById('filtres');
+[["tout","Tout"]].concat(Object.entries(CATS)).forEach(([k,v])=>{
+  const b=document.createElement('button');b.textContent=v;b.dataset.k=k;b.setAttribute('role','tab');
+  if(k===filtre)b.classList.add('on');
+  b.onclick=()=>{filtre=k;[...filtresEl.children].forEach(x=>x.classList.toggle('on',x===b));rendre();};
+  filtresEl.appendChild(b);
+});
+
+function fmtQ(p,q){return p.u==='kg'?(q<1?Math.round(q*1000)+' g':q.toLocaleString('fr-FR')+' kg'):q+(q>1?' pièces':' pièce');}
+function rendre(){
+  const t=document.getElementById('recherche').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const liste=document.getElementById('liste');liste.innerHTML='';
+  Object.keys(CATS).forEach(c=>{
+    if(filtre!=='tout'&&filtre!==c)return;
+    const items=P.filter(p=>p.cat===c&&p.nom.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t));
+    if(!items.length)return;
+    const h=document.createElement('h4');h.textContent=CATS[c];liste.appendChild(h);
+    items.forEach(p=>{
+      const q=panier[p.id]||0;
+      const d=document.createElement('div');d.className='ligne'+(q?' choisi':'');
+      d.innerHTML=`<span class="nom">${p.nom}${p.ete?'<small>ÉTÉ</small>':''}</span><span class="prix">${euro(p.prix)} ${p.u==='kg'?'/ kg':'/ pièce'}</span>
+      <span class="qte"><button aria-label="Retirer ${p.nom}">−</button><output>${q?fmtQ(p,q):'—'}</output><button aria-label="Ajouter ${p.nom}">+</button></span>`;
+      const [m,pl]=d.querySelectorAll('button');
+      const pas=p.u==='kg'?0.25:1;
+      pl.onclick=()=>{panier[p.id]=+( (panier[p.id]||0)+pas).toFixed(2);maj();};
+      m.onclick=()=>{const v=+((panier[p.id]||0)-pas).toFixed(2);if(v<=0)delete panier[p.id];else panier[p.id]=v;maj();};
+      liste.appendChild(d);
+    });
+  });
+  if(!liste.children.length)liste.innerHTML='<p style="padding:20px;color:#6f625e">Aucun produit ne correspond. Appelez-nous, on vous renseigne !</p>';
+}
+function maj(){
+  rendre();
+  const ul=document.getElementById('panier-liste');ul.innerHTML='';let tot=0,n=0;
+  Object.entries(panier).forEach(([id,q])=>{const p=P[id];const s=p.prix*q;tot+=s;n++;
+    const li=document.createElement('li');li.innerHTML=`<span>${p.nom} · ${fmtQ(p,q)}</span><span>${euro(s)}</span>`;ul.appendChild(li);});
+  if(!n)ul.innerHTML='<li class="vide">Votre panier est vide — ajoutez des produits avec le bouton +.</li>';
+  document.getElementById('total-v').textContent=euro(tot);
+  const T=document.getElementById('total');T.classList.remove('bump');void T.offsetWidth;T.classList.add('bump');
+  document.getElementById('nb').textContent=n+(n>1?' articles':' article');
+  document.getElementById('flottant-c').textContent=n;
+}
+document.getElementById('recherche').addEventListener('input',rendre);
+document.querySelectorAll('.famille').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.cat;filtre=k;[...filtresEl.children].forEach(x=>x.classList.toggle('on',x.dataset.k===k));rendre();}));
+
+/* ---------- Points de vente (horaires du site actuel) ---------- */
+// jours : 0=dim … 6=sam ; plages en heures décimales
+const PDV=[
+ {id:"ferme",nom:"Magasin à la ferme",type:"Chez nous",adr:"346 route de Saint-Maurice, 71170 Chassigny-sous-Dun",txt:"Jeudi et vendredi : 9 h – 12 h et 14 h – 18 h 30 · Samedi : 8 h – 12 h",h:{4:[[9,12],[14,18.5]],5:[[9,12],[14,18.5]],6:[[8,12]]},principal:1},
+ {id:"croq",nom:"Croqu'Saison",type:"Magasin",adr:"28 rue Centrale, 71170 Chauffailles",txt:"Mer. et ven. : 8 h 30 – 13 h et 15 h – 19 h · Jeu. et sam. : 8 h 30 – 13 h",h:{3:[[8.5,13],[15,19]],5:[[8.5,13],[15,19]],4:[[8.5,13]],6:[[8.5,13]]}},
+ {id:"epinay",nom:"La ferme d'Epinay",type:"Magasin",adr:"63 rue de la Farnière, 69400 Gleizé",txt:"Du mercredi au vendredi : 8 h 30 – 19 h · Samedi : 8 h 30 – 18 h",h:{3:[[8.5,19]],4:[[8.5,19]],5:[[8.5,19]],6:[[8.5,18]]}},
+ {id:"messimy",nom:"Marché de Messimy",type:"Marché",adr:"Place de l'église",txt:"Jeudi : 15 h – 18 h 30",h:{4:[[15,18.5]]}},
+ {id:"stgeorges",nom:"Marché de Saint-Georges-de-Reneins",type:"Marché",adr:"Place de l'église",txt:"Samedi : 8 h – 12 h",h:{6:[[8,12]]}},
+ {id:"montceaux",nom:"Marché de Montceaux-l'Étoile",type:"Marché",adr:"Camping de la Tour",txt:"Le 1er dimanche du mois (février à décembre) : 9 h – 13 h",h:{0:[[9,13]]},premierDim:1}
+];
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function ouvertLe(p,d){const pl=p.h[d.getDay()];if(!pl)return null;if(p.premierDim&&(d.getDate()>7||d.getMonth()===0))return null;return pl;}
+function etat(p,now){const pl=ouvertLe(p,now);const h=now.getHours()+now.getMinutes()/60;return !!(pl&&pl.some(([a,b])=>h>=a&&h<b));}
+function prochain(p,dep){const d=new Date(dep);d.setHours(0,0,0,0);d.setDate(d.getDate()+2);for(let i=0;i<70;i++){if(ouvertLe(p,d))return new Date(d);d.setDate(d.getDate()+1);}return null;}
+const hh=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return h+' h'+(m?(' '+String(m).padStart(2,'0')):'');};
+
+const now=new Date();
+const pdvEl=document.getElementById('pdv');
+PDV.forEach(p=>{const o=etat(p,now);const c=document.createElement('article');c.className='carte-pdv reveal'+(p.principal?' principal':'');
+  c.innerHTML=`<span class="type">${p.type}</span><h3>${p.nom}</h3><p>${p.adr}</p><p class="h">${p.txt}</p><span class="etat ${o?'ouvert':'ferme'}">${o?'● Ouvert en ce moment':'● Fermé en ce moment'}</span>`+(p.principal?`<p style="margin-top:16px">Visite de l'élevage possible toute l'année, sur rendez-vous.</p><a class="btn btn-rouge" style="margin-top:16px" href="#commande">Préparer ma commande</a>`:'');
+  pdvEl.appendChild(c);});
+
+// statut du héros
+const f=PDV[0];const o=etat(f,now);
+document.querySelector('#statut .pt').classList.toggle('ferme',!o);
+if(o){document.getElementById('statut-txt').textContent='Magasin à la ferme ouvert en ce moment';}
+else{const n=(function(){const d=new Date(now);for(let i=0;i<8;i++){const pl=ouvertLe(f,d);if(pl){const h=d.toDateString()===now.toDateString()?now.getHours()+now.getMinutes()/60:-1;const s=pl.find(([a])=>a>h);if(s)return {d:new Date(d),a:s[0]};}d.setDate(d.getDate()+1);d.setHours(0,0,0,0);}})();
+  if(n)document.getElementById('statut-txt').textContent='Magasin fermé · réouverture '+(n.d.toDateString()===now.toDateString()?"aujourd'hui":JOURS[n.d.getDay()])+' à '+hh(n.a);}
+
+// retrait
+const sel=document.getElementById('retrait');
+PDV.forEach(p=>{const op=document.createElement('option');op.value=p.id;op.textContent=p.nom;sel.appendChild(op);});
+function majCreneau(){const p=PDV.find(x=>x.id===sel.value);const d=prochain(p,now);const pl=d&&ouvertLe(p,d);
+  document.getElementById('creneau').innerHTML=d?`Prochain retrait possible : <b>${JOURS[d.getDay()]} ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</b>, ${pl.map(([a,b])=>hh(a)+' – '+hh(b)).join(' et ')}.`+(p.id!=='ferme'?'<br><span style="opacity:.75">Retrait hors magasin à la ferme : à confirmer avec nous.</span>':''):'Aucune date disponible prochainement.';
+  sel.dataset.date=d?d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';}
+sel.addEventListener('change',majCreneau);majCreneau();
+
+document.getElementById('envoyer').addEventListener('click',()=>{
+  const ids=Object.keys(panier);
+  if(!ids.length){document.getElementById('recherche').focus();document.getElementById('recherche').placeholder='Ajoutez au moins un produit à votre panier…';return;}
+  const p=PDV.find(x=>x.id===sel.value);let tot=0;
+  const lignes=ids.map(id=>{const pr=P[id],q=panier[id];tot+=pr.prix*q;return '- '+pr.nom+' : '+fmtQ(pr,q);}).join('\n');
+  const corps=`Bonjour,\n\nJe souhaiterais commander :\n${lignes}\n\nTotal estimé : ${euro(tot)}\nRetrait souhaité : ${p.nom}, ${sel.dataset.date}\n\n${document.getElementById('nom').value}\n`;
+  location.href='mailto:contact@gaecleporcbrionnais.fr?subject='+encodeURIComponent('Demande de commande')+'&body='+encodeURIComponent(corps);
+  document.getElementById('ok').style.display='block';
+});
+
+rendre();
+
+/* ---------- Animations ---------- */
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// titre mot à mot
+const t=document.getElementById('titre-hero');
+if(!reduit){let i=0;t.querySelectorAll(':scope > *, :scope').forEach(()=>{});
+  const wrapMots=(node)=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){frag.appendChild(document.createTextNode(w));return;}const s=document.createElement('span');s.className='l';s.style.animationDelay=(0.15+i++*0.12)+'s';s.textContent=w;frag.appendChild(s);});n.replaceWith(frag);}else wrapMots(n);});};
+  wrapMots(t);}
+// apparitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.1+'s';io.observe(el);});
+// compteurs
+const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,fin=+el.dataset.compte;ioc.unobserve(el);if(reduit)return;const deb=fin>1000?1800:0,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(deb+(fin-deb)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);}),{threshold:.6});
+document.querySelectorAll('[data-compte]').forEach(el=>ioc.observe(el));
+// en-tête + bouton flottant + menu actif
+const hd=document.getElementById('haut'),fl=document.getElementById('flottant');
+const sections=[...document.querySelectorAll('main section[id]')];const liens=[...document.querySelectorAll('.menu a')];
+addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('scrolled',y>20);
+  const cmd=document.getElementById('commande').getBoundingClientRect();fl.classList.toggle('vu',y>600&&(cmd.top>innerHeight||cmd.bottom<0));
+  let cur='';sections.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id;});liens.forEach(a=>a.classList.toggle('actif',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+// menu mobile
+const bg=document.getElementById('burger'),mn=document.getElementById('menu');
+bg.onclick=()=>{const o=mn.classList.toggle('ouvert');bg.setAttribute('aria-expanded',o);};
+liens.forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('ouvert');bg.setAttribute('aria-expanded',false);}));
+})();
+</script>
+</body>
+</html>
