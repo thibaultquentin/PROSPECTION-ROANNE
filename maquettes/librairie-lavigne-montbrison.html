@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Librairie Lavigne — Librairie-papeterie à Montbrison | Livres, BD, beaux-arts</title>
+<meta name="description" content="Librairie-papeterie indépendante rue Tupinerie à Montbrison : littérature, BD, manga, jeunesse, papeterie et beaux-arts. Réservez vos livres en ligne, retrait en boutique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — reprise du site actuel de la Librairie Lavigne
+   (logo anthracite → vert d'eau profond, accents turquoise
+   de la façade et du thème du site ; polices Poppins et
+   Lobster Two déjà chargées par le site actuel).
+   Ajuster ici si le client fournit ses codes exacts.
+   ========================================================= */
+:root{
+  --anthracite:#333333;      /* fond du logo */
+  --teal-deep:#1e4749;       /* dégradé du logo */
+  --teal-ink:#163536;
+  --turquoise:#1db6e8;       /* accent du thème actuel */
+  --aqua:#68ccd1;            /* turquoise de la façade */
+  --aqua-soft:#d9f3f4;
+  --coral:#f26554;           /* accent secondaire du thème actuel */
+  --paper:#f7f7f7;           /* gris clair du thème actuel */
+  --white:#ffffff;
+  --text:#2e3236;
+  --muted:#646464;
+  --font-body:'Poppins',system-ui,sans-serif;
+  --font-script:'Lobster Two',cursive;
+  --radius:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turquoise);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.script{font-family:var(--font-script);font-weight:400;color:var(--aqua)}
+
+/* Bandeau démo */
+.demo{background:var(--teal-ink);color:#cfeff0;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+.demo strong{color:var(--white)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(30,71,73,.92);backdrop-filter:blur(10px) saturate(140%);color:var(--white);transition:box-shadow .3s,padding .3s}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.nav{display:flex;align-items:center;gap:1.5rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+.logo img{width:64px;height:52px;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.logo span{font-family:var(--font-script);font-size:1.45rem;line-height:1}
+.logo small{display:block;font-family:var(--font-body);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:.2rem}
+.menu{display:flex;gap:1.4rem;margin-left:auto;list-style:none}
+.menu a{text-decoration:none;font-size:.9rem;font-weight:500;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--aqua);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600;padding:.35rem .8rem;border-radius:99px;background:rgba(255,255,255,.1);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#bbb}
+.status.open i{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.burger{display:none;margin-left:auto;background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer;min-width:44px;min-height:44px}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:99px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s;font-family:inherit}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--aqua);color:var(--teal-ink);box-shadow:0 8px 24px rgba(104,204,209,.35)}
+.btn-primary:hover{background:#7fd8dc;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--white);transform:translateY(-2px)}
+.btn-dark{background:var(--teal-deep);color:var(--white)}
+.btn-dark:hover{background:var(--teal-ink);transform:translateY(-2px)}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(135deg,var(--anthracite) 0%,var(--teal-deep) 75%);color:var(--white);overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding:5rem 0 6rem}
+.hero h1{font-size:clamp(2.3rem,1.6rem + 3vw,4.1rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+.hero h1 .script{display:block;font-size:.8em;margin-bottom:.2rem}
+.hero p.lead{font-size:1.08rem;opacity:.88;margin:1.3rem 0 2rem;max-width:34rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-visual{position:relative}
+.facade{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-1.5deg);transition:transform .6s var(--ease)}
+.facade:hover{transform:rotate(0) scale(1.01)}
+.facade img{width:100%;aspect-ratio:16/8;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateX(-2%)}}
+.badge{position:absolute;left:-18px;bottom:-26px;background:var(--white);color:var(--teal-ink);border-radius:16px;padding:1rem 1.2rem;box-shadow:0 18px 40px rgba(0,0,0,.25);max-width:250px;font-size:.85rem;animation:float 5s ease-in-out infinite}
+.badge b{font-family:var(--font-script);font-size:1.3rem;color:var(--teal-deep);display:block;line-height:1.1}
+@keyframes float{50%{transform:translateY(-8px)}}
+.swirl{position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:2px dashed rgba(104,204,209,.25);animation:spin 60s linear infinite}
+.swirl.two{right:auto;left:-160px;top:auto;bottom:-200px;width:380px;height:380px;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Bandeau défilant */
+.marquee{background:var(--aqua);color:var(--teal-ink);overflow:hidden;white-space:nowrap;padding:.85rem 0;font-weight:600}
+.marquee-track{display:inline-flex;gap:2.5rem;animation:marq 38s linear infinite}
+.marquee-track span::after{content:"✦";margin-left:2.5rem;opacity:.5}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:6rem 0}
+.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--teal-deep);background:var(--aqua-soft);padding:.35rem .8rem;border-radius:99px;margin-bottom:1rem}
+h2{font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem);line-height:1.15;letter-spacing:-.015em;color:var(--teal-ink)}
+h2 .script{color:var(--turquoise)}
+.sub{color:var(--muted);max-width:40rem;margin-top:.8rem}
+
+/* Notre librairie */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat{background:var(--paper);border-radius:var(--radius);padding:1.3rem 1rem;text-align:center}
+.stat b{display:block;font-size:2rem;color:var(--teal-deep);line-height:1}
+.stat span{font-size:.8rem;color:var(--muted)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mosaic figure{border-radius:var(--radius);overflow:hidden;position:relative}
+.mosaic figure:nth-child(2){transform:translateY(2.5rem)}
+.mosaic img{width:100%;aspect-ratio:390/407;object-fit:cover;transition:transform .7s var(--ease)}
+.mosaic figure:hover img{transform:scale(1.06)}
+
+/* Rayons */
+.rayons{background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:2.2rem 0 1.8rem;position:relative}
+.tab{border:0;background:var(--white);color:var(--text);padding:.7rem 1.2rem;border-radius:99px;font:600 .88rem var(--font-body);cursor:pointer;transition:background .25s,color .25s,transform .25s;min-height:44px}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:var(--teal-deep);color:var(--white)}
+.panel{display:none;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;background:var(--white);border-radius:24px;padding:2rem;box-shadow:0 20px 50px rgba(30,71,73,.08)}
+.panel.active{display:grid;animation:panelIn .5s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}}
+.panel h3{font-size:1.6rem;color:var(--teal-ink);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.2rem}
+.chip{font-size:.8rem;padding:.35rem .8rem;border-radius:99px;background:var(--aqua-soft);color:var(--teal-ink)}
+.panel figure{position:relative;border-radius:18px;overflow:hidden}
+.panel figure img{width:100%;height:320px;object-fit:cover}
+.illu{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.68rem;padding:.25rem .6rem;border-radius:6px;letter-spacing:.03em}
+.panel .mini-cta{margin-top:1.5rem}
+
+/* Réservation — outil central */
+.resa{background:linear-gradient(160deg,var(--teal-ink),var(--teal-deep));color:var(--white);position:relative;overflow:clip}
+.resa-grid>*,.row>*,.field{min-width:0}
+.field input,.field select,.field textarea{width:100%}
+.resa h2{color:var(--white)}
+.resa .sub{color:#cfe7e8}
+.resa-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem;align-items:start}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:1.8rem;backdrop-filter:blur(6px)}
+.card h3{font-size:1.15rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.card h3 em{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--aqua);color:var(--teal-ink);display:grid;place-items:center;font-size:.85rem}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
+.field label{font-size:.8rem;font-weight:500;opacity:.85}
+.field input,.field select,.field textarea{font:inherit;font-size:.95rem;padding:.75rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.95);color:var(--text);min-height:44px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:.5rem .95rem;border-radius:99px;background:rgba(255,255,255,.1);cursor:pointer;font-size:.85rem;transition:background .2s;min-height:40px;display:flex;align-items:center}
+.seg input:checked+label{background:var(--aqua);color:var(--teal-ink);font-weight:600}
+.seg input:focus-visible+label{outline:3px solid var(--turquoise)}
+.hint{font-size:.78rem;opacity:.7;margin-top:-.4rem;margin-bottom:.9rem}
+
+/* Étagère animée */
+.shelf-wrap{position:relative;margin:1rem 0 1.2rem}
+.shelf{height:150px;display:flex;align-items:flex-end;gap:5px;padding:0 14px;border-bottom:12px solid #8a6a4a;border-radius:4px;position:relative;background:linear-gradient(transparent 70%,rgba(0,0,0,.12))}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:6px;background:rgba(0,0,0,.25);filter:blur(4px)}
+.shelf-empty{position:absolute;inset:0 0 12px;display:grid;place-items:center;font-size:.85rem;opacity:.6;text-align:center;padding:1rem}
+.spine{width:38px;border-radius:4px 4px 2px 2px;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.66rem;font-weight:600;color:rgba(255,255,255,.95);padding:.5rem 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:inset -4px 0 0 rgba(0,0,0,.15),inset 3px 0 0 rgba(255,255,255,.15);animation:drop .7s var(--ease) both}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.35)}
+.spine::before{top:10px}.spine::after{bottom:10px}
+.spine:hover{filter:brightness(1.1)}
+@keyframes drop{from{transform:rotate(180deg) translateY(160px);opacity:0}}
+.list{list-style:none;display:flex;flex-direction:column;gap:.5rem;max-height:220px;overflow:auto}
+.list li{display:flex;justify-content:space-between;gap:1rem;align-items:center;background:rgba(255,255,255,.08);padding:.6rem .8rem;border-radius:12px;font-size:.85rem}
+.list li small{opacity:.7;display:block}
+.list button{background:none;border:0;color:#ffd1cb;cursor:pointer;font-size:1.1rem;min-width:36px;min-height:36px}
+.pickup{margin-top:1.2rem;padding:1rem;border-radius:14px;background:rgba(104,204,209,.15);font-size:.88rem}
+.pickup b{color:var(--aqua)}
+.summary{display:none;margin-top:1rem;background:var(--white);color:var(--text);border-radius:16px;padding:1.2rem;font-size:.88rem;animation:panelIn .5s var(--ease)}
+.summary.show{display:block}
+.summary pre{white-space:pre-wrap;font-family:inherit;background:var(--paper);padding:.8rem;border-radius:10px;margin:.6rem 0;font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--teal-ink);color:#fff;padding:.8rem 1.3rem;border-radius:99px;font-size:.9rem;z-index:80;transition:transform .45s var(--ease);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+
+/* Lieu vivant */
+.vivant-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
+.vcard{background:var(--paper);border-radius:var(--radius);padding:1.6rem;transition:transform .35s var(--ease),box-shadow .35s;position:relative;overflow:hidden}
+.vcard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(30,71,73,.12)}
+.vcard .ico{width:48px;height:48px;border-radius:14px;background:var(--teal-deep);color:var(--aqua);display:grid;place-items:center;font-size:1.4rem;margin-bottom:1rem}
+.vcard h3{font-size:1.05rem;color:var(--teal-ink);margin-bottom:.4rem}
+.vcard p{font-size:.88rem;color:var(--muted)}
+.partners{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem;align-items:center}
+.partners span{padding:.55rem 1rem;border:1.5px solid var(--aqua);border-radius:99px;font-size:.85rem;font-weight:500;color:var(--teal-deep)}
+
+/* Infos pratiques */
+.infos{background:var(--paper)}
+.infos-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:1.5rem;margin-top:2.5rem}
+.box{background:var(--white);border-radius:var(--radius);padding:1.6rem}
+.box h3{font-size:1.05rem;color:var(--teal-ink);margin-bottom:.8rem}
+.hours{list-style:none;font-size:.9rem}
+.hours li{display:flex;justify-content:space-between;padding:.45rem .6rem;border-radius:8px}
+.hours li.today{background:var(--aqua-soft);font-weight:600;color:var(--teal-ink)}
+.box p{font-size:.92rem;margin-bottom:.5rem}
+.box a{color:var(--teal-deep);font-weight:600}
+.map{border-radius:var(--radius);overflow:hidden;min-height:300px}
+.map iframe{width:100%;height:100%;min-height:300px;border:0}
+
+/* CTA final */
+.final{background:var(--anthracite);color:#fff;text-align:center;padding:5rem 0}
+.final h2{color:#fff}
+.final .ctas{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+
+footer{background:var(--teal-ink);color:#cfe7e8;font-size:.82rem;padding:2.5rem 0}
+footer .wrap{display:grid;gap:1rem}
+footer a{color:var(--aqua)}
+.disclaimer{border-top:1px solid rgba(255,255,255,.15);padding-top:1rem;opacity:.85}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--teal-deep);padding:1rem 16px 1.5rem;gap:.6rem}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .nav .status{display:none}
+  .hero .wrap,.about,.panel,.resa-grid,.infos-grid{grid-template-columns:1fr}
+  .vivant-grid{grid-template-columns:1fr 1fr}
+  .badge{left:10px;bottom:-30px}
+  section{padding:4.5rem 0}
+  .mosaic figure:nth-child(2){transform:none}
+}
+@media (max-width:560px){
+  .vivant-grid,.stats{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .panel{padding:1.2rem}
+  .panel figure img{height:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BookStore",
+  "name":"Librairie Lavigne",
+  "alternateName":"Librairie-Papeterie Lavigne",
+  "image":"https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/5606_17557_22-08-20-15-21-53-1920w.jpg",
+  "telephone":"+33477969284",
+  "email":"librairie@lavigne-montbrison.com",
+  "address":{"@type":"PostalAddress","streetAddress":"25 rue Tupinerie","postalCode":"42600","addressLocality":"Montbrison","addressCountry":"FR"},
+  "areaServed":"Montbrison",
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"14:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"12:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"19:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"14:30","closes":"19:00"}
+  ],
+  "sameAs":["https://www.facebook.com/librairiepapeterielavigne","https://www.instagram.com/librairiepapeterielavigne/"]
+}
+</script>
+</head>
+<body>
+
+<div class="demo"><strong>Maquette de démonstration</strong> — proposition de refonte pour la Librairie Lavigne, non publiée par l'établissement.</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Librairie Lavigne, accueil">
+      <img src="https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/5606261169-1920w.jpg" alt="Logo Librairie Lavigne">
+      <div><span>Librairie Lavigne</span><small>Librairie · Papeterie</small></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#librairie">Notre librairie</a></li>
+      <li><a href="#rayons">Nos rayons</a></li>
+      <li><a href="#reserver">Réserver un livre</a></li>
+      <li><a href="#vivant">Le lieu</a></li>
+      <li><a href="#infos">Infos pratiques</a></li>
+    </ul>
+    <span class="status" id="status"><i></i><span>Horaires</span></span>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="swirl"></div><div class="swirl two"></div>
+  <div class="wrap">
+    <div>
+      <h1 id="h1" class="reveal"><span class="script">Librairie Lavigne</span>Librairie-papeterie à Montbrison dans la Loire</h1>
+      <p class="lead reveal d1">Livres, BD, manga, jeunesse, papeterie, beaux-arts et idées cadeaux, au 25 rue Tupinerie. Réservez votre livre en ligne, on vous le met de côté.</p>
+      <div class="ctas reveal d2">
+        <a class="btn btn-primary" href="#reserver">Réserver un livre →</a>
+        <a class="btn btn-ghost" href="tel:+33477969284">04 77 96 92 84</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal d2">
+      <div class="facade"><img src="https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/5606_17557_22-08-20-15-21-53-1920w.jpg" alt="Façade de la Librairie-Papeterie Lavigne à Montbrison"></div>
+      <div class="badge"><b>Mars 2023</b>Votre librairie s'agrandit : 120 m² dédiés à la BD, au manga et à la jeunesse.</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marq">
+  <span>Littérature française et étrangère</span><span>Policier</span><span>Fantasy & SF</span><span>BD & comics</span><span>Manga & manhwa</span><span>Jeunesse</span><span>Régionalisme</span><span>Papeterie</span><span>Beaux-arts</span><span>Loisirs créatifs</span><span>Cartes & cadeaux</span><span>Scolaire</span>
+</div></div>
+
+<section id="librairie">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow reveal">Notre librairie</span>
+      <h2 class="reveal d1">Une librairie indépendante, <span class="script">en plein cœur</span> de Montbrison</h2>
+      <p class="sub reveal d2">Plus de 15 000 références, des libraires qui conseillent, un fonds renouvelé régulièrement et les commandes spéciales pour tout ce qui n'est pas en rayon. Côté papeterie : écriture, beaux-arts, loisirs créatifs, cartes et cadeaux.</p>
+      <div class="stats reveal d3">
+        <div class="stat"><b data-count="15000" data-suffix="+">0</b><span>références</span></div>
+        <div class="stat"><b data-count="120" data-suffix=" m²">0</b><span>BD, manga & jeunesse</span></div>
+        <div class="stat"><b data-count="5">0</b><span>vitrines rue Précomtal & Victor Laprade</span></div>
+      </div>
+    </div>
+    <div class="mosaic reveal d2">
+      <figure><img loading="lazy" src="https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/Sanstitre-2-1920w.jpg" alt="Rayon puzzles et loisirs"></figure>
+      <figure><img loading="lazy" src="https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/Sanstitre-8-1920w.jpg" alt="Rayon papeterie et accessoires"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="rayons" id="rayons">
+  <div class="wrap">
+    <span class="eyebrow reveal">Nos rayons</span>
+    <h2 class="reveal d1">Tout ce qu'on trouve <span class="script">en rayon</span></h2>
+    <div class="tabs" role="tablist" aria-label="Rayons">
+      <button class="tab" role="tab" aria-selected="true" data-tab="litt">Littérature</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="bd">BD & manga</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="jeu">Jeunesse</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="pap">Papeterie & cadeaux</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="ba">Beaux-arts & loisirs créatifs</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="aut">Et aussi</button>
+    </div>
+
+    <div class="panel active" role="tabpanel" id="p-litt">
+      <div><h3>Littérature</h3><p>Romans d'ici et d'ailleurs, polars, imaginaire, théâtre et poésie, régionalisme : de quoi lire tout l'hiver, avec le conseil des libraires.</p>
+        <div class="chips"><span class="chip">Française</span><span class="chip">Étrangère</span><span class="chip">Policier</span><span class="chip">Fantasy / SF</span><span class="chip">Théâtre / poésie</span><span class="chip">Régionalisme</span><span class="chip">Biographies</span><span class="chip">Humour</span></div>
+        <a class="btn btn-dark mini-cta" href="#reserver">Réserver un roman</a></div>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=900&q=70" alt=""><span class="illu">Photo d'illustration</span></figure>
+    </div>
+    <div class="panel" role="tabpanel" id="p-bd">
+      <div><h3>BD & manga</h3><p>Depuis l'agrandissement de 2023, un espace entier côté rue Victor Laprade : séries complètes, manga, comics et figurines, sans oublier Head Trick, le manga montbrisonnais.</p>
+        <div class="chips"><span class="chip">BD adulte</span><span class="chip">Comics</span><span class="chip">Manga</span><span class="chip">Manhwa</span><span class="chip">BD jeunesse</span><span class="chip">Figurines</span></div>
+        <a class="btn btn-dark mini-cta" href="#reserver">Réserver un tome</a></div>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=900&q=70" alt=""><span class="illu">Photo d'illustration</span></figure>
+    </div>
+    <div class="panel" role="tabpanel" id="p-jeu">
+      <div><h3>Jeunesse</h3><p>Albums, premières lectures, documentaires, contes et romans ados / young adult, avec une salle dédiée aux tout-petits.</p>
+        <div class="chips"><span class="chip">Albums</span><span class="chip">Éveil</span><span class="chip">Documentaires</span><span class="chip">Contes</span><span class="chip">Young adult</span></div>
+        <a class="btn btn-dark mini-cta" href="#reserver">Réserver un album</a></div>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900&q=70" alt=""><span class="illu">Photo d'illustration</span></figure>
+    </div>
+    <div class="panel" role="tabpanel" id="p-pap">
+      <div><h3>Papeterie & cadeaux</h3><p>Cartes, écriture, maroquinerie, stylos, mugs, trousses, puzzles et petites idées cadeaux pour toutes les occasions.</p>
+        <div class="chips"><span class="chip">Cartes</span><span class="chip">Écriture</span><span class="chip">Maroquinerie</span><span class="chip">Cadeaux</span><span class="chip">Puzzles</span><span class="chip">Bureau</span></div>
+        <a class="btn btn-dark mini-cta" href="tel:+33477969284">Demander un article</a></div>
+      <figure><img loading="lazy" src="https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/Sanstitre-11-1920w.jpg" alt="Rayon cadeaux de la librairie"></figure>
+    </div>
+    <div class="panel" role="tabpanel" id="p-ba">
+      <div><h3>Beaux-arts & loisirs créatifs</h3><p>Peinture, dessin, papiers et matériel pour les loisirs créatifs : un rayon pensé pour les amateurs comme pour les habitués de l'atelier.</p>
+        <div class="chips"><span class="chip">Peinture</span><span class="chip">Dessin</span><span class="chip">Papiers</span><span class="chip">Loisirs créatifs</span></div>
+        <a class="btn btn-dark mini-cta" href="tel:+33477969284">Vérifier un article en stock</a></div>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=900&q=70" alt=""><span class="illu">Photo d'illustration</span></figure>
+    </div>
+    <div class="panel" role="tabpanel" id="p-aut">
+      <div><h3>Et aussi</h3><p>Scolaire et parascolaire, sciences humaines, vie pratique, tourisme, cuisine, beaux livres, santé, ésotérisme…</p>
+        <div class="chips"><span class="chip">Scolaire</span><span class="chip">Sciences humaines</span><span class="chip">Vie pratique</span><span class="chip">Tourisme</span><span class="chip">Cuisine</span><span class="chip">Beaux livres</span></div>
+        <a class="btn btn-dark mini-cta" href="#reserver">Faire une demande</a></div>
+      <figure><img loading="lazy" src="https://le-de.cdn-website.com/79ae31a89d9a460dbac0bdc67191a768/dms3rep/multi/opt/Sanstitre-7-1920w.jpg" alt="Rayon de la librairie"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="resa" id="reserver">
+  <div class="swirl"></div>
+  <div class="wrap">
+    <span class="eyebrow">Réserver un livre</span>
+    <h2>Composez votre pile, <span class="script">on la met de côté</span></h2>
+    <p class="sub">Ajoutez un ou plusieurs livres, en stock ou à commander, puis envoyez votre demande à la librairie. Vous êtes prévenu dès que c'est prêt, à retirer au 25 rue Tupinerie.</p>
+
+    <div class="resa-grid">
+      <form class="card" id="bookForm" autocomplete="off">
+        <h3><em>1</em>Quel livre ?</h3>
+        <div class="field"><label for="bTitle">Titre *</label><input id="bTitle" required placeholder="ex. le dernier tome de votre série"></div>
+        <div class="row">
+          <div class="field"><label for="bAuthor">Auteur</label><input id="bAuthor" placeholder="facultatif"></div>
+          <div class="field"><label for="bIsbn">ISBN / EAN</label><input id="bIsbn" inputmode="numeric" placeholder="facultatif"></div>
+        </div>
+        <div class="field"><label>Rayon</label>
+          <div class="seg" id="segRayon">
+            <input type="radio" name="ray" id="r1" value="Littérature" checked><label for="r1">Littérature</label>
+            <input type="radio" name="ray" id="r2" value="BD / manga"><label for="r2">BD / manga</label>
+            <input type="radio" name="ray" id="r3" value="Jeunesse"><label for="r3">Jeunesse</label>
+            <input type="radio" name="ray" id="r4" value="Autre"><label for="r4">Autre</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="bQty">Quantité</label><input id="bQty" type="number" min="1" max="20" value="1"></div>
+          <div class="field"><label for="bFmt">Format</label><select id="bFmt"><option>Peu importe</option><option>Grand format</option><option>Poche</option></select></div>
+        </div>
+        <button class="btn btn-primary" type="submit">+ Ajouter à ma pile</button>
+      </form>
+
+      <div class="card">
+        <h3><em>2</em>Ma pile</h3>
+        <div class="shelf-wrap"><div class="shelf" id="shelf"><div class="shelf-empty" id="shelfEmpty">Votre étagère est vide pour l'instant.<br>Ajoutez un premier livre.</div></div></div>
+        <ul class="list" id="list"></ul>
+        <h3 style="margin-top:1.4rem"><em>3</em>Vos coordonnées</h3>
+        <div class="row">
+          <div class="field"><label for="cName">Nom *</label><input id="cName" placeholder="Nom et prénom"></div>
+          <div class="field"><label for="cTel">Téléphone ou e-mail *</label><input id="cTel" placeholder="pour vous prévenir"></div>
+        </div>
+        <div class="pickup" id="pickup">Retrait en boutique, 25 rue Tupinerie.</div>
+        <button class="btn btn-primary" id="send" type="button" style="margin-top:1rem">Envoyer ma demande</button>
+        <div class="summary" id="summary" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vivant">
+  <div class="wrap">
+    <span class="eyebrow reveal">Le lieu</span>
+    <h2 class="reveal d1">Plus qu'une boutique, <span class="script">un lieu à vivre</span></h2>
+    <p class="sub reveal d2">Depuis l'agrandissement, la librairie occupe deux locaux reliés, avec des espaces pensés pour rester, feuilleter, et revenir.</p>
+    <div class="vivant-grid">
+      <div class="vcard reveal"><div class="ico">✎</div><h3>La salle d'ateliers</h3><p>Un espace dédié aux animations et ateliers (décopatch, origami…). Programme à venir ici.</p></div>
+      <div class="vcard reveal d1"><div class="ico">♪</div><h3>Un piano en libre accès</h3><p>Un piano attend les clients qui ont envie de jouer quelques notes entre deux rayons.</p></div>
+      <div class="vcard reveal d2"><div class="ico">❖</div><h3>La fresque « Lavignette »</h3><p>Une fresque signée de l'artiste lyonnaise Daphnée Renard habille l'espace jeunesse.</p></div>
+      <div class="vcard reveal d3"><div class="ico">★</div><h3>Head Trick</h3><p>Le manga montbrisonnais et sa mascotte Bobo'Z ont leur place côté manga.</p></div>
+    </div>
+    <div class="partners reveal">
+      <strong style="margin-right:.4rem;color:var(--teal-ink)">Partenaires :</strong>
+      <span>Chez Mon Libraire</span><span>Le Livre en Fête</span><span>Montbrison Mes Boutik'</span><span>Pass'Région</span><span>Pass Culture</span>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Infos pratiques</span>
+    <h2 class="reveal d1">Nous <span class="script">trouver</span></h2>
+    <div class="infos-grid">
+      <div class="box reveal">
+        <h3>Horaires d'ouverture</h3>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Lundi</span><span>14h – 19h</span></li>
+          <li data-d="2"><span>Mardi</span><span>9h – 12h · 14h – 19h</span></li>
+          <li data-d="3"><span>Mercredi</span><span>9h – 12h · 14h – 19h</span></li>
+          <li data-d="4"><span>Jeudi</span><span>9h – 12h · 14h – 19h</span></li>
+          <li data-d="5"><span>Vendredi</span><span>9h – 12h · 14h – 19h</span></li>
+          <li data-d="6"><span>Samedi</span><span>9h – 12h30 · 14h30 – 19h</span></li>
+          <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
+        </ul>
+      </div>
+      <div class="box reveal d1">
+        <h3>Contact</h3>
+        <p>25 rue Tupinerie<br>42600 Montbrison</p>
+        <p><a href="tel:+33477969284">04 77 96 92 84</a></p>
+        <p><a href="mailto:librairie@lavigne-montbrison.com">librairie@lavigne-montbrison.com</a></p>
+        <p><a href="https://www.facebook.com/librairiepapeterielavigne" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/librairiepapeterielavigne/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div class="map reveal d2"><iframe loading="lazy" title="Plan d'accès Librairie Lavigne" src="https://www.google.com/maps?q=25+rue+Tupinerie+42600+Montbrison&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Un livre en tête ? <span class="script">On s'en occupe.</span></h2>
+    <div class="ctas reveal d1">
+      <a class="btn btn-primary" href="#reserver">Réserver un livre</a>
+      <a class="btn btn-ghost" href="tel:+33477969284">Appeler la librairie</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="font-family:var(--font-script);font-size:1.3rem;color:#fff">Librairie Lavigne</strong> — Librairie · Papeterie · 25 rue Tupinerie, 42600 Montbrison · 04 77 96 92 84</div>
+    <div class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non publiée par l'établissement. Photos réelles : logo, façade et rayons papeterie/cadeaux, reprises du site actuel de la librairie. Les visuels marqués « Photo d'illustration » proviennent d'Unsplash et sont à remplacer par des photos des rayons. Couleurs et polices reprises du logo, de la façade et du site actuel, ajustables. Le formulaire de réservation est une démonstration : aucune demande n'est transmise depuis cette page.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Menu mobile
+  const burger=$('#burger'), menu=$('#menu');
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+  addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>20),{passive:true});
+
+  // Marquee doublé
+  const mt=$('#marq'); mt.innerHTML+=mt.innerHTML;
+
+  // Horaires réels
+  const H={0:[],1:[[14,19]],2:[[9,12],[14,19]],3:[[9,12],[14,19]],4:[[9,12],[14,19]],5:[[9,12],[14,19]],6:[[9,12.5],[14.5,19]]};
+  const days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  const fmt=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+'h'+(m?String(m).padStart(2,'0'):'')};
+  function state(d=new Date()){
+    const day=d.getDay(), t=d.getHours()+d.getMinutes()/60;
+    for(const [a,b] of H[day]) if(t>=a&&t<b) return {open:true,txt:'Ouvert · jusqu’à '+fmt(b)};
+    for(let i=0;i<8;i++){const dd=(day+i)%7;for(const [a] of H[dd]){if(i>0||a>t){return {open:false,txt:'Fermé · ouvre '+(i===0?'à ':i===1?'demain à ':days[dd]+' à ')+fmt(a),next:{i,dd,a}}}}}
+  }
+  const st=state(), sEl=$('#status');
+  sEl.classList.toggle('open',st.open); sEl.querySelector('span').textContent=st.txt;
+  const today=new Date().getDay(); const li=$(`#hours li[data-d="${today}"]`); if(li) li.classList.add('today');
+  $('#pickup').innerHTML= st.open
+    ? 'Retrait en boutique, 25 rue Tupinerie. <b>La librairie est ouverte en ce moment</b>, jusqu’à '+st.txt.split('à ')[1]+'.'
+    : 'Retrait en boutique, 25 rue Tupinerie. <b>Prochaine ouverture : '+st.txt.replace('Fermé · ouvre ','')+'</b>.';
+
+  // Onglets rayons
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>{
+    $$('.tab').forEach(x=>x.setAttribute('aria-selected','false'));t.setAttribute('aria-selected','true');
+    $$('.panel').forEach(p=>p.classList.remove('active'));$('#p-'+t.dataset.tab).classList.add('active');
+  }));
+
+  // Reveal + compteurs
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  $$('.reveal').forEach(el=>io.observe(el));
+  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';co.unobserve(el);
+    if(reduce){el.textContent=end.toLocaleString('fr-FR')+suf;return}
+    const t0=performance.now();const step=n=>{const p=Math.min((n-t0)/1600,1),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('fr-FR')+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  $$('[data-count]').forEach(el=>co.observe(el));
+
+  // Réservation : étagère animée
+  const colors=['#1e4749','#68ccd1','#1db6e8','#f26554','#333333','#2b6b6e','#4aa3a8'];
+  const books=[]; const shelf=$('#shelf'), list=$('#list'), empty=$('#shelfEmpty');
+  const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400)};
+  function render(){
+    shelf.querySelectorAll('.spine').forEach(s=>s.remove());
+    empty.style.display=books.length?'none':'grid';
+    books.forEach((b,i)=>{for(let q=0;q<Math.min(b.qty,3);q++){const s=document.createElement('div');s.className='spine';
+      s.style.height=(92+((b.title.length*7+q*11)%46))+'px';s.style.background=b.color;s.textContent=b.title;s.title=b.title;
+      if(!b.fresh) s.style.animation='none'; shelf.appendChild(s)}; b.fresh=false});
+    list.innerHTML=books.map((b,i)=>`<li><div><strong>${esc(b.title)}</strong>${b.qty>1?' ×'+b.qty:''}<small>${[b.author,b.ray,b.fmt!=='Peu importe'?b.fmt:'',b.isbn].filter(Boolean).map(esc).join(' · ')}</small></div><button aria-label="Retirer ${esc(b.title)}" data-i="${i}">×</button></li>`).join('');
+  }
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  list.addEventListener('click',e=>{if(e.target.dataset.i!==undefined){books.splice(+e.target.dataset.i,1);render()}});
+  $('#bookForm').addEventListener('submit',e=>{e.preventDefault();
+    const title=$('#bTitle').value.trim(); if(!title) return;
+    books.push({title,author:$('#bAuthor').value.trim(),isbn:$('#bIsbn').value.trim(),ray:document.querySelector('input[name=ray]:checked').value,qty:Math.max(1,+$('#bQty').value||1),fmt:$('#bFmt').value,color:colors[books.length%colors.length],fresh:true});
+    render(); e.target.reset(); $('#bTitle').focus(); toast('« '+title+' » ajouté à votre pile');
+  });
+  $('#send').addEventListener('click',()=>{
+    const name=$('#cName').value.trim(), tel=$('#cTel').value.trim(), sum=$('#summary');
+    if(!books.length){toast('Ajoutez au moins un livre');return}
+    if(!name||!tel){toast('Indiquez votre nom et un moyen de vous joindre');return}
+    const n=books.reduce((a,b)=>a+b.qty,0);
+    const txt='Demande de réservation — '+name+' ('+tel+')\n'+books.map(b=>'• '+b.title+(b.author?' — '+b.author:'')+(b.isbn?' — '+b.isbn:'')+' ×'+b.qty+' ['+b.ray+(b.fmt!=='Peu importe'?', '+b.fmt:'')+']').join('\n');
+    sum.innerHTML='<strong>Votre demande est prête ('+n+' livre'+(n>1?'s':'')+').</strong><pre>'+esc(txt)+'</pre>Sur le site final, elle arriverait directement à la librairie, qui vous prévient quand tout est prêt. <em>Démonstration : rien n’est envoyé depuis cette page.</em>';
+    sum.classList.add('show'); toast('Demande prête à être transmise');
+  });
+})();
+</script>
+</body>
+</html>
