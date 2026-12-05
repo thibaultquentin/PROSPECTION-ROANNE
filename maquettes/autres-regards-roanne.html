@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autres Regards — Opticien indépendant à Roanne | Lunettes, lentilles, contrôle de vue</title>
+<meta name="description" content="Autres Regards, opticien indépendant au cœur de Roanne depuis 2006 : lunettes de vue et solaires, lentilles, contrôle de la vue, atelier de montage. Prenez rendez-vous.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE AUTRES REGARDS — reprise du site actuel
+   (couleurs relevées dans le CSS du site et dans le logo)
+   ========================================================= */
+:root{
+  --anthracite:#262726;   /* bandeau haut + pied de page du site actuel */
+  --ink:#333029;          /* titres */
+  --grey:#84827d;         /* textes secondaires */
+  --grey-light:#a4a097;
+  --lime:#abc93a;         /* vert anis du logo */
+  --lime-dark:#8da62a;
+  --cream:#f6f2eb;        /* fonds clairs du site */
+  --white:#ffffff;
+  --black:#000000;        /* boutons pleins noirs du site actuel */
+  --font:"Work Sans",system-ui,sans-serif; /* police du site actuel */
+  --radius:22px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--font);color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+
+/* Bandeau démo */
+.demo{background:var(--lime);color:var(--anthracite);font-size:.8rem;text-align:center;padding:6px 16px;font-weight:600}
+
+/* Barre de progression */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lime);z-index:200}
+
+/* Top bar (identique au site : logo + 3 blocs contact) */
+.topbar{background:var(--anthracite);color:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+.topbar .logo img{height:78px;width:auto}
+.tb-items{display:flex;gap:0}
+.tb-item{display:flex;align-items:center;gap:14px;padding:0 26px;border-left:1px solid rgba(255,255,255,.1)}
+.tb-item:first-child{border-left:0}
+.tb-ico{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;color:var(--lime);flex:none}
+.tb-item small{display:block;color:var(--grey-light);font-size:.8rem}
+.tb-item strong{font-size:.95rem}
+
+/* Nav */
+nav.main{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eee;transition:box-shadow .3s}
+nav.main.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+nav.main .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:var(--grey);font-weight:600;position:relative;padding:6px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime);transition:width .3s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.soc{width:36px;height:36px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--grey);transition:.25s}
+.soc:hover{background:var(--lime);color:var(--anthracite)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 30px;font-weight:700;font-size:1rem;transition:transform .25s var(--ease),background .25s,box-shadow .25s;will-change:transform}
+.btn-black{background:var(--black);color:#fff}
+.btn-black:hover{background:var(--anthracite);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn-lime{background:var(--lime);color:var(--anthracite)}
+.btn-lime:hover{background:#bcd94a;box-shadow:0 10px 24px rgba(171,201,58,.4)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px}
+.burger span{display:block;height:2px;background:var(--ink);margin:6px 8px;transition:.3s}
+
+/* Hero (structure inspirée de la référence : image insérée, bas arrondi, cartes qui chevauchent) */
+.hero{position:relative;margin:0 16px;border-radius:0 0 50% 50% / 0 0 70px 70px;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center;background:#ddd}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s linear}
+.slide.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 75%)}
+.hero-in{position:relative;z-index:2;padding:80px 0 140px}
+.hero .kicker{font-weight:700;font-size:clamp(1rem,.9rem + .6vw,1.35rem);color:var(--ink);opacity:0;transform:translateY(20px);animation:up .9s .2s var(--ease) forwards}
+.hero h1{font-size:clamp(2.8rem,1.6rem + 6vw,6.4rem);line-height:1;font-weight:900;letter-spacing:-.02em;margin:14px 0 34px;display:flex;align-items:center;gap:22px}
+.hero h1 .bar{width:10px;align-self:stretch;background:var(--black);border-radius:3px;transform:scaleY(0);transform-origin:top;animation:bar .7s .4s var(--ease) forwards}
+.hero h1 .word{display:inline-block;overflow:hidden}
+.hero h1 .word span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:up .9s 1.1s var(--ease) forwards}
+.hero .since{position:absolute;right:40px;bottom:120px;z-index:2;background:var(--anthracite);color:#fff;border-radius:50%;width:132px;height:132px;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1}
+.hero .since b{color:var(--lime);font-size:2rem;display:block}
+.since svg{position:absolute;inset:-8px;animation:spin 18s linear infinite}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes rise{to{transform:none}}
+@keyframes bar{to{transform:scaleY(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots{position:absolute;z-index:3;left:50%;bottom:120px;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(0,0,0,.25);transition:.3s}
+.dots button.on{width:30px;border-radius:6px;background:var(--black)}
+
+/* Oeil signature : la pupille suit le regard du visiteur */
+.eye{position:absolute;right:13%;top:16%;z-index:2;width:120px;height:70px}
+.eye svg{width:100%;height:100%;overflow:visible}
+
+/* Cartes qui chevauchent */
+.cards{position:relative;z-index:5;margin-top:-90px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.1);transition:transform .4s var(--ease),box-shadow .4s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.14)}
+.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--lime);transition:width .5s var(--ease)}
+.card:hover::before{width:100%}
+.card .ic{width:56px;height:56px;border-radius:16px;background:var(--cream);display:grid;place-items:center;margin-bottom:16px;color:var(--anthracite)}
+.card small{color:var(--grey);font-weight:600}
+.card h3{font-size:1.3rem;font-weight:800;margin:4px 0 10px}
+.card a.more{font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.card a.more:hover{color:var(--lime-dark)}
+.card.dark{background:var(--anthracite);color:#fff}
+.card.dark small{color:var(--grey-light)}
+.card.dark .ic{background:var(--lime)}
+
+/* Sections */
+section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--grey);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--lime)}
+h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;margin:12px 0 20px}
+.lead{color:var(--grey);font-size:1.08rem;max-width:62ch}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* La boutique */
+.shop{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.collage{position:relative;height:560px}
+.collage figure{position:absolute;border-radius:var(--radius);overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.15)}
+.collage img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.collage figure:hover img{transform:scale(1.06)}
+.collage .c1{left:0;top:0;width:62%;height:72%}
+.collage .c2{right:0;top:12%;width:44%;height:46%}
+.collage .c3{right:6%;bottom:0;width:52%;height:40%}
+.collage .badge{position:absolute;left:8%;bottom:4%;background:var(--lime);color:var(--anthracite);border-radius:18px;padding:18px 22px;font-weight:800;line-height:1.1;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.collage .badge b{font-size:2.2rem;display:block}
+.checks{list-style:none;margin:26px 0 30px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23262726' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.quote-line{font-weight:800;font-size:1.15rem;border-left:4px solid var(--lime);padding-left:16px;margin-top:10px}
+
+/* Horaires live */
+.hours{background:var(--cream);border-radius:var(--radius);padding:26px 28px;margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:8px 16px;border-radius:999px;background:#fff}
+.status i{width:10px;height:10px;border-radius:50%;background:#c33;box-shadow:0 0 0 0 rgba(204,51,51,.5)}
+.status.open i{background:#3a9d3a;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(58,157,58,0)}100%{box-shadow:0 0 0 0 rgba(58,157,58,0)}}
+.hours table{border-collapse:collapse;font-size:.95rem}
+.hours td{padding:3px 14px 3px 0}
+.hours tr.today td{font-weight:800;color:var(--ink)}
+.hours td:first-child{color:var(--grey)}
+
+/* OUTIL CENTRAL */
+.tool-sec{background:var(--anthracite);color:#fff;border-radius:40px;margin:0 16px;position:relative;overflow:hidden}
+.tool-sec::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(171,201,58,.25),transparent 65%);right:-140px;top:-160px}
+.tool-sec h2{color:#fff}
+.tool-sec .lead{color:var(--grey-light)}
+.tool-head{display:flex;justify-content:space-between;gap:40px;align-items:flex-end;flex-wrap:wrap;position:relative}
+.steps{display:flex;gap:8px;margin:44px 0 26px;position:relative}
+.steps button{flex:1;background:rgba(255,255,255,.06);color:var(--grey-light);border:0;border-radius:14px;padding:14px;text-align:left;font-weight:700;font-size:.9rem;transition:.3s}
+.steps button span{display:block;font-size:.75rem;font-weight:600;opacity:.7}
+.steps button.on{background:var(--lime);color:var(--anthracite)}
+.steps button.done{background:rgba(171,201,58,.18);color:#fff}
+.panel{display:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:34px;position:relative;animation:fadein .5s var(--ease)}
+.panel.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+label.f{display:block;font-weight:700;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 18px;font-weight:600;transition:.25s}
+.seg button:hover{border-color:var(--lime)}
+.seg button.on{background:var(--lime);border-color:var(--lime);color:var(--anthracite)}
+input.in,select.in,textarea.in{width:100%;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 16px;font:inherit}
+input.in:focus,textarea.in:focus{outline:none;border-color:var(--lime)}
+input[type=month].in{color-scheme:dark}
+.gauge{margin-top:8px}
+.gauge-bar{height:14px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.gauge-fill{height:100%;width:0;border-radius:999px;background:var(--lime);transition:width 1s var(--ease),background .4s}
+.gauge-labels{display:flex;justify-content:space-between;font-size:.8rem;color:var(--grey-light);margin-top:6px}
+.verdict{margin-top:22px;padding:22px;border-radius:18px;background:rgba(255,255,255,.06);min-height:110px}
+.verdict h4{font-size:1.25rem;font-weight:800;margin-bottom:6px}
+.verdict.ok h4{color:var(--lime)}
+.verdict.ko h4{color:#ffb38a}
+.verdict p{color:#d8d6d0;font-size:.95rem}
+.small{font-size:.8rem;color:var(--grey-light);margin-top:14px}
+.motifs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.motif{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;text-align:left;color:#fff;transition:.25s}
+.motif:hover{transform:translateY(-3px);border-color:var(--lime)}
+.motif.on{background:var(--lime);color:var(--anthracite);border-color:var(--lime)}
+.motif b{display:block;font-size:1.02rem}
+.motif small{opacity:.75}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.day{flex:none;width:78px;padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-align:center;transition:.25s}
+.day b{display:block;font-size:1.4rem}
+.day small{font-size:.75rem;opacity:.75;text-transform:capitalize}
+.day.on{background:var(--lime);color:var(--anthracite);border-color:var(--lime)}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:22px}
+.slot{padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;font-weight:600;transition:.2s}
+.slot:hover{border-color:var(--lime)}
+.slot.on{background:var(--lime);color:var(--anthracite)}
+.recap{background:#fff;color:var(--ink);border-radius:20px;padding:24px}
+.recap dt{color:var(--grey);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-top:12px}
+.recap dd{font-weight:800;font-size:1.05rem}
+.recap .bring{margin-top:16px;padding-top:14px;border-top:1px dashed #ddd;font-size:.9rem;color:var(--grey)}
+.recap .bring b{color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.nav-step{display:flex;justify-content:space-between;margin-top:28px}
+.tool-sec .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.tool-sec .btn-ghost:hover{background:#fff;color:var(--anthracite)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--anthracite);color:#fff;padding:14px 22px;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.25);z-index:300;transition:transform .45s var(--ease);font-weight:600}
+.toast.on{transform:translate(-50%,0)}
+
+/* Services */
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:10px 18px;font-weight:600;color:var(--grey);transition:.25s}
+.filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.svc{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid #eee;transition:transform .45s var(--ease),box-shadow .45s,opacity .4s;display:flex;flex-direction:column}
+.svc.hide{display:none}
+.svc:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(0,0,0,.1)}
+.svc .ph{aspect-ratio:330/230;overflow:hidden;position:relative}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.svc:hover .ph img{transform:scale(1.08)}
+.svc .tag{position:absolute;left:14px;top:14px;background:var(--lime);color:var(--anthracite);font-size:.75rem;font-weight:800;padding:5px 12px;border-radius:999px}
+.svc .bd{padding:24px 24px 28px}
+.svc h3{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+.svc p{color:var(--grey);font-size:.95rem}
+
+/* Bandeau 100% santé / tiers payant */
+.band{background:var(--lime);border-radius:30px;padding:40px 46px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;color:var(--anthracite)}
+.band .big{font-size:clamp(2.4rem,1.6rem + 3vw,4rem);font-weight:900;line-height:.9}
+.band p{font-weight:500}
+
+/* Marques : défilement continu */
+.brands{padding:90px 0;background:var(--cream)}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-top:36px}
+.track{display:flex;gap:22px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track figure{width:190px;height:212px;border-radius:18px;overflow:hidden;background:#fff;flex:none;box-shadow:0 10px 25px rgba(0,0,0,.06);transition:transform .35s var(--ease)}
+.track figure:hover{transform:translateY(-6px) rotate(-1deg)}
+.track img{width:100%;height:100%;object-fit:cover}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Témoignages */
+.testi{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.tslider{position:relative;min-height:260px}
+.tcard{position:absolute;inset:0;background:#fff;border:1px solid #eee;border-radius:26px;padding:38px;opacity:0;transform:translateX(40px);transition:.7s var(--ease);pointer-events:none}
+.tcard.on{opacity:1;transform:none;pointer-events:auto}
+.tcard p{font-size:1.15rem;font-weight:500;line-height:1.55}
+.tcard .who{margin-top:20px;font-weight:800;display:flex;align-items:center;gap:12px}
+.tcard .who i{width:40px;height:40px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-style:normal;color:var(--anthracite)}
+.qmark{font-size:6rem;line-height:.6;color:var(--lime);font-weight:900}
+.tnav{display:flex;gap:10px;margin-top:24px}
+.tnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:1.1rem;transition:.25s}
+.tnav button:hover{background:var(--ink);color:#fff}
+.team{border-radius:26px;overflow:hidden;position:relative}
+.team img{width:100%;filter:grayscale(1);transition:filter .8s}
+.team:hover img{filter:grayscale(0)}
+.team figcaption{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:14px;padding:10px 16px;font-weight:700;font-size:.9rem}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.cinfo{display:grid;gap:14px;margin-top:26px}
+.cinfo a,.cinfo div{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--cream);font-weight:700;transition:.25s}
+.cinfo a:hover{background:var(--lime)}
+.cinfo .ic{width:44px;height:44px;border-radius:50%;background:var(--anthracite);color:var(--lime);display:grid;place-items:center;flex:none}
+.cinfo small{display:block;color:var(--grey);font-weight:500}
+.map{border-radius:26px;overflow:hidden;min-height:420px;background:#eee;position:relative}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.6) contrast(1.05)}
+
+/* Footer */
+footer{background:var(--anthracite);color:#cfcdc7;margin-top:110px;padding:70px 0 30px;border-radius:40px 40px 0 0}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-size:1.05rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--lime)}
+.demo-note{margin-top:46px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem;color:var(--grey-light);line-height:1.6}
+
+/* Bouton RDV flottant mobile */
+.fab{position:fixed;right:16px;bottom:16px;z-index:150;display:none}
+
+@media (max-width:1000px){
+  .tb-items .tb-item:nth-child(2){display:none}
+  .nav-links{position:fixed;inset:70px 0 auto 0;background:#fff;flex-direction:column;padding:24px;gap:16px;transform:translateY(-130%);transition:transform .4s var(--ease);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+  .nav-links.open{transform:none}
+  .burger{display:block}
+  .nav-cta .soc,.nav-cta .phone{display:none}
+  .cards,.svc-grid{grid-template-columns:1fr 1fr}
+  .shop,.testi,.contact,.grid2{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr;text-align:left}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .eye{display:none}
+}
+@media (max-width:640px){
+  .topbar .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  .tb-items{display:none}
+  .topbar .logo img{height:62px}
+  .hero{margin:0;border-radius:0 0 40px 40px}
+  .hero::after{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.88))}
+  .hero .since{width:104px;height:104px;right:16px;bottom:100px;font-size:.8rem}
+  .hero .since b{font-size:1.5rem}
+  .cards,.svc-grid,.fgrid{grid-template-columns:1fr}
+  .collage{height:420px}
+  section{padding:80px 0}
+  .tool-sec{margin:0;border-radius:30px}
+  .panel{padding:20px}
+  .steps button span{display:none}
+  .fab{display:inline-flex}
+  .nav-cta .btn{display:none}
+  .band{padding:30px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Optician",
+ "name":"Autres Regards",
+ "description":"Opticien indépendant au cœur de Roanne depuis 2006 : lunettes de vue et solaires, lentilles de contact, contrôle de la vue, atelier de montage.",
+ "image":"https://www.autresregards.fr/upload/content/8/autres-regards-opticien-roanne-1-1.webp",
+ "logo":"https://www.autresregards.fr/build/front/images/resources/logo.8673f5d9.png",
+ "telephone":"+33477686524",
+ "email":"autresregards2@wanadoo.fr",
+ "url":"https://www.autresregards.fr/",
+ "foundingDate":"2006",
+ "address":{"@type":"PostalAddress","streetAddress":"6 rue Alsace Lorraine","postalCode":"42300","addressLocality":"Roanne","addressCountry":"FR"},
+ "areaServed":"Roanne",
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"14:00","closes":"19:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"12:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:00","closes":"19:00"}
+ ],
+ "sameAs":["https://www.instagram.com/autresregardsroanne/","https://www.facebook.com/profile.php?id=100042021833458"]
+}
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="demo">Maquette de démonstration — proposition de refonte du site Autres Regards</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Autres Regards Optique, accueil"><img src="https://www.autresregards.fr/build/front/images/resources/logo.8673f5d9.png" alt="Logo Autres Regards Optique" width="200" height="85"></a>
+    <div class="tb-items">
+      <a class="tb-item" href="tel:+33477686524"><span class="tb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span><small>Contact</small><strong>04.77.68.65.24</strong></span></a>
+      <a class="tb-item" href="mailto:autresregards2@wanadoo.fr"><span class="tb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg></span><span><small>Email</small><strong>autresregards2@wanadoo.fr</strong></span></a>
+      <a class="tb-item" href="#contact"><span class="tb-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg></span><span><small>Adresse</small><strong>6, rue Alsace Lorraine<br>42300 Roanne</strong></span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="main" id="nav">
+  <div class="wrap">
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="links">
+      <li><a href="#accueil" class="active">Accueil</a></li>
+      <li><a href="#boutique">La Boutique</a></li>
+      <li><a href="#services">Nos Services</a></li>
+      <li><a href="#marques">Nos Marques</a></li>
+      <li><a href="#temoignages">Témoignages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="soc" href="https://www.facebook.com/profile.php?id=100042021833458" target="_blank" rel="noopener" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.5 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a>
+      <a class="soc" href="https://www.instagram.com/autresregardsroanne/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a class="btn btn-black phone magnet" href="tel:+33477686524">04.77.68.65.24</a>
+      <a class="btn btn-lime magnet" href="#rendez-vous">Prendre rendez-vous</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="accueil" style="padding:0">
+  <div class="slides">
+    <div class="slide on" style="background-image:url('https://www.autresregards.fr/upload/content/8/autres-regards-opticien-roanne-1-1.webp')"></div>
+    <div class="slide" style="background-image:url('https://www.autresregards.fr/upload/content/9/autres-regards-opticien-roanne-2-2.webp')"></div>
+    <div class="slide" style="background-image:url('https://www.autresregards.fr/upload/content/10/autres-regards-opticien-roanne-3-2.webp')"></div>
+  </div>
+  <div class="eye" aria-hidden="true">
+    <svg viewBox="0 0 120 70"><path d="M4 35 Q60 -12 116 35 Q60 82 4 35Z" fill="#fff" stroke="#262726" stroke-width="4"/><g id="pupil"><circle cx="60" cy="35" r="17" fill="#abc93a"/><circle cx="60" cy="35" r="8" fill="#262726"/><circle cx="55" cy="30" r="3" fill="#fff"/></g></svg>
+  </div>
+  <div class="wrap hero-in">
+    <p class="kicker">Bienvenue dans notre boutique Autres Regards</p>
+    <h1><span class="bar"></span><span><span class="word"><span style="animation-delay:.5s">Opticien</span></span> <span class="word"><span style="animation-delay:.62s">à</span></span> <span class="word"><span style="animation-delay:.74s">Roanne</span></span></span></h1>
+    <div class="hero-ctas">
+      <a class="btn btn-black magnet" href="#services">Nos Services</a>
+      <a class="btn btn-lime magnet" href="#rendez-vous">Mon ordonnance &amp; rendez-vous →</a>
+    </div>
+  </div>
+  <div class="since"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circ" d="M75 75 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs><text font-size="11" font-weight="700" fill="#abc93a" letter-spacing="3"><textPath href="#circ">OPTICIEN INDÉPENDANT • ROANNE • AUTRES REGARDS •</textPath></text></svg><span>Depuis<b>2006</b></span></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<div class="wrap cards">
+  <article class="card reveal">
+    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 14h4M2 14l1-6M22 14l-1-6"/></svg></div>
+    <small>large gamme de lunettes, montures uniques</small>
+    <h3>Conseils adaptés</h3>
+    <a class="more" href="#services">Nos services →</a>
+  </article>
+  <article class="card reveal" style="transition-delay:.1s">
+    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <small>Qualifié et équipé</small>
+    <h3>Contrôlez votre vue</h3>
+    <a class="more" href="#rendez-vous">Réserver un créneau →</a>
+  </article>
+  <article class="card dark reveal" style="transition-delay:.2s">
+    <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#262726" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+    <small>Nouveau</small>
+    <h3>Mon ordonnance est-elle encore valable ?</h3>
+    <a class="more" href="#rendez-vous" style="color:var(--lime)">Vérifier en 10 secondes →</a>
+  </article>
+</div>
+
+<section id="boutique">
+  <div class="wrap shop">
+    <div class="collage reveal">
+      <figure class="c1"><img src="https://www.autresregards.fr/upload/content/3/autres-regards-opticien-2-1-1-1.jpg" alt="Le mur de montures de la boutique Autres Regards" loading="lazy"></figure>
+      <figure class="c2"><img src="https://www.autresregards.fr/upload/content/3/autres-regards-opticien-8-1.jpg" alt="L'espace enfants de la boutique" loading="lazy"></figure>
+      <figure class="c3"><img src="https://www.autresregards.fr/upload/content/3/autres-regards-opticien-7-1-1-1.jpg" alt="Contrôle de la vue en boutique" loading="lazy"></figure>
+      <div class="badge"><b>2006</b>votre opticien<br>indépendant</div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Bienvenue chez Autres Regards</span>
+      <h2>Votre opticien à Roanne</h2>
+      <p class="lead">Depuis 2006, votre opticien Siavosh, passionné d'optique, a créé son magasin Autres Regards avec l'envie de vous proposer des lunettes de qualité. Sa philosophie : le service client, la confiance et le conseil personnalisé. En plein cœur de Roanne, au 6 rue Alsace Lorraine, Siavosh vous accueille avec Alyson, toujours disponibles pour améliorer votre qualité de vue.</p>
+      <ul class="checks">
+        <li>Pour les adultes, les enfants, les sportifs…</li>
+        <li>Contrôle de la vue, atelier de montage, SAV</li>
+        <li>100% Santé Optique, une large gamme de lunettes de vue alliant qualité et esthétique</li>
+        <li>Tiers payant pour les mutuelles conventionnées</li>
+      </ul>
+      <p class="quote-line">Chez Autres Regards, vous trouverez forcément lunettes à votre vue !</p>
+      <div class="hours">
+        <div><span class="status" id="status"><i></i><span>…</span></span></div>
+        <table id="hours" aria-label="Horaires d'ouverture">
+          <tr data-d="1"><td>Le lundi</td><td>14h00 – 19h00</td></tr>
+          <tr data-d="2-6"><td>Du mardi au samedi</td><td>9h00 – 12h00 · 14h00 – 19h00</td></tr>
+          <tr data-d="0"><td>Le dimanche</td><td>Fermé</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTIL CENTRAL ============ -->
+<section class="tool-sec" id="rendez-vous">
+  <div class="wrap">
+    <div class="tool-head reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--grey-light)">Nous sommes à votre écoute</span>
+        <h2>Votre ordonnance,<br>votre rendez-vous.</h2>
+      </div>
+      <p class="lead">Vérifiez si votre ordonnance permet encore un renouvellement de lunettes, choisissez le motif de votre visite puis un créneau dans les horaires de la boutique. Votre demande part directement chez Autres Regards, qui la confirme.</p>
+    </div>
+
+    <div class="steps" role="tablist">
+      <button class="on" data-step="0" role="tab">1. Ordonnance<span>validité en un coup d'œil</span></button>
+      <button data-step="1" role="tab">2. Motif<span>pourquoi venez-vous ?</span></button>
+      <button data-step="2" role="tab">3. Créneau<span>jour et heure</span></button>
+      <button data-step="3" role="tab">4. Confirmation<span>récapitulatif</span></button>
+    </div>
+
+    <!-- Étape 1 -->
+    <div class="panel on" data-panel="0">
+      <div class="grid2">
+        <div>
+          <label class="f">Âge du porteur des lunettes</label>
+          <div class="seg" id="ages">
+            <button data-age="child">Moins de 16 ans</button>
+            <button data-age="adult" class="on">16 à 42 ans</button>
+            <button data-age="senior">43 ans et plus</button>
+          </div>
+          <label class="f" for="odate" style="margin-top:26px">Date de l'ordonnance</label>
+          <input class="in" type="month" id="odate">
+          <label class="f" style="margin-top:26px">J'ai besoin de</label>
+          <div class="seg" id="needs">
+            <button data-need="new" class="on">Nouvelles lunettes</button>
+            <button data-need="broken">Remplacer des lunettes cassées</button>
+          </div>
+        </div>
+        <div>
+          <label class="f">Durée de validité utilisée</label>
+          <div class="gauge"><div class="gauge-bar"><div class="gauge-fill" id="gfill"></div></div>
+            <div class="gauge-labels"><span id="gstart">Ordonnance</span><span id="gend">Limite</span></div></div>
+          <div class="verdict" id="verdict"><h4>Indiquez la date de votre ordonnance</h4><p>Le résultat s'affiche immédiatement.</p></div>
+          <p class="small">Règles de renouvellement des lunettes par l'opticien (service-public.fr) : ordonnance utilisable 1 an avant 16 ans, 5 ans de 16 à 42 ans, 3 ans à partir de 43 ans, sauf mention contraire de l'ophtalmologiste. Lunettes cassées : remplacement à l'identique si l'ordonnance a moins de 3 ans. Information indicative, l'opticien confirme en boutique.</p>
+        </div>
+      </div>
+      <div class="nav-step"><span></span><button class="btn btn-lime" data-go="1">Choisir le motif →</button></div>
+    </div>
+
+    <!-- Étape 2 -->
+    <div class="panel" data-panel="1">
+      <div class="motifs" id="motifs">
+        <button class="motif" data-m="Contrôle de la vue" data-d="30"><b>Contrôle de la vue</b><small>Qualifié et équipé · 30 min</small></button>
+        <button class="motif" data-m="Choix de lunettes de vue" data-d="45"><b>Choix de lunettes de vue</b><small>Montures et verres · 45 min</small></button>
+        <button class="motif" data-m="Lunettes solaires" data-d="30"><b>Lunettes solaires</b><small>Protection UV 100 % · 30 min</small></button>
+        <button class="motif" data-m="Lentilles de contact" data-d="45"><b>Lentilles de contact</b><small>Rigides ou souples · 45 min</small></button>
+        <button class="motif" data-m="Verres progressifs" data-d="45"><b>Verres progressifs</b><small>Vision à toutes distances · 45 min</small></button>
+        <button class="motif" data-m="Ajustement / SAV" data-d="15"><b>Ajustement / SAV</b><small>Atelier de montage · 15 min</small></button>
+      </div>
+      <label class="f" for="note" style="margin-top:24px">Un détail à préciser ? (facultatif)</label>
+      <textarea class="in" id="note" rows="2" placeholder="Ex. : lunettes pour mon fils, monture sport, mutuelle…"></textarea>
+      <div class="nav-step"><button class="btn btn-ghost" data-go="0">← Retour</button><button class="btn btn-lime" data-go="2">Choisir un créneau →</button></div>
+    </div>
+
+    <!-- Étape 3 -->
+    <div class="panel" data-panel="2">
+      <label class="f">Jour</label>
+      <div class="days" id="days"></div>
+      <label class="f" style="margin-top:22px">Heure</label>
+      <div class="slots" id="slots"><p class="small">Choisissez d'abord un jour.</p></div>
+      <div class="nav-step"><button class="btn btn-ghost" data-go="1">← Retour</button><button class="btn btn-lime" data-go="3">Vérifier ma demande →</button></div>
+    </div>
+
+    <!-- Étape 4 -->
+    <div class="panel" data-panel="3">
+      <div class="grid2">
+        <div>
+          <label class="f" for="nom">Nom et prénom</label>
+          <input class="in" id="nom" autocomplete="name" placeholder="Votre nom">
+          <label class="f" for="tel" style="margin-top:18px">Téléphone</label>
+          <input class="in" id="tel" type="tel" autocomplete="tel" placeholder="06 …">
+          <div class="actions">
+            <button class="btn btn-lime" id="send">Envoyer ma demande</button>
+            <button class="btn btn-ghost" id="ics">Ajouter à mon agenda</button>
+          </div>
+          <p class="small">La demande s'ouvre dans votre messagerie, adressée à autresregards2@wanadoo.fr. Le rendez-vous est confirmé par la boutique. Vous préférez appeler ? <a href="tel:+33477686524" style="color:var(--lime)">04.77.68.65.24</a></p>
+        </div>
+        <dl class="recap" id="recap"></dl>
+      </div>
+      <div class="nav-step"><button class="btn btn-ghost" data-go="2">← Retour</button><span></span></div>
+    </div>
+  </div>
+  <div style="height:110px"></div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div><span class="eyebrow">Votre opticien à Roanne Autres Regards</span><h2>Nos services</h2></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">Tout</button>
+        <button data-f="lunettes">Lunettes</button>
+        <button data-f="vue">Vue</button>
+        <button data-f="atelier">Atelier</button>
+      </div>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal" data-c="lunettes"><div class="ph"><img src="https://www.autresregards.fr/upload/content/14/optique-adultes-enfants-1.jpg" alt="Lunettes pour adultes et enfants" loading="lazy"><span class="tag">Adultes et enfants</span></div><div class="bd"><h3>Adultes et Enfants</h3><p>Une large gamme de lunettes pour adultes et enfants, qui répondent à tous les besoins de nos clients.</p></div></article>
+      <article class="svc reveal" data-c="lunettes"><div class="ph"><img src="https://www.autresregards.fr/upload/content/23/solaires-1.jpg" alt="Lunettes de vue et solaires" loading="lazy"><span class="tag">UV 100 %</span></div><div class="bd"><h3>Lunette de vue / solaire</h3><p>Pour hommes, femmes et enfants, des montures élégantes et tendance aux modèles plus sportifs. Toutes nos lunettes de soleil offrent une protection UV à 100 %.</p></div></article>
+      <article class="svc reveal" data-c="lunettes"><div class="ph"><img src="https://www.autresregards.fr/upload/content/15/service-v1-2-1-1.jpg" alt="Lunettes pour les sportifs" loading="lazy"><span class="tag">Sport</span></div><div class="bd"><h3>Vue des sportifs</h3><p>Course à pied, cyclisme, natation, plongée, tennis… des lunettes pour une vision claire et nette, même dans des conditions difficiles.</p></div></article>
+      <article class="svc reveal" data-c="atelier"><div class="ph"><img src="https://www.autresregards.fr/upload/content/3/autres-regards-opticien-5-1-1.jpg" alt="Atelier de montage de la boutique" loading="lazy"><span class="tag">En boutique</span></div><div class="bd"><h3>Atelier de montage</h3><p>Des montages optiques précis et esthétiques, avec la monture et les verres les mieux adaptés à vos besoins.</p></div></article>
+      <article class="svc reveal" data-c="vue"><div class="ph"><img src="https://www.autresregards.fr/upload/content/3/autres-regards-opticien-4-1-1-1.jpg" alt="Contrôle de la vue chez Autres Regards" loading="lazy"><span class="tag">Qualifié et équipé</span></div><div class="bd"><h3>Contrôle de la vue</h3><p>Nous ne remplaçons pas votre ophtalmologue : il s'agit de contrôler régulièrement votre vue pour vérifier rapidement la correction à adapter.</p></div></article>
+      <article class="svc reveal" data-c="vue"><div class="ph"><img src="https://www.autresregards.fr/upload/content/25/lentilles-contact-1.jpg" alt="Lentilles de contact" loading="lazy"><span class="tag">Rigides et souples</span></div><div class="bd"><h3>Lentilles</h3><p>Myopie, hypermétropie, astigmatisme, presbytie : journalières, mensuelles ou annuelles, nous vous conseillons la meilleure solution pour votre confort.</p></div></article>
+    </div>
+    <div class="band reveal" style="margin-top:60px">
+      <div class="big">100%<br>Santé</div>
+      <p>Une large gamme de lunettes de vue alliant qualité et esthétique, et le tiers payant pour les mutuelles conventionnées. Pensez à apporter votre ordonnance et votre carte de mutuelle.</p>
+      <a class="btn btn-black magnet" href="#rendez-vous">Prendre rendez-vous</a>
+    </div>
+  </div>
+</section>
+
+<section class="brands" id="marques">
+  <div class="wrap reveal"><span class="eyebrow">Une sélection exigeante</span><h2>Nos marques</h2></div>
+  <div class="marquee" aria-label="Marques disponibles en boutique"><div class="track" id="track"></div></div>
+</section>
+
+<section id="temoignages">
+  <div class="wrap testi">
+    <figure class="team reveal"><img src="https://www.autresregards.fr/upload/content/3/autres-regards-opticien-roanne-1-1-1.jpg" alt="Alyson et Siavosh, l'équipe Autres Regards" loading="lazy"><figcaption>Alyson et Siavosh — « un beau duo »</figcaption></figure>
+    <div class="reveal">
+      <span class="eyebrow">Nos clients</span>
+      <h2>En quelques mots…</h2>
+      <div class="qmark">“</div>
+      <div class="tslider" id="tslider">
+        <div class="tcard on"><p>Compétence, écoute, amabilité, grand choix de montures, tout est fait pour satisfaire la cliente exigeante que je suis. Je recommande cette boutique.</p><div class="who"><i>C</i>Claude D</div></div>
+        <div class="tcard"><p>De très bons conseils pour le choix des lunettes de mon homme et bel accueil. Merci !</p><div class="who"><i>C</i>Claire P.</div></div>
+        <div class="tcard"><p>La compétence, l'accueil, la qualité… sont au rendez-vous. Ça fait 25 ans que je porte des lunettes, c'est la première fois que je suis à 100 % satisfait !</p><div class="who"><i>P</i>Pascal G.</div></div>
+        <div class="tcard"><p>Grand merci à Alyson et au gérant, un beau duo. Très agréable et ultra-accueillant. Je recommande.</p><div class="who"><i>W</i>Wilfrid N.</div></div>
+        <div class="tcard"><p>J'ai été très agréablement surpris, un accueil nickel et un service personnalisé, on n'hésite pas à passer du temps avec nous.</p><div class="who"><i>C</i>Cyril P.</div></div>
+      </div>
+      <div class="tnav"><button id="tprev" aria-label="Avis précédent">←</button><button id="tnext" aria-label="Avis suivant">→</button></div>
+      <p class="small" style="color:var(--grey)">Avis repris du site actuel d'Autres Regards.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-bottom:0">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Autres Regards Opticien</h2>
+      <p class="lead">Nous sommes à votre écoute, prenez rendez-vous.</p>
+      <div class="cinfo">
+        <a href="tel:+33477686524"><span class="ic">☎</span><span><small>Téléphone</small>04.77.68.65.24</span></a>
+        <a href="mailto:autresregards2@wanadoo.fr"><span class="ic">@</span><span><small>Email</small>autresregards2@wanadoo.fr</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=6+rue+Alsace+Lorraine+42300+Roanne" target="_blank" rel="noopener"><span class="ic">⌖</span><span><small>Adresse</small>6, rue Alsace Lorraine – 42300 Roanne</span></a>
+      </div>
+    </div>
+    <div class="map reveal"><iframe title="Plan d'accès Autres Regards" loading="lazy" src="https://www.google.com/maps?q=6+rue+Alsace+Lorraine,+42300+Roanne&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="https://www.autresregards.fr/build/front/images/resources/logo.8673f5d9.png" alt="Autres Regards Optique" style="height:70px;margin-bottom:16px"><p>Votre opticien à Roanne<br>04.77.68.65.24<br>autresregards2@wanadoo.fr<br>6, rue Alsace Lorraine – 42300 – Roanne</p></div>
+      <div><h4>Services</h4><ul><li><a href="#accueil">Accueil</a></li><li><a href="#boutique">La Boutique</a></li><li><a href="#services">Nos Services</a></li><li><a href="#marques">Nos Marques</a></li><li><a href="#temoignages">Témoignages</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Ouverture</h4><ul><li>Le lundi : 14h00 – 19h00</li><li>Du mardi au samedi : 9h00 – 12h00 / 14h00 – 19h00</li><li>Le dimanche : fermé</li></ul></div>
+      <div><h4>Suivez-nous</h4><ul><li><a href="https://www.instagram.com/autresregardsroanne/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=100042021833458" target="_blank" rel="noopener">Facebook</a></li><li><a href="#rendez-vous">Prendre rendez-vous</a></li></ul></div>
+    </div>
+    <p class="demo-note">Maquette de démonstration réalisée pour Autres Regards, sans engagement. Couleurs, police, textes, avis et photos repris du site actuel autresregards.fr (photos de la boutique et visuels déjà publiés par l'opticien) ; tout reste ajustable. L'outil de validité d'ordonnance est indicatif (règles publiées sur service-public.fr) et la prise de rendez-vous envoie une demande par mail, à confirmer par la boutique.</p>
+  </div>
+</footer>
+
+<a class="btn btn-lime fab" href="#rendez-vous">Rendez-vous</a>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* progress + nav */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';$('#nav').classList.toggle('scrolled',scrollY>160)},{passive:true});
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+const secs=['accueil','boutique','services','marques','temoignages','contact'].map(id=>document.getElementById(id));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&so.observe(s));
+
+/* reveals */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>ro.observe(el));
+
+/* hero slider */
+const slides=$$('.slide'),dots=$('#dots');let si=0;
+slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));if(!i)b.className='on';b.onclick=()=>go(i);dots.appendChild(b)});
+function go(i){slides[si].classList.remove('on');dots.children[si].classList.remove('on');si=i;slides[si].classList.add('on');dots.children[si].classList.add('on')}
+if(!reduce)setInterval(()=>go((si+1)%slides.length),6000);
+
+/* oeil signature */
+const pupil=$('#pupil'),eye=$('.eye');
+if(pupil&&!reduce)addEventListener('mousemove',e=>{const r=eye.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const a=Math.atan2(dy,dx),d=Math.min(1,Math.hypot(dx,dy)/400);pupil.setAttribute('transform',`translate(${Math.cos(a)*24*d} ${Math.sin(a)*12*d})`)});
+
+/* boutons magnétiques */
+if(!reduce&&matchMedia('(hover:hover)').matches)$$('.magnet').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+
+/* horaires (vrais horaires du site) */
+const H={0:[],1:[[14,19]],2:[[9,12],[14,19]],3:[[9,12],[14,19]],4:[[9,12],[14,19]],5:[[9,12],[14,19]],6:[[9,12],[14,19]]};
+(function status(){const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;const open=H[d].some(([a,b])=>h>=a&&h<b);const s=$('#status');s.classList.toggle('open',open);
+let txt=open?'Ouvert en ce moment':'Fermé actuellement';
+if(!open){for(let k=0;k<8;k++){const dd=(d+k)%7;const nx=H[dd].find(([a])=>k>0||a>h);if(nx){txt+=' · ouvre '+(k===0?"aujourd'hui":k===1?'demain':['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][dd])+' à '+nx[0]+'h';break}}}
+s.lastElementChild.textContent=txt;
+$$('#hours tr').forEach(tr=>{const v=tr.dataset.d;tr.classList.toggle('today',v.includes('-')?(d>=2&&d<=6):+v===d)})})();
+
+/* ===== OUTIL ===== */
+const st={age:'adult',need:'new',odate:null,motif:null,dur:30,day:null,slot:null};
+const steps=$$('.steps button'),panels=$$('.panel');
+function show(i){panels.forEach((p,k)=>p.classList.toggle('on',k===i));steps.forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});if(i===3)recap();$('#rendez-vous').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+steps.forEach(b=>b.onclick=()=>show(+b.dataset.step));
+$$('[data-go]').forEach(b=>b.onclick=()=>{const t=+b.dataset.go;if(t===2&&!st.motif){toast('Choisissez un motif de visite');return}if(t===3&&!st.slot){toast('Choisissez un jour et une heure');return}show(t)});
+function seg(id,key){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=b.dataset[key];validity()})}
+seg('ages','age');seg('needs','need');
+const od=$('#odate');const now=new Date();od.max=now.toISOString().slice(0,7);
+od.oninput=()=>{st.odate=od.value;validity()};
+const fmtM=d=>d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+function validity(){
+  const v=$('#verdict');if(!st.odate){return}
+  const [y,m]=st.odate.split('-').map(Number);const start=new Date(y,m-1,1);
+  const years=st.need==='broken'?3:({child:1,adult:5,senior:3})[st.age];
+  const end=new Date(start);end.setFullYear(end.getFullYear()+years);
+  const pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100));
+  const f=$('#gfill');f.style.width=pct+'%';f.style.background=pct>=100?'#ffb38a':pct>80?'#e6c85a':'var(--lime)';
+  $('#gstart').textContent=fmtM(start);$('#gend').textContent=fmtM(end);
+  const months=Math.round((end-now)/(1000*60*60*24*30.44));
+  if(now<end){v.className='verdict ok';v.innerHTML=`<h4>Votre ordonnance reste utilisable</h4><p>${st.need==='broken'?'Pour remplacer des lunettes cassées à l\'identique':'Pour un renouvellement de lunettes'}, elle est valable jusqu'à ${fmtM(end)} (encore environ ${months} mois). Pensez à l'apporter en boutique avec votre carte de mutuelle.</p>`}
+  else{v.className='verdict ko';v.innerHTML=`<h4>Ordonnance probablement expirée</h4><p>Elle n'est plus utilisable depuis ${fmtM(end)} pour ${st.need==='broken'?'un remplacement à l\'identique':'un renouvellement'}. Passez quand même : nous contrôlons votre vue et vous orientons si une nouvelle ordonnance est nécessaire.</p>`}
+}
+$$('.motif').forEach(b=>b.onclick=()=>{$$('.motif').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.motif=b.dataset.m;st.dur=+b.dataset.d;st.slot=null;if(st.day)slots()});
+/* jours : 14 prochains jours, dimanche fermé */
+const days=$('#days');
+for(let k=0;k<15;k++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+k);const b=document.createElement('button');b.className='day';b.innerHTML=`<small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small>`;
+ if(!H[d.getDay()].length)b.disabled=true;
+ b.onclick=()=>{$$('.day').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.day=d;st.slot=null;slots()};days.appendChild(b)}
+function slots(){const box=$('#slots');box.innerHTML='';const d=st.day;const step=30;let n=0;
+ H[d.getDay()].forEach(([a,b])=>{for(let t=a*60;t+st.dur<=b*60;t+=step){const dt=new Date(d);dt.setHours(0,t,0,0);if(dt<=new Date(Date.now()+3600e3))continue;
+  const s=document.createElement('button');s.className='slot';s.textContent=String(Math.floor(t/60)).padStart(2,'0')+'h'+String(t%60).padStart(2,'0');
+  s.onclick=()=>{$$('.slot').forEach(x=>x.classList.remove('on'));s.classList.add('on');st.slot=dt};box.appendChild(s);n++}});
+ if(!n)box.innerHTML='<p class="small">Plus de créneau ce jour-là, essayez un autre jour.</p>'}
+const fmtD=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function recap(){const r=$('#recap');
+ r.innerHTML=`<dt>Motif</dt><dd>${st.motif||'—'}</dd><dt>Créneau souhaité</dt><dd>${st.slot?fmtD(st.slot):'—'}</dd><dt>Durée indicative</dt><dd>${st.dur} min</dd><dt>Ordonnance</dt><dd>${st.odate?($('#verdict').classList.contains('ok')?'Utilisable':'À vérifier en boutique'):'Non renseignée'}</dd>
+ <div class="bring"><b>À apporter :</b> votre ordonnance, votre carte Vitale, votre carte de mutuelle${/Lentilles|lunettes|progressifs/i.test(st.motif||'')?' et vos lunettes actuelles':''}.<br>6, rue Alsace Lorraine – 42300 Roanne</div>`}
+$('#send').onclick=()=>{if(!st.slot){toast('Choisissez un créneau');show(2);return}
+ const nom=$('#nom').value.trim(),tel=$('#tel').value.trim();if(!nom||!tel){toast('Indiquez votre nom et votre téléphone');return}
+ const body=`Bonjour,\n\nJe souhaite prendre rendez-vous :\n- Motif : ${st.motif}\n- Créneau souhaité : ${fmtD(st.slot)}\n- Ordonnance : ${st.odate||'non renseignée'}\n${$('#note').value?'- Précision : '+$('#note').value+'\n':''}\n${nom}\n${tel}`;
+ location.href='mailto:autresregards2@wanadoo.fr?subject='+encodeURIComponent('Demande de rendez-vous – '+st.motif)+'&body='+encodeURIComponent(body);toast('Votre messagerie s\'ouvre avec la demande prête')};
+$('#ics').onclick=()=>{if(!st.slot){toast('Choisissez un créneau');show(2);return}
+ const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T'+p(d.getHours())+p(d.getMinutes())+'00';
+ const e=new Date(st.slot.getTime()+st.dur*60000);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Autres Regards//RDV//FR','BEGIN:VEVENT','UID:'+Date.now()+'@autresregards','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st.slot),'DTEND:'+f(e),'SUMMARY:Autres Regards – '+st.motif+' (à confirmer)','LOCATION:6 rue Alsace Lorraine\\, 42300 Roanne','DESCRIPTION:Apporter ordonnance\\, carte Vitale et carte de mutuelle. Tél. 04 77 68 65 24','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rdv-autres-regards.ics';a.click();toast('Fichier agenda téléchargé')};
+
+/* services filtrables */
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.svc').forEach(s=>s.classList.toggle('hide',b.dataset.f!=='all'&&s.dataset.c!==b.dataset.f))});
+
+/* marques (visuels du site actuel) */
+const B=['meta-1','vanessa-bruno-1','chloe-1','prada-1','porsche-1','rayban-1','choppard-1','tomford-2-1','dior-1-1','naoned-1-1','celine-2-1','gaston-1-1','kaleos-1-1','isabelle-marrant'];
+const tr=$('#track');[...B,...B].forEach(n=>{const f=document.createElement('figure');f.innerHTML=`<img src="https://www.autresregards.fr/upload/content/4/${n}.jpg" alt="${n.replace(/-\d.*$|-1$/,'').replace(/-/g,' ')}" loading="lazy">`;tr.appendChild(f)});
+
+/* témoignages */
+const tc=$$('.tcard');let ti=0;const tgo=i=>{tc[ti].classList.remove('on');ti=(i+tc.length)%tc.length;tc[ti].classList.add('on')};
+$('#tnext').onclick=()=>tgo(ti+1);$('#tprev').onclick=()=>tgo(ti-1);if(!reduce)setInterval(()=>tgo(ti+1),7000);
+})();
+</script>
+</body>
+</html>
