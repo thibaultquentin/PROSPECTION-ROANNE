@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arganoë — Location de canoës et kayaks sur la Loire | Baugy, Brionnais</title>
+<meta name="description" content="Arganoë loue canoës et kayaks pour descendre la Loire depuis Baugy, près de Marcigny : à l'heure, à la demi-journée, à la journée ou sur plusieurs jours, remontée en minibus.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   CHARTE — Arganoë n'a pas de site ni de charte publiée.
+   Les couleurs ci-dessous sont relevées sur ses propres photos
+   (coques des canoës et kayaks, sable des grèves de Loire, eau).
+   Elles sont regroupées ici pour être ajustées en quelques lignes
+   le jour où un logo ou des codes couleur sont fournis.
+   ========================================================== */
+:root{
+  --loire:#1f4a4f;        /* eau profonde de la Loire */
+  --loire-2:#2d6a6f;
+  --loire-ink:#0f2a2d;
+  --sable:#efe6d2;        /* grève de Loire */
+  --sable-2:#f8f3e8;
+  --galet:#d6c9ad;
+  --orange:#f2672e;       /* kayak orange */
+  --jaune:#f6c21c;        /* kayak jaune */
+  --violet:#9a63c9;       /* canoë violet */
+  --vert:#1f9a59;         /* canoë vert */
+  --bleu:#3a8fd6;         /* kayak bleu */
+  --texte:#18282a;
+  --muted:#5b6a6b;
+  --radius:18px;
+  --f-titre:"Bricolage Grotesque", system-ui, sans-serif;
+  --f-texte:"Inter", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--sable-2);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-titre);line-height:1.05;letter-spacing:-.02em}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* Bandeau démo */
+.demo{background:var(--loire-ink);color:#e9f1ef;font-size:.8rem;text-align:center;padding:7px 16px}
+.demo b{color:var(--jaune)}
+
+/* Signature : bande de coques empilées, comme sur la remorque */
+.hulls{display:flex;height:8px}
+.hulls span{flex:1}
+.hulls span:nth-child(1){background:var(--orange)}
+.hulls span:nth-child(2){background:var(--jaune)}
+.hulls span:nth-child(3){background:var(--violet)}
+.hulls span:nth-child(4){background:var(--vert)}
+.hulls span:nth-child(5){background:var(--bleu)}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(248,243,232,.86);backdrop-filter:blur(10px) saturate(160%);border-bottom:1px solid rgba(31,74,79,.08);transition:box-shadow .3s}
+header.top.scrolled{box-shadow:0 8px 30px rgba(15,42,45,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-titre);font-weight:800;font-size:1.45rem;color:var(--loire)}
+.logo svg{width:38px;height:38px}
+.logo small{display:block;font-family:var(--f-texte);font-weight:500;font-size:.7rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:-2px}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{text-decoration:none;font-weight:500;font-size:.95rem;position:relative}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:13px 22px;font-size:.95rem;transition:transform .2s var(--ease),box-shadow .2s,background .2s;font-family:var(--f-texte);min-height:46px}
+.btn:active{transform:scale(.96)}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(242,103,46,.35)}
+.btn-o:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,103,46,.45)}
+.btn-l{background:transparent;color:var(--loire);border:2px solid var(--loire)}
+.btn-l:hover{background:var(--loire);color:#fff}
+.btn-w{background:#fff;color:var(--loire)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--loire);margin:5px auto;transition:.3s}
+
+/* Hero */
+.hero{position:relative;min-height:88vh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:-6% 0 0 0;background:url("https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-4.jpg") center 60%/cover no-repeat;transform:scale(1.08);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.16) translate(-2%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,45,.25) 0%,rgba(15,42,45,.35) 40%,rgba(15,42,45,.88) 100%);z-index:1}
+.hero-in{position:relative;z-index:2;padding:0 0 9vh}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:500}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--jaune);box-shadow:0 0 0 0 rgba(246,194,28,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(246,194,28,0)}100%{box-shadow:0 0 0 0 rgba(246,194,28,0)}}
+.hero h1{font-size:clamp(2.7rem,1.6rem + 5.4vw,6.2rem);font-weight:800;margin:18px 0 18px;max-width:15ch}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+@keyframes up{to{transform:none}}
+.hero h1 em{font-style:normal;color:var(--jaune)}
+.hero p.lead{font-size:clamp(1.05rem,.95rem + .5vw,1.3rem);max-width:56ch;opacity:.93}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;font-size:.92rem;opacity:.9}
+.hero-facts span{display:flex;align-items:center;gap:8px}
+.hero-facts svg{width:18px;height:18px;flex:none}
+.waves{position:absolute;left:0;right:0;bottom:-1px;z-index:3;height:60px}
+.waves path{animation:wave 9s linear infinite}
+.waves path:nth-child(2){animation-duration:13s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:clamp(70px,8vw,120px) 0}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--orange);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
+.h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.6rem);font-weight:800;color:var(--loire);margin:12px 0 16px;max-width:20ch}
+.sub{color:var(--muted);max-width:60ch;font-size:1.05rem}
+
+/* Marquee */
+.marquee{background:var(--loire);color:var(--sable);overflow:hidden;padding:16px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:40px;animation:mq 34s linear infinite;font-family:var(--f-titre);font-weight:700;font-size:1.3rem}
+.marquee .track span{display:inline-flex;align-items:center;gap:40px}
+.marquee .track span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--jaune)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Formules */
+.formules{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.f-card{position:relative;background:#fff;border-radius:var(--radius);padding:28px 24px 24px;border:1px solid rgba(31,74,79,.08);transition:transform .35s var(--ease),box-shadow .35s;overflow:hidden}
+.f-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--c)}
+.f-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(15,42,45,.12)}
+.f-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);margin-bottom:18px}
+.f-card h3{font-size:1.35rem;color:var(--loire);margin-bottom:8px}
+.f-card p{color:var(--muted);font-size:.95rem}
+.f-card .px{margin-top:18px;font-family:var(--f-titre);font-weight:800;font-size:1.8rem;color:var(--loire-ink)}
+.f-card .px small{font-family:var(--f-texte);font-size:.78rem;font-weight:500;color:var(--muted)}
+
+/* Outil */
+.tool{background:var(--loire);color:#eaf3f1;position:relative;overflow:hidden}
+.tool::after{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(246,194,28,.18),transparent 65%)}
+.tool .h2{color:#fff}
+.tool .sub{color:#bcd3d0}
+.tool-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:44px;position:relative;z-index:1}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px}
+.step-l{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--jaune);font-weight:600;margin:0 0 12px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{display:block;cursor:pointer;border-radius:14px;padding:14px 12px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);text-align:center;transition:.25s var(--ease);font-weight:600;font-size:.92rem;min-height:72px}
+.choice label small{display:block;font-weight:400;font-size:.75rem;color:#a9c3bf;margin-top:4px}
+.choice input:checked+label{background:var(--sable);color:var(--loire-ink);border-color:var(--jaune);transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.choice input:checked+label small{color:var(--muted)}
+.choice input:focus-visible+label{outline:3px solid var(--jaune);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.field label.t{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px}
+.field input[type=date]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:inherit;color-scheme:dark;min-height:48px}
+.stepper{display:flex;align-items:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden;min-height:48px}
+.stepper button{width:48px;height:48px;border:0;background:transparent;color:#fff;font-size:1.4rem;cursor:pointer;transition:background .2s}
+.stepper button:hover{background:rgba(255,255,255,.12)}
+.stepper output{flex:1;text-align:center;font-family:var(--f-titre);font-size:1.3rem;font-weight:700}
+.boats{display:flex;gap:6px;flex-wrap:wrap;min-height:30px;margin:-6px 0 20px}
+.boat{width:40px;height:14px;border-radius:50%;animation:pop .45s var(--ease) both}
+@keyframes pop{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.toggles{display:grid;gap:10px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);cursor:pointer}
+.tg span small{display:block;color:#a9c3bf;font-size:.78rem}
+.tg input{appearance:none;width:46px;height:26px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;transition:.25s;flex:none}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.tg input:checked{background:var(--vert)}
+.tg input:checked::after{transform:translateX(20px)}
+.tg.off{opacity:.4;pointer-events:none}
+.result{background:var(--sable);color:var(--loire-ink);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px;position:sticky;top:96px}
+.season{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;padding:10px 14px;border-radius:12px;transition:background .3s}
+.season i{width:10px;height:10px;border-radius:50%;flex:none}
+.season.ok{background:#dff2e7;color:#16683d}.season.ok i{background:var(--vert)}
+.season.rdv{background:#fdf1cf;color:#7a5a00}.season.rdv i{background:var(--jaune)}
+.season.no{background:#fbe0d6;color:#9a3510}.season.no i{background:var(--orange)}
+.season.na{background:#eee7d8;color:var(--muted)}.season.na i{background:var(--galet)}
+.total{font-family:var(--f-titre);font-weight:800;font-size:clamp(2.4rem,2rem + 2vw,3.4rem);line-height:1;color:var(--loire)}
+.total small{display:block;font-family:var(--f-texte);font-size:.82rem;font-weight:500;color:var(--muted);margin-top:8px;line-height:1.4}
+.recap{list-style:none;font-size:.92rem;border-top:1px dashed var(--galet);padding-top:14px;display:grid;gap:6px}
+.recap li{display:flex;justify-content:space-between;gap:10px}
+.recap li b{font-weight:600;text-align:right}
+.result .btn{justify-content:center}
+.note{font-size:.75rem;color:var(--muted)}
+
+/* Déroulé */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:20px}
+.steps ol{list-style:none;counter-reset:s;display:grid;gap:22px;margin-top:30px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-titre);font-weight:800;font-size:1.2rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--c,var(--orange));color:#fff}
+.steps li:nth-child(1){--c:var(--orange)}.steps li:nth-child(2){--c:var(--violet)}.steps li:nth-child(3){--c:var(--vert)}.steps li:nth-child(4){--c:var(--bleu)}
+.steps h3{font-size:1.2rem;color:var(--loire);margin-bottom:4px}
+.steps p{color:var(--muted);font-size:.96rem}
+.photo-stack{position:relative;aspect-ratio:4/4.3}
+.photo-stack figure{position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(15,42,45,.22)}
+.photo-stack figure img{width:100%;height:100%;object-fit:cover}
+.photo-stack .p1{inset:0 18% 26% 0}
+.photo-stack .p2{inset:42% 0 0 30%;border:6px solid var(--sable-2)}
+.tag{position:absolute;left:18px;bottom:18px;background:var(--jaune);color:var(--loire-ink);font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:999px}
+
+/* Galerie */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:14px;margin-top:44px}
+.gal figure{border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal figure:hover img{transform:scale(1.07)}
+.gal .g1{grid-column:span 3;grid-row:span 2}.gal .g2{grid-column:span 3}.gal .g3{grid-column:span 3}.gal .g4{grid-column:span 2}.gal .g5{grid-column:span 4}
+.lb{position:fixed;inset:0;background:rgba(10,25,27,.92);display:none;place-items:center;z-index:100;padding:24px}
+.lb.on{display:grid}
+.lb img{max-height:86vh;border-radius:14px}
+.lb button{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;cursor:pointer}
+
+/* Infos */
+.infos{background:var(--sable)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.info{background:var(--sable-2);border-radius:var(--radius);padding:26px;border:1px solid rgba(31,74,79,.07)}
+.info h3{font-size:1.15rem;color:var(--loire);margin:12px 0 8px}
+.info p,.info li{color:var(--muted);font-size:.95rem}
+.info ul{list-style:none;display:grid;gap:4px}
+.info .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--loire);color:var(--jaune)}
+.cal{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:12px}
+.cal div{text-align:center;font-size:.68rem;font-weight:600;padding:8px 0;border-radius:6px;background:#e5dcc8;color:var(--muted)}
+.cal div.r{background:#fdeaa9;color:#6d5000}
+.cal div.d{background:var(--vert);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.75rem;color:var(--muted);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+
+/* Contact */
+.contact{background:var(--loire-ink);color:#e2ecea}
+.contact .h2{color:#fff}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.c-list{list-style:none;display:grid;gap:14px}
+.c-list a,.c-list div{display:flex;align-items:center;gap:16px;text-decoration:none;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.25s}
+.c-list a:hover{background:rgba(255,255,255,.1);transform:translateX(6px)}
+.c-list .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--orange);color:#fff;flex:none}
+.c-list small{display:block;color:#93aeaa;font-size:.78rem}
+.c-list b{font-weight:600;word-break:break-word}
+.c-card{border-radius:22px;overflow:hidden;position:relative;min-height:340px;background:url("https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-1.jpg") center/cover}
+.c-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,42,45,.92),rgba(15,42,45,.1) 60%)}
+.c-card div{position:absolute;left:24px;right:24px;bottom:24px;z-index:1}
+.c-card h3{font-size:1.6rem;color:#fff;margin-bottom:8px}
+
+footer{background:#0a1d1f;color:#8ea7a3;font-size:.82rem;padding:34px 0}
+footer .wrap{display:grid;gap:10px}
+footer b{color:#d7e4e1}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--jaune),var(--violet),var(--vert),var(--bleu));z-index:60;width:0}
+
+@media (max-width:980px){
+  .formules{grid-template-columns:1fr 1fr}
+  .tool-grid,.steps,.c-grid{grid-template-columns:1fr}
+  .result{position:static}
+  .info-grid{grid-template-columns:1fr}
+  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--sable-2);padding:90px 24px 30px;gap:18px;transform:translateY(-110%);transition:transform .45s var(--ease);box-shadow:0 20px 40px rgba(0,0,0,.15);z-index:-1}
+  .menu.open{transform:none}
+  .menu a{font-size:1.2rem}
+  .burger{display:block}
+  .nav .btn-o{display:none}
+}
+@media (max-width:620px){
+  .formules{grid-template-columns:1fr}
+  .choices{grid-template-columns:1fr 1fr}
+  .row2{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .gal .g1,.gal .g2,.gal .g3,.gal .g4,.gal .g5{grid-column:span 2;grid-row:span 1}
+  .gal .g4,.gal .g5{grid-column:span 1}
+  .hero{min-height:92vh}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SportsActivityLocation",
+  "name":"Arganoë",
+  "description":"Location de canoës et de kayaks pour des descentes sur la Loire, à l'heure, à la demi-journée, à la journée ou sur plusieurs jours. Remontée en minibus ou en voiture, encadrement possible sur demande.",
+  "address":{"@type":"PostalAddress","streetAddress":"845 route de Reffy, Argues","postalCode":"71110","addressLocality":"Baugy","addressRegion":"Saône-et-Loire","addressCountry":"FR"},
+  "telephone":"+33 6 64 35 40 26",
+  "email":"louise.arganoe@gmail.com",
+  "sameAs":["https://www.facebook.com/baugy71.mehu.canoe.arganoe"],
+  "areaServed":["Baugy","Marcigny","Brionnais","Loire"],
+  "knowsLanguage":["fr","de","en","es"]
+}
+</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="demo">Maquette de démonstration réalisée pour <b>Arganoë</b> — tarifs indicatifs, non contractuels.</div>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#accueil" aria-label="Arganoë, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f4a4f"/><path d="M6 23c5 4 23 4 28 0-6 1.6-22 1.6-28 0z" fill="#f2672e"/><path d="M27 8 13 31" stroke="#f6c21c" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="27.5" cy="8" rx="2" ry="3.6" transform="rotate(30 27.5 8)" fill="#f6c21c"/><path d="M8 29c3-1.4 5-1.4 8 0s5 1.4 8 0 5-1.4 8 0" stroke="#9fd1cb" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>Arganoë<small>Canoë · Kayak · Loire</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#formules">Les descentes</a></li>
+      <li><a href="#preparer">Préparer ma sortie</a></li>
+      <li><a href="#deroule">Comment ça se passe</a></li>
+      <li><a href="#infos">Infos pratiques</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-o" href="#preparer">Réserver une descente</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="hulls" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<main id="accueil">
+<section class="hero" aria-label="Présentation">
+  <div class="hero-bg" role="img" aria-label="Kayak orange posé sur une grève de la Loire"></div>
+  <div class="wrap hero-in">
+    <span class="kicker"><i></i>Saison de mai à octobre · tous les jours en juillet et août</span>
+    <h1><span class="w"><span>Descendre</span></span> <span class="w"><span style="animation-delay:.1s">la</span></span> <span class="w"><span style="animation-delay:.18s"><em>Loire</em></span></span> <span class="w"><span style="animation-delay:.26s">en</span></span> <span class="w"><span style="animation-delay:.34s">canoë.</span></span></h1>
+    <p class="lead">Location de canoës et de kayaks à Baugy, dans le Brionnais&nbsp;: une heure, une demi-journée, une journée ou plusieurs jours sur la Loire, et on vous ramène au point de départ en minibus.</p>
+    <div class="hero-cta">
+      <a class="btn btn-o" href="#preparer">Préparer ma descente
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-w" href="tel:+33664354026">06 64 35 40 26</a>
+    </div>
+    <div class="hero-facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="15" height="9" rx="2"/><path d="M17 11h3l2 3v3h-5M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Remontée en minibus ou voiture</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20l7-14 7 14"/></svg>Bivouac possible au bord de la Loire</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h4l4 8M10 9 8 5h3"/></svg>Accès direct à la voie verte</span>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 2880 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30c240 26 480 26 720 0s480-26 720 0 480 26 720 0 480-26 720 0V60H0z" fill="#f8f3e8" opacity=".5"/>
+    <path d="M0 38c240-22 480-22 720 0s480 22 720 0 480-22 720 0 480 22 720 0V60H0z" fill="#f8f3e8"/>
+  </svg>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>À l'heure</span><span>Demi-journée</span><span>Journée</span><span>Plusieurs jours</span><span>Canoës &amp; kayaks</span><span>Encadrement sur demande</span><span>Remontée en minibus</span>
+  <span>À l'heure</span><span>Demi-journée</span><span>Journée</span><span>Plusieurs jours</span><span>Canoës &amp; kayaks</span><span>Encadrement sur demande</span><span>Remontée en minibus</span>
+</div></div>
+
+<section id="formules">
+  <div class="wrap">
+    <p class="eyebrow rv">Les descentes</p>
+    <h2 class="h2 rv d1">Quatre façons de découvrir la Loire.</h2>
+    <p class="sub rv d2">En famille ou entre amis, à votre rythme. Canoës et kayaks sont nettoyés après chaque sortie, et un encadrement peut être prévu sur demande.</p>
+    <div class="formules">
+      <article class="f-card rv" style="--c:var(--bleu)">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+        <h3>À l'heure</h3>
+        <p>Une première approche de la Loire, idéale avec des enfants ou pour essayer.</p>
+        <div class="px">16–18 €<small> · à confirmer</small></div>
+      </article>
+      <article class="f-card rv d1" style="--c:var(--violet)">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9h-9z"/></svg></div>
+        <h3>Demi-journée</h3>
+        <p>De quoi prendre son temps et faire une pause sur une grève en chemin.</p>
+        <div class="px">24 €<small> · tarif unique</small></div>
+      </article>
+      <article class="f-card rv d2" style="--c:var(--orange)">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+        <h3>Journée</h3>
+        <p>Une vraie descente de la Loire, du matin jusqu'au soir.</p>
+        <div class="px">27 €<small> · tarif unique</small></div>
+      </article>
+      <article class="f-card rv d3" style="--c:var(--vert)">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20l7-14 7 14M12 6v14"/></svg></div>
+        <h3>Plusieurs jours</h3>
+        <p>Itinérance sur la Loire, avec bivouac possible au bord de l'eau près d'une ferme.</p>
+        <div class="px">Sur demande</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="preparer">
+  <div class="wrap">
+    <p class="eyebrow rv" style="color:var(--jaune)">Préparer ma sortie</p>
+    <h2 class="h2 rv d1">Votre descente en trois clics.</h2>
+    <p class="sub rv d2">Choisissez la formule, la date et le nombre de pagayeurs : l'outil vous dit si Arganoë est ouvert ce jour-là, estime le budget et prépare votre demande de réservation.</p>
+
+    <div class="tool-grid">
+      <form class="panel rv" id="planner" onsubmit="return false">
+        <p class="step-l">1 · La formule</p>
+        <div class="choices" role="radiogroup" aria-label="Formule">
+          <div class="choice"><input type="radio" name="f" id="f1" value="heure"><label for="f1">À l'heure<small>16–18 €*</small></label></div>
+          <div class="choice"><input type="radio" name="f" id="f2" value="demi" checked><label for="f2">Demi-journée<small>24 €</small></label></div>
+          <div class="choice"><input type="radio" name="f" id="f3" value="jour"><label for="f3">Journée<small>27 €</small></label></div>
+          <div class="choice"><input type="radio" name="f" id="f4" value="multi"><label for="f4">Plusieurs jours<small>sur demande</small></label></div>
+        </div>
+
+        <p class="step-l">2 · Quand et combien</p>
+        <div class="row2">
+          <div class="field"><label class="t" for="date">Date souhaitée</label><input type="date" id="date"></div>
+          <div class="field"><span class="t" style="display:block;font-size:.85rem;font-weight:600;margin-bottom:8px">Pagayeurs</span>
+            <div class="stepper"><button type="button" id="minus" aria-label="Retirer une personne">−</button><output id="nb" aria-live="polite">2</output><button type="button" id="plus" aria-label="Ajouter une personne">+</button></div>
+          </div>
+        </div>
+        <div class="boats" id="boats" aria-hidden="true"></div>
+
+        <p class="step-l">3 · Options</p>
+        <div class="toggles">
+          <label class="tg"><span>Encadrement<small>Un accompagnateur sur l'eau, sur demande</small></span><input type="checkbox" id="enc"></label>
+          <label class="tg off" id="bivWrap"><span>Bivouac au bord de la Loire<small>Pour les descentes sur plusieurs jours</small></span><input type="checkbox" id="biv"></label>
+          <label class="tg"><span>Je viens avec mon chien<small>Animaux acceptés sous conditions</small></span><input type="checkbox" id="dog"></label>
+        </div>
+      </form>
+
+      <aside class="result rv d1" aria-live="polite">
+        <div class="season na" id="season"><i></i><span>Choisissez une date pour vérifier l'ouverture</span></div>
+        <div class="total" id="total">48 €<small>Estimation pour 2 personnes · demi-journée</small></div>
+        <ul class="recap" id="recap"></ul>
+        <a class="btn btn-o" id="mail" href="#">Envoyer ma demande par mail</a>
+        <a class="btn btn-l" href="tel:+33664354026">Appeler le 06 64 35 40 26</a>
+        <p class="note">* Estimation calculée sur les tarifs uniques publiés par l'office de tourisme (demi-journée 24 €, journée 27 €, autre formule 16 à 18 €), à confirmer par Arganoë. La réservation reste confirmée par téléphone ou par mail.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="deroule">
+  <div class="wrap steps">
+    <div>
+      <p class="eyebrow rv">Comment ça se passe</p>
+      <h2 class="h2 rv d1">Vous pagayez, on s'occupe du retour.</h2>
+      <ol>
+        <li class="rv"><div><h3>Vous réservez</h3><p>Par téléphone ou par mail : la location se fait sur réservation, de mai à octobre.</p></div></li>
+        <li class="rv d1"><div><h3>On vous équipe</h3><p>Canoë ou kayak, pagaies, consignes : le matériel est prêt et nettoyé après chaque sortie.</p></div></li>
+        <li class="rv d2"><div><h3>Vous descendez la Loire</h3><p>À votre rythme, entre grèves de sable et bocage du Brionnais. Encadrement possible sur demande.</p></div></li>
+        <li class="rv d3"><div><h3>Remontée en minibus</h3><p>À l'arrivée, on vous ramène en minibus ou en voiture, avec les embarcations.</p></div></li>
+      </ol>
+    </div>
+    <div class="photo-stack rv d1">
+      <figure class="p1"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-2.jpg" alt="Le minibus et la remorque de canoës d'Arganoë devant la ferme" loading="lazy"></figure>
+      <figure class="p2"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-5.jpg" alt="Canoës colorés empilés sur la remorque" loading="lazy"><span class="tag">La remorque est prête</span></figure>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">En images</p>
+    <h2 class="h2 rv d1">Couleurs de Loire.</h2>
+    <div class="gal">
+      <figure class="g1 rv"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-1.jpg" alt="Canoës et kayaks alignés sur la berge" loading="lazy"></figure>
+      <figure class="g2 rv d1"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-4.jpg" alt="Kayak orange sur une grève de la Loire" loading="lazy"></figure>
+      <figure class="g3 rv d2"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-3.jpg" alt="Le portail de pierre de la ferme et les canoës" loading="lazy"></figure>
+      <figure class="g4 rv"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-5.jpg" alt="Canoës empilés vus d'en bas" loading="lazy"></figure>
+      <figure class="g5 rv d1"><img src="https://www.tourismecharolaisbrionnais.fr/tourinsoft/image/activites-ascbou071139017-2.jpg" alt="Départ en minibus avec la remorque" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <p class="eyebrow rv">Infos pratiques</p>
+    <h2 class="h2 rv d1">Bon à savoir avant de partir.</h2>
+    <div class="info-grid">
+      <div class="info rv">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Ouverture</h3>
+        <p>De mai à octobre, sur réservation. En juillet et août, tous les jours sur rendez-vous.</p>
+        <div class="cal" aria-label="Calendrier d'ouverture">
+          <div>J</div><div>F</div><div>M</div><div>A</div><div class="r">M</div><div class="r">J</div><div class="d">J</div><div class="d">A</div><div class="r">S</div><div class="r">O</div><div>N</div><div>D</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--vert)"></i>Tous les jours</span><span><i style="background:#fdeaa9"></i>Sur réservation</span></div>
+      </div>
+      <div class="info rv d1">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
+        <h3>On vous accueille en</h3>
+        <ul><li>Français</li><li>Allemand</li><li>Anglais</li><li>Espagnol</li></ul>
+      </div>
+      <div class="info rv d2">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3>Sur place</h3>
+        <ul><li>Paiement par chèque ou en espèces</li><li>Groupes accueillis</li><li>Animaux acceptés sous conditions</li><li>Accès direct à la voie verte</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv" style="color:var(--jaune)">Contact</p>
+    <h2 class="h2 rv d1">On se retrouve au bord de l'eau ?</h2>
+    <div class="c-grid">
+      <ul class="c-list">
+        <li class="rv"><a href="tel:+33664354026"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Téléphone</small><b>06 64 35 40 26</b></span></a></li>
+        <li class="rv d1"><a href="mailto:louise.arganoe@gmail.com"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Mail</small><b>louise.arganoe@gmail.com</b></span></a></li>
+        <li class="rv d2"><a href="https://www.google.com/maps/search/?api=1&query=845+route+de+Reffy+71110+Baugy" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Adresse · itinéraire</small><b>845 route de Reffy, « Argues », 71110 Baugy</b></span></a></li>
+        <li class="rv d3"><a href="https://www.facebook.com/baugy71.mehu.canoe.arganoe" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.6C11.6 2 11 4 11 6v2H9v3h2v11h3V11h2.4l.6-3z"/></svg></span><span><small>Actualités</small><b>Page Facebook Arganoë</b></span></a></li>
+      </ul>
+      <div class="c-card rv d1"><div><h3>Mai → octobre</h3><p>Sur réservation, et tous les jours sur rendez-vous en juillet et août.</p><a class="btn btn-o" href="#preparer" style="margin-top:16px">Préparer ma descente</a></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie"><button type="button" id="lbx" aria-label="Fermer">×</button><img id="lbimg" alt=""></div>
+
+<footer>
+  <div class="wrap">
+    <p><b>Arganoë</b> · Location de canoës et kayaks sur la Loire · 845 route de Reffy, « Argues », 71110 Baugy · 06 64 35 40 26</p>
+    <p>Maquette de démonstration, non officielle. Informations reprises de la fiche publique de l'office de tourisme du Pays Charolais-Brionnais et de Bourgogne Tourisme ; tarifs indicatifs et non contractuels, à confirmer. Les photos sont celles d'Arganoë publiées sur sa fiche office de tourisme (crédit : Arganoë). Arganoë n'ayant pas de charte graphique publiée, les couleurs sont tirées de ses propres photos et restent ajustables (logo à fournir).</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Header + barre de progression
+  const top=document.getElementById('top'),prog=document.getElementById('progress');
+  addEventListener('scroll',()=>{const h=document.documentElement;top.classList.toggle('scrolled',scrollY>20);prog.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+  // Menu mobile
+  const b=document.getElementById('burger'),m=document.getElementById('menu');
+  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+  // Apparitions au scroll
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+  // Lightbox
+  const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
+  document.querySelectorAll('.gal figure').forEach(f=>f.addEventListener('click',()=>{const i=f.querySelector('img');li.src=i.src;li.alt=i.alt;lb.classList.add('on')}));
+  const close=()=>lb.classList.remove('on');document.getElementById('lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+  // ===== Outil « Préparer ma descente » =====
+  const F={heure:{l:'à l\'heure',min:16,max:18},demi:{l:'demi-journée',min:24,max:24},jour:{l:'journée',min:27,max:27},multi:{l:'plusieurs jours',min:null}};
+  const cols=['#f2672e','#f6c21c','#9a63c9','#1f9a59','#3a8fd6'];
+  let nb=2;const $=id=>document.getElementById(id);
+  const date=$('date');const t=new Date();date.min=t.toISOString().slice(0,10);
+  const mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  function season(v){
+    if(!v)return['na','Choisissez une date pour vérifier l\'ouverture'];
+    const d=new Date(v+'T12:00:00'),mo=d.getMonth();
+    if(mo===6||mo===7)return['ok','Ouvert tous les jours en '+mois[mo]+', sur rendez-vous'];
+    if(mo>=4&&mo<=9)return['rdv','Ouvert en '+mois[mo]+' sur réservation : pensez à appeler avant'];
+    return['no','Hors saison en '+mois[mo]+' : Arganoë ouvre de mai à octobre'];
+  }
+  function boats(){const w=$('boats');w.innerHTML='';for(let i=0;i<nb;i++){const s=document.createElement('span');s.className='boat';s.style.background=cols[i%5];s.style.animationDelay=(i*.03)+'s';w.appendChild(s)}}
+  function eur(n){return n.toLocaleString('fr-FR')+' €'}
+  function upd(){
+    const f=document.querySelector('input[name=f]:checked').value,o=F[f];
+    $('nb').textContent=nb;
+    const bw=$('bivWrap');bw.classList.toggle('off',f!=='multi');if(f!=='multi')$('biv').checked=false;
+    const [c,txt]=season(date.value);const s=$('season');s.className='season '+c;s.querySelector('span').textContent=txt;
+    const per=nb>1?nb+' personnes':'1 personne';
+    let tot,sub;
+    if(o.min===null){tot='Sur demande';sub='Descente sur plusieurs jours pour '+per+' : Arganoë vous propose un itinéraire et un prix.'}
+    else if(o.min===o.max){tot=eur(o.min*nb);sub='Estimation pour '+per+' · '+o.l}
+    else{tot=eur(o.min*nb)+' – '+eur(o.max*nb);sub='Estimation pour '+per+' · '+o.l+' (à confirmer)'}
+    $('total').innerHTML=tot+'<small>'+sub+'</small>';
+    const d=date.value?new Date(date.value+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'à définir';
+    const opts=[$('enc').checked&&'encadrement',$('biv').checked&&'bivouac',$('dog').checked&&'avec un chien'].filter(Boolean);
+    $('recap').innerHTML='<li><span>Formule</span><b>'+o.l+'</b></li><li><span>Date</span><b>'+d+'</b></li><li><span>Pagayeurs</span><b>'+nb+'</b></li><li><span>Options</span><b>'+(opts.join(', ')||'aucune')+'</b></li>';
+    const body='Bonjour,\n\nJe souhaiterais réserver une descente de la Loire :\n- Formule : '+o.l+'\n- Date : '+d+'\n- Nombre de personnes : '+nb+'\n- Options : '+(opts.join(', ')||'aucune')+'\n\nMerci de me confirmer la disponibilité.\n\nNom :\nTéléphone :';
+    $('mail').href='mailto:louise.arganoe@gmail.com?subject='+encodeURIComponent('Demande de réservation canoë – '+d)+'&body='+encodeURIComponent(body);
+  }
+  $('minus').onclick=()=>{if(nb>1){nb--;boats();upd()}};
+  $('plus').onclick=()=>{if(nb<30){nb++;boats();upd()}};
+  document.querySelectorAll('#planner input').forEach(i=>i.addEventListener('change',upd));
+  date.addEventListener('input',upd);
+  boats();upd();
+})();
+</script>
+</body>
+</html>
