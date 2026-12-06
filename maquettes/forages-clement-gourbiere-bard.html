@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forages Clément-Gourbière — Forage d'eau et géothermie dans la Loire | Bard</title>
+<meta name="description" content="Forage d'eau, sondes et champs géothermiques depuis 1992, de Bard à Roanne, Saint-Étienne, Lyon et Ambert. Estimez votre forage géothermique en ligne, devis sous 48 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — reprise du site actuel forage-loire.fr
+   Ajuster ici si le client fournit ses codes exacts.
+   --navy    : couleur du logo (#051A33)
+   --blue    : accent des boutons / surfaces (#033889)
+   --blue-2  : liens et titres (#003a93 / #033b90)
+   --cyan-*  : surfaces claires teintées du thème actuel
+   --hl      : surlignage jaune utilisé par le thème actuel
+   Police    : Montserrat (identique au site actuel)
+   ========================================================= */
+:root{
+  --navy:#051A33; --blue:#033889; --blue-2:#003a93; --ink:#0d1726; --muted:#414a58;
+  --cyan-0:#fcfdfd; --cyan-1:#eff5f6; --cyan-2:#e5f3f6; --cyan-3:#c1e9f1; --cyan-4:#54b7c9;
+  --hl:#fcf632; --bg:#fcfdfd; --card:#ffffff; --line:rgba(5,26,51,.12);
+  --radius:14px; --ease:cubic-bezier(.22,.8,.24,1);
+  --font:Montserrat,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#171b1c; --card:#202627; --ink:#f0f2f5; --muted:#c2cad6; --cyan-1:#202627; --cyan-2:#2a393c; --cyan-3:#325e67;
+  --blue-2:#70a9ff; --line:rgba(240,242,245,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#171b1c; --card:#202627; --ink:#f0f2f5; --muted:#c2cad6; --cyan-1:#202627; --cyan-2:#2a393c; --cyan-3:#325e67;
+    --blue-2:#70a9ff; --line:rgba(240,242,245,.14);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--cyan-4);outline-offset:3px;border-radius:6px}
+
+/* bandeau démo */
+.demo{background:var(--navy);color:#dfe9f5;font-size:.78rem;text-align:center;padding:7px 16px;letter-spacing:.02em}
+.demo b{color:var(--hl);font-weight:700}
+
+/* jauge de profondeur (élément signature) */
+.depth{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.depth__tube{width:6px;height:220px;border-radius:6px;background:linear-gradient(#c9a77a,#9c7a52 30%,#7a6a5c 60%,#4f5a66);opacity:.55;position:relative;overflow:hidden}
+.depth__fill{position:absolute;inset:0 0 auto 0;height:0;background:var(--blue);border-radius:6px}
+.depth__bit{width:14px;height:14px;border-radius:2px 2px 7px 7px;background:var(--blue);position:absolute;left:-4px;top:0;transform:translateY(-50%)}
+.depth__val{font-size:.7rem;font-weight:700;color:var(--blue-2);background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:20px;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.depth{display:none}}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px rgba(5,26,51,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{display:flex;flex-direction:column;line-height:1.05;text-decoration:none;flex:0 1 auto;min-width:0}
+@media (min-width:701px){.logo{flex:none}.logo strong,.logo span{white-space:nowrap}}
+@media (max-width:420px){.logo strong{font-size:.86rem}.logo span{font-size:.58rem}}
+.logo strong{font-weight:800;letter-spacing:.06em;font-size:1.02rem;color:var(--navy)}
+:root[data-theme="dark"] .logo strong{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo strong{color:#fff}}
+.logo span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.menu{display:flex;gap:4px;list-style:none;align-items:center}
+.menu>li{position:relative}
+.menu a,.menu button.lnk{display:block;white-space:nowrap;padding:10px 10px;font-size:.84rem;font-weight:600;text-decoration:none;border-radius:8px;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer}
+.menu a:hover,.menu button.lnk:hover{background:var(--cyan-2)}
+.sub{position:absolute;top:100%;left:0;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;list-style:none;box-shadow:0 18px 40px rgba(5,26,51,.14);opacity:0;visibility:hidden;transform:translateY(6px);transition:.25s var(--ease)}
+.menu li:hover>.sub,.menu li:focus-within>.sub{opacity:1;visibility:visible;transform:none}
+.nav__right{display:flex;gap:10px;align-items:center}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:40px;font-weight:700;font-size:.9rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn--p{background:var(--blue);color:#f6f9fd;box-shadow:0 8px 20px rgba(3,56,137,.28)}
+.btn--p:hover{background:#022c6d}
+.btn--g{border-color:currentColor;background:transparent}
+.btn--hl{background:var(--hl);color:var(--navy)}
+@media (max-width:700px){.btn{white-space:normal;text-align:center}}
+.theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;color:inherit;font-size:1.05rem}
+.burger{display:none}
+@media (max-width:1140px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);padding:12px 16px 20px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 0 12px}
+  .burger{display:inline-flex;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);align-items:center;justify-content:center;cursor:pointer;color:inherit}
+  .nav__right .btn--p{display:none}
+}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 110px);display:grid;align-items:end;color:#fff;overflow:hidden;isolation:isolate}
+.hero__img{position:absolute;inset:0;z-index:-2}
+.hero__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 18s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,26,51,.15) 0%,rgba(5,26,51,.55) 45%,rgba(5,26,51,.92) 100%)}
+.hero__in{padding:120px 0 64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--cyan-3)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--hl)}
+.hero h1{font-size:clamp(2.3rem,1.4rem + 4vw,4.6rem);line-height:1.02;font-weight:800;margin:16px 0 18px;letter-spacing:-.02em}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l>span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+@keyframes up{to{transform:none}}
+.mark{background:linear-gradient(transparent 62%,rgba(252,246,50,.55) 62%);padding:0 .1em}
+.hero p.lead{font-size:clamp(1rem,.9rem + .5vw,1.22rem);max-width:560px;color:#dbe6f3}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn--g{color:#fff}
+.hero__card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);border-radius:18px;padding:22px}
+.hero__card h2{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan-3);margin-bottom:12px}
+.hero__card ul{list-style:none;display:grid;gap:10px}
+.hero__card li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.hero__card li::before{content:"";flex:none;width:9px;height:9px;margin-top:7px;border-radius:2px;background:var(--hl)}
+@media (max-width:860px){.hero__in{grid-template-columns:1fr;padding-top:90px}}
+
+/* bandeau chiffres réels */
+.facts{background:var(--navy);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:26px 18px;border-left:1px solid rgba(255,255,255,.12)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem);font-weight:800;color:var(--hl);font-variant-numeric:tabular-nums}
+.fact span{font-size:.85rem;color:#c2cad6}
+@media (max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0}.fact{border-top:1px solid rgba(255,255,255,.12)}}
+
+/* sections */
+section{padding:clamp(64px,8vw,110px) 0}
+.sh{max-width:760px;margin-bottom:42px}
+.sh h2{font-size:clamp(1.7rem,1.2rem + 2vw,2.7rem);line-height:1.12;font-weight:800;color:var(--blue-2);margin:10px 0 14px;letter-spacing:-.01em}
+.sh p{color:var(--muted)}
+.sh .eyebrow{color:var(--blue-2)}
+.alt{background:var(--cyan-1)}
+
+/* prestations */
+.svc{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.svc article{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+.svc article:nth-child(4),.svc article:nth-child(5){grid-column:span 3}
+.svc article:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(5,26,51,.14)}
+.svc figure{aspect-ratio:16/10;overflow:hidden;background:var(--cyan-2)}
+.svc figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.svc article:hover img{transform:scale(1.06)}
+.svc .b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc h3{font-size:1.12rem;font-weight:700}
+.svc p{color:var(--muted);font-size:.94rem;flex:1}
+.svc a.more{font-weight:700;font-size:.88rem;color:var(--blue-2);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.svc a.more::after{content:"→";transition:transform .25s}
+.svc a.more:hover::after{transform:translateX(4px)}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}.svc article,.svc article:nth-child(4),.svc article:nth-child(5){grid-column:span 1}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}}
+
+/* estimateur */
+.est{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.tabs{display:flex;gap:6px;background:var(--cyan-2);padding:5px;border-radius:40px;margin-bottom:22px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 12px;border-radius:40px;font-family:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--ink);transition:background .25s,color .25s}
+.tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.field{margin-bottom:20px}
+.field>label,.field>.lab{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.field output{color:var(--blue-2);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border:1.5px solid var(--line);border-radius:30px;font-size:.84rem;font-weight:600;transition:.2s}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--cyan-4);outline-offset:2px}
+.hint{font-size:.78rem;color:var(--muted);margin-top:6px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.kpi{background:var(--cyan-1);border-radius:12px;padding:14px}
+.kpi small{display:block;font-size:.74rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi b{font-size:1.35rem;font-weight:800;color:var(--blue-2);font-variant-numeric:tabular-nums}
+.kpi.wide{grid-column:1/-1;background:var(--navy);color:#fff}
+.kpi.wide small{color:#c2cad6}.kpi.wide b{color:var(--hl)}
+.svgbox{background:linear-gradient(#e8f4fb 0 27.3%,#cdb08a 27.3% 36%,#b89870 36% 58%,#8d7b6b 58% 80%,#6a6f78 80%);border-radius:14px;overflow:hidden;position:relative}
+:root[data-theme="dark"] .svgbox{filter:saturate(.8) brightness(.85)}
+.svgbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:8px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:.93rem}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--cyan-3);color:var(--navy);font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.note{font-size:.76rem;color:var(--muted);margin-top:14px;line-height:1.5}
+[hidden]{display:none!important}
+@media (max-width:900px){.est{grid-template-columns:1fr}}
+
+/* pourquoi nous */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why div{padding:24px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.why div::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--blue);transition:width .6s var(--ease)}
+.why div.in::after{width:100%}
+.why h3{font-size:1.02rem;margin-bottom:6px}
+.why p{font-size:.9rem;color:var(--muted)}
+.certs{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:30px}
+.certs img{height:64px;width:auto;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}
+@media (max-width:820px){.why{grid-template-columns:1fr}}
+
+/* réalisations */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal figure{position:relative;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--cyan-2)}
+.gal figure:nth-child(1){grid-row:span 2}
+.gal figure:nth-child(4){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .4s}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:.78rem;font-weight:600;color:#fff;background:rgba(5,26,51,.7);padding:6px 10px;border-radius:8px;transform:translateY(8px);opacity:0;transition:.3s}
+.gal figure:hover figcaption,.gal figure:focus figcaption{transform:none;opacity:1}
+@media (max-width:820px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal figure:nth-child(4){grid-column:span 2}}
+.lb{position:fixed;inset:0;background:rgba(5,26,51,.92);z-index:60;display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb img{max-height:86vh;border-radius:12px}
+.lb button{position:absolute;top:16px;right:16px}
+
+/* zone */
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.zone svg{width:100%;height:auto}
+.zone .pill{display:inline-block;margin:4px 6px 0 0;padding:7px 14px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.86rem}
+@media (max-width:820px){.zone{grid-template-columns:1fr}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 3s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1);opacity:0}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.ct dl{display:grid;gap:16px}
+.ct dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--muted)}
+.ct dd{font-weight:600;font-size:1.02rem}
+.ct dd a{text-decoration:none;color:var(--blue-2)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 6px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:.95rem}
+form textarea{min-height:110px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--blue);outline:none}
+@media (max-width:820px){.ct{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#c2cad6;padding:44px 0 90px;font-size:.86rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;margin-bottom:10px;font-size:.92rem}
+footer a{color:#fff;text-decoration:none}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:.76rem;line-height:1.6}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* barre d'appel mobile */
+.callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;gap:8px}
+.callbar a{flex:1;justify-content:center}
+@media (max-width:760px){.callbar{display:flex}}
+
+/* révélations au défilement */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .l>span{transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"HomeAndConstructionBusiness",
+  "name":"FORAGES CLEMENT-GOURBIERE",
+  "description":"Forage d'eau, forage domestique, sondes et champs géothermiques, chauffage géothermique.",
+  "url":"https://www.forage-loire.fr/",
+  "telephone":"+33974566484",
+  "email":"info@forages-clement.fr",
+  "foundingDate":"1992",
+  "address":{"@type":"PostalAddress","streetAddress":"Au Viallard","postalCode":"42600","addressLocality":"Bard","addressRegion":"Auvergne-Rhône-Alpes","addressCountry":"FR"},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"}],
+  "areaServed":["Montbrison","Saint-Étienne","Roanne","Lyon","Ambert","Loire","Auvergne-Rhône-Alpes"]
+}
+</script>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — <b>proposition non officielle</b> pour FORAGES CLEMENT-GOURBIERE · estimations indicatives, non contractuelles</div>
+
+<div class="depth" aria-hidden="true">
+  <div class="depth__val" id="dv">0 m</div>
+  <div class="depth__tube"><div class="depth__fill" id="df"></div><div class="depth__bit" id="db"></div></div>
+  <div class="depth__val">100 m</div>
+</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Forages Clément-Gourbière, accueil">
+      <strong>FORAGES CLEMENT-GOURBIERE</strong><span>Eau · Géothermie · depuis 1992</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#top">Accueil</a></li>
+      <li><button class="lnk" aria-haspopup="true">Nos prestations ▾</button>
+        <ul class="sub">
+          <li><a href="#prestations">Chauffage géothermique</a></li>
+          <li><a href="#prestations">Forage d'eau</a></li>
+          <li><a href="#prestations">Sonde géothermique</a></li>
+          <li><a href="#prestations">Forage domestique</a></li>
+          <li><a href="#prestations">Champ géothermique</a></li>
+        </ul>
+      </li>
+      <li><a href="#estimer">Estimer mon projet</a></li>
+      <li><a href="#realisations">Nos réalisations</a></li>
+      <li><a href="#zone">Zone d'intervention</a></li>
+      <li><a href="#contact">Nous contacter</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="theme" id="theme" aria-label="Basculer thème clair ou sombre">◐</button>
+      <a class="btn btn--p" href="tel:+33974566484">09 74 56 64 84</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="hero__img"><img src="https://www.forage-loire.fr/ressources/images/IMG-0882-002_263e_lg.jpg" alt="Foreuse de FORAGES CLEMENT-GOURBIERE en intervention à la tombée de la nuit" fetchpriority="high"></div>
+  <div class="wrap hero__in">
+    <div>
+      <span class="eyebrow">Plus de 30 ans d'expérience</span>
+      <h1><span class="l"><span>Le forage,</span></span><span class="l"><span>c'est notre <span class="mark">spécialité&nbsp;!</span></span></span></h1>
+      <p class="lead">Expertise reconnue en captage d'énergie et d'eau souterraine dans la région Auvergne-Rhône-Alpes, de l'étude du sol à la mise en service des équipements de captage.</p>
+      <div class="hero__cta">
+        <a class="btn btn--hl" href="#estimer">Estimer mon forage géothermique</a>
+        <a class="btn btn--g" href="#contact">Demander un devis gratuit</a>
+      </div>
+    </div>
+    <aside class="hero__card">
+      <h2>Pourquoi nous choisir&nbsp;?</h2>
+      <ul>
+        <li>Devis gratuit sous 48 heures</li>
+        <li>Certifications Qualit'EnR, RGE et Certi Forage affichées</li>
+        <li>Matériel performant et moderne</li>
+        <li>Intervention dans un rayon de 120 km autour de Montbrison</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><b data-count="1992" data-plain="1">1992</b><span>Création de l'entreprise</span></div>
+    <div class="fact"><b data-count="30" data-suffix="+">30+</b><span>Années d'expérience</span></div>
+    <div class="fact"><b data-count="120" data-suffix=" km">120 km</b><span>Rayon d'intervention autour de Montbrison</span></div>
+    <div class="fact"><b data-count="48" data-suffix=" h">48 h</b><span>Pour recevoir votre devis gratuit</span></div>
+  </div>
+</div>
+
+<section id="prestations">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">Nos prestations</span>
+      <h2>Forage géothermique et forage d'eau en Auvergne-Rhône-Alpes</h2>
+      <p>Depuis 1992, FORAGES CLEMENT-GOURBIERE met son savoir-faire au service des particuliers, des professionnels et des industriels souhaitant valoriser les ressources de leur terrain.</p>
+    </div>
+    <div class="svc">
+      <article class="rv"><figure><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10002_1a78_lg.jpg" alt="Collecteur de sondes géothermiques"></figure><div class="b"><h3>Chauffage géothermique</h3><p>Installation de systèmes performants pour votre chauffage écologique, avec raccordement de votre pompe à chaleur sur forage.</p><a class="more" href="#estimer">Estimer mon projet</a></div></article>
+      <article class="rv"><figure><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/1706558548182_2a1b_lg.jpg" alt="Forage d'eau"></figure><div class="b"><h3>Forage d'eau</h3><p>Accès direct à une ressource naturelle pour vos besoins : alimentation du bâtiment, arrosage, lavage, besoins agricoles ou industriels.</p><a class="more" href="#estimer" data-tab="eau">Préparer mon forage d'eau</a></div></article>
+      <article class="rv"><figure><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10002_39e5_lg.jpg" alt="Mise en place d'une sonde géothermique verticale"></figure><div class="b"><h3>Sonde géothermique</h3><p>Mise en place de capteurs verticaux pour votre énergie, en polyéthylène haute densité, avec cimentage thermique soigné.</p><a class="more" href="#estimer">Combien de mètres de sonde&nbsp;?</a></div></article>
+      <article class="rv"><figure><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10015_d151_lg.jpg" alt="Tête de forage domestique terminée"></figure><div class="b"><h3>Forage domestique</h3><p>Captage d'eau dédié aux usages de votre foyer, protégé des ruissellements, des polluants et des infiltrations.</p><a class="more" href="#contact">Demander un devis</a></div></article>
+      <article class="rv"><figure><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/IMG-20240416-112937_e6c6_lg.jpg" alt="Chantier de champ géothermique"></figure><div class="b"><h3>Champ géothermique</h3><p>Conception de réseaux de captage pour grands projets énergétiques : bâtiments collectifs, tertiaires ou industriels.</p><a class="more" href="#contact">Parler de mon projet</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="estimer" class="alt">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">Estimer mon projet</span>
+      <h2>Combien de mètres de forage pour chauffer votre maison&nbsp;?</h2>
+      <p>Un premier ordre de grandeur en trente secondes, avant l'étude de terrain. Le résultat se transmet en un clic avec votre demande de devis.</p>
+    </div>
+    <div class="est">
+      <div class="panel rv">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" id="t-geo" aria-controls="p-geo">Géothermie</button>
+          <button role="tab" aria-selected="false" id="t-eau" aria-controls="p-eau">Forage d'eau</button>
+        </div>
+
+        <div id="p-geo" role="tabpanel" aria-labelledby="t-geo">
+          <div class="field">
+            <label for="surf">Surface chauffée <output id="o-surf">140 m²</output></label>
+            <input type="range" id="surf" min="60" max="400" step="10" value="140">
+          </div>
+          <div class="field">
+            <div class="lab">Isolation du logement</div>
+            <div class="chips" id="iso">
+              <label><input type="radio" name="iso" value="35"><span>Neuf (RE2020)</span></label>
+              <label><input type="radio" name="iso" value="50" checked><span>Récent / bien isolé</span></label>
+              <label><input type="radio" name="iso" value="70"><span>Rénové</span></label>
+              <label><input type="radio" name="iso" value="95"><span>Ancien peu isolé</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lab">Revenus du foyer (MaPrimeRénov')</div>
+            <div class="chips" id="cat">
+              <label><input type="radio" name="cat" value="11000"><span>Très modestes</span></label>
+              <label><input type="radio" name="cat" value="9000"><span>Modestes</span></label>
+              <label><input type="radio" name="cat" value="6000" checked><span>Intermédiaires</span></label>
+              <label><input type="radio" name="cat" value="0"><span>Supérieurs</span></label>
+            </div>
+            <p class="hint">Les aides supposent une entreprise RGE&nbsp;: une condition que FORAGES CLEMENT-GOURBIERE remplit.</p>
+          </div>
+          <div class="res" aria-live="polite">
+            <div class="kpi"><small>Puissance PAC</small><b id="r-kw">7 kW</b></div>
+            <div class="kpi"><small>Longueur de sonde</small><b id="r-m">110 m</b></div>
+            <div class="kpi"><small>Nombre de forages</small><b id="r-n">2</b></div>
+            <div class="kpi"><small>Aide MaPrimeRénov'</small><b id="r-aid">6 000 €</b></div>
+            <div class="kpi wide"><small>Forage + sondes, ordre de grandeur (hors PAC)</small><b id="r-cost">7 700 – 11 000 €</b></div>
+          </div>
+          <a class="btn btn--p" href="#contact" id="send-geo">Envoyer cette estimation avec ma demande de devis</a>
+          <p class="note">Calcul simplifié : besoin estimé selon la surface et l'isolation, PAC avec un COP de 4, extraction moyenne de 50 W par mètre de sonde, forages de 100 m maximum, 70 à 100 € le mètre (fourchette de marché constatée). La profondeur réelle dépend de la géologie de votre terrain et de l'étude réalisée par l'entreprise. Montants d'aide : barème MaPrimeRénov' 2026 publié pour une PAC géothermique, à confirmer au moment du dossier.</p>
+        </div>
+
+        <div id="p-eau" role="tabpanel" aria-labelledby="t-eau" hidden>
+          <div class="field">
+            <div class="lab">Usage prévu</div>
+            <div class="chips" id="use">
+              <label><input type="radio" name="use" value="arrosage" checked><span>Arrosage / lavage</span></label>
+              <label><input type="radio" name="use" value="maison"><span>Alimentation de la maison</span></label>
+              <label><input type="radio" name="use" value="pac"><span>Géothermie sur nappe</span></label>
+              <label><input type="radio" name="use" value="agri"><span>Agricole / industriel</span></label>
+            </div>
+          </div>
+          <ol class="steps" id="eau-steps"></ol>
+          <a class="btn btn--p" href="#contact" id="send-eau" style="margin-top:20px">Préparer ma demande de devis</a>
+          <p class="note">Le forage d'eau se chiffre après étude : la profondeur et le débit dépendent de votre terrain. Étapes données à titre d'information.</p>
+        </div>
+      </div>
+
+      <div class="rv">
+        <div class="svgbox">
+          <svg viewBox="0 0 520 440" role="img" aria-label="Coupe du terrain avec les sondes géothermiques estimées" id="coupe">
+            <g transform="translate(60 40)">
+              <polygon points="0,56 50,20 100,56" fill="#033889"/>
+              <rect x="10" y="56" width="80" height="40" fill="#ffffff" stroke="#051A33" stroke-width="2"/>
+              <rect x="40" y="70" width="18" height="26" fill="#051A33"/>
+            </g>
+            <text x="20" y="128" font-size="11" font-family="Montserrat" fill="#051A33" font-weight="700">0 m</text>
+            <text x="20" y="255" font-size="11" font-family="Montserrat" fill="#fff" font-weight="700">50 m</text>
+            <text x="20" y="420" font-size="11" font-family="Montserrat" fill="#fff" font-weight="700">100 m</text>
+            <g id="bores"></g>
+          </svg>
+        </div>
+        <div class="legend"><span>Terre végétale</span><span>Altérites</span><span>Roche</span><span>Socle</span></div>
+        <div class="panel" style="margin-top:18px">
+          <ol class="steps">
+            <li><div><b>Étude du terrain</b>Profondeur de chaque forage déterminée selon la nature du sol.</div></li>
+            <li><div><b>Forage et pose</b>À l'air comprimé ou à la boue, avec contrôle de la coupe géologique.</div></li>
+            <li><div><b>Cimentage et raccordement</b>Liaison terre-tubes, puis raccordement de la pompe à chaleur sur forage.</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">Pourquoi nous choisir&nbsp;?</span>
+      <h2>Votre partenaire de confiance pour vos projets de forage</h2>
+      <p>FORAGES CLEMENT-GOURBIERE s'engage à fournir des prestations de qualité fondées sur des garanties solides et un savoir-faire éprouvé.</p>
+    </div>
+    <div class="why">
+      <div class="rv"><h3>Qualit'EnR</h3><p>Certification attestant de notre compétence en forage de sondes.</p></div>
+      <div class="rv"><h3>RGE</h3><p>Reconnu Garant de l'Environnement pour vos aides à la rénovation.</p></div>
+      <div class="rv"><h3>Certi Forage</h3><p>Label garantissant le respect des normes techniques et environnementales.</p></div>
+      <div class="rv"><h3>Devis gratuit sous 48 heures</h3><p>Estimation rapide pour lancer vos projets sans perdre de temps.</p></div>
+      <div class="rv"><h3>Réactivité exemplaire</h3><p>Une équipe disponible pour répondre efficacement à toutes vos demandes.</p></div>
+      <div class="rv"><h3>Satisfaction garantie</h3><p>L'assurance d'un travail soigné pour des installations durables.</p></div>
+    </div>
+    <div class="certs rv">
+      <img loading="lazy" src="https://www.forage-loire.fr/ressources/images/rge-quali-forage_7429_lg.jpg" alt="Logo RGE">
+      <img loading="lazy" src="https://www.forage-loire.fr/ressources/images/OIP_7310_lg.jpg" alt="Logo Qualit'EnR">
+      <img loading="lazy" src="https://www.forage-loire.fr/ressources/images/logo-CERTIFORAGE-450X200_2623_lg.jpg" alt="Logo Certi Forage">
+    </div>
+  </div>
+</section>
+
+<section id="realisations" class="alt">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="eyebrow">Nos réalisations</span>
+      <h2>La rigueur et la technicité de nos interventions, en images</h2>
+    </div>
+    <div class="gal rv">
+      <figure tabindex="0"><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/IMG-20240320-105628_6d3b_lg.jpg" alt="Foreuse installée dans un jardin"><figcaption>Forage en jardin de particulier</figcaption></figure>
+      <figure tabindex="0"><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10012s_ab53_lg.jpg" alt="Foreuse sur chenilles"><figcaption>Foreuse sur chenilles</figcaption></figure>
+      <figure tabindex="0"><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10013_a6a9_lg.jpg" alt="Foreuse et tiges de forage"><figcaption>Foreuse et tiges de forage</figcaption></figure>
+      <figure tabindex="0"><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/IMG-20240416-112937_e6c6_lg.jpg" alt="Chantier de forage avec touret de sonde"><figcaption>Chantier de sondes géothermiques</figcaption></figure>
+      <figure tabindex="0"><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10001_04a2_lg.jpg" alt="Foreuse hydraulique mobile"><figcaption>Foreuse hydraulique mobile</figcaption></figure>
+      <figure tabindex="0"><img loading="lazy" src="https://www.forage-loire.fr/ressources/images/10002_e632_lg.jpg" alt="Foreuse sur chenilles performante"><figcaption>Intervention en terrain varié</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="zone">
+  <div class="wrap zone">
+    <div class="rv">
+      <div class="sh" style="margin-bottom:18px">
+        <span class="eyebrow">Notre zone d'intervention</span>
+        <h2>Situés à Bard, nous intervenons dans un rayon de 120 km autour de Montbrison</h2>
+        <p>Forage géothermique et forage d'eau dans la Loire et en Auvergne-Rhône-Alpes.</p>
+      </div>
+      <span class="pill">Montbrison</span><span class="pill">Saint-Étienne</span><span class="pill">Roanne</span><span class="pill">Lyon</span><span class="pill">Ambert</span>
+    </div>
+    <div class="rv">
+      <svg viewBox="0 0 400 360" role="img" aria-label="Schéma de la zone d'intervention autour de Montbrison">
+        <circle cx="190" cy="190" r="160" fill="none" stroke="var(--cyan-4)" stroke-dasharray="4 6"/>
+        <circle cx="190" cy="190" r="160" fill="var(--cyan-3)" class="ring" opacity=".5"/>
+        <circle cx="190" cy="190" r="7" fill="#033889"/>
+        <text x="202" y="195" font-family="Montserrat" font-size="13" font-weight="800" fill="currentColor">Montbrison · Bard</text>
+        <circle cx="185" cy="58" r="5" fill="#051A33" stroke="#fff"/><text x="195" y="62" font-family="Montserrat" font-size="12" font-weight="600" fill="currentColor">Roanne</text>
+        <circle cx="290" cy="140" r="5" fill="#051A33" stroke="#fff"/><text x="300" y="144" font-family="Montserrat" font-size="12" font-weight="600" fill="currentColor">Lyon</text>
+        <circle cx="250" cy="250" r="5" fill="#051A33" stroke="#fff"/><text x="260" y="254" font-family="Montserrat" font-size="12" font-weight="600" fill="currentColor">Saint-Étienne</text>
+        <circle cx="95" cy="235" r="5" fill="#051A33" stroke="#fff"/><text x="40" y="262" font-family="Montserrat" font-size="12" font-weight="600" fill="currentColor">Ambert</text>
+        <text x="20" y="350" font-family="Montserrat" font-size="10" fill="currentColor" opacity=".7">Schéma indicatif, distances non à l'échelle</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap ct">
+    <div class="rv">
+      <div class="sh" style="margin-bottom:22px">
+        <span class="eyebrow">Nous contacter</span>
+        <h2>Contactez FORAGES CLEMENT-GOURBIERE dès maintenant&nbsp;!</h2>
+        <p>Bénéficiez de l'expertise d'un puisatier expérimenté pour concrétiser vos projets de forage en toute confiance.</p>
+      </div>
+      <dl>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33974566484">09 74 56 64 84</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:info@forages-clement.fr">info@forages-clement.fr</a></dd></div>
+        <div><dt>Adresse</dt><dd>Au Viallard, 42600 Bard</dd></div>
+        <div><dt>Horaires d'ouverture</dt><dd>Lun. – Ven. : 08:00 – 19:00<br>Sam. – Dim. : fermé</dd></div>
+      </dl>
+    </div>
+    <form class="panel rv" id="form" onsubmit="return sendForm(event)">
+      <label for="f-type">Demande</label>
+      <select id="f-type"><option>Demande de devis</option><option>Questions sur nos prestations</option><option>Autre</option></select>
+      <div class="row">
+        <div><label for="f-nom">Nom *</label><input id="f-nom" required autocomplete="name"></div>
+        <div><label for="f-tel">Téléphone *</label><input id="f-tel" required type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="row">
+        <div><label for="f-mail">E-mail *</label><input id="f-mail" required type="email" autocomplete="email"></div>
+        <div><label for="f-cp">Commune du terrain</label><input id="f-cp" placeholder="ex. Roanne"></div>
+      </div>
+      <label for="f-msg">Précisez votre demande</label>
+      <textarea id="f-msg" placeholder="Type de projet, surface, usage de l'eau…"></textarea>
+      <button class="btn btn--p" style="margin-top:16px" type="submit">Envoyer ma demande</button>
+      <p class="note" id="f-ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>FORAGES CLEMENT-GOURBIERE</h4><p>Le forage, c'est notre spécialité&nbsp;! Forage d'eau et géothermie depuis 1992.</p></div>
+    <div><h4>Coordonnées</h4><p>Au Viallard, 42600 Bard<br><a href="tel:+33974566484">09 74 56 64 84</a><br><a href="mailto:info@forages-clement.fr">info@forages-clement.fr</a></p></div>
+    <div><h4>Horaires</h4><p>Lun. – Ven. : 08:00 – 19:00<br>Sam. – Dim. : fermé</p></div>
+    <p class="legal">Maquette de démonstration réalisée sans engagement à partir des informations publiques du site forage-loire.fr. Photos : toutes issues du site actuel de l'entreprise. Couleurs et typographie reprises du site actuel (bleu marine du logo, bleu #033889, police Montserrat), ajustables. Estimations de l'outil : ordres de grandeur indicatifs, non contractuels, qui ne remplacent pas l'étude de terrain ni le devis. Montants MaPrimeRénov' donnés à titre indicatif d'après le barème 2026 publié, à vérifier au moment du dossier. Le formulaire de cette maquette n'envoie aucune donnée.</p>
+  </div>
+</footer>
+
+<div class="callbar"><a class="btn btn--p" href="tel:+33974566484">Appeler</a><a class="btn btn--hl" href="#estimer">Estimer</a></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie"><img alt=""><button class="theme" aria-label="Fermer">✕</button></div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // thème clair / sombre (comme les préférences d'affichage du site actuel)
+  const root=document.documentElement;
+  try{const t=sessionStorage.getItem('fcg-theme'); if(t) root.dataset.theme=t;}catch(e){}
+  $('#theme').onclick=()=>{
+    const dark=root.dataset.theme? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+    try{sessionStorage.setItem('fcg-theme',root.dataset.theme)}catch(e){}
+  };
+
+  // menu mobile
+  $('#burger').onclick=e=>{const m=$('#menu');m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',m.classList.contains('open'))};
+  $$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+
+  // jauge de profondeur + header
+  const df=$('#df'),db=$('#db'),dv=$('#dv'),hd=$('header');
+  function onScroll(){
+    const max=document.documentElement.scrollHeight-innerHeight, p=max>0?scrollY/max:0;
+    df.style.height=(p*100)+'%'; db.style.top=(p*100)+'%'; dv.textContent=Math.round(p*100)+' m';
+    hd.classList.toggle('scrolled',scrollY>10);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // révélations
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  $$('.rv,.why div').forEach((el,i)=>{el.style.transitionDelay=((i%3)*80)+'ms';io.observe(el)});
+
+  // compteurs
+  const fmt=n=>n.toLocaleString('fr-FR');
+  const co=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; const el=e.target, end=+el.dataset.count, suf=el.dataset.suffix||'', plain=el.dataset.plain;
+    co.unobserve(el); if(RM){return}
+    const start=plain?end-34:0, t0=performance.now(), d=1400;
+    (function step(t){const k=Math.min(1,(t-t0)/d), v=Math.round(start+(end-start)*(1-Math.pow(1-k,3)));
+      el.textContent=(plain?v:fmt(v))+suf; if(k<1) requestAnimationFrame(step)})(t0);
+  }),{threshold:.6});
+  $$('[data-count]').forEach(el=>co.observe(el));
+
+  // onglets estimateur
+  function tab(which){
+    const geo=which==='geo';
+    $('#t-geo').setAttribute('aria-selected',geo); $('#t-eau').setAttribute('aria-selected',!geo);
+    $('#p-geo').hidden=!geo; $('#p-eau').hidden=geo;
+  }
+  $('#t-geo').onclick=()=>tab('geo'); $('#t-eau').onclick=()=>tab('eau');
+  $$('[data-tab="eau"]').forEach(a=>a.addEventListener('click',()=>tab('eau')));
+
+  // calcul géothermie
+  let summary='';
+  function calc(){
+    const s=+$('#surf').value, w=+document.querySelector('input[name=iso]:checked').value, aid=+document.querySelector('input[name=cat]:checked').value;
+    $('#o-surf').textContent=s+' m²';
+    const kw=Math.max(4,Math.round(s*w/1000*2)/2);             // besoin ≈ puissance PAC
+    const sol=kw*1000*(1-1/4);                                   // part prélevée au sol (COP 4)
+    const m=Math.ceil(sol/50/10)*10;                             // 50 W/m
+    const n=Math.max(1,Math.ceil(m/100));
+    const lo=Math.round(m*70/100)*100, hi=Math.round(m*100/100)*100;
+    $('#r-kw').textContent=String(kw).replace('.',',')+' kW';
+    $('#r-m').textContent=m+' m';
+    $('#r-n').textContent=n+(n>1?' forages':' forage');
+    $('#r-aid').textContent=aid?fmt(aid)+' €':'Non éligible';
+    $('#r-cost').textContent=fmt(lo)+' – '+fmt(hi)+' €';
+    drawBores(n,Math.min(100,m/n));
+    summary='Estimation géothermie : '+s+' m² chauffés, PAC ~'+String(kw).replace('.',',')+' kW, environ '+m+' m de sonde ('+n+' forage'+(n>1?'s':'')+'). Merci de me recontacter pour l\'étude de terrain.';
+  }
+  function drawBores(n,depth){
+    const g=$('#bores'); g.innerHTML=''; const y0=120, scale=(420-y0)/100, x0=200, gap=Math.min(70,280/Math.max(1,n-1||1));
+    for(let i=0;i<n;i++){
+      const x=n===1?330:x0+i*gap, y1=y0+depth*scale;
+      const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',y0);l.setAttribute('y2',RM?y1:y0);
+      l.setAttribute('stroke','#033889');l.setAttribute('stroke-width','6');l.setAttribute('stroke-linecap','round');
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',x);c.setAttribute('cy',y1);c.setAttribute('r','6');c.setAttribute('fill','#fcf632');c.setAttribute('stroke','#051A33');c.setAttribute('stroke-width','2');
+      c.style.opacity=RM?1:0;
+      g.append(l,c);
+      if(!RM){const t0=performance.now()+i*120;(function a(t){const k=Math.max(0,Math.min(1,(t-t0)/700));l.setAttribute('y2',y0+(y1-y0)*(1-Math.pow(1-k,3)));if(k>=1)c.style.opacity=1;else requestAnimationFrame(a)})(performance.now())}
+    }
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const xs=n===1?[330]:[...Array(n)].map((_,i)=>x0+i*gap);
+    path.setAttribute('d','M110 116 H'+xs[xs.length-1]); path.setAttribute('stroke','#051A33'); path.setAttribute('stroke-width','3'); path.setAttribute('fill','none'); path.setAttribute('stroke-dasharray','6 5');
+    g.prepend(path);
+  }
+  ['#surf'].forEach(s=>$(s).addEventListener('input',calc));
+  $$('input[name=iso],input[name=cat]').forEach(r=>r.addEventListener('change',calc));
+  calc();
+  $('#send-geo').addEventListener('click',()=>{$('#f-msg').value=summary;});
+
+  // forage d'eau : étapes selon l'usage
+  const STEPS={
+    arrosage:[['Votre besoin','Surface à arroser, usages de lavage : on dimensionne le débit utile.'],['Étude et implantation','Choix de l\'emplacement, à l\'écart des sources de pollution.'],['Déclaration','Un forage domestique se déclare en mairie avant les travaux.'],['Forage et protection','Ouvrage protégé des ruissellements et des infiltrations.']],
+    maison:[['Votre besoin','Consommation et sanitaire du bâtiment : le débit doit suivre.'],['Étude et implantation','Emplacement choisi pour la durabilité de l\'ouvrage.'],['Déclaration','Déclaration en mairie ; l\'eau destinée à la consommation fait l\'objet de règles spécifiques à vérifier.'],['Forage et équipement','Ouvrage robuste, protégé des polluants, prêt à être équipé.']],
+    pac:[['Votre projet','Le forage d\'eau permet un système géothermique pour chauffer et rafraîchir.'],['Étude du terrain','Vérification de la ressource et de la configuration adaptée.'],['Forage','Réalisation de l\'ouvrage selon des règles précises.'],['Raccordement','Raccordement de la pompe à chaleur sur forage.']],
+    agri:[['Votre besoin','Volume et débit nécessaires à l\'activité agricole ou industrielle.'],['Étude','Analyse du terrain et du chantier, quelle que soit sa taille.'],['Démarches','Démarches administratives adaptées au volume prélevé, à préciser ensemble.'],['Forage','Ouvrage durable et respectueux de l\'environnement.']]
+  };
+  function eau(){
+    const u=document.querySelector('input[name=use]:checked').value;
+    $('#eau-steps').innerHTML=STEPS[u].map(s=>'<li><div><b>'+s[0]+'</b>'+s[1]+'</div></li>').join('');
+  }
+  $$('input[name=use]').forEach(r=>r.addEventListener('change',eau)); eau();
+  $('#send-eau').addEventListener('click',()=>{const l=document.querySelector('input[name=use]:checked').nextElementSibling.textContent;$('#f-msg').value='Projet de forage d\'eau — usage : '+l+'. Merci de me recontacter pour une étude.';});
+
+  // galerie / lightbox
+  const lb=$('#lb'), li=lb.querySelector('img');
+  $$('.gal figure').forEach(f=>{const open=()=>{li.src=f.querySelector('img').src;li.alt=f.querySelector('img').alt;lb.classList.add('open');lb.querySelector('button').focus()};f.onclick=open;f.onkeydown=e=>{if(e.key==='Enter')open()}});
+  lb.onclick=e=>{if(e.target!==li) lb.classList.remove('open')};
+  addEventListener('keydown',e=>{if(e.key==='Escape') lb.classList.remove('open')});
+
+  window.sendForm=function(e){e.preventDefault();$('#f-ok').textContent='Maquette : le formulaire n\'envoie rien. Sur le vrai site, la demande arriverait directement à l\'entreprise.';return false};
+})();
+</script>
+</body>
+</html>
