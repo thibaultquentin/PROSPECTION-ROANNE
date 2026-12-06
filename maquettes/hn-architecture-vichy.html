@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HN Architecture — Architecte à Vichy et dans l'Allier | Habitat, équipements</title>
+<meta name="description" content="Agence d'architecture à Vichy : maisons, logements, écoles, équipements publics, façades. 20 années de réalisations dans l'Allier et ses alentours. Rémy Nicolaon, architecte DPLG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   CHARTE HN ARCHITECTURE — reprise du site actuel (hnarchitecture.wixsite.com)
+   --navy  : bandeau d'en-tête du site actuel (rgb 0,24,53)
+   --ink   : texte gris très foncé du thème (rgb 42,42,42)
+   Typo    : le site utilise Futura (titres, textes) et Avenir (menu).
+             Jost est utilisé ici comme équivalent web libre de Futura ;
+             à remplacer par la licence Futura du client si disponible.
+   ===================================================================== */
+:root{
+  --navy:#001835;
+  --navy-2:#0a2a52;
+  --ink:#2a2a2a;
+  --grey:#808080;
+  --line:#dddddd;
+  --paper:#ffffff;
+  --mist:#f3f4f6;
+  --font:'Jost','Futura','Futura PT','Century Gothic',sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.demo{background:#f1f1f1;color:#555;font-size:12px;text-align:center;padding:6px 16px;letter-spacing:.02em}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--grey);font-weight:500}
+h1,h2,h3{font-weight:400;letter-spacing:.14em;text-transform:uppercase;line-height:1.15}
+h2{font-size:clamp(28px,4vw,46px)}
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;padding:17px 26px;border:1px solid currentColor;text-decoration:none;cursor:pointer;background:none;color:inherit;transition:background .35s var(--ease),color .35s var(--ease)}
+.btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.solid{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.solid:hover{background:var(--navy-2)}
+.btn.light{color:#fff}
+.btn.light:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+
+/* ---------- HEADER (bandeau navy + séparateurs fins, comme le site actuel) ---------- */
+header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;transition:padding .4s var(--ease)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0;transition:padding .4s var(--ease)}
+.top.small .wrap{padding:6px 0}
+.logo img{height:78px;width:auto;transition:height .4s var(--ease)}
+.top.small .logo img{height:50px}
+nav.menu{display:flex}
+nav.menu a{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 16px;border-left:1px solid rgba(255,255,255,.35);position:relative}
+nav.menu a:first-child{border-left:0}
+nav.menu a::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav.menu a:hover::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;font:500 12px var(--font);letter-spacing:.2em;padding:10px 14px}
+@media(max-width:1020px){
+  nav.menu{position:fixed;inset:0;top:0;background:var(--navy);flex-direction:column;justify-content:center;align-items:center;gap:8px;transform:translateY(-100%);transition:transform .5s var(--ease)}
+  nav.menu.open{transform:none}
+  nav.menu a{border:0;font-size:18px}
+  .burger{display:block;position:relative;z-index:60}
+  .logo img{height:56px}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:calc(100svh - 110px);min-height:560px;overflow:hidden;background:var(--navy);color:#fff}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .slide.on{opacity:1}
+.hero .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s linear}
+.hero .slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,24,53,.82) 0%,rgba(0,24,53,.35) 55%,rgba(0,24,53,.1) 100%)}
+.hero .content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero h1{font-size:clamp(34px,6.4vw,88px);letter-spacing:.12em;max-width:13ch}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.15s}
+@keyframes rise{to{transform:none}}
+.hero p.lead{max-width:520px;margin:26px 0 34px;font-size:18px;font-weight:300;opacity:0;animation:fade 1s .7s forwards}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade 1s .9s forwards}
+@keyframes fade{to{opacity:1}}
+.hero .caption{position:absolute;z-index:2;right:32px;bottom:9vh;border:1px solid rgba(255,255,255,.7);padding:12px 22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:opacity .6s}
+.hero .dots{position:absolute;z-index:2;right:32px;bottom:calc(9vh - 34px);display:flex;gap:8px}
+.hero .dots button{width:28px;height:2px;border:0;background:rgba(255,255,255,.4);cursor:pointer}
+.hero .dots button.on{background:#fff}
+@media(max-width:700px){.hero .caption{display:none}.hero .dots{right:16px}}
+
+/* ---------- Signature : cercle du logo ---------- */
+.ring{position:absolute;width:min(46vw,520px);aspect-ratio:1;border:1px solid rgba(255,255,255,.28);border-radius:50%;right:-8vw;top:8%;z-index:1;pointer-events:none}
+.ring svg{width:100%;height:100%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Bandeau chiffres réels ---------- */
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip div.cell{padding:30px 20px;border-left:1px solid var(--line)}
+.strip div.cell:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-size:30px;font-weight:400;letter-spacing:.08em;color:var(--navy)}
+.strip span{font-size:13px;color:var(--grey);letter-spacing:.06em}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr}.strip div.cell{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+
+section{padding:clamp(70px,10vw,130px) 0}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Domaines ---------- */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.head p{max-width:440px;color:#555}
+.domains{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.domain{padding:34px 28px 38px 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer;transition:padding .4s var(--ease)}
+.domain:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.domain .n{font-size:12px;color:var(--grey);letter-spacing:.2em}
+.domain h3{font-size:18px;margin:16px 0 10px;letter-spacing:.12em}
+.domain p{font-size:14.5px;color:#666}
+.domain .go{position:absolute;right:24px;top:34px;font-size:18px;opacity:0;transform:translateX(-8px);transition:.35s var(--ease)}
+.domain:hover .go{opacity:1;transform:none}
+.domain:hover h3{color:var(--navy)}
+@media(max-width:900px){.domains{grid-template-columns:1fr}.domain,.domain:not(:nth-child(3n+1)){padding:28px 0;border-left:0}}
+
+/* ---------- Réalisations filtrables ---------- */
+#realisations{background:var(--mist)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.filters button{font:500 12px var(--font);letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;border:1px solid #c9ccd2;background:transparent;color:var(--ink);cursor:pointer;transition:.3s}
+.filters button.on,.filters button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(220px,24vw,330px);gap:18px}
+.card{grid-column:span 4;position:relative;overflow:hidden;cursor:pointer;background:#ddd;transition:opacity .45s,transform .45s var(--ease)}
+.card:nth-child(5n+1){grid-column:span 8}
+.card:last-child:nth-child(5n+1){grid-column:span 12}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.06)}
+.card .meta{position:absolute;inset:auto 0 0 0;padding:22px;color:#fff;background:linear-gradient(transparent,rgba(0,24,53,.85))}
+.card .meta small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.card .meta h3{font-size:16px;margin-top:6px}
+.card.hide{display:none}
+@media(max-width:900px){.card,.card:nth-child(5n+1){grid-column:span 6}}
+@media(max-width:560px){.card,.card:nth-child(5n+1){grid-column:span 12}}
+.note{font-size:13px;color:var(--grey);margin-top:22px}
+
+/* ---------- Modale projet ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,24,53,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex;animation:fade .35s forwards}
+.modal .box{background:#fff;width:min(1100px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.4fr 1fr}
+.modal .pics{position:relative;background:#111;min-height:320px}
+.modal .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.modal .pics img.on{opacity:1}
+.modal .pics .nav{position:absolute;bottom:14px;left:14px;display:flex;gap:6px;z-index:2}
+.modal .pics .nav button{width:38px;height:38px;border:1px solid #fff;background:rgba(0,0,0,.3);color:#fff;cursor:pointer;font-size:16px}
+.modal .txt{padding:40px 34px}
+.modal .txt h3{font-size:22px;margin:10px 0 18px;color:var(--navy)}
+.modal .txt p{font-size:15px;color:#555}
+.modal .close{position:fixed;top:18px;right:22px;background:none;border:1px solid #fff;color:#fff;font:500 12px var(--font);letter-spacing:.2em;padding:10px 14px;cursor:pointer}
+@media(max-width:800px){.modal .box{grid-template-columns:1fr}.modal .pics{aspect-ratio:4/3;min-height:0}}
+
+/* ---------- Démarche : missions ---------- */
+.phil{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.phil .img{position:relative;overflow:hidden;aspect-ratio:4/5}
+.phil .img img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.phil blockquote{font-size:clamp(26px,3.4vw,40px);font-weight:300;letter-spacing:.06em;color:var(--navy);line-height:1.25;margin:20px 0 26px;text-transform:uppercase}
+.phil p{color:#555;margin-bottom:14px}
+@media(max-width:900px){.phil{grid-template-columns:1fr;gap:40px}}
+
+#missions{background:var(--navy);color:#fff}
+#missions .eyebrow{color:rgba(255,255,255,.6)}
+.phases{display:grid;grid-template-columns:repeat(10,1fr);margin-top:50px;border-top:1px solid rgba(255,255,255,.25)}
+.phase{padding:22px 0 0;cursor:pointer;position:relative;text-align:left;background:none;border:0;color:inherit;font:inherit}
+.phase::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:0;background:#fff;transition:width .45s var(--ease)}
+.phase.on::before,.phase:hover::before{width:100%}
+.phase b{display:block;font-size:20px;font-weight:500;letter-spacing:.08em}
+.phase i{font-style:normal;font-size:11px;opacity:.55;letter-spacing:.15em}
+.phase-detail{margin-top:46px;display:grid;grid-template-columns:200px 1fr;gap:40px;min-height:150px}
+.phase-detail .big{font-size:84px;font-weight:300;line-height:1;letter-spacing:.04em;opacity:.95}
+.phase-detail h3{font-size:20px;margin-bottom:12px}
+.phase-detail p{opacity:.8;max-width:640px}
+@media(max-width:900px){.phases{grid-template-columns:repeat(5,1fr);row-gap:16px}.phase-detail{grid-template-columns:1fr;gap:10px}.phase-detail .big{font-size:56px}}
+
+/* ---------- OUTIL : Votre projet ---------- */
+.tool{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.tool form{padding:40px;border-right:1px solid var(--line)}
+.q{margin-bottom:28px}
+.q label.t{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:11px 15px;border:1px solid #cfd2d8;font-size:14px;cursor:pointer;transition:.25s}
+.opts input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opts input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.range{display:flex;align-items:center;gap:16px}
+.range input{flex:1;accent-color:var(--navy)}
+.range output{min-width:84px;font-size:22px;color:var(--navy);text-align:right}
+.tool .res{padding:40px;background:var(--mist);display:flex;flex-direction:column}
+.verdict{border-left:3px solid var(--navy);padding:4px 0 4px 18px;margin-bottom:22px}
+.verdict small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey)}
+.verdict b{display:block;font-size:22px;font-weight:500;color:var(--navy);margin-top:4px;transition:opacity .3s}
+.verdict p{font-size:14px;color:#555;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips em{font-style:normal;font-size:12px;letter-spacing:.1em;padding:6px 10px;background:#fff;border:1px solid var(--line)}
+.res .disclaimer{font-size:12px;color:var(--grey);margin:auto 0 18px;padding-top:16px}
+@media(max-width:900px){.tool{grid-template-columns:1fr}.tool form{border-right:0;border-bottom:1px solid var(--line);padding:28px 20px}.tool .res{padding:28px 20px}}
+
+/* ---------- Équipe ---------- */
+.team{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.team .photo{overflow:hidden}
+.team .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.people{border-top:1px solid var(--line)}
+.person{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline}
+.person h3{font-size:17px;letter-spacing:.1em}
+.person p{font-size:14px;color:#666}
+.person .ms{font-size:11.5px;letter-spacing:.12em;color:var(--grey);text-align:right;max-width:260px}
+.ordre{font-size:13px;color:var(--grey);margin-top:16px}
+@media(max-width:900px){.team{grid-template-columns:1fr;gap:34px}.person{grid-template-columns:1fr}.person .ms{text-align:left}}
+
+/* ---------- Sculpture ---------- */
+.sculpt{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.sculpt figure{overflow:hidden;background:#111}
+.sculpt img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sculpt figure:hover img{transform:scale(1.05)}
+.sculpt figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:12px 14px;background:var(--navy)}
+@media(max-width:760px){.sculpt{grid-template-columns:1fr}}
+
+/* ---------- Contact ---------- */
+#contact{background:var(--navy);color:#fff}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.contact h2{margin:16px 0 30px}
+.coords p{margin-bottom:18px;font-size:17px;font-weight:300}
+.coords small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.coords a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.contact form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact input,.contact textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font:300 16px var(--font);padding:12px 0}
+.contact textarea{grid-column:1/-1;min-height:110px;resize:vertical}
+.contact input::placeholder,.contact textarea::placeholder{color:rgba(255,255,255,.55)}
+.contact input:focus,.contact textarea:focus{outline:0;border-color:#fff}
+.contact .full{grid-column:1/-1}
+@media(max-width:900px){.contact{grid-template-columns:1fr;gap:40px}.contact form{grid-template-columns:1fr}}
+footer{background:#000f22;color:rgba(255,255,255,.65);font-size:12.5px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{max-width:760px}
+
+.cursor{position:fixed;width:64px;height:64px;border:1px solid var(--navy);border-radius:50%;pointer-events:none;z-index:90;transform:translate(-50%,-50%) scale(0);transition:transform .3s var(--ease);display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.18em;color:#fff;background:rgba(0,24,53,.8);mix-blend-mode:normal}
+.cursor.show{transform:translate(-50%,-50%) scale(1)}
+@media(hover:none){.cursor{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .line span{transform:none}.hero p.lead,.hero .ctas{opacity:1}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","additionalType":"https://schema.org/Architect","name":"HN Architecture","founder":{"@type":"Person","name":"Rémy Nicolaon","jobTitle":"Architecte DPLG - Urbaniste"},"address":{"@type":"PostalAddress","streetAddress":"18-20 Passage Noyer","postalCode":"03200","addressLocality":"Vichy","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":46.122475,"longitude":3.4197716},"telephone":"+33470988206","email":"charlotte@hn-architecture.fr","areaServed":["Vichy","Cusset","Bellerive-sur-Allier","Moulins","Montluçon","Gannat","Allier"],"sameAs":["https://www.linkedin.com/in/remy-nicolaon-543a8321a","https://www.facebook.com/profile.php?id=100063738082766"]}
+</script>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de refonte du site de HN Architecture, non officielle</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="HN Architecture — accueil"><img src="https://static.wixstatic.com/media/176736_04c7dc831574492d826f5e924d83710b~mv2_d_3000_1952_s_2.png/v1/fill/w_300,h_195,al_c,q_90/logo.png" alt="HN Architecture"></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">MENU</button>
+    <nav class="menu" id="menu">
+      <a href="#accueil">Accueil</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#missions">Missions</a>
+      <a href="#projet">Votre projet</a>
+      <a href="#agence">Agence</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="accueil" style="padding:0">
+  <div class="slides" id="slides"></div>
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Jost" font-size="9.5" letter-spacing="5" fill="rgba(255,255,255,.75)"><textPath href="#c">CHAQUE PROJET EST UNIQUE · HN ARCHITECTURE · VICHY · </textPath></text></svg></div>
+  <div class="wrap content">
+    <p class="eyebrow" style="color:rgba(255,255,255,.7)">Agence d'architecture · Vichy</p>
+    <h1><span class="line"><span>HN</span></span><span class="line"><span>Architecture</span></span></h1>
+    <p class="lead">Architecture, aménagement intérieur et extérieur : des maisons individuelles aux écoles, des logements aux équipements publics, dans l'Allier et ses alentours.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#projet">Décrire mon projet <span class="arr">→</span></a>
+      <a class="btn light" href="#realisations">Voir les réalisations</a>
+    </div>
+  </div>
+  <div class="caption" id="caption"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="cell reveal"><b>20 années</b><span>de réalisations</span></div>
+    <div class="cell reveal"><b>6 domaines</b><span>de l'habitat individuel aux équipements culturels</span></div>
+    <div class="cell reveal"><b>EDL → AOR</b><span>toutes les phases de mission, du diagnostic à la réception</span></div>
+  </div>
+</div>
+
+<section id="domaines">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Ce que fait l'agence</p><h2>Domaines<br>d'intervention</h2></div>
+      <p>L'agence pense l'architecture dans sa globalité : architecture, aménagement intérieur et extérieur, design graphique, avec un fort parti pris environnemental.</p>
+    </div>
+    <div class="domains">
+      <div class="domain reveal" data-f="habitat"><span class="n">01</span><h3>Habitat individuel</h3><p>Villas, extensions, réhabilitations et rénovations de maisons.</p><span class="go">→</span></div>
+      <div class="domain reveal" data-f="collectifs"><span class="n">02</span><h3>Logements collectifs</h3><p>Transformation d'immeubles, résidences et logements locatifs.</p><span class="go">→</span></div>
+      <div class="domain reveal" data-f="scolaire"><span class="n">03</span><h3>Établissement scolaire</h3><p>Écoles, collèges, accueil périscolaire, pôle multi-accueil.</p><span class="go">→</span></div>
+      <div class="domain reveal" data-f="tertiaire"><span class="n">04</span><h3>Tertiaire et activités</h3><p>Mairie, maison de santé, ESAT, bureaux, commerces.</p><span class="go">→</span></div>
+      <div class="domain reveal" data-f="culture"><span class="n">05</span><h3>Culture et loisirs</h3><p>Médiathèque, baignade biologique, parc de loisirs, salles des fêtes.</p><span class="go">→</span></div>
+      <div class="domain reveal" data-f="facades"><span class="n">06</span><h3>Façades et toitures</h3><p>Ravalements de copropriétés, réfection de toitures à l'identique.</p><span class="go">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Réalisations</p><h2>Une sélection<br>de projets</h2></div>
+      <p>Toutes les réalisations sur une seule page, filtrables par domaine. Cliquez sur un projet pour lire sa présentation.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Tous</button>
+      <button data-f="habitat">Habitat individuel</button>
+      <button data-f="collectifs">Logements collectifs</button>
+      <button data-f="scolaire">Établissement scolaire</button>
+      <button data-f="tertiaire">Tertiaire et activités</button>
+      <button data-f="culture">Culture et loisirs</button>
+      <button data-f="facades">Façades et toitures</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Photos et textes issus du site actuel de l'agence. Sélection de 21 projets — la version finale pourra reprendre l'ensemble des réalisations.</p>
+  </div>
+</section>
+
+<section id="demarche">
+  <div class="wrap phil">
+    <div class="img reveal"><img id="parallax" src="https://static.wixstatic.com/media/176736_957c3bb69f7847f1b5df41d7b496fc26~mv2_d_3264_3165_s_4_2.jpg/v1/fill/w_900,h_1100,al_c,q_80,enc_auto/philo.jpg" alt="Réalisation de l'agence HN Architecture" loading="lazy"></div>
+    <div class="reveal">
+      <p class="eyebrow">Notre philosophie</p>
+      <blockquote>Chaque projet est unique.</blockquote>
+      <p>L'agence recherche pour chaque programme une réponse réaliste, innovante et marquante, adaptée au site. L'architecture y est pensée comme un tout : inspirée du paysage, attentive au détail.</p>
+      <p>Tous les membres de l'équipe interviennent sur les projets, en lien avec les bureaux d'études et économistes partenaires.</p>
+      <a class="btn" href="#missions" style="margin-top:16px">Les phases d'une mission <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="missions">
+  <div class="wrap">
+    <div class="reveal"><p class="eyebrow">Missions</p><h2>Du diagnostic<br>à la réception</h2></div>
+    <div class="phases" id="phases"></div>
+    <div class="phase-detail" id="pdetail"><div class="big" id="pbig"></div><div><h3 id="ptitle"></h3><p id="ptext"></p></div></div>
+  </div>
+</section>
+
+<section id="projet">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Votre projet</p><h2>Faut-il un permis,<br>faut-il un architecte ?</h2></div>
+      <p>Répondez à quatre questions : vous obtenez une première orientation (autorisation probable, recours obligatoire ou non à un architecte, délai d'instruction), puis vous l'envoyez à l'agence en un clic.</p>
+    </div>
+    <div class="tool reveal">
+      <form id="sim" onsubmit="return false">
+        <div class="q"><label class="t">Vous êtes</label>
+          <div class="opts">
+            <label><input type="radio" name="qui" value="particulier" checked><span>Un particulier</span></label>
+            <label><input type="radio" name="qui" value="societe"><span>Une entreprise / SCI</span></label>
+            <label><input type="radio" name="qui" value="collectivite"><span>Une collectivité</span></label>
+          </div></div>
+        <div class="q"><label class="t">Votre projet</label>
+          <div class="opts">
+            <label><input type="radio" name="type" value="neuf" checked><span>Construction neuve</span></label>
+            <label><input type="radio" name="type" value="extension"><span>Extension</span></label>
+            <label><input type="radio" name="type" value="renov"><span>Réhabilitation / aménagement</span></label>
+            <label><input type="radio" name="type" value="facade"><span>Façade / toiture</span></label>
+          </div></div>
+        <div class="q" id="q-exist"><label class="t">Surface de plancher existante</label>
+          <div class="range"><input type="range" id="exist" min="0" max="400" step="5" value="110"><output id="oexist">110 m²</output></div></div>
+        <div class="q" id="q-new"><label class="t">Surface créée</label>
+          <div class="range"><input type="range" id="neuf" min="0" max="400" step="5" value="120"><output id="oneuf">120 m²</output></div></div>
+        <div class="q" id="q-zone"><label class="t">Terrain en zone urbaine d'un PLU ?</label>
+          <div class="opts">
+            <label><input type="radio" name="zone" value="oui" checked><span>Oui</span></label>
+            <label><input type="radio" name="zone" value="non"><span>Non</span></label>
+            <label><input type="radio" name="zone" value="nsp"><span>Je ne sais pas</span></label>
+          </div></div>
+        <div class="q"><label class="t">Secteur protégé (abords de monument, site patrimonial) ?</label>
+          <div class="opts">
+            <label><input type="radio" name="abf" value="oui"><span>Oui</span></label>
+            <label><input type="radio" name="abf" value="non" checked><span>Non</span></label>
+            <label><input type="radio" name="abf" value="nsp"><span>Je ne sais pas</span></label>
+          </div></div>
+      </form>
+      <div class="res" aria-live="polite">
+        <div class="verdict"><small>Autorisation probable</small><b id="r-auto"></b><p id="r-auto-p"></p></div>
+        <div class="verdict"><small>Recours à un architecte</small><b id="r-archi"></b><p id="r-archi-p"></p></div>
+        <div class="verdict"><small>Délai d'instruction de base</small><b id="r-delai"></b><p id="r-delai-p"></p></div>
+        <div class="verdict"><small>Phases de mission à prévoir</small><div class="chips" id="r-miss"></div></div>
+        <p class="disclaimer">Orientation indicative, établie d'après les seuils généraux du Code de l'urbanisme (20 m², 40 m² en zone urbaine d'un PLU, 150 m²). Elle ne remplace ni l'étude de l'agence ni le service urbanisme de votre commune.</p>
+        <a class="btn solid" id="send" href="#">Envoyer ce résumé à l'agence <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agence">
+  <div class="wrap team">
+    <div class="reveal">
+      <p class="eyebrow">L'agence</p><h2 style="margin:14px 0 28px">L'équipe</h2>
+      <div class="photo"><img src="https://static.wixstatic.com/media/176736_d718f64804b54046a20176e464b42b58~mv2_d_3264_2448_s_4_2.jpg/v1/fill/w_1000,h_750,al_c,q_80,enc_auto/agence.jpg" alt="Les locaux de l'agence HN Architecture, passage Noyer à Vichy" loading="lazy"></div>
+    </div>
+    <div class="reveal">
+      <div class="people">
+        <div class="person"><div><h3>Rémy Nicolaon</h3><p>Gérant · Architecte DPLG · Urbaniste</p></div><div class="ms">EDL · DIAG · ESQ · APS · APD · PC · PRO · EXE · ACT · AOR</div></div>
+        <div class="person"><div><h3>Marylise Basmaison</h3><p>Architecte DE collaboratrice · Chargée de projet</p></div><div class="ms">EDL · ESQ · APS · APD · PC · PRO · EXE</div></div>
+        <div class="person"><div><h3>Océane Duarte</h3><p>Diplômée en design d'espace</p></div><div class="ms">EDL · DIAG · ESQ · APS · APD · PC · PRO · EXE · ACT · AOR</div></div>
+        <div class="person"><div><h3>Charlotte Carlier</h3><p>Secrétaire · Comptable</p></div><div class="ms">Accueil · suivi administratif</div></div>
+      </div>
+      <p class="ordre">Inscrit à l'Ordre des Architectes — National : 46271 · Régional : 000930</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:90px">
+    <div class="head reveal" style="margin-bottom:0">
+      <div><p class="eyebrow">Rémy · en atelier</p><h2>Sculptures<br>animalières</h2></div>
+      <p>Des formes exagérées, rondes et sphériques, des animaux saisis au repos : en parallèle de l'architecture, Rémy Nicolaon sculpte le bronze. Pièces uniques, détails sur demande.</p>
+    </div>
+    <div class="sculpt">
+      <figure class="reveal"><img src="https://static.wixstatic.com/media/176736_23f2520944b642d09ca72caf27771ea2~mv2_d_4928_3264_s_4_2.jpg/v1/fill/w_800,h_533,al_c,q_80,enc_auto/s1.jpg" alt="Éléphant or blanc, sculpture de Rémy Nicolaon" loading="lazy"><figcaption>Éléphant or blanc</figcaption></figure>
+      <figure class="reveal"><img src="https://static.wixstatic.com/media/176736_0606bdbd5b4d42aab80930f8c54cc599~mv2_d_4928_3264_s_4_2.jpg/v1/fill/w_800,h_533,al_c,q_80,enc_auto/s2.jpg" alt="Éléphant bronze, sculpture de Rémy Nicolaon" loading="lazy"><figcaption>Éléphant bronze</figcaption></figure>
+      <figure class="reveal"><img src="https://static.wixstatic.com/media/176736_dcf5b5f43f9e42fabde4d519f93d7b64~mv2_d_4928_3264_s_4_2.jpg/v1/fill/w_800,h_533,al_c,q_80,enc_auto/s3.jpg" alt="Tricératops bronze, sculpture de Rémy Nicolaon" loading="lazy"><figcaption>Tricératops bronze</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <p class="eyebrow" style="color:rgba(255,255,255,.6)">Contactez-nous</p>
+      <h2>Parlons de<br>votre projet</h2>
+      <div class="coords">
+        <p><small>Adresse</small>18-20 Passage Noyer<br>03200 Vichy</p>
+        <p><small>Téléphone</small><a href="tel:+33470988206">04 70 98 82 06</a></p>
+        <p><small>E-mail</small><a href="mailto:charlotte@hn-architecture.fr">charlotte@hn-architecture.fr</a></p>
+        <p><small>Suivre l'agence</small><a href="https://www.linkedin.com/in/remy-nicolaon-543a8321a" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/profile.php?id=100063738082766" target="_blank" rel="noopener">Facebook</a> &nbsp;·&nbsp; <a href="https://www.google.com/maps/search/?api=1&query=46.122475,3.4197716" target="_blank" rel="noopener">Itinéraire</a></p>
+      </div>
+    </div>
+    <form class="reveal" id="cform">
+      <input placeholder="Prénom" aria-label="Prénom" id="cf-p">
+      <input placeholder="Nom de famille" aria-label="Nom de famille" id="cf-n">
+      <input placeholder="Entreprise" aria-label="Entreprise" id="cf-e">
+      <input placeholder="E-mail" type="email" aria-label="E-mail" id="cf-m">
+      <textarea placeholder="Votre projet" aria-label="Votre projet" id="cf-t"></textarea>
+      <div class="full"><button class="btn light" type="submit">Envoyer <span class="arr">→</span></button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Maquette de démonstration réalisée à partir du site actuel de HN Architecture (logo, photos, textes des projets et de l'équipe). Les couleurs (bleu nuit et blanc) reprennent celles du site ; la police Jost remplace Futura en attendant la police de l'agence. L'outil « Votre projet » donne une orientation indicative, sans valeur réglementaire.</p>
+    <p>© HN Architecture · Vichy</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <button class="close" id="mclose">FERMER ✕</button>
+  <div class="box">
+    <div class="pics" id="mpics"><div class="nav"><button id="mprev" aria-label="Photo précédente">←</button><button id="mnext" aria-label="Photo suivante">→</button></div></div>
+    <div class="txt"><p class="eyebrow" id="m-cat"></p><h3 id="m-title"></h3><p id="m-text"></p><a class="btn" href="#projet" id="m-cta" style="margin-top:26px">Un projet similaire ? <span class="arr">→</span></a></div>
+  </div>
+</div>
+<div class="cursor" id="cursor">VOIR</div>
+
+<script>
+const P=[{"c": "habitat", "t": "Villa Bellerive", "p": "Bellerive-sur-Allier", "d": "Le projet concerne la construction d’une maison d’habitation. Les volumes et les matériaux sont de type traditionnel avec une couverture en bac acier, gris ardoise, d’une pente de 10% (respectant les prescriptions du PLU). Les façades sont enduites dans deux tons différents, gris basalte et blanc naturel. Les menuiseries extérieures sont en aluminium gris anthracite.", "i": ["https://static.wixstatic.com/media/176736_1a54b1479ae0474dbb36431dff6e0c2a~mv2_d_2944_1976_s_2.jpg", "https://static.wixstatic.com/media/176736_89a5512965ee4d8f8947bda71f06dbf3~mv2_d_2904_1744_s_2.jpg", "https://static.wixstatic.com/media/176736_b498e919f2444ba68015eb9a1e7a1b06~mv2_d_3264_2448_s_4_2.jpg"]}, {"c": "habitat", "t": "Villa Serbannes", "p": "Serbannes", "d": "Le site d'implantation de la construction se situe à Serbannes. Les arbres seront conservés et le terrain embelli par des parcelles engazonnées. L'accès et les stationnements seront en stabilisé (entrée existante).", "i": ["https://static.wixstatic.com/media/176736_0bad7724dd444599acf6ac9222893afb~mv2.jpg", "https://static.wixstatic.com/media/176736_64c7e06b2be049a7ade45054e1fb1fa3~mv2.jpg", "https://static.wixstatic.com/media/176736_f9e120599ee54089b458b20025806f5a~mv2.jpg"]}, {"c": "habitat", "t": "Extension Vichy", "p": "Vichy", "d": "Extension de la cuisine existante avec la construction d'une verrière métallique armée d'un pare-vue en aluminium laqué, validée par l'Architecte des Bâtiments de France. Création d'une terrasse en bois composite. Et dans un même temps, la réfection de la toiture et des façades.", "i": ["https://static.wixstatic.com/media/176736_4426f025ad1942ca82adec0f61a9aced~mv2_d_2448_3264_s_4_2.jpg", "https://static.wixstatic.com/media/176736_e6d65f0c6dcc41ceae45dbccaa814fac~mv2_d_2448_3264_s_4_2.jpg", "https://static.wixstatic.com/media/176736_fda023207fc84a9aa0d9f55879eb1d8b~mv2_d_3264_2448_s_4_2.jpg"]}, {"c": "habitat", "t": "Réhabilitation Riorges", "p": "Riorges", "d": "Réaménagement de l’habitation existante et construction de deux extensions. L’une pour créer une entrée-buanderie, recouverte d’un bardage zinc. L’autre abritant une véranda entièrement vitrée et en partie revêtue d’un pare-vue en zinc.", "i": ["https://static.wixstatic.com/media/176736_4f269a2934494054a802f9c3b15cdaa6~mv2.jpg", "https://static.wixstatic.com/media/176736_6a9acd1426e84620a584b2e56a2f039c~mv2.jpg", "https://static.wixstatic.com/media/176736_a87a1300b2b04c8aaf8252c00bcac850~mv2.jpg"]}, {"c": "habitat", "t": "Rénovation villa Vichy", "p": "Vichy", "d": "Réaménagement global d'une maison d'habitation existante.", "i": ["https://static.wixstatic.com/media/176736_2276c5ae9b0a4cfea28b8550594698f6~mv2.jpg", "https://static.wixstatic.com/media/176736_35f0657918c24a8c8685b30f43e5bdfc~mv2.jpg", "https://static.wixstatic.com/media/176736_d015e2251d034b0a873a207d24162124~mv2.jpg"]}, {"c": "collectifs", "t": "Le Colbert", "p": "", "d": "Le projet vise à conserver les locaux commerciaux situées au rez-de-chaussée et à réaménager les trois niveaux en étage par transformation des surfaces de l'Ancien hôtel Le Colbert en logements locatifs. Cette opération permettra de requalifier les surfaces d'hôtellerie en cessation d'activité, en logements de qualité implantés en centre-ville, ainsi que de revaloriser le bâtiment.", "i": ["https://static.wixstatic.com/media/176736_14e1ec59af2748eaaa1cc04e0ffeb212~mv2_d_3264_4928_s_4_2.jpg", "https://static.wixstatic.com/media/176736_94094361368743ef86ec648fb0ba5534~mv2_d_4840_3264_s_4_2.jpg", "https://static.wixstatic.com/media/176736_d94fca1b73e340c88e525e5ff0f06048~mv2_d_4928_3264_s_4_2.jpg"]}, {"c": "collectifs", "t": "Château Tout y Fault", "p": "Loriges", "d": "Situé sur la commune de Loriges au cœur de la forêt de Marsenat, le château de Tout y Fault, de style néo gothique a été entièrement restructuré. D'une surface habitable d'environ 975 m² et doté d'un parc splendide, c'était un site remarquable pour développer un projet d'accueil semi hôtelier.", "i": ["https://static.wixstatic.com/media/176736_101e8f957333467ba5e98532c3da121f~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_18a16ede27e74bc291b556c13036c7b4~mv2_d_2782_2410_s_4_2.jpg", "https://static.wixstatic.com/media/176736_b5acb926220a49c2a49188e0203312f2~mv2_d_3264_2448_s_4_2.jpg"]}, {"c": "collectifs", "t": "Les Magnolias", "p": "", "d": "Ce projet concerne la rénovation et le réaménagement complet d'une ancienne maison, comprenant à la fois des travaux de restauration, d'optimisation des espaces et d'amélioration esthétique. Il inclut également la transformation d'une annexe en un logement à l'étage et l'aménagement d'un local commercial au rez-de-chaussée.", "i": ["https://static.wixstatic.com/media/176736_1fa5fea3db074d74bbc4291cfc9fb436~mv2.png", "https://static.wixstatic.com/media/176736_8a442e0e1bd8468aa44cf5b74e8f5d83~mv2.jpg", "https://static.wixstatic.com/media/176736_ea6b3f4994de488b834407b10c1b7188~mv2.png"]}, {"c": "scolaire", "t": "École maternelle Françoise Dolto", "p": "", "d": "Le projet porte sur la création d’une nouvelle école dans le prolongement de l’école existante. Il opère une articulation entre les deux entités à travers la création d’un préau supportant un signal ludique, identifiant l’école et créant un point d’accroche visuelle symbolisant l’identité de l’équipement. Le projet intègre la construction de salles de classe, d’une salle d’activité, d’une salle de motricité et d’un dortoir.", "i": ["https://static.wixstatic.com/media/176736_4c0175178a294afa9be6284d21ea9f40~mv2_d_3508_2192_s_2.jpg", "https://static.wixstatic.com/media/176736_7afbea4fe1c54c25a6ae512800c48021~mv2_d_4928_3264_s_4_2.jpg", "https://static.wixstatic.com/media/176736_f81cc8a81c0d46fc843cdaf6c8dffb30~mv2_d_3024_4032_s_4_2.jpg"]}, {"c": "scolaire", "t": "Collège Jules Ferry", "p": "", "d": "Le projet de réhabilitation du collège, pour la première tranche de travaux, concerne principalement la réfection du CDI intégrant un traitement acoustique et lumineux de l’espace ; la rénovation de salles de cours ; la mise en conformité sécurité et accessibilité de l’établissement et notamment la construction de deux cages d’ascenseur ; un traitement paysager de la cour à travers la plantation d’une haie végétale en bambous…", "i": ["https://static.wixstatic.com/media/176736_0ddd1b092ea14e76a3ed837992e0cb62~mv2_d_4928_2520_s_4_2.jpg", "https://static.wixstatic.com/media/176736_25c84207a9494bedb90760c67fb365ed~mv2_d_4928_3264_s_4_2.jpg", "https://static.wixstatic.com/media/176736_f2b5b0bd755a4ad3a7dbffc0a431d891~mv2_d_4928_3264_s_4_2.jpg"]}, {"c": "tertiaire", "t": "ESAT Moulins", "p": "Moulins", "d": "L'opération porte sur la construction d’un nouvel ESAT intégrant la création d’un espace ateliers-logistique-expéditions, d’un espace lavage, d’un espace cuisine-restauration et d’un bâtiment administratif.", "i": ["https://static.wixstatic.com/media/176736_2a1b78af20fa4713838052a23deebed3~mv2.jpg", "https://static.wixstatic.com/media/176736_6695d61ede3e4a42bbac16eed09ebfa7~mv2.jpg"]}, {"c": "tertiaire", "t": "Mairie Saint-Yorre", "p": "Saint-Yorre", "d": "Le projet proposé symbolise une douce transition entre la Mairie existante et le futur aménagement de la place. Conçu en continuité de l’aménagement urbain, il en reprend les éléments marquants (lignes directrices, murets, utilisation de matériaux tels que l’ardoise...", "i": ["https://static.wixstatic.com/media/176736_4d51a41532eb4c898b1948caab31b1fb~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_ba36e0f39d404763be86d280b4a5d48a~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_c4f091f02a4f42c0afc38dbc3e3aff7d~mv2_d_2448_3264_s_4_2.jpg"]}, {"c": "tertiaire", "t": "Maison de santé Prémilhat", "p": "Prémilhat", "d": "Le projet porte sur la construction d'un bâtiment pour professions médicales pour la commune de Prémilhat. Le bâtiment se compose d'une entrée commune centrale desservant deux ailes latérales. L'une dédiée aux kinésithérapeutes et leurs pratiques ; et l'autre destinée à différentes professions médicales (podologue, médecin, infirmière) avec bureau privatif et salle d'attente.", "i": ["https://static.wixstatic.com/media/176736_382b5ed422494efd9192881fc79d25f5~mv2.png", "https://static.wixstatic.com/media/176736_b949ee4aa8104172add79c786e6cc203~mv2.png", "https://static.wixstatic.com/media/176736_c77d200674ea4c2c8bad641e55445d8d~mv2.png"]}, {"c": "tertiaire", "t": "Microbrasserie Prémilhat", "p": "Prémilhat", "d": "Le projet porte sur la création d’un tout nouveau bâtiment pour l’UNAPEI de Prémilhat, dédié à l’installation d’une microbrasserie artisanale. Pensé pour allier fonctionnalité, esthétisme et convivialité, cet espace a été conçu pour répondre à toutes les étapes de production de la bière.", "i": ["https://static.wixstatic.com/media/176736_7479d57f3f06447a81c4589c21d32b71~mv2.jpg", "https://static.wixstatic.com/media/176736_b92994a6f2b9445da6c61ac799d3d7d3~mv2.png", "https://static.wixstatic.com/media/176736_d1556847844f4a929e0b6ca499529480~mv2.jpg"]}, {"c": "tertiaire", "t": "Pharmacie Cusset", "p": "Cusset", "d": "Ce projet vise à repenser entièrement l'agencement d'une pharmacie afin d'optimiser son fonctionnement, de faciliter la circulation des clients et du personnel, et d'améliorer la mise en valeur des produits. L'objectif est de créer un espace moderne, fonctionnel et agréable, tant pour les visiteurs que pour l'équipe officinale.", "i": ["https://static.wixstatic.com/media/176736_1c5fd43164c9464c9d60aac895e5f89c~mv2.jpg", "https://static.wixstatic.com/media/176736_885195185c70483c94959db5f9ade7d2~mv2.jpg", "https://static.wixstatic.com/media/176736_e733ba0751a144e095d40da4d81ea8b4~mv2.jpg"]}, {"c": "culture", "t": "Baignade biologique", "p": "Rugles", "d": "Le projet concerne la réhabilitation de la piscine cantonale de Rugles. Le programme comprend des aménagements extérieurs dont la réhabilitation du grand bassin existant, la réhabilitation du petit bain indépendant, la réalisation d’espaces solarium engazonnés et de plages en matériaux naturels (bois,gazon…), la mise aux normes du site relative à l’accessibilité des personnes à mobilité réduite et le traitement paysager de…", "i": ["https://static.wixstatic.com/media/176736_9339e992bb3c4b6cb6a3ba8be246b1f0~mv2_d_2592_1936_s_2.jpg", "https://static.wixstatic.com/media/176736_d6103247d9654a318649bd07e3d7314c~mv2_d_2592_1936_s_2.jpg", "https://static.wixstatic.com/media/176736_e13b723a766d4302b4fac190eaf3ca3b~mv2_d_2592_1936_s_2.jpg"]}, {"c": "culture", "t": "Bal à Papa", "p": "", "d": "Le projet concerne la réhabilitation de la propriété communale «Bal à Papa». Cet immeuble est élevé sur 3 niveaux, initialement occupé par des logements aux étages et d’un commerce au rez de chaussée. Le projet de réhabilitation concerne le réaménagement de ces logements et de Salle associative au rez de chaussée. Le projet se compose au rez de chaussée d’un salle Associative destinée au Club de l’Amitié de la Commune.", "i": ["https://static.wixstatic.com/media/176736_413c80677a274a1d817a9799dfb3d5db~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_4ef4255856794a2b913139465695f0ad~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_5bbe16624468403db3eae828e6038fbd~mv2_d_3264_2448_s_4_2.jpg"]}, {"c": "culture", "t": "Médiathèque communautaire", "p": "", "d": "Le projet concerne le réaménagement intérieur de la médiathèque communautaire existante ainsi que la transformation du patio extérieur en une extension de la salle de lecture. L'architecture retenue est inspirée de celle employée sur le site. Elle utilise des teintes d'enduits et de menuiseries similaires à celles choisies en 2002.", "i": ["https://static.wixstatic.com/media/176736_19e654c3526b44ae9536520ca9ada3f7~mv2_d_4928_3264_s_4_2.jpg", "https://static.wixstatic.com/media/176736_b72698730b074ac58997aa7c97ab5259~mv2_d_3264_4928_s_4_2.jpg", "https://static.wixstatic.com/media/176736_cfd12275823c4c02a7d24bcd129edd92~mv2_d_4016_2160_s_2.jpg"]}, {"c": "culture", "t": "Parc Paléopolis", "p": "Gannat", "d": "Situé à Gannat, Paleopolis, « la colline aux dinosaures », est un parc de loisirs à thème, à vocation à la fois pédagogique et ludique, sur la paléontologie. Notre intervention a puisé son inspiration dans cet environnement. C'est pourquoi l'ensemble du mobilier proposé s'apparente à des caisses en bois disposées les unes à la suite des autres.", "i": ["https://static.wixstatic.com/media/176736_7ba6be13ea2747fd94e52063e8b4cc12~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_ad711f7decb7453fadf0fbc77492777e~mv2_d_3264_2448_s_4_2.jpg", "https://static.wixstatic.com/media/176736_f1874e7b365d48f2aac211567652cc68~mv2_d_3264_2448_s_4_2.jpg"]}, {"c": "facades", "t": "Maison Decoret", "p": "", "d": "Le projet consiste en la réfection complète de la toiture de la maison Decoret, endommagée à la suite d’un sinistre causé par un épisode de grêle. Cette intervention comprend la dépose de la couverture existante et sa reconstruction à l’identique, en respectant les matériaux d’origine, notamment le zinc, afin de préserver l’esthétique architecturale du bâtiment.", "i": ["https://static.wixstatic.com/media/176736_089806f6ba3d4839811184566d6a5171~mv2.jpg", "https://static.wixstatic.com/media/176736_90eb27749f8d4ad98694aa964cea7e56~mv2.jpg", "https://static.wixstatic.com/media/176736_e3853d5b8b11425897278152807c4611~mv2.png"]}, {"c": "facades", "t": "Le Saint-Cloud", "p": "Bellerive-sur-Allier", "d": "Les travaux consistent à réaliser un ravalement des façades de la résidence \"Le Saint-Cloud\" et \"Le Bellerive\" composant une seule et même copropriété \"Le Saint-Cloud\". Celle-ci est située Rue de la Grange aux Grains à Bellerive-sur-Allier.", "i": ["https://static.wixstatic.com/media/176736_a2753a6c6e8f4ba7a4a6cd9ef9aa7b4f~mv2.jpg", "https://static.wixstatic.com/media/176736_b9b5a4f6b3674baeb502ba5254f4bbc7~mv2.jpg"]}];
+const CAT={habitat:"Habitat individuel",collectifs:"Logements collectifs",scolaire:"Établissement scolaire",tertiaire:"Tertiaire et activités",culture:"Culture et loisirs",facades:"Façades et toitures"};
+const W=(u,w,h)=>u+`/v1/fill/w_${w},h_${h},al_c,q_80,enc_auto/img.jpg`;
+
+/* Hero : diaporama de vraies réalisations */
+const findP=t=>P.find(p=>p.t===t);
+const heroData=[[findP("Mairie Saint-Yorre"),1],[findP("Château Tout y Fault"),0],[findP("Baignade biologique"),0],[findP("Villa Serbannes"),0]];
+const slides=document.getElementById('slides'),dots=document.getElementById('dots'),cap=document.getElementById('caption');
+heroData.forEach(([p,i],n)=>{const s=document.createElement('div');s.className='slide'+(n?'':' on');s.innerHTML=`<img src="${W(p.i[i],1920,1200)}" alt="${p.t}" ${n?'loading="lazy"':''}>`;slides.appendChild(s);
+ const b=document.createElement('button');b.setAttribute('aria-label','Projet '+(n+1));if(!n)b.className='on';b.onclick=()=>go(n);dots.appendChild(b);});
+let cur=0,timer;function go(n){const ss=slides.children,ds=dots.children;ss[cur].classList.remove('on');ds[cur].classList.remove('on');cur=n;ss[cur].classList.add('on');ds[cur].classList.add('on');const p=heroData[cur][0];cap.textContent=p.t+(p.p&&!p.t.includes(p.p)?' · '+p.p:'');clearInterval(timer);timer=setInterval(()=>go((cur+1)%heroData.length),6000);}
+go(0);
+
+/* Header compact */
+const hdr=document.getElementById('top');addEventListener('scroll',()=>hdr.classList.toggle('small',scrollY>60),{passive:true});
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'FERMER':'MENU'};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.textContent='MENU';burger.setAttribute('aria-expanded',false)});
+
+/* Révélations au défilement */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function watch(){document.querySelectorAll('.reveal:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)})}
+
+/* Galerie filtrable */
+const grid=document.getElementById('grid');
+P.forEach((p,n)=>{const c=document.createElement('article');c.className='card reveal';c.dataset.c=p.c;c.tabIndex=0;
+ c.innerHTML=`<img src="${W(p.i[0],1000,750)}" alt="${p.t}" loading="lazy"><div class="meta"><small>${CAT[p.c]}${p.p?' · '+p.p:''}</small><h3>${p.t}</h3></div>`;
+ c.onclick=()=>openP(n);c.onkeydown=e=>{if(e.key==='Enter')openP(n)};grid.appendChild(c);});
+function filter(f){document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+ grid.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f)});}
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
+document.querySelectorAll('.domain').forEach(d=>d.onclick=()=>{filter(d.dataset.f);document.getElementById('realisations').scrollIntoView()});
+
+/* Modale */
+const modal=document.getElementById('modal'),mp=document.getElementById('mpics');let mi=0,mimgs=[];
+function openP(n){const p=P[n];mp.querySelectorAll('img').forEach(i=>i.remove());mimgs=p.i.map((u,k)=>{const im=document.createElement('img');im.src=W(u,1400,1000);im.alt=p.t;if(!k)im.className='on';mp.prepend(im);return im});mi=0;
+ document.getElementById('m-cat').textContent=CAT[p.c]+(p.p?' · '+p.p:'');document.getElementById('m-title').textContent=p.t;document.getElementById('m-text').textContent=p.d;
+ modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('mclose').focus();}
+function step(d){if(!mimgs.length)return;mimgs[mi].classList.remove('on');mi=(mi+d+mimgs.length)%mimgs.length;mimgs[mi].classList.add('on')}
+document.getElementById('mprev').onclick=()=>step(-1);document.getElementById('mnext').onclick=()=>step(1);
+function closeM(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('mclose').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};
+document.getElementById('m-cta').onclick=closeM;
+addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* Curseur « VOIR » sur les projets */
+const cu=document.getElementById('cursor');addEventListener('mousemove',e=>{cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px'});
+grid.addEventListener('mouseover',e=>cu.classList.toggle('show',!!e.target.closest('.card')));grid.addEventListener('mouseleave',()=>cu.classList.remove('show'));
+
+/* Parallaxe douce */
+const px=document.getElementById('parallax');addEventListener('scroll',()=>{const r=px.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){px.style.transform=`translateY(${(r.top/innerHeight)*-8}%)`}},{passive:true});
+
+/* Phases de mission (sigles du site de l'agence) */
+const PH=[["EDL","État des lieux","Relevé de l'existant : plans, mesures, photos. Le point de départ de toute intervention sur un bâtiment."],
+["DIAG","Diagnostic","Analyse de l'état du bâti et des contraintes (structure, réglementation, accessibilité, sécurité) avant de concevoir."],
+["ESQ","Esquisse","Premières propositions d'implantation et de volumes, pour vérifier que le programme tient sur le site."],
+["APS","Avant-projet sommaire","Le parti architectural se précise : plans, façades, premiers choix de matériaux et estimation."],
+["APD","Avant-projet définitif","Le projet est arrêté dans ses dimensions, ses matériaux et son coût prévisionnel."],
+["PC","Permis de construire","Constitution et dépôt du dossier d'autorisation auprès de la commune."],
+["PRO","Projet","Plans et descriptifs détaillés qui serviront de base à la consultation des entreprises."],
+["EXE","Études d'exécution","Plans précis pour la réalisation des ouvrages sur le chantier."],
+["ACT","Assistance aux contrats de travaux","Consultation des entreprises, analyse des offres, aide au choix."],
+["AOR","Assistance aux opérations de réception","Vérification des travaux, levée des réserves, remise du dossier des ouvrages."]];
+const phs=document.getElementById('phases');
+PH.forEach((p,n)=>{const b=document.createElement('button');b.className='phase';b.innerHTML=`<i>${String(n+1).padStart(2,'0')}</i><b>${p[0]}</b>`;b.onmouseenter=b.onclick=()=>showPh(n);phs.appendChild(b)});
+function showPh(n){[...phs.children].forEach((b,k)=>b.classList.toggle('on',k===n));document.getElementById('pbig').textContent=PH[n][0];document.getElementById('ptitle').textContent=PH[n][1];document.getElementById('ptext').textContent=PH[n][2]}
+showPh(0);let auto=0,phTimer=setInterval(()=>{auto=(auto+1)%PH.length;showPh(auto)},3500);phs.addEventListener('mouseenter',()=>clearInterval(phTimer));
+
+/* Outil « Votre projet » */
+const f=document.getElementById('sim'),val=n=>f.querySelector(`input[name=${n}]:checked`).value;
+const ex=document.getElementById('exist'),nw=document.getElementById('neuf');
+function sim(){
+ const qui=val('qui'),type=val('type'),zone=val('zone'),abf=val('abf'),E=+ex.value,N=+nw.value;
+ document.getElementById('oexist').textContent=E+' m²';document.getElementById('oneuf').textContent=N+' m²';
+ document.getElementById('q-exist').style.display=(type==='extension'||type==='renov')?'':'none';
+ document.getElementById('q-new').style.display=(type==='neuf'||type==='extension')?'':'none';
+ document.getElementById('q-zone').style.display=type==='extension'?'':'none';
+ let auto,autoP,miss;
+ if(type==='neuf'){ if(N<=5){auto='Pas de formalité en général';autoP='Sauf secteur protégé, où une déclaration peut être exigée.'} else if(N<=20){auto='Déclaration préalable';autoP='Entre 5 et 20 m² de surface créée.'} else {auto='Permis de construire';autoP='Au-delà de 20 m² de surface créée.'} miss=['ESQ','APS','APD','PC','PRO','EXE','ACT','AOR'];}
+ else if(type==='extension'){const seuil=zone==='oui'?40:20,T=E+N;
+  if(N<=5){auto='Pas de formalité en général';autoP='Extension de moins de 5 m².'}
+  else if(N<=20||(N<=seuil&&T<=150)){auto='Déclaration préalable';autoP=zone==='oui'?'Jusqu\'à 40 m² en zone urbaine d\'un PLU, tant que le total reste sous 150 m².':'Jusqu\'à 20 m² de surface créée.'}
+  else {auto='Permis de construire';autoP=N>seuil?`Au-delà de ${seuil} m² créés${zone==='nsp'?' (seuil retenu par prudence : 20 m²)':''}.`:'Le total dépasse 150 m² après travaux.'}
+  miss=['EDL','ESQ','APS','APD','PC','PRO','EXE','ACT','AOR'];}
+ else if(type==='renov'){auto='Déclaration préalable, ou permis';autoP='Déclaration si l\'aspect extérieur change ; permis si la destination change avec modification de la façade ou des structures porteuses. Aucune formalité pour un aménagement purement intérieur.';miss=['EDL','DIAG','ESQ','APS','APD','PRO','EXE','ACT','AOR'];}
+ else {auto='Déclaration préalable';autoP='Exigée pour un ravalement en secteur protégé ou dans les communes qui l\'ont instaurée, et pour toute modification de l\'aspect extérieur.';miss=['EDL','DIAG','PRO','ACT','AOR'];}
+ const pc=auto.startsWith('Permis');let ar,arP;
+ if(pc&&qui!=='particulier'){ar='Obligatoire';arP='Une personne morale (entreprise, SCI, collectivité) doit faire appel à un architecte pour tout permis de construire.'}
+ else if(pc&&type==='neuf'&&N>150){ar='Obligatoire';arP='La surface de plancher dépasse 150 m².'}
+ else if(pc&&type==='extension'&&E+N>150){ar='Obligatoire';arP=`Le total après travaux atteint ${E+N} m², au-delà du seuil de 150 m².`}
+ else {ar='Non obligatoire';arP='Mais conseillé : conception, dossier d\'autorisation, choix des entreprises et suivi de chantier.'}
+ if(qui==='collectivite'){miss=['EDL','DIAG','ESQ','APS','APD','PC','PRO','EXE','ACT','AOR'].filter(m=>pc||m!=='PC')}
+ let d,dP;if(auto.startsWith('Pas')){d='—';dP='Pas d\'instruction en principe.'}
+ else if(pc){const mi=qui==='particulier'&&(type==='neuf'||type==='extension');d=mi?'2 mois':'3 mois';dP=mi?'Permis pour une maison individuelle ou ses annexes.':'Permis de construire, cas général.'}
+ else {d='1 mois';dP='Déclaration préalable.'}
+ if(abf!=='non'&&d!=='—'){d=d.replace(/(\d)/,m=>+m+1);dP+=abf==='oui'?' + 1 mois pour l\'avis de l\'Architecte des Bâtiments de France.':' Un mois de plus si le terrain est en secteur protégé.'}
+ const set=(id,t)=>{const el=document.getElementById(id);el.style.opacity=0;setTimeout(()=>{el.textContent=t;el.style.opacity=1},120)};
+ set('r-auto',auto);document.getElementById('r-auto-p').textContent=autoP;set('r-archi',ar);document.getElementById('r-archi-p').textContent=arP;set('r-delai',d);document.getElementById('r-delai-p').textContent=dP;
+ document.getElementById('r-miss').innerHTML=miss.map(m=>`<em title="${(PH.find(p=>p[0]===m)||[])[1]||''}">${m}</em>`).join('');
+ const lab=n=>f.querySelector(`input[name=${n}]:checked`).nextElementSibling.textContent;
+ const body=`Bonjour,\n\nVoici un premier résumé de mon projet :\n- Demandeur : ${lab('qui')}\n- Projet : ${lab('type')}\n`+(type==='extension'||type==='renov'?`- Surface existante : ${E} m²\n`:'')+(type==='neuf'||type==='extension'?`- Surface créée : ${N} m²\n`:'')+`- Secteur protégé : ${lab('abf')}\n\nOrientation obtenue sur votre site : ${auto} / architecte ${ar.toLowerCase()}.\n\nPourriez-vous me recontacter ?\n`;
+ document.getElementById('send').href='mailto:charlotte@hn-architecture.fr?subject='+encodeURIComponent('Demande de projet — '+lab('type'))+'&body='+encodeURIComponent(body);
+}
+f.addEventListener('input',sim);sim();
+
+/* Formulaire contact : ouvre la messagerie */
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();const g=id=>document.getElementById(id).value;
+ location.href='mailto:charlotte@hn-architecture.fr?subject='+encodeURIComponent('Contact site — '+g('cf-p')+' '+g('cf-n'))+'&body='+encodeURIComponent(`${g('cf-t')}\n\n${g('cf-p')} ${g('cf-n')}${g('cf-e')?' — '+g('cf-e'):''}\n${g('cf-m')}`)};
+watch();
+</script>
+</body>
+</html>
