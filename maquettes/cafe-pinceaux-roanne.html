@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Pinceaux — Café céramique à Roanne | Peinture sur céramiques et gourmandises</title>
+<meta name="description" content="Café Pinceaux, place de l'Hôtel de Ville à Roanne : un café où l'on peint sur céramique, seul, entre amis ou en famille, autour d'un thé et de gourmandises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Josefin+Sans:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — reprise du logo réel du Café Pinceaux
+   (fond crème, écriture brune, cercle rose terracotta,
+   biscuit doré, gouttes de peinture multicolores).
+   Pas de site existant : codes couleur relevés sur le logo,
+   à ajuster dès réception des fichiers de l'identité.
+   ========================================================= */
+:root{
+  --creme:#FBEDE4;        /* fond du logo */
+  --creme-2:#F6E2D5;
+  --papier:#FFF9F5;
+  --brun:#4A2C1F;         /* lettrage "Café Pinceaux" */
+  --brun-2:#6E4A38;
+  --rose:#C27D6B;         /* cercle + tagline */
+  --biscuit:#D8B48A;      /* cookie */
+  --goutte-rose:#E59B97;
+  --goutte-bleu:#7EA7CB;
+  --goutte-jaune:#E8C463;
+  --goutte-vert:#9CB58A;
+  --f-titre:"Cormorant Garamond",Georgia,serif;
+  --f-script:"Dancing Script",cursive;
+  --f-caps:"Josefin Sans",system-ui,sans-serif;
+  --f-texte:"Nunito",system-ui,sans-serif;
+  --ease:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-texte);background:var(--creme);color:var(--brun);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--goutte-bleu);outline-offset:3px;border-radius:6px}
+.demo{background:var(--brun);color:var(--creme);font-size:.82rem;text-align:center;padding:.5rem 1rem;font-family:var(--f-caps);letter-spacing:.04em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.caps{font-family:var(--f-caps);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--rose);font-weight:600}
+h1,h2,h3{font-family:var(--f-titre);font-weight:600;line-height:1.1}
+h2{font-size:clamp(2rem,1.5rem + 2.4vw,3.2rem)}
+.script{font-family:var(--f-script);color:var(--brun)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--f-caps);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;padding:.95rem 1.5rem;border-radius:999px;border:2px solid var(--brun);text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),background .25s,color .25s;min-height:48px}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn:active{transform:scale(.96)}
+.btn-plein{background:var(--brun);color:var(--creme)}
+.btn-plein:hover{background:var(--rose);border-color:var(--rose)}
+.btn-ligne{background:transparent;color:var(--brun)}
+.btn-ligne:hover{background:var(--brun);color:var(--creme)}
+
+/* ---------- En-tête ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(251,237,228,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(194,125,107,.25);transition:box-shadow .3s}
+header.ombre{box-shadow:0 6px 24px rgba(74,44,31,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.marque{display:flex;align-items:baseline;gap:.35rem;text-decoration:none}
+.marque .c{font-family:var(--f-titre);font-size:1.35rem;font-weight:700}
+.marque .p{font-family:var(--f-script);font-size:1.9rem;line-height:1}
+.nav ul{display:flex;gap:1.6rem;list-style:none;font-family:var(--f-caps);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.nav ul a{text-decoration:none;position:relative;padding:.3rem 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:100%;border-radius:3px;background:var(--goutte-rose);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav ul li:nth-child(2) a::after{background:var(--goutte-bleu)}
+.nav ul li:nth-child(3) a::after{background:var(--goutte-jaune)}
+.nav ul li:nth-child(4) a::after{background:var(--goutte-vert)}
+.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--brun);margin:5px auto;transition:.3s}
+@media(max-width:880px){
+  .nav ul{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:var(--creme);padding:1.5rem 20px;gap:1.2rem;transform:translateY(-120%);transition:transform .4s var(--ease);border-bottom:1px solid var(--creme-2)}
+  .nav ul.ouvert{transform:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:clamp(3rem,6vw,6rem) 0 clamp(4rem,7vw,7rem);overflow:hidden}
+.hero .grille{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.statut{display:inline-flex;align-items:center;gap:.55rem;background:var(--papier);border:1px solid var(--creme-2);padding:.45rem .9rem;border-radius:999px;font-size:.88rem;font-weight:600;margin-bottom:1.4rem}
+.statut i{width:10px;height:10px;border-radius:50%;background:var(--goutte-vert);box-shadow:0 0 0 0 rgba(156,181,138,.7);animation:pouls 2s infinite}
+.statut.ferme i{background:var(--rose);animation:none}
+@keyframes pouls{70%{box-shadow:0 0 0 10px rgba(156,181,138,0)}100%{box-shadow:0 0 0 0 rgba(156,181,138,0)}}
+.hero h1{font-size:clamp(3rem,2rem + 5vw,5.6rem);font-weight:600}
+.hero h1 .script{display:block;font-size:1.15em;margin-top:-.1em}
+.hero h1 .mot{display:inline-block;opacity:0;transform:translateY(30px) rotate(-3deg);animation:monte .9s var(--ease) forwards}
+@keyframes monte{to{opacity:1;transform:none}}
+.hero .sous{font-size:1.15rem;max-width:34rem;margin:1.4rem 0 2rem;color:var(--brun-2)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.trio{display:flex;gap:.6rem;align-items:center;margin-top:2rem;font-family:var(--f-caps);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);flex-wrap:wrap}
+.trio b{color:var(--rose)}
+.logo-zone{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.logo-zone img{width:100%;border-radius:50%;box-shadow:0 30px 60px -20px rgba(74,44,31,.35);animation:flotte 7s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.goutte{position:absolute;width:var(--t,22px);height:calc(var(--t,22px) * 1.25);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);opacity:.9;animation:tombe var(--d,6s) ease-in-out infinite;animation-delay:var(--r,0s)}
+@keyframes tombe{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(14deg)}}
+@media(max-width:880px){.hero .grille{grid-template-columns:1fr}.logo-zone{max-width:320px;order:-1}}
+
+/* trait de pinceau animé */
+.pinceau{display:block;width:min(420px,80%);height:24px;margin:.6rem 0 0}
+.pinceau path{stroke:var(--rose);stroke-width:6;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:trace 1.8s .6s ease forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(4rem,8vw,7rem) 0}
+.entete{max-width:640px;margin-bottom:3rem}
+.entete p{color:var(--brun-2);margin-top:1rem;font-size:1.08rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s var(--ease)}
+.reveal.vu{opacity:1;transform:none}
+
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.carte{background:var(--papier);border-radius:28px;padding:2.2rem 1.8rem;position:relative;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s}
+.carte:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 24px 50px -24px rgba(74,44,31,.35)}
+.carte .ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:1.3rem;background:var(--fond)}
+.carte h3{font-size:1.8rem;margin-bottom:.6rem}
+.carte p{color:var(--brun-2)}
+.carte::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:var(--fond);opacity:.35;transition:transform .6s var(--ease)}
+.carte:hover::after{transform:scale(1.6)}
+@media(max-width:880px){.trois{grid-template-columns:1fr}}
+
+.deroule{background:var(--brun);color:var(--creme);border-radius:40px;margin:0 20px}
+.deroule .caps{color:var(--goutte-jaune)}
+.deroule h2{color:var(--creme)}
+.deroule .entete p{color:#e9d4c7}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:e}
+.etape{border-top:2px dashed rgba(251,237,228,.35);padding-top:1.5rem;counter-increment:e}
+.etape::before{content:counter(e);font-family:var(--f-script);font-size:3.2rem;color:var(--c);display:block;line-height:1}
+.etape h3{font-size:1.6rem;margin:.4rem 0 .5rem;color:var(--creme)}
+.etape p{color:#e9d4c7}
+@media(max-width:880px){.etapes{grid-template-columns:1fr}.deroule{margin:0 10px;border-radius:28px}}
+
+/* ---------- Atelier en ligne ---------- */
+.atelier{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.toile{background:var(--papier);border-radius:32px;padding:2rem;position:relative;box-shadow:inset 0 0 0 1px var(--creme-2)}
+.toile svg{width:100%;height:auto;max-height:420px;cursor:crosshair}
+.toile .zone{transition:fill .35s ease}
+.toile .zone:hover{filter:brightness(.95)}
+.pieces{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.pieces button,.outils button{font-family:var(--f-caps);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.65rem 1rem;border-radius:999px;border:1.5px solid var(--brun);background:transparent;color:var(--brun);cursor:pointer;min-height:44px;transition:.25s}
+.pieces button[aria-pressed="true"]{background:var(--brun);color:var(--creme)}
+.palette{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0}
+.palette button{width:46px;height:56px;border:0;cursor:pointer;background:var(--c);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transition:transform .3s var(--ease);position:relative}
+.palette button:hover{transform:translateY(-4px) rotate(8deg)}
+.palette button[aria-pressed="true"]{transform:translateY(-6px) scale(1.12);box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--brun)}
+.outils{display:flex;gap:.6rem;flex-wrap:wrap}
+.astuce{font-size:.92rem;color:var(--brun-2);margin-top:1rem}
+@media(max-width:880px){.atelier{grid-template-columns:1fr}}
+
+/* ---------- Réservation ---------- */
+.resa{background:var(--creme-2)}
+.form{background:var(--papier);border-radius:32px;padding:clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.5rem}
+.form label{display:block;font-family:var(--f-caps);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.45rem;color:var(--brun-2)}
+.form input,.form select,.form textarea{width:100%;font:inherit;padding:.85rem 1rem;border-radius:14px;border:1.5px solid var(--creme-2);background:#fff;color:var(--brun);min-height:48px}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--rose);outline:none}
+.form .plein{grid-column:1/-1}
+.creneaux{display:flex;flex-wrap:wrap;gap:.5rem}
+.creneaux button{font:inherit;font-weight:600;padding:.6rem .95rem;border-radius:12px;border:1.5px solid var(--creme-2);background:#fff;color:var(--brun);cursor:pointer;min-height:44px;transition:.2s}
+.creneaux button:hover{border-color:var(--rose)}
+.creneaux button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.compteur{display:flex;align-items:center;gap:1rem}
+.compteur button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--brun);background:transparent;font-size:1.3rem;cursor:pointer;color:var(--brun)}
+.compteur output{font-family:var(--f-titre);font-size:2rem;min-width:2ch;text-align:center}
+.recap{grid-column:1/-1;background:var(--creme);border-radius:18px;padding:1rem 1.2rem;font-size:.98rem;min-height:3.2rem}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.note{font-size:.85rem;color:var(--brun-2)}
+@media(max-width:700px){.form{grid-template-columns:1fr}}
+
+/* ---------- Avis ---------- */
+.avis{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
+.note-g{font-family:var(--f-titre);font-size:clamp(4rem,3rem + 4vw,7rem);line-height:1}
+.etoiles{color:var(--goutte-jaune);font-size:1.6rem;letter-spacing:.2em}
+.citations{display:grid;gap:1.2rem}
+blockquote{background:var(--papier);border-radius:24px;padding:1.6rem 1.8rem;font-family:var(--f-titre);font-size:1.45rem;line-height:1.35;position:relative}
+blockquote footer{font-family:var(--f-texte);font-size:.88rem;color:var(--brun-2);margin-top:.6rem}
+blockquote::before{content:"“";font-family:var(--f-script);font-size:4rem;color:var(--goutte-rose);position:absolute;top:-.6rem;left:.8rem;line-height:1}
+@media(max-width:880px){.avis{grid-template-columns:1fr}}
+
+/* ---------- Infos ---------- */
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.bloc{background:var(--papier);border-radius:28px;padding:2rem}
+.bloc h3{font-size:1.7rem;margin-bottom:1rem}
+.horaires{width:100%;border-collapse:collapse}
+.horaires td{padding:.55rem 0;border-bottom:1px dashed var(--creme-2)}
+.horaires td:last-child{text-align:right;font-weight:600}
+.horaires tr.auj td{color:var(--rose)}
+.horaires tr.auj td:first-child::after{content:" · aujourd'hui";font-size:.8rem}
+.carte-map{border-radius:28px;overflow:hidden;min-height:320px;background:var(--creme-2);position:relative}
+.carte-map iframe{width:100%;height:100%;min-height:320px;border:0;filter:sepia(.25) saturate(.9)}
+.contact li{list-style:none;margin:.5rem 0;display:flex;gap:.7rem;align-items:flex-start}
+.photo-vide{border:2px dashed var(--rose);border-radius:28px;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--brun-2);min-height:220px;font-size:.95rem;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(194,125,107,.06) 12px 24px)}
+@media(max-width:880px){.infos{grid-template-columns:1fr}}
+
+/* ---------- Pied ---------- */
+.final{text-align:center}
+.final h2 .script{font-size:1.2em}
+footer.pied{background:var(--brun);color:var(--creme);padding:3rem 0 2rem;margin-top:2rem}
+footer.pied .wrap{display:grid;gap:1.5rem}
+.mention{font-size:.82rem;opacity:.8;max-width:860px}
+.barre-mobile{display:none}
+@media(max-width:700px){
+  .barre-mobile{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:60;gap:.5rem}
+  .barre-mobile a{flex:1;justify-content:center;box-shadow:0 10px 30px rgba(74,44,31,.3)}
+  footer.pied{padding-bottom:6rem}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .mot{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":["CafeOrCoffeeShop","LocalBusiness"],
+  "name":"Café Pinceaux",
+  "description":"Café céramique à Roanne : café, peinture sur céramiques et gourmandises. Trois sœurs, une passion.",
+  "image":"https://cdn.iris-etourism.io/media/ot_roannais_tourisme/8087730/be7dc0b43eba5131.webp",
+  "email":"contact@cafepinceaux.fr",
+  "address":{"@type":"PostalAddress","streetAddress":"15 place de l'Hôtel de Ville","postalCode":"42300","addressLocality":"Roanne","addressCountry":"FR"},
+  "areaServed":"Roanne",
+  "sameAs":["https://www.instagram.com/cafe_pinceaux/"],
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"18:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"15:30"}
+  ]
+}
+</script>
+</head>
+<body>
+<div class="demo">Maquette de démonstration — proposition de site pour le Café Pinceaux</div>
+
+<header id="haut">
+  <div class="wrap nav">
+    <a class="marque" href="#accueil" aria-label="Café Pinceaux, accueil"><span class="c">Café</span><span class="p">Pinceaux</span></a>
+    <nav aria-label="Navigation principale">
+      <ul id="menu">
+        <li><a href="#concept">Le lieu</a></li>
+        <li><a href="#atelier">Atelier en ligne</a></li>
+        <li><a href="#reserver">Réserver</a></li>
+        <li><a href="#infos">Infos pratiques</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-plein" href="#reserver">Réserver un moment</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero">
+  <div class="wrap grille">
+    <div>
+      <p class="statut" id="statut" role="status"><i></i><span>Horaires du jour…</span></p>
+      <p class="caps">Café céramique · Roanne</p>
+      <h1>
+        <span class="mot" style="animation-delay:.05s">Café</span>
+        <span class="script"><span class="mot" style="animation-delay:.25s">Pinceaux</span></span>
+      </h1>
+      <svg class="pinceau" viewBox="0 0 420 24" aria-hidden="true"><path d="M4 16 C 90 4, 200 22, 300 10 S 400 8, 416 12"/></svg>
+      <p class="sous">Un lieu convivial et créatif, place de l'Hôtel de Ville, où l'on vient partager un moment autour de la peinture et de la détente. Une parenthèse originale pour laisser parler sa créativité, seul, entre amis ou en famille.</p>
+      <div class="ctas">
+        <a class="btn btn-plein" href="#reserver">Réserver un moment</a>
+        <a class="btn btn-ligne" href="#atelier">Essayer l'atelier en ligne</a>
+      </div>
+      <p class="trio"><b>Café</b> · <b>Peinture sur céramiques</b> · <b>Gourmandises</b></p>
+    </div>
+    <div class="logo-zone">
+      <img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/8087730/be7dc0b43eba5131.webp" alt="Logo du Café Pinceaux : Café, peinture sur céramiques, gourmandises — Trois sœurs, une passion" width="460" height="460">
+      <span class="goutte" style="--c:var(--goutte-rose);top:4%;left:6%;--t:26px;--d:5s"></span>
+      <span class="goutte" style="--c:var(--goutte-bleu);top:18%;right:-2%;--t:20px;--d:6.5s;--r:.8s"></span>
+      <span class="goutte" style="--c:var(--goutte-jaune);bottom:8%;left:-2%;--t:18px;--d:5.5s;--r:1.4s"></span>
+      <span class="goutte" style="--c:var(--goutte-vert);bottom:2%;right:12%;--t:24px;--d:7s;--r:.3s"></span>
+    </div>
+  </div>
+</section>
+
+<section id="concept">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="caps">Trois sœurs, une passion</p>
+      <h2>Un café, des pinceaux, <span class="script">et le temps de créer</span></h2>
+      <p>On s'installe, on choisit sa céramique, on peint à son rythme. Et entre deux couches de couleur, on se laisse tenter par un thé et une gourmandise.</p>
+    </div>
+    <div class="trois">
+      <article class="carte reveal" style="--fond:var(--biscuit)">
+        <div class="ico" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#4A2C1F" stroke-width="2"><path d="M5 12h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M22 14h2a3 3 0 0 1 0 6h-2"/><path d="M11 3c0 2 2 2 2 4M16 3c0 2 2 2 2 4"/></svg></div>
+        <h3>Café</h3>
+        <p>Un cadre lumineux et apaisant pour une pause, que l'on vienne peindre ou simplement boire un thé.</p>
+      </article>
+      <article class="carte reveal" style="--fond:var(--goutte-bleu);transition-delay:.1s">
+        <div class="ico" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#4A2C1F" stroke-width="2"><path d="M9 7h14l-1.5 18a3 3 0 0 1-3 2.7h-5a3 3 0 0 1-3-2.7z"/><path d="M10 13c4 2 8-2 12 0"/><circle cx="16" cy="19" r="1.6" fill="#4A2C1F"/></svg></div>
+        <h3>Peinture sur céramiques</h3>
+        <p>Du choix parmi les céramiques, à différents prix, et une équipe disponible pour aider ou conseiller pendant la séance.</p>
+      </article>
+      <article class="carte reveal" style="--fond:var(--goutte-rose);transition-delay:.2s">
+        <div class="ico" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#4A2C1F" stroke-width="2"><circle cx="16" cy="16" r="11"/><circle cx="12" cy="13" r="1.5" fill="#4A2C1F"/><circle cx="19" cy="18" r="1.5" fill="#4A2C1F"/><circle cx="14" cy="21" r="1.2" fill="#4A2C1F"/><path d="M24 7l3-2M26 11h3"/></svg></div>
+        <h3>Gourmandises</h3>
+        <p>Gâteaux et douceurs pour accompagner la séance — le biscuit croqué du logo n'est pas là par hasard.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="deroule">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="caps">Comment se passe une séance</p>
+      <h2>Trois temps, zéro pression</h2>
+      <p>Pas besoin de savoir dessiner : on vient pour le plaisir de faire soi-même.</p>
+    </div>
+    <div class="etapes">
+      <div class="etape reveal" style="--c:var(--goutte-rose)"><h3>Choisir sa pièce</h3><p>Tasse, assiette, bol… on repère la céramique qui fait envie parmi celles proposées, à différents prix.</p></div>
+      <div class="etape reveal" style="--c:var(--goutte-bleu);transition-delay:.1s"><h3>Peindre à son rythme</h3><p>Seul, en famille ou entre amis. Les sœurs passent entre les tables pour aider et donner des conseils.</p></div>
+      <div class="etape reveal" style="--c:var(--goutte-jaune);transition-delay:.2s"><h3>Une pause gourmande</h3><p>Un thé, un café, un gâteau : la séance se savoure aussi à table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="atelier">
+  <div class="wrap atelier">
+    <div class="reveal">
+      <p class="caps">L'atelier en ligne</p>
+      <h2>Avant de venir, <span class="script">faites un essai</span></h2>
+      <p style="margin:1rem 0 1.5rem;color:var(--brun-2)">Choisissez une pièce, trempez le pinceau dans une couleur et cliquez sur la céramique pour la peindre. De quoi trouver son idée… et donner envie de passer à la vraie.</p>
+      <div class="pieces" role="group" aria-label="Choix de la pièce">
+        <button type="button" data-piece="tasse" aria-pressed="true">Tasse</button>
+        <button type="button" data-piece="assiette" aria-pressed="false">Assiette</button>
+        <button type="button" data-piece="vase" aria-pressed="false">Vase</button>
+      </div>
+      <div class="palette" role="group" aria-label="Couleurs"></div>
+      <div class="outils">
+        <button type="button" id="hasard">Couleurs au hasard</button>
+        <button type="button" id="effacer">Recommencer</button>
+        <button type="button" id="telecharger">Garder mon modèle</button>
+      </div>
+      <p class="astuce">Astuce : montrez votre modèle à l'équipe en arrivant, elle vous aidera à le reproduire.</p>
+    </div>
+    <div class="toile reveal" id="toile" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="reserver" class="resa">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="caps">Réserver un moment</p>
+      <h2>Une table, des pinceaux, <span class="script">c'est noté</span></h2>
+      <p>Choisissez un jour d'ouverture, un créneau et le nombre de personnes : la demande part directement par mail à l'équipe, qui la confirme.</p>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <div>
+        <label for="date">Jour</label>
+        <input type="date" id="date" required>
+      </div>
+      <div>
+        <label>Nombre de personnes</label>
+        <div class="compteur"><button type="button" id="moins" aria-label="Une personne de moins">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Une personne de plus">+</button></div>
+      </div>
+      <div class="plein">
+        <label>Créneau d'arrivée</label>
+        <div class="creneaux" id="creneaux"><span class="note">Choisissez d'abord un jour.</span></div>
+      </div>
+      <div>
+        <label for="avec">Vous venez</label>
+        <select id="avec"><option>Entre amis</option><option>En famille</option><option>Seul(e)</option></select>
+      </div>
+      <div>
+        <label for="nom">Votre nom</label>
+        <input id="nom" autocomplete="name" placeholder="Prénom et nom">
+      </div>
+      <div class="plein">
+        <label for="msg">Un mot pour l'équipe (facultatif)</label>
+        <textarea id="msg" rows="3" placeholder="Une idée de pièce, une question…"></textarea>
+      </div>
+      <p class="recap" id="recap" aria-live="polite">Votre demande s'affichera ici.</p>
+      <div class="actions">
+        <button class="btn btn-plein" type="submit">Envoyer ma demande</button>
+        <button class="btn btn-ligne" type="button" id="ics">Ajouter à mon agenda</button>
+        <span class="note">La réservation n'est confirmée qu'après réponse de l'équipe.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap avis">
+    <div class="reveal">
+      <p class="caps">Ils en parlent</p>
+      <p class="note-g">5,0</p>
+      <p class="etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+      <p style="color:var(--brun-2)">Note moyenne des avis Google.</p>
+    </div>
+    <div class="citations">
+      <blockquote class="reveal">Un accueil super, un cadre apaisant. Un super concept, un très bon thé, et des gâteaux au top.<footer>Eric J., avis Google</footer></blockquote>
+      <blockquote class="reveal" style="transition-delay:.1s">Les filles sont super accueillantes, souriantes et toujours disponibles si nous avons besoin d'aide ou de conseils.<footer>Marion C., avis Google</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="caps">Infos pratiques</p>
+      <h2>Au cœur de Roanne, <span class="script">place de l'Hôtel de Ville</span></h2>
+    </div>
+    <div class="infos">
+      <div class="bloc reveal">
+        <h3>Horaires</h3>
+        <table class="horaires" id="horaires" aria-label="Horaires d'ouverture"></table>
+        <h3 style="margin-top:2rem">Contact</h3>
+        <ul class="contact">
+          <li>📍 <span>15 place de l'Hôtel de Ville, 42300 Roanne</span></li>
+          <li>✉️ <a href="mailto:contact@cafepinceaux.fr">contact@cafepinceaux.fr</a></li>
+          <li>📷 <a href="https://www.instagram.com/cafe_pinceaux/" target="_blank" rel="noopener">@cafe_pinceaux sur Instagram</a></li>
+          <li>♿ <span>Accès en fauteuil roulant</span></li>
+        </ul>
+      </div>
+      <div style="display:grid;gap:2rem">
+        <div class="carte-map reveal"><iframe title="Plan d'accès au Café Pinceaux" loading="lazy" src="https://maps.google.com/maps?q=15%20place%20de%20l'H%C3%B4tel%20de%20Ville%2042300%20Roanne&z=16&output=embed"></iframe></div>
+        <div class="photo-vide reveal">Photo de la salle et des céramiques<br><strong>à fournir par le Café Pinceaux</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <h2>On garde un pinceau <span class="script">pour vous ?</span></h2>
+    <p style="margin:1rem auto 2rem;max-width:520px;color:var(--brun-2)">Du mercredi au dimanche, place de l'Hôtel de Ville.</p>
+    <a class="btn btn-plein" href="#reserver">Réserver un moment</a>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="marque"><span class="c">Café</span><span class="p">Pinceaux</span></div>
+    <p>Café · Peinture sur céramiques · Gourmandises — 15 place de l'Hôtel de Ville, 42300 Roanne — <a href="mailto:contact@cafepinceaux.fr">contact@cafepinceaux.fr</a></p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Le logo est celui publié par le Café Pinceaux sur sa fiche Roannais Tourisme ; les couleurs en sont tirées et restent ajustables. Aucune photo d'illustration n'est utilisée : la photo de la salle reste à fournir. Horaires repris de la fiche de l'office de tourisme (mise à jour de décembre 2026), à confirmer. Le formulaire prépare un mail de demande : aucune réservation n'est enregistrée automatiquement. L'atelier en ligne est un jeu de démonstration.</p>
+  </div>
+</footer>
+
+<div class="barre-mobile"><a class="btn btn-plein" href="#reserver">Réserver</a><a class="btn btn-ligne" style="background:var(--creme)" href="#infos">Y aller</a></div>
+
+<script>
+(function(){
+  const EMAIL="contact@cafepinceaux.fr";
+  // Horaires (0=dimanche)
+  const H={0:["10:00","15:30"],3:["10:00","18:00"],4:["10:00","18:00"],5:["10:00","18:00"],6:["10:00","18:00"]};
+  const JOURS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+  const fmt=h=>h.replace(":00","h").replace(":","h");
+  const min=h=>{const[a,b]=h.split(":").map(Number);return a*60+b};
+
+  // En-tête
+  const header=document.getElementById("haut");
+  addEventListener("scroll",()=>header.classList.toggle("ombre",scrollY>10),{passive:true});
+  const burger=document.querySelector(".burger"),menu=document.getElementById("menu");
+  burger.addEventListener("click",()=>{const o=menu.classList.toggle("ouvert");burger.setAttribute("aria-expanded",o)});
+  menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("ouvert");burger.setAttribute("aria-expanded",false)}));
+
+  // Statut ouvert / fermé
+  const now=new Date(),j=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  const st=document.getElementById("statut"),sp=st.querySelector("span");
+  if(H[j]&&m>=min(H[j][0])&&m<min(H[j][1])){sp.textContent="Ouvert aujourd'hui jusqu'à "+fmt(H[j][1])}
+  else{st.classList.add("ferme");let k=1;while(!H[(j+k)%7]||(k===0))k++;
+    const nj=(j+k)%7; const memeJour=H[j]&&m<min(H[j][0]);
+    sp.textContent="Fermé pour le moment · ouvre "+(memeJour?"aujourd'hui":(k===1?"demain":JOURS[nj].toLowerCase()))+" à "+fmt((memeJour?H[j]:H[nj])[0]);}
+
+  // Tableau horaires
+  const tb=document.getElementById("horaires");
+  [3,4,5,6,0,1,2].forEach(d=>{const tr=document.createElement("tr");if(d===j)tr.className="auj";
+    tr.innerHTML="<td>"+JOURS[d]+"</td><td>"+(H[d]?fmt(H[d][0])+" – "+fmt(H[d][1]):"Fermé")+"</td>";tb.appendChild(tr)});
+
+  // Révélations au scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  // ---------- Atelier en ligne ----------
+  const COULEURS=[["Blanc émail","#FFFDF8"],["Rose","#E59B97"],["Bleu","#7EA7CB"],["Jaune","#E8C463"],["Vert","#9CB58A"],["Biscuit","#D8B48A"],["Terracotta","#C27D6B"],["Brun","#4A2C1F"]];
+  let couleur=COULEURS[1][1];
+  const pal=document.querySelector(".palette");
+  COULEURS.forEach(([n,c],i)=>{const b=document.createElement("button");b.type="button";b.style.setProperty("--c",c);b.title=n;b.setAttribute("aria-label",n);b.setAttribute("aria-pressed",i===1);
+    if(c==="#FFFDF8")b.style.boxShadow="inset 0 0 0 1.5px #d9c6ba";
+    b.onclick=()=>{couleur=c;pal.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};pal.appendChild(b)});
+  const BASE="#FFFDF8",S='stroke="#4A2C1F" stroke-width="3" stroke-linejoin="round"';
+  const PIECES={
+    tasse:`<svg viewBox="0 0 400 360" role="img" aria-label="Tasse à peindre">
+      <ellipse cx="190" cy="330" rx="140" ry="16" fill="#4A2C1F" opacity=".08"/>
+      <path class="zone" data-z="anse" d="M300 140c60 0 60 110 0 110" fill="none" ${S} stroke-width="22" />
+      <path class="zone" data-z="anse2" d="M300 140c60 0 60 110 0 110" fill="none" stroke="${BASE}" stroke-width="14"/>
+      <path class="zone" data-z="corps" d="M70 90h240l-18 200a30 30 0 0 1-30 27H118a30 30 0 0 1-30-27z" fill="${BASE}" ${S}/>
+      <path class="zone" data-z="bande" d="M76 150h228l-4 42H80z" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="pois1" cx="130" cy="245" r="16" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="pois2" cx="190" cy="262" r="16" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="pois3" cx="250" cy="245" r="16" fill="${BASE}" ${S}/>
+      <ellipse class="zone" data-z="bord" cx="190" cy="90" rx="120" ry="18" fill="${BASE}" ${S}/>
+      <ellipse cx="190" cy="92" rx="100" ry="10" fill="#4A2C1F" opacity=".12"/></svg>`,
+    assiette:`<svg viewBox="0 0 400 360" role="img" aria-label="Assiette à peindre">
+      <ellipse cx="200" cy="320" rx="150" ry="16" fill="#4A2C1F" opacity=".08"/>
+      <circle class="zone" data-z="aile" cx="200" cy="170" r="150" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="fond" cx="200" cy="170" r="98" fill="${BASE}" ${S}/>
+      ${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,x=200+124*Math.cos(a),y=170+124*Math.sin(a);return `<circle class="zone" data-z="p${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${BASE}" ${S}/>`}).join("")}
+      <path class="zone" data-z="fleur" d="M200 120c22 22 22 50 0 72c-22-22-22-50 0-72zM150 170c22-22 50-22 72 0c-22 22-50 22-72 0z" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="coeur" cx="200" cy="170" r="14" fill="${BASE}" ${S}/></svg>`,
+    vase:`<svg viewBox="0 0 400 360" role="img" aria-label="Vase à peindre">
+      <ellipse cx="200" cy="335" rx="110" ry="14" fill="#4A2C1F" opacity=".08"/>
+      <path class="zone" data-z="corps" d="M160 40h80v30c0 20 70 50 70 140c0 80-40 115-110 115S90 290 90 210c0-90 70-120 70-140z" fill="${BASE}" ${S}/>
+      <path class="zone" data-z="col" d="M160 40h80v32h-80z" fill="${BASE}" ${S}/>
+      <path class="zone" data-z="vague" d="M98 190c30-20 50 20 102 0s72 20 102 0v40c-30 20-50-20-102 0s-72-20-102 0z" fill="${BASE}" ${S}/>
+      <path class="zone" data-z="pied" d="M130 300h140c-10 22-40 25-70 25s-60-3-70-25z" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="g1" cx="200" cy="130" r="14" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="g2" cx="160" cy="265" r="10" fill="${BASE}" ${S}/>
+      <circle class="zone" data-z="g3" cx="240" cy="265" r="10" fill="${BASE}" ${S}/></svg>`
+  };
+  const toile=document.getElementById("toile");let piece="tasse";
+  function charge(p){piece=p;toile.innerHTML=PIECES[p];
+    toile.querySelectorAll(".zone").forEach(z=>z.addEventListener("click",()=>peindre(z)));}
+  function peindre(z){
+    if(z.dataset.z==="anse"||z.dataset.z==="anse2"){toile.querySelector('[data-z="anse2"]').setAttribute("stroke",couleur);return}
+    z.setAttribute("fill",couleur);
+    if(z.animate)z.animate([{transform:"scale(1)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:350,easing:"ease-out",transformOrigin:"center"});
+  }
+  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-piece]").forEach(x=>x.setAttribute("aria-pressed",x===b));charge(b.dataset.piece)});
+  document.getElementById("effacer").onclick=()=>charge(piece);
+  document.getElementById("hasard").onclick=()=>toile.querySelectorAll(".zone").forEach(z=>{const c=COULEURS[1+Math.floor(Math.random()*(COULEURS.length-1))][1];
+    if(z.dataset.z==="anse")return; if(z.dataset.z==="anse2")z.setAttribute("stroke",c); else z.setAttribute("fill",c)});
+  document.getElementById("telecharger").onclick=()=>{const svg=toile.querySelector("svg").outerHTML.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));a.download="mon-modele-cafe-pinceaux.svg";a.click();};
+  charge("tasse");
+
+  // ---------- Réservation ----------
+  const dIn=document.getElementById("date"),cr=document.getElementById("creneaux"),nbO=document.getElementById("nb"),recap=document.getElementById("recap");
+  let nb=2,creneau=null;
+  const iso=d=>d.toISOString().slice(0,10);
+  const t=new Date();t.setHours(12);dIn.min=iso(t);
+  // propose le prochain jour d'ouverture
+  let p=new Date(t);for(let i=0;i<8;i++){if(H[p.getDay()])break;p.setDate(p.getDate()+1)}dIn.value=iso(p);
+  function creneaux(){
+    cr.innerHTML="";creneau=null;const d=new Date(dIn.value+"T12:00");
+    const h=H[d.getDay()];
+    if(!h){cr.innerHTML='<span class="note">Le Café Pinceaux est fermé le '+JOURS[d.getDay()].toLowerCase()+'. Choisissez un jour du mercredi au dimanche.</span>';maj();return}
+    for(let x=min(h[0]);x<=min(h[1])-90;x+=30){const hh=String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+      const b=document.createElement("button");b.type="button";b.textContent=fmt(hh);b.setAttribute("aria-pressed","false");
+      b.onclick=()=>{creneau=hh;cr.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y===b));maj()};cr.appendChild(b)}
+    maj();
+  }
+  function texte(){const d=new Date(dIn.value+"T12:00");
+    return JOURS[d.getDay()]+" "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+(creneau?" à "+fmt(creneau):"")+", "+nb+" personne"+(nb>1?"s":"")+" ("+document.getElementById("avec").value.toLowerCase()+")";}
+  function maj(){recap.textContent=creneau?"Votre demande : "+texte()+".":"Choisissez un créneau pour finaliser votre demande.";}
+  dIn.onchange=creneaux;document.getElementById("avec").onchange=maj;
+  document.getElementById("plus").onclick=()=>{nb=Math.min(20,nb+1);nbO.textContent=nb;maj()};
+  document.getElementById("moins").onclick=()=>{nb=Math.max(1,nb-1);nbO.textContent=nb;maj()};
+  creneaux();
+  document.getElementById("form").onsubmit=e=>{e.preventDefault();
+    if(!creneau){recap.textContent="Merci de choisir un créneau d'arrivée.";return}
+    const nom=document.getElementById("nom").value.trim(),msg=document.getElementById("msg").value.trim();
+    const corps="Bonjour,\n\nJe souhaiterais réserver une table pour peindre : "+texte()+".\n"+(msg?"\n"+msg+"\n":"")+"\nMerci de me confirmer la disponibilité.\n\n"+(nom||"");
+    location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Demande de réservation – "+texte())+"&body="+encodeURIComponent(corps);};
+  document.getElementById("ics").onclick=()=>{
+    if(!creneau){recap.textContent="Choisissez d'abord un créneau pour l'ajouter à votre agenda.";return}
+    const s=(dIn.value+"T"+creneau).replace(/[-:]/g,"")+"00";const f=new Date(dIn.value+"T"+creneau);f.setMinutes(f.getMinutes()+90);
+    const pad=n=>String(n).padStart(2,"0");const e=f.getFullYear()+pad(f.getMonth()+1)+pad(f.getDate())+"T"+pad(f.getHours())+pad(f.getMinutes())+"00";
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cafe Pinceaux//Maquette//FR","BEGIN:VEVENT","UID:"+Date.now()+"@cafepinceaux","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+s,"DTEND:"+e,"SUMMARY:Séance peinture sur céramique – Café Pinceaux","LOCATION:15 place de l'Hôtel de Ville\\, 42300 Roanne","DESCRIPTION:Demande envoyée à "+EMAIL+" – en attente de confirmation","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="cafe-pinceaux.ics";a.click();};
+})();
+</script>
+</body>
+</html>
