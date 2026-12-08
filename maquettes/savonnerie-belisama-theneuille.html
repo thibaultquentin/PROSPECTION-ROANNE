@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savonnerie Belisama — Savons à froid bio faits main dans l'Allier</title>
+<meta name="description" content="Savonnerie artisanale à Theneuille (Allier) : savons bio saponifiés à froid, faits main de la fabrication à l'étiquetage. Composez votre coffret de 4 savons en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   CHARTE BELISAMA — reprise du site actuel (savonbelisama.fr)
+   Ajuster ici si besoin : tout le reste en découle.
+   ========================================================== */
+:root{
+  --vert:#197727;          /* vert du menu actif (site actuel) */
+  --vert-fonce:#115a1c;
+  --vert-clair:#e8f2e9;
+  --rouge:#cd2122;         /* rouge des onglets "Nos nouveautés" */
+  --fond:#f5f5f5;          /* fond gris clair du site actuel */
+  --blanc:#ffffff;
+  --texte:#535353;         /* gris du texte courant */
+  --titre:#2f2f2f;
+  --filet:#e7e7e7;
+  --f-titre:'Montserrat',Helvetica,Arial,sans-serif;
+  --f-texte:'Open Sans',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--fond);line-height:1.65;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px;border-radius:4px}
+
+/* bandeau démo */
+.demo{background:var(--titre);color:#fff;font-size:12.5px;text-align:center;padding:7px 16px;letter-spacing:.02em}
+
+/* ---------- HEADER (structure du site actuel) ---------- */
+.hero{position:relative;color:#fff;overflow:hidden;background:#2d3a2a}
+.hero__bg{position:absolute;inset:-6% 0 0 0;background:url("https://www.savonbelisama.fr/wp-content/uploads/2016/09/Header_1400x350.jpg") center/cover no-repeat;transform:scale(1.08);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.55) 100%)}
+.hero>*{position:relative;z-index:2}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.topbar a{text-decoration:none;opacity:.9}
+.topbar a:hover{opacity:1}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px}
+.logo img{height:58px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.menu{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+.menu a{font-family:var(--f-titre);font-size:13.5px;font-weight:500;color:#fff;text-decoration:none;padding:8px 12px;border-radius:2px;transition:background .25s}
+.menu a:hover,.menu a.on{background:var(--vert)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;padding:8px 11px;font:600 13px var(--f-titre)}
+.hero__body{padding:70px 0 110px;max-width:720px}
+.over{font-family:var(--f-titre);text-transform:uppercase;letter-spacing:.28em;font-size:12px;opacity:.9}
+.hero h1{font-family:var(--f-titre);font-weight:600;font-size:clamp(2rem,1.4rem + 3vw,3.4rem);line-height:1.12;margin:14px 0 18px}
+.hero p.lead{font-size:clamp(1rem,.95rem + .3vw,1.15rem);font-weight:300;max-width:580px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 14px var(--f-titre);text-decoration:none;padding:14px 22px;border-radius:2px;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn--vert{background:var(--vert);color:#fff}
+.btn--vert:hover{background:var(--vert-fonce);box-shadow:0 10px 24px rgba(25,119,39,.35)}
+.btn--ghost{border-color:rgba(255,255,255,.75);color:#fff}
+.btn--ghost:hover{background:rgba(255,255,255,.12)}
+.btn--rouge{background:var(--rouge);color:#fff}
+.btn--line{border-color:var(--vert);color:var(--vert);background:#fff}
+.btn--line:hover{background:var(--vert-clair)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* bulles de savon (signature légère) */
+.bulles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.bulle{position:absolute;bottom:-40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05) 60%);animation:monte linear infinite}
+@keyframes monte{to{transform:translate3d(var(--dx),-120vh,0)}}
+
+/* bande atouts chevauchante (rythme type références) */
+.atouts{margin-top:-58px;position:relative;z-index:3}
+.atouts__grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.08);border-radius:4px;overflow:hidden}
+.atout{padding:24px 22px;border-right:1px solid var(--filet)}
+.atout:last-child{border-right:0}
+.atout b{display:block;font-family:var(--f-titre);color:var(--titre);font-size:15px;margin-bottom:4px}
+.atout span{font-size:13.5px}
+.atout i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--vert-clair);color:var(--vert);font-style:normal;font-weight:700;margin-bottom:10px}
+
+/* titres de section façon site actuel : MAJUSCULES + petit filet */
+section{padding:90px 0}
+.sh{text-align:center;margin-bottom:46px}
+.sh h2{font-family:var(--f-titre);font-weight:600;color:var(--titre);text-transform:uppercase;font-size:clamp(1.35rem,1.1rem + 1vw,1.9rem);letter-spacing:.02em}
+.sh h2::after{content:"";display:block;width:50px;height:3px;background:#d0d0d0;margin:16px auto 0}
+.sh p{max-width:640px;margin:16px auto 0}
+
+/* ---------- ONGLETS NOUVEAUTÉS ---------- */
+.tabs{display:flex;gap:40px;border-bottom:3px solid var(--filet);margin-bottom:30px}
+.tab{font:500 clamp(.95rem,.9rem + .4vw,1.2rem) var(--f-titre);text-transform:uppercase;background:none;border:0;color:var(--texte);padding:0 0 12px;cursor:pointer;position:relative;top:3px;border-bottom:3px solid transparent}
+.tab.on{color:var(--rouge);border-color:var(--rouge)}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--filet);transition:transform .35s var(--ease),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(0,0,0,.09)}
+.card__img{aspect-ratio:1;overflow:hidden;background:#eee}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .card__img img{transform:scale(1.06)}
+.card__b{padding:18px}
+.card__b h3{font:400 16px/1.35 var(--f-texte);color:var(--titre);min-height:44px}
+.card__b .prix{font:700 18px var(--f-texte);color:var(--titre);margin-top:8px}
+
+/* ---------- OUTIL : COMPOSER SON COFFRET ---------- */
+#coffret{background:#fff}
+.atelier{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:500 13px var(--f-titre);border:1px solid #cfcfcf;background:#fff;color:var(--texte);padding:8px 14px;border-radius:30px;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--vert);color:var(--vert)}
+.chip.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.mode{display:inline-flex;background:var(--fond);border-radius:4px;padding:4px;margin-bottom:18px}
+.mode button{font:600 13px var(--f-titre);border:0;background:none;padding:10px 16px;border-radius:3px;cursor:pointer;color:var(--texte)}
+.mode button.on{background:#fff;color:var(--vert);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sv{position:relative;background:#fff;border:1px solid var(--filet);border-radius:4px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
+.sv:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.08)}
+.sv.hide{display:none}
+.sv img{aspect-ratio:1;object-fit:cover;width:100%}
+.sv .t{padding:10px 10px 4px;font:600 13px/1.3 var(--f-titre);color:var(--titre)}
+.sv .s{padding:0 10px 10px;font-size:11.5px;line-height:1.4}
+.sv .n{position:absolute;top:8px;right:8px;min-width:26px;height:26px;border-radius:13px;background:var(--vert);color:#fff;font:700 12px var(--f-titre);display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease-spring,cubic-bezier(.34,1.56,.64,1))}
+.sv.pris{border-color:var(--vert)}
+.sv.pris .n{transform:scale(1)}
+.sv .info{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--titre);font:700 13px var(--f-titre);display:grid;place-items:center;border:0;cursor:pointer}
+
+.panier{position:sticky;top:20px;background:var(--fond);border-radius:6px;padding:26px}
+.panier h3{font:600 18px var(--f-titre);color:var(--titre);margin-bottom:6px}
+.boite{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#c9a77a;background:linear-gradient(135deg,#d6b88a,#b9935f);padding:12px;border-radius:6px;margin:16px 0;box-shadow:inset 0 2px 8px rgba(0,0,0,.2)}
+.case{aspect-ratio:1.25;background:rgba(255,255,255,.28);border:1px dashed rgba(255,255,255,.8);border-radius:4px;display:grid;place-items:center;font:600 11px var(--f-titre);color:#fff;text-align:center;overflow:hidden;position:relative}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pose .45s var(--ease)}
+.case button{position:absolute;top:4px;right:4px;z-index:2;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+@keyframes pose{from{transform:translateY(-30px) scale(.8);opacity:0}}
+.lignes{list-style:none;font-size:14px;margin:14px 0;max-height:220px;overflow:auto}
+.lignes li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--filet)}
+.lignes .q{display:inline-flex;gap:6px;align-items:center}
+.lignes .q button{width:22px;height:22px;border-radius:50%;border:1px solid #bbb;background:#fff;cursor:pointer;font-weight:700;line-height:1}
+.tot{font-size:14px;margin-top:6px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0}
+.tot .big{font:700 20px var(--f-titre);color:var(--titre);border-top:2px solid var(--titre);margin-top:8px;padding-top:10px}
+.panier .actions{display:grid;gap:10px;margin-top:18px}
+.note{font-size:12px;margin-top:12px;line-height:1.5}
+.vide{font-size:14px;font-style:italic;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--titre);color:#fff;padding:12px 20px;border-radius:4px;font:500 14px var(--f-titre);transition:transform .4s var(--ease);z-index:50}
+.toast.show{transform:translate(-50%,0)}
+
+/* fiche détaillée */
+dialog{border:0;border-radius:6px;max-width:640px;width:calc(100% - 32px);padding:0;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(20,20,20,.55)}
+.fiche{display:grid;grid-template-columns:220px 1fr}
+.fiche img{height:100%;object-fit:cover}
+.fiche div{padding:24px}
+.fiche h4{font:600 18px var(--f-titre);color:var(--titre);margin-bottom:10px}
+.fiche p{font-size:14px}
+.fiche .x{position:absolute;top:10px;right:12px;border:0;background:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:18px}
+
+/* ---------- FABRICATION ---------- */
+.fab{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.etapes{counter-reset:e;list-style:none}
+.etapes li{position:relative;padding:0 0 26px 58px}
+.etapes li::before{counter-increment:e;content:counter(e);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center;font:700 15px var(--f-titre)}
+.etapes li::after{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--vert-clair)}
+.etapes li:last-child::after{display:none}
+.etapes b{display:block;font-family:var(--f-titre);color:var(--titre);margin-bottom:3px}
+.jauges{background:#fff;padding:30px;border-radius:6px;box-shadow:0 14px 34px rgba(0,0,0,.06)}
+.jauge{margin-bottom:22px}
+.jauge .l{display:flex;justify-content:space-between;font:600 14px var(--f-titre);color:var(--titre);margin-bottom:8px}
+.jauge .bar{height:10px;background:var(--fond);border-radius:5px;overflow:hidden}
+.jauge .bar span{display:block;height:100%;width:0;background:var(--vert);border-radius:5px;transition:width 1.4s var(--ease)}
+.sans{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sans span{font:600 12px var(--f-titre);padding:6px 12px;border-radius:30px;background:#fbeaea;color:var(--rouge)}
+.mini{font-size:12.5px;margin-top:16px}
+
+/* ---------- POINTS DE VENTE ---------- */
+#points{background:#fff}
+.pv-tools{display:flex;justify-content:center;margin-bottom:26px}
+.pv-tools input{width:min(420px,100%);padding:13px 16px;border:1px solid #ccc;border-radius:3px;font:inherit}
+.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pv a{display:block;text-decoration:none;padding:18px 20px;border:1px solid var(--filet);border-left:4px solid var(--vert);background:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.pv a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.07)}
+.pv b{display:block;font-family:var(--f-titre);color:var(--titre);font-size:15px}
+.pv small{font-size:13px}
+.pv .hide{display:none}
+
+/* ---------- CONTACT ---------- */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.coord{background:var(--vert);color:#fff;padding:36px;border-radius:6px}
+.coord h3{font:600 22px var(--f-titre);margin-bottom:16px}
+.coord p{margin-bottom:12px}
+.coord a{color:#fff}
+form.f{display:grid;gap:12px}
+form.f input,form.f textarea{padding:13px 14px;border:1px solid #ccc;border-radius:3px;font:inherit;background:#fff}
+form.f textarea{min-height:130px}
+
+footer{background:#2f2f2f;color:#bdbdbd;padding:46px 0 30px;font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:28px}
+footer b{color:#fff;font-family:var(--f-titre)}
+footer a{color:#ddd}
+.mention{border-top:1px solid #444;padding-top:20px;font-size:12px;line-height:1.6}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .atouts__grid{grid-template-columns:1fr 1fr}
+  .atout:nth-child(2){border-right:0}
+  .atout{border-bottom:1px solid var(--filet)}
+  .rail{grid-template-columns:1fr 1fr}
+  .atelier,.fab,.contact{grid-template-columns:1fr}
+  .panier{position:static}
+  .pv{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(20,30,20,.96);padding:10px 16px}
+  .menu.open{display:flex}
+  .nav{position:relative}
+  .burger{display:block}
+  .topbar span.adr{display:none}
+  .pv{grid-template-columns:1fr}
+  .fiche{grid-template-columns:1fr}
+  .fiche img{height:200px;width:100%}
+  .tabs{gap:20px}
+  section{padding:70px 0}
+}
+@media (max-width:480px){
+  .rail{grid-template-columns:1fr 1fr;gap:12px}
+  .atouts__grid{grid-template-columns:1fr}
+  .atout{border-right:0}
+  .grille{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Store",
+ "name":"Savonnerie Belisama",
+ "description":"Savons bio saponifiés à froid, faits main de la fabrication à l'étiquetage.",
+ "url":"https://www.savonbelisama.fr/",
+ "telephone":"+33 4 70 66 26 53",
+ "email":"savonneriebelisama@protonmail.com",
+ "founder":"Anne-Laure Lambert",
+ "address":{"@type":"PostalAddress","streetAddress":"300 chemin du vieux château, Le vieux Ginçais","postalCode":"03350","addressLocality":"Theneuille","addressRegion":"Allier","addressCountry":"FR"},
+ "areaServed":["Allier","France"],
+ "image":"https://www.savonbelisama.fr/wp-content/uploads/2020/11/Belisama_coffret-4-savons_1250.jpg"
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de refonte pour la Savonnerie Belisama</div>
+
+<header class="hero" id="accueil">
+  <div class="hero__bg" id="heroBg"></div>
+  <div class="bulles" id="bulles" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="adr">Savonnerie BELISAMA - Le vieux Ginçais 03350 THENEUILLE</span>
+      <a href="tel:+33470662653">04 70 66 26 53</a>
+    </div>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="logo" href="#accueil"><img src="https://www.savonbelisama.fr/wp-content/uploads/2016/12/Belisama_logo.png" alt="Savonnerie Belisama"></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="menu" id="menu">
+        <li><a class="on" href="#accueil">Accueil</a></li>
+        <li><a href="#savons">Nos savons</a></li>
+        <li><a href="#coffret">Composer un coffret</a></li>
+        <li><a href="#fabrication">Fabrication</a></li>
+        <li><a href="#points">Points de vente</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hero__body">
+      <div class="over rv">Savonnerie artisanale · Theneuille, Allier</div>
+      <h1 class="rv">Des savons bio, entièrement faits main, de la fabrication à l'étiquetage</h1>
+      <p class="lead rv">Une mousse onctueuse, une douceur incomparable, des parfums envoûtants, nourrissants et hydratants, tels sont nos savons à froid.</p>
+      <div class="hero__cta rv">
+        <a class="btn btn--vert" href="#coffret">Composer mon coffret de 4 savons</a>
+        <a class="btn btn--ghost" href="#savons">Voir nos savons</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap atouts">
+  <div class="atouts__grid rv">
+    <div class="atout"><i>1</i><b>Saponification à froid</b><span>Le procédé ancestral, sans cuisson</span></div>
+    <div class="atout"><i>2</i><b>Ingrédients bio</b><span>Huiles, beurres et huiles essentielles issus de l'agriculture biologique</span></div>
+    <div class="atout"><i>3</i><b>Plantes et lait locaux</b><span>Fournis par des producteurs bio locaux</span></div>
+    <div class="atout"><i>4</i><b>100 g minimum</b><span>Chaque savon pèse au moins 100 g au conditionnement</span></div>
+  </div>
+</div>
+
+<section id="savons">
+  <div class="wrap">
+    <div class="tabs rv" role="tablist">
+      <button class="tab on" role="tab" aria-selected="true" data-tab="nouv">Nos nouveautés</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="cats">Nos gammes</button>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section id="coffret">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2>Offrez vous un coffret cadeau 100 % nature, bio et local</h2>
+      <p>Choisissez vos 4 savons et voyez votre coffret se remplir. Le récapitulatif, frais d'envoi compris, part directement par mail à la savonnerie — plus besoin de noter vos choix dans les notes de commande.</p>
+    </div>
+    <div class="atelier">
+      <div>
+        <div class="mode" role="group" aria-label="Type de commande">
+          <button class="on" data-mode="coffret">Coffret 4 savons · 24,00 €</button>
+          <button data-mode="libre">Commande à l'unité</button>
+        </div>
+        <div class="filtres" id="filtres" aria-label="Filtrer par envie"></div>
+        <div class="grille" id="grille"></div>
+      </div>
+      <aside class="panier" aria-live="polite">
+        <h3 id="pTitre">Votre coffret</h3>
+        <div id="pZone"></div>
+        <div class="tot" id="tot"></div>
+        <div class="actions">
+          <a class="btn btn--vert" id="envoyer" href="#">Envoyer ma commande par mail</a>
+          <button class="btn btn--line" id="copier" type="button">Copier le récapitulatif</button>
+        </div>
+        <p class="note">Frais d'envoi repris du bon de commande actuel : tarif lettre 5,00 € pour 1 ou 2 savons, Colissimo 7,60 € à partir de 3 savons. TVA non applicable, article 293B du CGI. Paiement : à convenir avec la savonnerie (PayPal disponible sur le site actuel).</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="fabrication">
+  <div class="wrap">
+    <div class="sh rv"><h2>Fabrication</h2><p>Des savons dont les matières premières sont issues de l'agriculture biologique et entièrement faits main, selon le procédé ancestral de la saponification à froid.</p></div>
+    <div class="fab">
+      <ol class="etapes rv">
+        <li><b>Huiles et beurres végétaux bio</b>Sans cuisson, ils conservent la majeure partie de leurs vertus cosmétiques.</li>
+        <li><b>Saponification à froid</b>Une partie de l'huile n'est pas saponifiée : c'est le surgraissage, qui apporte douceur et propriétés nourrissantes.</li>
+        <li><b>Huiles essentielles et additifs</b>Huiles essentielles bio distillées à la vapeur d'eau, jus de légumes, fleurs, argiles, cacao, café, miel, plantes et lait.</li>
+        <li><b>Façonnage et étiquetage à la main</b>Un savon totalement biodégradable, sans emballage superflu.</li>
+      </ol>
+      <div class="jauges rv">
+        <div class="jauge"><div class="l"><span>Surgraissage</span><span>4 % à 8 %</span></div><div class="bar"><span data-w="64"></span></div></div>
+        <div class="jauge"><div class="l"><span>Glycérine conservée</span><span>8 à 9 %</span></div><div class="bar"><span data-w="72"></span></div></div>
+        <p style="font:600 14px var(--f-titre);color:var(--titre);margin:4px 0 6px">Sans</p>
+        <div class="sans"><span>EDTA</span><span>BHT</span><span>Conservateurs de synthèse</span><span>Huiles minérales</span><span>PEG</span></div>
+        <p class="mini">Membre de l'Institut Du Savon et de l'ASSAF. Aucun test sur les animaux. Les bienfaits des ingrédients ne peuvent en aucun cas se substituer à un traitement dermatologique ou médical.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="points">
+  <div class="wrap">
+    <div class="sh rv"><h2>Nos points de vente</h2><p>Retrouvez nos savons près de chez vous. Tapez votre ville pour filtrer, cliquez pour ouvrir l'itinéraire.</p></div>
+    <div class="pv-tools"><input id="pvq" type="search" placeholder="Votre ville (ex. Moulins, Montluçon…)" aria-label="Filtrer les points de vente"></div>
+    <div class="pv" id="pv"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sh rv"><h2>Contact</h2></div>
+    <div class="contact">
+      <div class="coord rv">
+        <h3>Savonnerie Belisama</h3>
+        <p>Anne-Laure Lambert</p>
+        <p>300 chemin du vieux château<br>Le vieux Ginçais, 03350 Theneuille</p>
+        <p>Tél : <a href="tel:+33470662653">04 70 66 26 53</a></p>
+        <p>Mail : <a href="mailto:savonneriebelisama@protonmail.com">savonneriebelisama@protonmail.com</a></p>
+        <p><a class="btn btn--ghost" style="margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Le+vieux+Gin%C3%A7ais+03350+Theneuille">Ouvrir dans Google Maps</a></p>
+      </div>
+      <form class="f rv" onsubmit="event.preventDefault();toast('Démonstration : le formulaire sera relié à la boîte mail de la savonnerie.')">
+        <input placeholder="Votre nom (obligatoire)" required>
+        <input type="email" placeholder="Votre e-mail (obligatoire)" required>
+        <input placeholder="Sujet">
+        <textarea placeholder="Votre message"></textarea>
+        <button class="btn btn--vert" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Savonnerie BELISAMA</b><br>Le vieux Ginçais 03350 Theneuille<br>Anne-Laure Lambert (EI) · Siret 535 213 995 00017</div>
+      <div><b>Nos savons</b><br><a href="#coffret">Composer un coffret</a><br><a href="#savons">Nouveautés</a></div>
+      <div><b>Infos</b><br><a href="#fabrication">Fabrication</a><br><a href="#points">Points de vente</a></div>
+    </div>
+    <p class="mention">Maquette de démonstration réalisée pour présenter une proposition de site, non contractuelle. Textes, prix (6,00 € le savon, 24,00 € le coffret) et frais d'envoi repris du site et du bon de commande actuels de la savonnerie. Toutes les photos sont celles du site actuel savonbelisama.fr. Couleurs et typographies reprises du site actuel, ajustables. La liste des points de vente réunit celles de la page d'accueil et de la page « Points de vente », qui diffèrent : elle est à confirmer. Le paiement en ligne et l'envoi réel des commandes restent à paramétrer.</p>
+  </div>
+</footer>
+
+<dialog id="dlg"><div class="fiche" style="position:relative"><img id="dImg" alt=""><div><h4 id="dT"></h4><p id="dD"></p><p style="margin-top:12px;font:700 16px var(--f-texte);color:var(--titre)" id="dP"></p><button class="btn btn--vert" style="margin-top:14px" id="dAdd">Ajouter</button></div><button class="x" id="dX" aria-label="Fermer">×</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const U='https://www.savonbelisama.fr/wp-content/uploads/';
+/* Catalogue réel (site + bon de commande). Les envies sont tirées des fiches produits du site. */
+const S=[
+ {id:'plenitude',n:'Plénitude',s:'Menthe poivrée – Eucalyptus – Lavandin',p:6,img:'2016/10/P1070112.jpg',g:'Olive & coco',e:['tonus'],d:"Un savon frais, purifiant et vivifiant qui vous éclaircira les idées et éloignera la morosité. Idéal pour commencer la journée en forme."},
+ {id:'reconfort',n:'Réconfort',s:'Lavandin – Romarin – Pin sylvestre – Argile rouge',p:6,img:'2016/10/reconfort_640.jpg',g:'Olive & coco',e:['detente','cheveux'],d:"Après une journée de dur labeur, rien de tel que ce savon pour vous relaxer et vous revigorer. Il peut aussi être utilisé comme shampoing solide, plutôt pour cheveux normaux ou à tendance grasse."},
+ {id:'frangipanier',n:"Absolu de frangipanier",s:'Senteur florale, vanillée et amandée',p:6,img:'2024/01/Savon-Frangipanier_Belisama_1350.jpg',g:'Olive & coco',e:['floral','cheveux'],d:"Sa senteur florale puissante, légèrement vanillée et amandée, évoque la douceur des îles paradisiaques. Ce savon peut également être utilisé pour les cheveux."},
+ {id:'joie',n:'Joie de vivre',s:'Vétiver – Romarin – Bois de cèdre',p:6,img:'2016/10/kiuuliugliygliugliiygl_i-rf%C3%A8zsqerzth.png',g:'Olive & coco',e:['detente','cheveux'],d:"Une odeur boisée et enivrante pour se sentir apaisé. Ce savon peut également servir de shampoing (cheveux normaux ou à tendance grasse)."},
+ {id:'feerie',n:'Féérie',s:'Lavande – Sauge – Argile rouge – Pétales de bleuet',p:6,img:'2016/10/feerie_640.jpg',g:'Huile de bourrache',e:['floral'],d:"Ce savon à la lavande et à la sauge nous rappelle les douces fragrances d'antan et évoque les armoires de nos grands-mères."},
+ {id:'enchanteur',n:"L'enchanteur",s:'Verveine – Citron et feuilles de verveine',p:6,img:'2017/01/zef.png',g:'Huile de bourrache',e:['tonus'],d:"Savon à l'intense parfum citronné qui vous redonnera du tonus."},
+ {id:'soleil',n:'Rayon de soleil',s:'Bergamote – Petit grain bigaradier – Cèdre – Souci',p:6,img:'2016/12/rayon-de-soleil.jpg',g:'Huile de bourrache',e:['tonus'],d:"Rien de tel que l'arôme citronné et frais de la bergamote pour vous dynamiser."},
+ {id:'serenite',n:'Sérénité',s:'Bois de Hô – Palmarosa',p:6,img:'2019/10/DSCF5223-1.jpg',g:'Huile de bourrache',e:['seche','detente'],d:"Le bois de Hô apaise, nourrit et restaure le film hydrolipidique des peaux sèches et fatiguées."},
+ {id:'eveil',n:"Éveil de l'esprit",s:'Orange douce – Sauge – Épices – Cacao et miel',p:6,img:'2017/01/eveil-de-l-esprit.jpg',g:'Autres recettes',e:['gourmand'],d:"Ce savon sucré aux doux parfums d'épices vous enivrera. Envoûtant et stimulant !"},
+ {id:'voie',n:'Voie lactée',s:'Lait de chèvre – Pétales de bleuet',p:6,img:'2016/12/voie-lactee.jpg',g:'Lait de chèvre',e:['sensible','seche'],d:"Un vrai bonheur pour les peaux sèches et sensibles. Sans huiles essentielles, il est particulièrement indiqué pour les peaux fragiles et les bébés."},
+ {id:'nirvana',n:'Nirvana',s:'Patchouli – Orange douce – Lavandin',p:6,img:'2016/12/Nirvana.jpg',g:'Lait de chèvre',e:['sensible'],d:"Le savon au lait de chèvre nourrit et protège la peau, il hydrate et adoucit les peaux les plus sensibles. Senteur chaude et sensuelle."},
+ {id:'arduinna',n:'Arduinna',s:'Patchouli – Sauge – Citron et argile verte',p:6,img:'2017/01/Capture.png',g:'Autres recettes',e:['seche'],d:"Amande douce et carthame pour les peaux très sèches, argile verte reminéralisante : un choix judicieux pour le soin du visage."},
+ {id:'lugnasad',n:'Lugnasad',s:'Bière – Beurre de karité',p:6,img:'2016/12/Lugnasad.jpg',g:'Autres recettes',e:['gourmand','seche'],d:"Ce savon surgras au beurre de karité et à la bière vous surprendra par sa douceur. Parfumé à l'ylang-ylang et au petit grain bigaradier."},
+ {id:'cafe',n:'Savon au café',s:'Café – Thym',p:6,img:'2017/01/Savon-au-caf%C3%A9_400.jpg',g:'Autres recettes',e:['mains'],d:"Idéal pour ôter les odeurs tenaces de la cuisine (ail, poisson…) sur vos mains ; le marc de café exfolie en douceur."},
+ {id:'bricoleur',n:'Le bricoleur',s:'Citron – Eucalyptus – Semoule de maïs',p:6,img:'2017/01/DSCF0072b.jpg',g:'Autres recettes',e:['mains'],d:"Ce savon exfoliant est destiné aux mains abîmées des jardiniers, des mécanos et des bricoleurs."},
+ {id:'castille',n:'Savon de Castille',s:"100 % huile d'olive",p:6,img:'2017/02/Savon-de-Castille_400.jpg',g:'Autres recettes',e:['seche'],d:"Un savon très doux, qui laisse sur votre peau une fine pellicule hydratante sans l'étouffer. Macérat de feuilles de laurier, surgraissé à 7 %."},
+];
+const AUTRES=[
+ {id:'vaisselle',n:'Savon vaisselle',s:'Huile de coco et bicarbonate',p:4.5,img:'2023/12/Savon-Vaisselle_Belisama-scaled.jpg',e:['maison'],d:"Un savon non-cosmétique qui remplace avantageusement le liquide vaisselle. Plus de flacons plastiques. 110 g."},
+ {id:'karite',n:'Beurre de karité brut',s:'Nature',p:10,img:'2019/04/Beurre-de-karit%C3%A9-brut-nature.jpg',e:['seche'],d:"Incroyablement hydratant pour votre peau, il l'apaise, la protège et la nourrit en profondeur."},
+ {id:'chantilly',n:'Chantilly de karité',s:'Corps et cheveux, odeur de coco',p:12,img:'2025/01/Chantilly-de-Karite.jpg',e:['seche','cheveux'],d:"Une chantilly légère et aérienne qui laisse la peau nourrie ; peut aussi s'appliquer en soin avant shampoing."},
+];
+const ENVIES={tout:'Tout voir',tonus:'Tonus & fraîcheur',detente:'Détente',floral:'Floral',sensible:'Peaux sensibles',seche:'Peaux sèches',cheveux:'Aussi pour les cheveux',gourmand:'Gourmand',mains:'Mains & cuisine',maison:'Maison'};
+const ALL=[...S,...AUTRES];const byId=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const $=s=>document.querySelector(s);
+
+/* ----- onglets nouveautés / gammes ----- */
+const NOUV=['chantilly','frangipanier','vaisselle','castille'];
+function rail(t){
+  const list=t==='nouv'?NOUV.map(i=>byId[i]):[ {n:'Coffret 4 savons au choix',img:'2020/11/Belisama_coffret-4-savons_1250.jpg',p:24,href:'#coffret'},byId.voie,byId.feerie,byId.reconfort];
+  $('#rail').innerHTML=list.map(x=>`<a class="card" href="${x.href||'#coffret'}" style="text-decoration:none" ${x.id?`data-open="${x.id}"`:''}><div class="card__img"><img loading="lazy" src="${U+x.img}" alt="${x.n}"></div><div class="card__b"><h3>${x.n}</h3><div class="prix">${eur(x.p)}</div></div></a>`).join('');
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(o=>{o.classList.toggle('on',o===b);o.setAttribute('aria-selected',o===b)});rail(b.dataset.tab)});
+rail('nouv');
+
+/* ----- outil coffret ----- */
+let mode='coffret',filtre='tout',box=[],cart={};
+function catalogue(){return mode==='coffret'?S:ALL}
+function drawFiltres(){
+  const keys=['tout',...Object.keys(ENVIES).filter(k=>k!=='tout'&&catalogue().some(x=>x.e.includes(k)))];
+  if(!keys.includes(filtre))filtre='tout';
+  $('#filtres').innerHTML=keys.map(k=>`<button class="chip ${k===filtre?'on':''}" data-f="${k}">${ENVIES[k]}</button>`).join('');
+}
+function drawGrille(){
+  $('#grille').innerHTML=catalogue().map(x=>{
+    const n=mode==='coffret'?box.filter(i=>i===x.id).length:(cart[x.id]||0);
+    const vis=filtre==='tout'||x.e.includes(filtre);
+    return `<button class="sv ${n?'pris':''} ${vis?'':'hide'}" data-id="${x.id}" aria-label="Ajouter ${x.n}"><img loading="lazy" src="${U+x.img}" alt=""><span class="info" data-info="${x.id}" role="button" aria-label="Détail ${x.n}">i</span><span class="n">${n||''}</span><div class="t">${x.n}</div><div class="s">${x.s} · ${eur(x.p)}</div></button>`}).join('');
+}
+function frais(nb){return nb===0?0:(nb<=2?5:7.6)}
+function drawPanier(){
+  let lignes=[],nbSavons=0,st=0;
+  if(mode==='coffret'){
+    $('#pTitre').textContent='Votre coffret ('+box.length+'/4)';
+    $('#pZone').innerHTML=`<div class="boite">${[0,1,2,3].map(i=>box[i]?`<div class="case"><img src="${U+byId[box[i]].img}" alt="${byId[box[i]].n}"><button data-rm="${i}" aria-label="Retirer">×</button></div>`:`<div class="case">Savon ${i+1}</div>`).join('')}</div><ul class="lignes">${box.map(i=>`<li><span>${byId[i].n}</span></li>`).join('')}</ul>`;
+    if(box.length===4){st=24;nbSavons=4}
+    lignes=box.map(i=>'- '+byId[i].n);
+  }else{
+    $('#pTitre').textContent='Votre commande';
+    const ids=Object.keys(cart).filter(k=>cart[k]>0);
+    $('#pZone').innerHTML=ids.length?`<ul class="lignes">${ids.map(k=>`<li><span>${byId[k].n}</span><span class="q"><button data-m="${k}">−</button>${cart[k]}<button data-p="${k}">+</button> ${eur(byId[k].p*cart[k])}</span></li>`).join('')}</ul>`:'<p class="vide">Touchez un produit pour l\'ajouter.</p>';
+    ids.forEach(k=>{st+=byId[k].p*cart[k];nbSavons+=cart[k];lignes.push(`- ${byId[k].n} x${cart[k]} : ${eur(byId[k].p*cart[k])}`)});
+  }
+  const fr=frais(nbSavons),ok=mode==='coffret'?box.length===4:nbSavons>0;
+  $('#tot').innerHTML=ok?`<div><span>Sous-total</span><span>${eur(st)}</span></div><div><span>Envoi (${fr===5?'tarif lettre':'Colissimo'})</span><span>${eur(fr)}</span></div><div class="big"><span>Total</span><span>${eur(st+fr)}</span></div>`:(mode==='coffret'?`<p class="vide">Encore ${4-box.length} savon${4-box.length>1?'s':''} à choisir.</p>`:'');
+  const recap=(mode==='coffret'?'Coffret 4 savons au choix (24,00 €) :\n':'Commande :\n')+lignes.join('\n')+(ok?`\nEnvoi : ${eur(fr)}\nTotal : ${eur(st+fr)}`:'');
+  window._recap=recap;
+  const e=$('#envoyer');e.toggleAttribute('disabled',!ok);
+  e.href='mailto:savonneriebelisama@protonmail.com?subject='+encodeURIComponent(mode==='coffret'?'Commande coffret 4 savons':'Commande de savons')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite commander :\n'+recap+'\n\nNom :\nAdresse de livraison :\nTéléphone :\n\nMerci !');
+  $('#copier').toggleAttribute('disabled',!ok);
+}
+function add(id){
+  if(mode==='coffret'){ if(box.length>=4){toast('Le coffret est complet : retirez un savon pour en changer.');return} box.push(id); if(box.length===4)toast('Coffret complet ! Vérifiez le récapitulatif.'); }
+  else cart[id]=(cart[id]||0)+1;
+  drawGrille();drawPanier();
+}
+function all(){drawFiltres();drawGrille();drawPanier()}
+document.addEventListener('click',ev=>{
+  const t=ev.target;
+  if(t.dataset.info){ev.preventDefault();ev.stopPropagation();fiche(t.dataset.info);return}
+  const op=t.closest('[data-open]');if(op){ev.preventDefault();fiche(op.dataset.open);return}
+  const sv=t.closest('.sv');if(sv){add(sv.dataset.id);return}
+  if(t.dataset.f){filtre=t.dataset.f;drawFiltres();drawGrille();return}
+  if(t.dataset.rm!==undefined){box.splice(+t.dataset.rm,1);drawGrille();drawPanier();return}
+  if(t.dataset.p){cart[t.dataset.p]++;drawGrille();drawPanier();return}
+  if(t.dataset.m){cart[t.dataset.m]--;drawGrille();drawPanier();return}
+  if(t.dataset.mode){mode=t.dataset.mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));all();return}
+});
+$('#copier').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(window._recap).then(()=>toast('Récapitulatif copié'),()=>toast('Copie impossible dans ce navigateur'))};
+let cur=null;
+function fiche(id){const x=byId[id];cur=id;$('#dImg').src=U+x.img;$('#dImg').alt=x.n;$('#dT').textContent=x.n;$('#dD').textContent=x.d;$('#dP').textContent=eur(x.p)+(x.g?' · '+x.g:'');$('#dAdd').style.display=(mode==='coffret'&&!S.includes(x))?'none':'';$('#dlg').showModal()}
+$('#dX').onclick=()=>$('#dlg').close();
+$('#dAdd').onclick=()=>{add(cur);$('#dlg').close()};
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+all();
+
+/* ----- points de vente (site actuel) ----- */
+const PV=[
+ ['La ferme gourmande','Le bourg, route de Cérilly','03350 Theneuille'],
+ ['Maison communale de service','','03350 Le Brethon'],
+ ['Maison de tourisme de la région de Montmarault','Z.A. du Grand Champ','03390 Montmarault'],
+ ["BIO CONVIV'",'1 rue de Maupertuis','03410 Domérat'],
+ ['Nathure et Sens','38 rue Henri Barbusse','18200 Saint-Amand-Montrond'],
+ ['Au coin nature','15 rue Laussedat','03000 Moulins'],
+ ["L'échoppe",'Domaine de la Mhotte','03210 Saint-Menoux'],
+ ['Bourbon délices','17 rue Achille Allier',"03160 Bourbon-l'Archambault"],
+ ["Château de Bourbon-l'Archambault",'268 rue de la Sainte Chapelle',"03160 Bourbon-l'Archambault"],
+ ["L'Esperluette",'190 route de Lyon','03400 Yzeure'],
+ ['Amaranthe','26 rue Albert Einstein','03100 Montluçon'],
+ ["L'Échaillé",'21 Plan de foire',"03430 Cosne-d'Allier"],
+ ['Le panier de Victor','10 rue Frédéric Mistral','03410 Saint-Victor'],
+ ['Mémé Louise','1 rue Cacheloup','03190 Hérisson'],
+ ["Bio'local de Tronçais",'9 rue des Fossés','03360 Ainay-le-Château'],
+ ['Intermarché','Route de Moulins','03360 Ainay-le-Château'],
+];
+$('#pv').innerHTML=PV.map(p=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.join(' '))}" data-q="${(p.join(' ')).toLowerCase()}"><b>${p[0]}</b><small>${p[1]?p[1]+'<br>':''}${p[2]}</small></a>`).join('');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('#pvq').oninput=e=>{const q=norm(e.target.value);document.querySelectorAll('#pv a').forEach(a=>a.classList.toggle('hide',q&&!norm(a.dataset.q).includes(q)))};
+
+/* ----- ambiance ----- */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  const b=$('#bulles');for(let i=0;i<14;i++){const s=document.createElement('span');const d=8+Math.random()*34;s.className='bulle';s.style.cssText=`left:${Math.random()*100}%;width:${d}px;height:${d}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*15}s;--dx:${(Math.random()*80-40)}px`;b.appendChild(s)}
+  addEventListener('scroll',()=>{const y=scrollY;if(y<700)$('#heroBg').style.transform=`scale(1.08) translateY(${y*.25}px)`},{passive:true});
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-w]').forEach(s=>s.style.width=s.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+$('#burger').onclick=()=>{const m=$('#menu');m.classList.toggle('open');$('#burger').setAttribute('aria-expanded',m.classList.contains('open'))};
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+</script>
+</body>
+</html>
