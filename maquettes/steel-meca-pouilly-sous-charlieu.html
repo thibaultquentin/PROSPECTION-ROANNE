@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel Meca — Usinage et mécanique de précision | Pouilly-sous-Charlieu, Loire</title>
+<meta name="description" content="Steel Meca, mécanique générale de précision à Pouilly-sous-Charlieu : usinage, prototypage, petites et moyennes séries, usinage plastique et brasage. Groupe JSM Industrie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — À AJUSTER
+   Le site jsm-steelmeca.com était hors ligne au moment de la
+   maquette (page serveur par défaut) : ni logo ni couleurs
+   n'ont pu être relevés. Palette « acier » neutre, approchée,
+   regroupée ici pour être remplacée en quelques lignes.
+   ========================================================= */
+:root{
+  --acier-900:#16202a;   /* fond sombre, texte fort */
+  --acier-800:#1f2d3a;
+  --acier-600:#4a5b6b;   /* texte secondaire */
+  --acier-300:#b9c4ce;
+  --acier-100:#e9edf1;   /* fond clair brossé */
+  --blanc:#ffffff;
+  --accent:#2463c9;      /* bleu « cote » des plans */
+  --accent-clair:#dbe7fb;
+  --signal:#e0752d;      /* repère d'outil, utilisé avec parcimonie */
+  --font:"Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--acier-900);background:var(--blanc);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+
+/* bandeau démo */
+.demo{background:var(--acier-900);color:var(--acier-300);font-size:.8rem;text-align:center;padding:7px 16px}
+.demo b{color:#fff;font-weight:600}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(12px) saturate(160%);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--acier-100);box-shadow:0 6px 24px rgba(22,32,42,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:9px;background:var(--acier-900);display:grid;place-items:center}
+.logo-txt{line-height:1.05}
+.logo-txt strong{display:block;font-weight:800;letter-spacing:.08em;font-size:1.05rem}
+.logo-txt span{font-family:var(--mono);font-size:.66rem;color:var(--acier-600);letter-spacing:.06em;text-transform:uppercase}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{text-decoration:none;font-weight:500;font-size:.94rem;color:var(--acier-600);position:relative;padding:6px 0;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover,.menu a.on{color:var(--acier-900)}
+.menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;text-decoration:none;border-radius:999px;padding:13px 22px;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,background .2s;min-height:46px;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(36,99,201,.28)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(36,99,201,.36)}
+.btn-ghost{background:transparent;color:var(--acier-900);border:1.5px solid var(--acier-300)}
+.btn-ghost:hover{border-color:var(--acier-900)}
+.btn-dark{background:var(--acier-900);color:#fff}
+.nav .btn{padding:10px 18px;font-size:.88rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:var(--acier-900);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;padding:72px 0 96px;background:
+  linear-gradient(180deg,#fff 0%,var(--acier-100) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(var(--acier-300) 1px,transparent 1px),linear-gradient(90deg,var(--acier-300) 1px,transparent 1px);
+  background-size:40px 40px;opacity:.28;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);background:var(--accent-clair);padding:7px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--signal);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(2.3rem,1.5rem + 3.6vw,4.3rem);line-height:1.02;letter-spacing:-.025em;font-weight:800;margin:22px 0 20px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(1.05rem,1rem + .3vw,1.22rem);color:var(--acier-600);max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:.88rem;color:var(--acier-600)}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta svg{flex:none}
+
+/* signature : parcours d'outil animé */
+.machine{position:relative;background:var(--acier-900);border-radius:22px;padding:18px;box-shadow:0 30px 60px rgba(22,32,42,.25);color:#cfd8e1}
+.machine-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.72rem;color:#8fa0b0;padding:4px 6px 14px}
+.machine-top .dots{display:flex;gap:6px}
+.machine-top .dots i{width:9px;height:9px;border-radius:50%;background:#33475a}
+.machine-top .dots i:first-child{background:var(--signal)}
+.stage{position:relative;border-radius:14px;background:radial-gradient(circle at 50% 40%,#22323f,#18232d);aspect-ratio:4/3;overflow:hidden}
+.stage svg{width:100%;height:100%}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.readout div{background:#1d2a36;border-radius:10px;padding:9px 10px}
+.readout small{display:block;font-family:var(--mono);font-size:.64rem;color:#7f91a2;letter-spacing:.1em}
+.readout b{font-family:var(--mono);font-weight:500;font-size:.98rem;color:#fff}
+.readout .op b{color:var(--signal)}
+.path-base{fill:none;stroke:#3b5062;stroke-width:1.2;stroke-dasharray:3 4}
+.path-cut{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.part{fill:#2a3c4b;stroke:#55708a;stroke-width:1}
+
+/* bande repères */
+.facts{background:var(--acier-900);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 22px;border-left:1px solid #2c3d4c}
+.fact:first-child{border-left:0}
+.fact small{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:#8fa0b0;text-transform:uppercase}
+.fact strong{display:block;font-size:1.25rem;font-weight:700;margin-top:6px;line-height:1.25}
+
+/* sections */
+section{scroll-margin-top:80px}
+.sec{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(1.9rem,1.3rem + 2.2vw,3rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin-top:12px;max-width:680px}
+.sec-head p{max-width:420px;color:var(--acier-600)}
+
+/* savoir-faire */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill{position:relative;background:var(--blanc);border:1px solid var(--acier-100);border-radius:var(--r);padding:30px 26px 28px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.skill::before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.skill:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(22,32,42,.1);border-color:transparent}
+.skill:hover::before{transform:scaleX(1)}
+.skill .num{font-family:var(--mono);font-size:.74rem;color:var(--acier-600)}
+.skill .ico{width:52px;height:52px;border-radius:12px;background:var(--acier-100);display:grid;place-items:center;margin:18px 0 18px;transition:background .3s}
+.skill:hover .ico{background:var(--accent-clair)}
+.skill h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+.skill p{color:var(--acier-600);font-size:.96rem}
+
+/* parcours */
+.flow{background:var(--acier-100)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:repeating-linear-gradient(90deg,var(--acier-300) 0 8px,transparent 8px 14px)}
+.steps .bar{position:absolute;top:27px;left:6%;height:2px;background:var(--accent);width:0;transition:width 1.8s var(--ease)}
+.steps.in .bar{width:88%}
+.step{position:relative;padding:0 18px;text-align:left}
+.step .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--acier-300);display:grid;place-items:center;font-family:var(--mono);font-weight:500;position:relative;z-index:1;transition:border-color .4s,background .4s,color .4s}
+.steps.in .step .dot{border-color:var(--accent);background:var(--accent);color:#fff}
+.steps.in .step:nth-child(3) .dot{transition-delay:.3s}.steps.in .step:nth-child(4) .dot{transition-delay:.7s}.steps.in .step:nth-child(5) .dot{transition-delay:1.1s}.steps.in .step:nth-child(6) .dot{transition-delay:1.5s}
+.step h4{font-size:1.05rem;margin:18px 0 6px}
+.step p{font-size:.92rem;color:var(--acier-600)}
+
+/* outil consultation */
+.rfq{background:var(--acier-900);color:#e5ebf0;position:relative;overflow:hidden}
+.rfq::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#26384a 1px,transparent 1px),linear-gradient(90deg,#26384a 1px,transparent 1px);background-size:32px 32px;opacity:.35}
+.rfq .wrap{position:relative}
+.rfq h2{color:#fff}
+.rfq .sec-head p{color:#9fb0c0}
+.rfq-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:28px;align-items:start}
+.panel{background:#1b2834;border:1px solid #2c3d4c;border-radius:20px;padding:30px}
+.q{margin-bottom:28px}
+.q:last-child{margin-bottom:0}
+.q>label,.q>.lab{display:flex;justify-content:space-between;font-weight:600;font-size:.98rem;margin-bottom:12px;color:#fff}
+.q .lab small{font-family:var(--mono);font-weight:400;color:#8fa0b0;font-size:.74rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;border:1.5px solid #34495c;font-size:.9rem;cursor:pointer;transition:all .2s;user-select:none;min-height:42px}
+.chip span:hover{border-color:#6f8aa3}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--accent-clair);outline-offset:2px}
+.range-row{display:flex;align-items:center;gap:16px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent) var(--p,30%),#34495c var(--p,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--accent);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--accent);cursor:pointer}
+.qty{font-family:var(--mono);font-size:1.25rem;color:#fff;min-width:86px;text-align:right}
+.serie-tag{font-family:var(--mono);font-size:.74rem;color:var(--signal);margin-top:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields input,.fields textarea{width:100%;background:#15212b;border:1.5px solid #34495c;border-radius:10px;padding:12px 14px;color:#fff;font-family:inherit;font-size:.95rem;transition:border-color .2s}
+.fields input:focus,.fields textarea:focus{border-color:var(--accent);outline:none}
+.fields textarea{grid-column:1/-1;min-height:84px;resize:vertical}
+.fields ::placeholder{color:#6f8193}
+
+/* fiche */
+.sheet{position:sticky;top:92px;background:#f7f9fb;color:var(--acier-900);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.sheet-head{background:var(--acier-100);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--acier-300)}
+.sheet-head b{font-size:.95rem}
+.sheet-head .mono{font-size:.75rem;color:var(--acier-600)}
+.sheet dl{padding:10px 22px 4px}
+.sheet .row{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--acier-100);font-size:.92rem}
+.sheet dt{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--acier-600);padding-top:2px}
+.sheet dd{font-weight:600}
+.sheet dd.flash{animation:flash .6s}
+@keyframes flash{0%{background:var(--accent-clair)}100%{background:transparent}}
+.meter{padding:14px 22px 4px}
+.meter small{font-family:var(--mono);font-size:.72rem;color:var(--acier-600);text-transform:uppercase;letter-spacing:.08em}
+.meter .track{height:8px;background:var(--acier-100);border-radius:8px;margin-top:8px;overflow:hidden}
+.meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#4c8bf0);transition:width .5s var(--ease)}
+.meter p{font-size:.82rem;color:var(--acier-600);margin-top:6px}
+.sheet-actions{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.sheet-actions .btn{justify-content:center;width:100%}
+.sheet-note{font-size:.78rem;color:var(--acier-600);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);opacity:0;background:var(--acier-900);color:#fff;padding:12px 20px;border-radius:999px;font-size:.9rem;transition:transform .4s var(--ease);z-index:100}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* atelier / groupe */
+.atelier-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--acier-100)}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease)}
+.photo.in img{transform:scale(1)}
+.illus{position:absolute;left:12px;bottom:12px;background:rgba(22,32,42,.78);color:#fff;font-size:.72rem;padding:5px 10px;border-radius:6px;font-family:var(--mono)}
+.todo{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acier-600);font-family:var(--mono);font-size:.8rem;border:2px dashed var(--acier-300);border-radius:20px;padding:20px}
+.group{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.group div{border:1px solid var(--acier-100);border-radius:12px;padding:16px;text-align:center;font-weight:700;letter-spacing:.04em;transition:border-color .3s,transform .3s}
+.group div:hover{border-color:var(--accent);transform:translateY(-3px)}
+.group div.me{background:var(--acier-900);color:#fff;border-color:var(--acier-900)}
+.group small{display:block;font-family:var(--mono);font-weight:400;font-size:.68rem;color:var(--acier-600);margin-top:4px;letter-spacing:.06em}
+.group .me small{color:#8fa0b0}
+.atelier-txt p{color:var(--acier-600);margin-top:16px}
+
+/* contact */
+.contact{background:var(--acier-100)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.card{background:#fff;border-radius:20px;padding:34px}
+.cline{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--acier-100)}
+.cline:last-of-type{border-bottom:0}
+.cline .ico{width:44px;height:44px;border-radius:11px;background:var(--accent-clair);display:grid;place-items:center;flex:none}
+.cline small{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--acier-600)}
+.cline a,.cline span{display:block;font-weight:600;font-size:1.05rem;text-decoration:none}
+.cline a:hover{color:var(--accent)}
+.map{border-radius:20px;overflow:hidden;min-height:340px;background:var(--acier-900);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:#fff;text-decoration:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.map .pin{position:absolute;left:54%;top:42%;width:18px;height:18px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(224,117,45,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(224,117,45,0)}100%{box-shadow:0 0 0 0 rgba(224,117,45,0)}}
+.map b{position:relative;font-size:1.3rem}
+.map span{position:relative;color:#9fb0c0;font-size:.9rem}
+.map:hover .go{transform:translateX(6px)}
+.go{display:inline-block;transition:transform .3s}
+
+footer{background:var(--acier-900);color:#9fb0c0;padding:56px 0 34px;font-size:.88rem}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+footer h5{color:#fff;font-size:.95rem;margin-bottom:12px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid #2c3d4c;margin-top:40px;padding-top:22px;font-size:.78rem;line-height:1.7}
+
+/* révélations */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+.call-fab{display:none}
+
+@media (max-width:960px){
+  .hero-grid,.rfq-grid,.atelier-grid,.contact-grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-left:0}
+  .fact{border-top:1px solid #2c3d4c}
+  .steps{grid-template-columns:1fr 1fr;gap:34px 0}
+  .steps::before,.steps .bar{display:none}
+  .sheet{position:relative;top:0}
+  .foot{grid-template-columns:1fr}
+  .menu{position:fixed;inset:70px 0 auto 0;background:#fff;flex-direction:column;gap:0;padding:8px 16px 20px;border-bottom:1px solid var(--acier-100);transform:translateY(-130%);transition:transform .35s var(--ease)}
+  .menu.open{transform:none}
+  .menu a{display:block;padding:14px 0;font-size:1.05rem}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .call-fab{display:flex;position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--accent);align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(36,99,201,.4)}
+}
+@media (max-width:600px){
+  .skills{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .readout{grid-template-columns:1fr 1fr}
+  .sec{padding:80px 0}
+  .panel{padding:22px}
+  .sheet .row{grid-template-columns:100px 1fr}
+  .group{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"Steel Meca",
+  "description":"Mécanique générale de précision pour petites et moyennes séries : usinage, prototypage, usinage plastique, brasage de pièces métalliques.",
+  "telephone":"+33 4 77 60 34 85",
+  "email":"contact@jsm-steelmeca.com",
+  "url":"https://www.jsm-steelmeca.com",
+  "foundingDate":"2009",
+  "parentOrganization":{"@type":"Organization","name":"JSM Industrie"},
+  "address":{"@type":"PostalAddress","streetAddress":"474 rue du Bois Lay","postalCode":"42720","addressLocality":"Pouilly-sous-Charlieu","addressRegion":"Loire","addressCountry":"FR"},
+  "areaServed":"France"
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration réalisée pour <b>Steel Meca</b> — non contractuelle, tout est modifiable.</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Steel Meca, accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      </span>
+      <span class="logo-txt"><strong>STEEL - MECA</strong><span>Groupe JSM Industrie</span></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#savoir-faire">Savoir-faire</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#consultation">Consultation</a></li>
+      <li><a href="#atelier">L'entreprise</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#consultation" class="btn btn-main">Envoyer un plan</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker rv"><i></i>Pouilly-sous-Charlieu · Loire · depuis 2009</span>
+      <h1 class="rv d1">Mécanique générale <em>de précision</em>, de la pièce unique à la moyenne série.</h1>
+      <p class="lead rv d2">Steel Meca usine vos pièces par enlèvement de copeaux : prototypes, petites et moyennes séries, pièces plastiques, brasage de pièces métalliques. Une équipe d'atelier, un centre d'usinage 5 axes, un interlocuteur direct.</p>
+      <div class="hero-cta rv d3">
+        <a href="#consultation" class="btn btn-main">Préparer une consultation
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="tel:+33477603485" class="btn btn-ghost">04 77 60 34 85</a>
+      </div>
+      <div class="hero-meta rv d4">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Prototypage</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Usinage 5 axes</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Métal et plastique</span>
+      </div>
+    </div>
+
+    <div class="machine rv d2" aria-label="Animation : parcours d'outil sur une pièce">
+      <div class="machine-top"><span class="dots"><i></i><i></i><i></i></span><span>PROGRAMME&nbsp;·&nbsp;CONTOURNAGE</span><span id="clock">00:00</span></div>
+      <div class="stage">
+        <svg viewBox="0 0 400 300" role="img" aria-hidden="true">
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#33485a" stroke-width="2"/></pattern>
+          </defs>
+          <rect x="70" y="60" width="260" height="180" rx="6" class="part"/>
+          <rect x="70" y="60" width="260" height="180" rx="6" fill="url(#hatch)" opacity=".5"/>
+          <circle cx="135" cy="150" r="26" fill="#18232d" stroke="#55708a"/>
+          <circle cx="265" cy="150" r="18" fill="#18232d" stroke="#55708a"/>
+          <rect x="185" y="95" width="40" height="110" rx="4" fill="#1d2a35" stroke="#55708a"/>
+          <path id="tp" class="path-base" d="M60 50 H340 V250 H60 Z M135 124 a26 26 0 1 1 -0.1 0 M265 132 a18 18 0 1 1 -0.1 0 M185 95 h40 v110 h-40 Z"/>
+          <path id="cut" class="path-cut" d="M60 50 H340 V250 H60 Z M135 124 a26 26 0 1 1 -0.1 0 M265 132 a18 18 0 1 1 -0.1 0 M185 95 h40 v110 h-40 Z"/>
+          <g id="tool">
+            <circle r="11" fill="none" stroke="#e0752d" stroke-width="1.5" opacity=".5"/>
+            <circle r="5" fill="#e0752d"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="9" fill="#6f8aa3">
+            <text x="70" y="275">X0</text><text x="315" y="275">X260</text>
+            <line x1="70" y1="265" x2="330" y2="265" stroke="#3b5062"/>
+            <text x="342" y="64">Y180</text><text x="342" y="240">Y0</text>
+          </g>
+        </svg>
+      </div>
+      <div class="readout">
+        <div><small>X</small><b id="rx">0.000</b></div>
+        <div><small>Y</small><b id="ry">0.000</b></div>
+        <div><small>Z</small><b id="rz">-2.000</b></div>
+        <div class="op"><small>OP</small><b id="rop">10</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact rv"><small>Création</small><strong>2009</strong></div>
+    <div class="fact rv d1"><small>Équipement</small><strong>Centre d'usinage 5 axes</strong></div>
+    <div class="fact rv d2"><small>Volumes</small><strong>Prototype → moyenne série</strong></div>
+    <div class="fact rv d3"><small>Groupe</small><strong>JSM Industrie</strong></div>
+  </div>
+</div>
+
+<section class="sec" id="savoir-faire">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Savoir-faire</span><h2 class="rv d1">Ce que l'atelier réalise pour vous.</h2></div>
+      <p class="rv d2">Mécanique générale de précision, en petites et moyennes séries. Chaque pièce part d'un plan et revient conforme à la cote.</p>
+    </div>
+    <div class="skills">
+      <article class="skill rv">
+        <span class="num">01</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8"><path d="M14 3v6l-3 3-3-3V3M11 12v9"/><path d="M4 21h14"/></svg></div>
+        <h3>Usinage par enlèvement de copeaux</h3>
+        <p>Pièces mécaniques usinées dans la masse, à partir de vos plans.</p>
+      </article>
+      <article class="skill rv d1">
+        <span class="num">02</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg></div>
+        <h3>Usinage de précision 5 axes</h3>
+        <p>Des formes complexes usinées en un minimum de reprises.</p>
+      </article>
+      <article class="skill rv d2">
+        <span class="num">03</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+        <h3>Prototypage</h3>
+        <p>La première pièce pour valider une conception avant la série.</p>
+      </article>
+      <article class="skill rv">
+        <span class="num">04</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="16" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg></div>
+        <h3>Petites et moyennes séries</h3>
+        <p>Des lots reproductibles, adaptés aux volumes de l'industrie.</p>
+      </article>
+      <article class="skill rv d1">
+        <span class="num">05</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8"><path d="M7 3h10l4 7-9 11L3 10l4-7Z"/><path d="M3 10h18"/></svg></div>
+        <h3>Usinage plastique</h3>
+        <p>Les matières plastiques techniques, en complément des métaux.</p>
+      </article>
+      <article class="skill rv d2">
+        <span class="num">06</span>
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8"><path d="M4 20 14 10M14 10l3-3 3 3-3 3-3-3Z"/><path d="M6 6l1 2M3 9l2 1M9 3l1 2"/></svg></div>
+        <h3>Brasage et soudage</h3>
+        <p>L'assemblage de pièces métalliques, pour livrer un sous-ensemble.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec flow" id="methode">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Méthode</span><h2 class="rv d1">Du plan à la pièce, en quatre temps.</h2></div>
+      <p class="rv d2">Un parcours simple pour un acheteur ou un bureau d'études : une consultation claire dès le départ fait gagner un aller-retour.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="bar"></div>
+      <div class="step"><div class="dot">01</div><h4>Votre plan</h4><p>Vous transmettez plan ou fichier 3D, matière et quantités.</p></div>
+      <div class="step"><div class="dot">02</div><h4>Étude</h4><p>L'atelier étudie la faisabilité et la gamme d'usinage.</p></div>
+      <div class="step"><div class="dot">03</div><h4>Chiffrage</h4><p>Vous recevez une offre pour la quantité demandée.</p></div>
+      <div class="step"><div class="dot">04</div><h4>Fabrication</h4><p>Usinage, assemblage si besoin, puis livraison.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rfq" id="consultation">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Consultation en ligne</span><h2 class="rv d1">Décrivez votre pièce, la fiche se remplit toute seule.</h2></div>
+      <p class="rv d2">En quelques clics, vous préparez une demande complète : l'atelier reçoit d'emblée tout ce qu'il faut pour chiffrer.</p>
+    </div>
+
+    <div class="rfq-grid">
+      <form class="panel rv" id="rfq" onsubmit="return false">
+        <div class="q">
+          <div class="lab">Type de besoin</div>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="Prototype" checked><span>Prototype</span></label>
+            <label class="chip"><input type="radio" name="type" value="Série"><span>Série</span></label>
+            <label class="chip"><input type="radio" name="type" value="Reproduction d'une pièce existante"><span>Reproduction d'une pièce</span></label>
+            <label class="chip"><input type="radio" name="type" value="Sous-ensemble brasé / soudé"><span>Sous-ensemble brasé</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lab">Matière</div>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="mat" value="Acier" checked><span>Acier</span></label>
+            <label class="chip"><input type="radio" name="mat" value="Inox"><span>Inox</span></label>
+            <label class="chip"><input type="radio" name="mat" value="Aluminium"><span>Aluminium</span></label>
+            <label class="chip"><input type="radio" name="mat" value="Plastique technique"><span>Plastique technique</span></label>
+            <label class="chip"><input type="radio" name="mat" value="Autre (à préciser)"><span>Autre</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <label for="qty">Quantité <small class="mono" style="font-weight:400;color:#8fa0b0">glisser</small></label>
+          <div class="range-row">
+            <input type="range" id="qty" min="0" max="100" value="0" aria-describedby="serie">
+            <span class="qty" id="qtyv">1</span>
+          </div>
+          <div class="serie-tag" id="serie">→ pièce unique / prototype</div>
+        </div>
+        <div class="q">
+          <div class="lab">Plan disponible <small>plusieurs choix</small></div>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="plan" value="Fichier 3D (STEP)"><span>Fichier 3D (STEP)</span></label>
+            <label class="chip"><input type="checkbox" name="plan" value="Plan 2D (PDF / DWG)" checked><span>Plan 2D (PDF / DWG)</span></label>
+            <label class="chip"><input type="checkbox" name="plan" value="Pièce modèle"><span>Pièce modèle</span></label>
+            <label class="chip"><input type="checkbox" name="plan" value="Croquis"><span>Croquis</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lab">Délai souhaité</div>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="delai" value="Urgent"><span>Urgent</span></label>
+            <label class="chip"><input type="radio" name="delai" value="Sous un mois" checked><span>Sous un mois</span></label>
+            <label class="chip"><input type="radio" name="delai" value="Flexible"><span>Flexible</span></label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="lab">Vos coordonnées</div>
+          <div class="fields">
+            <input id="soc" placeholder="Société" autocomplete="organization">
+            <input id="nom" placeholder="Nom" autocomplete="name">
+            <input id="tel" placeholder="Téléphone" autocomplete="tel">
+            <input id="mail" placeholder="E-mail" autocomplete="email">
+            <textarea id="msg" placeholder="Précisions : tolérances, traitement, état de surface…"></textarea>
+          </div>
+        </div>
+      </form>
+
+      <aside class="sheet rv d2" aria-live="polite">
+        <div class="sheet-head"><b>Fiche de consultation</b><span class="mono" id="ref">REF —</span></div>
+        <dl>
+          <div class="row"><dt>Besoin</dt><dd id="s-type">Prototype</dd></div>
+          <div class="row"><dt>Matière</dt><dd id="s-mat">Acier</dd></div>
+          <div class="row"><dt>Quantité</dt><dd id="s-qty">1 pièce</dd></div>
+          <div class="row"><dt>Plan</dt><dd id="s-plan">Plan 2D (PDF / DWG)</dd></div>
+          <div class="row"><dt>Délai</dt><dd id="s-delai">Sous un mois</dd></div>
+          <div class="row"><dt>Contact</dt><dd id="s-contact">—</dd></div>
+        </dl>
+        <div class="meter">
+          <small>Fiche complète à</small>
+          <div class="track"><div class="fill" id="fill"></div></div>
+          <p id="meter-txt">Ajoutez vos coordonnées pour qu'on vous rappelle.</p>
+        </div>
+        <div class="sheet-actions">
+          <a class="btn btn-main" id="send" href="#">Envoyer la fiche par e-mail</a>
+          <button class="btn btn-ghost" id="copy" type="button">Copier la fiche</button>
+          <p class="sheet-note">Joignez votre plan à l'e-mail. Aucun prix n'est calculé en ligne : chaque pièce est chiffrée par l'atelier.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="atelier">
+  <div class="wrap atelier-grid">
+    <div class="photo rv" id="ph">
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=70" alt="Travail du métal en atelier" loading="lazy">
+      <span class="illus">Photo d'illustration</span>
+    </div>
+    <div class="atelier-txt">
+      <span class="eyebrow rv">L'entreprise</span>
+      <h2 class="rv d1">Un atelier du Roannais, adossé à un groupe industriel.</h2>
+      <p class="rv d2">Installée rue du Bois Lay à Pouilly-sous-Charlieu depuis 2009, Steel Meca est spécialisée en mécanique générale de précision pour petites et moyennes séries. Elle fait partie du groupe JSM Industrie, aux côtés de deux sociétés sœurs.</p>
+      <div class="group rv d3">
+        <div class="me">STEEL - MECA<small>Mécanique de précision</small></div>
+        <div>HYDRA<small>Groupe JSM Industrie</small></div>
+        <div>METALLOX<small>Groupe JSM Industrie</small></div>
+      </div>
+      <div class="photo rv d4" style="aspect-ratio:16/6;margin-top:22px">
+        <div class="todo">Photos de l'atelier et des pièces réalisées<br>— à fournir par Steel Meca —</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Contact</span><h2 class="rv d1">Un plan à faire chiffrer ?</h2></div>
+      <p class="rv d2">Appelez l'atelier ou envoyez votre consultation par e-mail.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card rv">
+        <div class="cline"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div><div><small>Téléphone</small><a href="tel:+33477603485">04 77 60 34 85</a></div></div>
+        <div class="cline"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><div><small>E-mail</small><a href="mailto:contact@jsm-steelmeca.com">contact@jsm-steelmeca.com</a></div></div>
+        <div class="cline"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><path d="M12 22s8-7.5 8-13a8 8 0 0 0-16 0c0 5.5 8 13 8 13Z"/><circle cx="12" cy="9" r="3"/></svg></div><div><small>Adresse</small><span>474 rue du Bois Lay<br>42720 Pouilly-sous-Charlieu</span></div></div>
+        <div class="cline"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463c9" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Horaires</small><span style="font-weight:500;color:var(--acier-600)">À compléter par l'entreprise</span></div></div>
+        <a href="#consultation" class="btn btn-main" style="margin-top:18px">Préparer une consultation</a>
+      </div>
+      <a class="map rv d2" href="https://www.google.com/maps/search/?api=1&query=474+rue+du+Bois+Lay+42720+Pouilly-sous-Charlieu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#3b5062" stroke-width="1.2">
+            <path d="M-20 300 C120 260 200 320 320 250 S520 180 640 220"/>
+            <path d="M-20 120 C100 160 220 90 330 170 S520 260 640 140" stroke="#2463c9" stroke-width="3" opacity=".7"/>
+            <path d="M80 -20 L160 420M300 -20 L280 420M460 -20 L520 420"/>
+            <path d="M-20 60 H640M-20 360 H640" stroke-dasharray="4 6"/>
+          </g>
+        </svg>
+        <span class="pin" aria-hidden="true"></span>
+        <b>Pouilly-sous-Charlieu</b>
+        <span>Nord du Roannais, Loire · Ouvrir l'itinéraire <span class="go">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<a class="call-fab" href="tel:+33477603485" aria-label="Appeler Steel Meca"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h5>STEEL - MECA</h5>
+        <p>Mécanique générale de précision, petites et moyennes séries.<br>Groupe JSM Industrie.</p>
+      </div>
+      <div>
+        <h5>Coordonnées</h5>
+        <p>474 rue du Bois Lay<br>42720 Pouilly-sous-Charlieu<br><a href="tel:+33477603485">04 77 60 34 85</a><br><a href="mailto:contact@jsm-steelmeca.com">contact@jsm-steelmeca.com</a></p>
+      </div>
+      <div>
+        <h5>Navigation</h5>
+        <p><a href="#savoir-faire">Savoir-faire</a><br><a href="#methode">Méthode</a><br><a href="#consultation">Consultation</a><br><a href="#contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      Maquette de démonstration, non contractuelle. Le site actuel de l'entreprise étant inaccessible au moment de sa réalisation, le logo et les couleurs n'ont pas pu être repris : la palette est approchée et se change en quelques lignes. Aucune photo réelle de l'entreprise n'a pu être récupérée : l'image de l'atelier est une photo d'illustration (Unsplash), les photos de l'atelier et des pièces sont à fournir. Les informations proviennent de sources publiques (annuaires, registre du commerce) et restent à valider par Steel Meca. Aucun prix n'est affiché.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Fiche copiée dans le presse-papiers</div>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header */
+const hd=document.querySelector('header');
+addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passive:true});
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+/* menu actif */
+const links=[...menu.querySelectorAll('a')];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>secIO.observe(s));
+
+/* révélations */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#steps,#ph').forEach(el=>io.observe(el));
+
+/* parcours d'outil */
+const cut=document.getElementById('cut'),tool=document.getElementById('tool');
+const L=cut.getTotalLength();
+cut.style.strokeDasharray=L;cut.style.strokeDashoffset=L;
+const rx=document.getElementById('rx'),ry=document.getElementById('ry'),rz=document.getElementById('rz'),rop=document.getElementById('rop'),clk=document.getElementById('clock');
+const dur=14000;let t0=performance.now();
+function frame(now){
+  let p=((now-t0)%dur)/dur;
+  if(reduce)p=1;
+  const d=L*p;
+  cut.style.strokeDashoffset=L-d;
+  const pt=cut.getPointAtLength(Math.min(d,L-0.01));
+  tool.setAttribute('transform',`translate(${pt.x},${pt.y})`);
+  rx.textContent=((pt.x-70)).toFixed(3);
+  ry.textContent=((240-pt.y)).toFixed(3);
+  const op=p<.42?10:p<.62?20:p<.78?30:40;
+  rop.textContent=op;
+  rz.textContent=(op===10?-2:op===20?-12:op===30?-8:-15).toFixed(3);
+  const s=Math.floor(p*dur/1000);clk.textContent='00:'+String(s).padStart(2,'0');
+  if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* consultation */
+const f=document.getElementById('rfq');
+const qty=document.getElementById('qty'),qv=document.getElementById('qtyv'),serie=document.getElementById('serie');
+const steps=[1,2,3,5,10,20,30,50,75,100,150,200,300,500,750,1000,2000,5000];
+const ref='SM-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(100+Math.random()*900);
+document.getElementById('ref').textContent=ref;
+function qVal(){return steps[Math.round(qty.value/100*(steps.length-1))]}
+function val(n){const el=f.querySelector(`input[name=${n}]:checked`);return el?el.value:'—'}
+function set(id,v){const el=document.getElementById(id);if(el.textContent!==v){el.textContent=v;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+function summary(){
+  const q=qVal();
+  const plans=[...f.querySelectorAll('input[name=plan]:checked')].map(i=>i.value);
+  const c=['soc','nom','tel','mail'].map(i=>document.getElementById(i).value.trim());
+  return {type:val('type'),mat:val('mat'),q,plans,delai:val('delai'),c,msg:document.getElementById('msg').value.trim()};
+}
+function update(){
+  const s=summary();
+  qty.style.setProperty('--p',qty.value+'%');
+  qv.textContent=s.q>=5000?'5000+':s.q;
+  serie.textContent='→ '+(s.q<=2?'pièce unique / prototype':s.q<=50?'petite série':s.q<=1000?'moyenne série':'grande série, à étudier ensemble');
+  set('s-type',s.type);set('s-mat',s.mat);
+  set('s-qty',(s.q>=5000?'5000+':s.q)+(s.q>1?' pièces':' pièce'));
+  set('s-plan',s.plans.length?s.plans.join(', '):'À préciser');
+  set('s-delai',s.delai);
+  const who=[s.c[0],s.c[1]].filter(Boolean).join(' · ');
+  set('s-contact',who||'—');
+  const filled=[s.type,s.mat,s.plans.length,s.delai,s.c[0],s.c[1],s.c[2]||s.c[3]].filter(Boolean).length;
+  const pc=Math.round(filled/7*100);
+  document.getElementById('fill').style.width=pc+'%';
+  document.getElementById('meter-txt').textContent=pc>=100?'Fiche prête : il ne reste qu\'à joindre votre plan.':'Ajoutez vos coordonnées pour qu\'on vous rappelle.';
+}
+function text(){
+  const s=summary();
+  return `Consultation ${ref}\n\nBesoin : ${s.type}\nMatière : ${s.mat}\nQuantité : ${s.q>=5000?'5000+':s.q}\nPlan : ${s.plans.join(', ')||'à préciser'}\nDélai souhaité : ${s.delai}\n\nSociété : ${s.c[0]||'-'}\nNom : ${s.c[1]||'-'}\nTéléphone : ${s.c[2]||'-'}\nE-mail : ${s.c[3]||'-'}\n\nPrécisions : ${s.msg||'-'}\n\n(Plan joint à ce message)`;
+}
+f.addEventListener('input',update);f.addEventListener('change',update);
+document.getElementById('send').addEventListener('click',e=>{
+  e.preventDefault();
+  location.href='mailto:contact@jsm-steelmeca.com?subject='+encodeURIComponent('Demande de consultation '+ref)+'&body='+encodeURIComponent(text());
+});
+const toast=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text());toast.textContent='Fiche copiée dans le presse-papiers'}catch(_){toast.textContent='Copie impossible sur ce navigateur'}
+  toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);
+});
+update();
+})();
+</script>
+</body>
+</html>
