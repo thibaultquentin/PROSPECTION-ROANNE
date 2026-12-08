@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanergie — Conseil en achat d'énergie et vérification de factures</title>
+<meta name="description" content="Sanergie vérifie vos factures d'électricité et de gaz et pilote vos achats d'énergie. Audit à nos frais, rémunération sur les économies réalisées.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   CHARTE SANERGIE — reprise du site actuel (sanergie.fr)
+   Couleurs relevées dans le logo et les réglages Elementor du site.
+   Pour ajuster : modifier uniquement ces variables.
+   ================================================================ */
+:root{
+  --navy:#314473;        /* bleu marine du logo, titres, boutons */
+  --navy-deep:#131d3b;   /* barre supérieure du site actuel */
+  --sky:#36AEDA;         /* bleu ciel du logo (couleur primaire du site) */
+  --sky-light:#43BAFF;
+  --green:#7FD900;       /* vert du logo (couleur d'accent du site) */
+  --text:#5f6672;
+  --ink:#1b1f2a;
+  --bg:#ffffff;
+  --bg-soft:#F5F8FC;
+  --line:#E3E9F2;
+  --font-title:'Montserrat',sans-serif;   /* police des titres du site */
+  --font-text:'Nunito Sans',sans-serif;   /* police de texte du site */
+  --radius:14px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-text);color:var(--text);background:var(--bg);line-height:1.65;font-size:16.5px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--font-title);color:var(--ink);line-height:1.12}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-family:var(--font-title);font-weight:500;color:var(--navy);font-size:1.02rem;margin-bottom:.6rem;display:inline-flex;gap:.4rem;align-items:center}
+.eyebrow::before{content:"//";color:var(--sky);font-weight:700}
+.h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3rem);font-weight:800;letter-spacing:-.02em}
+.h2 em{font-style:normal;color:var(--sky)}
+.lead{font-size:1.08rem;max-width:62ch}
+section{padding:clamp(70px,9vw,120px) 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-title);font-weight:700;text-transform:uppercase;font-size:.86rem;letter-spacing:.04em;padding:16px 28px;border-radius:4px;background:var(--navy);color:#fff;border:0;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s;position:relative;overflow:hidden}
+.btn:hover{background:var(--sky);transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(54,174,218,.7)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+.btn.green{background:var(--green);color:var(--navy-deep)}
+.btn.green:hover{background:#fff}
+.btn svg{width:16px;height:16px}
+
+/* Bandeau démo */
+.demo{background:var(--green);color:var(--navy-deep);font-size:.8rem;text-align:center;padding:6px 12px;font-weight:700}
+
+/* Barre haute + header (structure du site actuel) */
+.topbar{background:var(--navy-deep);color:#c9d1e6;font-size:.86rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:42px;gap:12px}
+.topbar a{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-left:1px solid rgba(255,255,255,.12);height:42px;transition:color .2s}
+.topbar a:hover{color:var(--green)}
+.topbar .soc{display:flex}
+.topbar .soc a{padding:0 14px}
+.topbar .coords{display:flex}
+.topbar svg{width:14px;height:14px;fill:currentColor}
+header.main{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.main.scrolled{box-shadow:0 10px 30px -18px rgba(19,29,59,.35)}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .3s}
+header.main.scrolled .wrap{height:72px}
+.logo img{height:62px;width:auto;transition:height .3s}
+header.main.scrolled .logo img{height:50px}
+nav ul{display:flex;gap:34px;list-style:none}
+nav a{font-family:var(--font-title);font-weight:600;color:var(--ink);font-size:.98rem;position:relative;padding:34px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:3px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+nav a.new{color:var(--navy)}
+nav a.new span{font-size:.62rem;background:var(--green);color:var(--navy-deep);padding:2px 6px;border-radius:20px;margin-left:6px;vertical-align:3px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--navy);margin:7px 8px;transition:.3s}
+
+/* Hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(60px,7vw,100px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero-art{position:relative;aspect-ratio:1/0.92}
+.hero-art svg.circuit{position:absolute;inset:0;width:100%;height:100%}
+.circuit path{fill:none;stroke:#4a5bd0;stroke-width:1.3;opacity:.55;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.6s var(--ease) forwards}
+.circuit circle{fill:#4a5bd0;opacity:0;animation:pop .5s forwards}
+.circuit .pulse{fill:var(--green);opacity:1;animation:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:.8}}
+.bolt{position:absolute;left:40%;top:16%;width:46%;filter:drop-shadow(0 30px 40px rgba(49,68,115,.25));opacity:0;animation:boltIn 1.1s var(--ease) .5s forwards,float 6s ease-in-out 1.6s infinite}
+@keyframes boltIn{from{opacity:0;transform:translate(-40px,30px) scale(.9)}to{opacity:1;transform:none}}
+.bolt .s{transform-box:fill-box;opacity:0;animation:slide .9s var(--ease) forwards}
+.bolt .s1{animation-delay:.9s}.bolt .s2{animation-delay:.7s}.bolt .s3{animation-delay:.5s}
+@keyframes slide{from{opacity:0;transform:translate(-30px,20px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.hero h1{font-size:clamp(2.7rem,1.6rem + 4.6vw,5.4rem);font-weight:900;letter-spacing:-.03em;margin:.2rem 0 1.2rem}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p.lead{margin-bottom:2rem}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2rem}
+.chip{font-size:.82rem;font-weight:700;color:var(--navy);background:var(--bg-soft);border:1px solid var(--line);padding:6px 12px;border-radius:30px;display:inline-flex;gap:6px;align-items:center}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* Stats */
+.stats{background:var(--navy);color:#fff;padding:60px 0;overflow:hidden}
+.stats::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.03) 60px 61px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.stat b{font-family:var(--font-title);font-size:clamp(2.4rem,1.8rem + 2vw,3.6rem);font-weight:800;color:#fff;display:block;line-height:1}
+.stat b small{font-size:.55em;color:var(--green);margin-left:2px}
+.stat span{color:#c9d6ef;font-size:.95rem}
+.stat{border-left:3px solid var(--sky);padding-left:18px}
+
+/* Valeurs */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:3rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;transition:transform .4s var(--ease),box-shadow .4s,border-color .4s;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--navy),var(--sky),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(19,29,59,.45);border-color:transparent}
+.card:hover::after{transform:scaleX(1)}
+.card .ico{width:54px;height:54px;border-radius:12px;background:var(--bg-soft);display:grid;place-items:center;margin-bottom:20px;color:var(--navy)}
+.card .ico svg{width:26px;height:26px}
+.card h3{font-size:1.22rem;margin-bottom:.7rem}
+
+/* Outil pré-diagnostic */
+.tool{background:var(--bg-soft)}
+.tool-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:2.6rem}
+.diag{display:grid;grid-template-columns:1.1fr .9fr;background:#fff;border-radius:20px;box-shadow:0 40px 80px -50px rgba(19,29,59,.5);overflow:hidden;border:1px solid var(--line)}
+.diag-form{padding:clamp(24px,4vw,44px)}
+.steps-nav{display:flex;gap:8px;margin-bottom:28px}
+.steps-nav button{flex:1;border:0;background:var(--bg-soft);border-radius:8px;padding:10px 8px;font-family:var(--font-title);font-weight:700;font-size:.78rem;color:#8a93a6;cursor:pointer;text-align:left;transition:.3s}
+.steps-nav button b{display:block;font-size:1.1rem;color:inherit}
+.steps-nav button.on{background:var(--navy);color:#fff}
+.steps-nav button.done{background:#e7f6d0;color:var(--navy)}
+.step{display:none;animation:fadeIn .5s var(--ease)}
+.step.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.step h3{font-size:1.25rem;margin-bottom:.4rem}
+.step p.hint{font-size:.92rem;margin-bottom:1.2rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt label{display:flex;flex-direction:column;gap:8px;border:2px solid var(--line);border-radius:12px;padding:16px 14px;cursor:pointer;font-family:var(--font-title);font-weight:700;color:var(--ink);font-size:.92rem;transition:.25s;height:100%}
+.opt label svg{width:26px;height:26px;color:var(--sky)}
+.opt label small{font-family:var(--font-text);font-weight:400;color:var(--text);font-size:.78rem}
+.opt input:checked+label{border-color:var(--sky);background:#eef8fc;box-shadow:0 8px 20px -14px var(--sky)}
+.opt input:focus-visible+label{outline:3px solid var(--green);outline-offset:2px}
+.field{margin-bottom:22px}
+.field .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.field label.t{font-family:var(--font-title);font-weight:700;color:var(--ink);font-size:.95rem}
+.field output{font-family:var(--font-title);font-weight:800;color:var(--navy);font-size:1.25rem}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--sky) var(--p,30%),var(--line) var(--p,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--navy);cursor:grab;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:active{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--navy);cursor:grab}
+.checks{display:grid;gap:10px}
+.check{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:.2s}
+.check:hover{border-color:var(--sky)}
+.check input{margin-top:5px;accent-color:var(--navy);width:18px;height:18px}
+.check b{font-family:var(--font-title);color:var(--ink);font-size:.92rem;display:block}
+.check span{font-size:.85rem}
+.step-actions{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+.diag-out{background:var(--navy);color:#dfe6f5;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.diag-out::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;top:-160px;background:radial-gradient(circle,rgba(54,174,218,.35),transparent 65%)}
+.diag-out h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:1rem;position:relative}
+.big{font-family:var(--font-title);font-weight:900;color:#fff;font-size:clamp(2.4rem,1.8rem + 2.4vw,3.6rem);line-height:1;position:relative}
+.big small{font-size:.4em;color:var(--green);font-weight:700}
+.out-note{font-size:.85rem;color:#b9c5e0;margin:.6rem 0 1.4rem;position:relative}
+.bill{position:relative;margin:6px 0 20px}
+.bill .bar{display:flex;height:46px;border-radius:8px;overflow:hidden;gap:3px}
+.bill .seg{display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-weight:700;font-size:.75rem;color:var(--navy-deep);flex:1;transition:flex .6s var(--ease),filter .3s;cursor:default}
+.bill .seg.f{background:var(--sky)}.bill .seg.r{background:#8fd3ef}.bill .seg.x{background:var(--green)}
+.bill .seg.dim{filter:grayscale(1) brightness(.75);flex:.6}
+.bill-legend{font-size:.8rem;color:#b9c5e0;margin-top:8px}
+.case{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;position:relative;margin-bottom:18px}
+.case b{color:#fff;font-family:var(--font-title);font-size:.9rem}
+.case p{font-size:.85rem;margin-top:4px}
+.case .meters{display:flex;gap:10px;margin-top:10px}
+.case .m{flex:1}
+.case .m i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:5px}
+.case .m i::after{content:"";display:block;height:100%;width:var(--w);background:var(--green);transition:width 1s var(--ease)}
+.case .m small{font-size:.75rem}
+.diag-out .btn{margin-top:auto;align-self:flex-start;position:relative}
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;justify-content:center}
+.terms span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:.85rem;font-weight:700;color:var(--navy);display:inline-flex;gap:8px;align-items:center}
+.terms span svg{width:15px;height:15px;color:var(--green)}
+
+/* Expertises / tabs */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.trio{display:grid;gap:14px;margin-top:2rem}
+.trio div{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:12px;background:var(--bg-soft)}
+.trio i{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-family:var(--font-title);font-weight:800;color:#fff;background:var(--navy)}
+.trio div:nth-child(2) i{background:var(--sky)}.trio div:nth-child(3) i{background:var(--green);color:var(--navy-deep)}
+.trio b{font-family:var(--font-title);color:var(--ink)}
+.tabs{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.tablist{display:flex;flex-wrap:wrap;gap:6px;padding:14px;background:var(--bg-soft);border-bottom:1px solid var(--line)}
+.tablist button{border:0;background:transparent;padding:9px 13px;border-radius:30px;font-family:var(--font-title);font-weight:600;font-size:.8rem;color:var(--text);cursor:pointer;transition:.25s}
+.tablist button[aria-selected=true]{background:var(--navy);color:#fff}
+.tablist button:hover:not([aria-selected=true]){color:var(--navy);background:#fff}
+.tabpanel{padding:30px;min-height:250px}
+.tabpanel h3{font-size:1.3rem;margin-bottom:.8rem}
+.tabpanel[hidden]{display:none}
+.tabpanel:not([hidden]){animation:fadeIn .45s var(--ease)}
+
+/* Achat */
+.buy{background:var(--navy-deep);color:#c9d1e6;overflow:hidden}
+.buy h2,.buy h3{color:#fff}
+.buy .eyebrow{color:#fff}
+.quote{font-family:var(--font-title);font-weight:800;font-size:clamp(1.7rem,1.1rem + 2.6vw,3.2rem);color:#fff;line-height:1.1;letter-spacing:-.02em;max-width:18ch}
+.quote em{font-style:normal;color:var(--green)}
+.buy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem}
+.buy-grid div{border-top:2px solid rgba(255,255,255,.15);padding-top:20px}
+.buy-grid h3{font-size:1.08rem;margin-bottom:.6rem}
+.buy-grid p{font-size:.94rem}
+.marquee{margin-top:60px;display:flex;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee div{display:flex;gap:40px;padding-right:40px;animation:mq 30s linear infinite;font-family:var(--font-title);font-weight:800;font-size:1.6rem;color:rgba(255,255,255,.12)}
+.marquee div span:nth-child(3n+2){color:rgba(54,174,218,.5)}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* Process */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:3.2rem;position:relative}
+.process::before{content:"";position:absolute;top:27px;left:5%;right:5%;height:3px;background:var(--line)}
+.process .fill{position:absolute;top:27px;left:5%;height:3px;background:linear-gradient(90deg,var(--navy),var(--sky),var(--green));width:0;transition:width 2s var(--ease)}
+.process.in .fill{width:90%}
+.p-step{text-align:center;position:relative}
+.p-step .n{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--navy);display:grid;place-items:center;margin:0 auto 16px;font-family:var(--font-title);font-weight:800;color:var(--navy);transition:.4s;position:relative;z-index:1}
+.process.in .p-step .n{background:var(--navy);color:#fff}
+.process.in .p-step:nth-child(3) .n{transition-delay:.3s}.process.in .p-step:nth-child(4) .n{transition-delay:.6s}.process.in .p-step:nth-child(5) .n{transition-delay:.9s}.process.in .p-step:nth-child(6) .n{transition-delay:1.2s;background:var(--green);border-color:var(--green);color:var(--navy-deep)}
+.p-step h4{font-size:1rem;font-weight:700}
+
+/* Résultats */
+.results{background:var(--bg-soft)}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:2.6rem}
+.res{background:#fff;border-radius:18px;padding:32px;border:1px solid var(--line)}
+.res h3{font-size:1.3rem}
+.res .act{font-size:.92rem;margin:.3rem 0 1.4rem}
+.res dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:22px}
+.res dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8a93a6;font-weight:700}
+.res dd{font-family:var(--font-title);font-weight:700;color:var(--ink)}
+.gain{margin-top:12px}
+.gain .lbl{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.gain .lbl b{font-family:var(--font-title);color:var(--navy)}
+.gain i{display:block;height:12px;border-radius:12px;background:var(--line);overflow:hidden}
+.gain i::after{content:"";display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--navy),var(--sky));transition:width 1.4s var(--ease)}
+.gain.g2 i::after{background:linear-gradient(90deg,var(--sky),var(--green))}
+.in .gain i::after{width:var(--w)}
+
+/* Avis */
+.testi{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:2.6rem}
+.testi blockquote{padding:34px;border-radius:18px;background:#fff;border:1px solid var(--line);position:relative;font-size:1.05rem}
+.testi blockquote::before{content:"“";font-family:var(--font-title);font-size:5rem;line-height:1;color:var(--sky);opacity:.35;position:absolute;top:10px;right:24px}
+.testi footer{margin-top:16px;font-family:var(--font-title);font-weight:700;color:var(--ink);font-size:.95rem}
+.testi footer small{display:block;font-family:var(--font-text);font-weight:400;color:var(--text)}
+
+/* FAQ */
+.faq{max-width:860px;margin:2.6rem auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 50px 22px 0;font-family:var(--font-title);font-weight:700;color:var(--ink);font-size:1.06rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;border-right:3px solid var(--sky);border-bottom:3px solid var(--sky);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 22px;max-width:70ch}
+
+/* Contact */
+.contact{background:linear-gradient(135deg,var(--navy) 0%,#22325c 100%);color:#d4dcef;overflow:hidden}
+.contact h2{color:#fff}
+.contact .eyebrow{color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.coord{display:grid;gap:14px;margin-top:2rem}
+.coord a,.coord div{display:flex;gap:14px;align-items:center;font-size:1.05rem;color:#fff}
+.coord svg{width:22px;height:22px;flex:none;color:var(--green)}
+form.cform{background:#fff;border-radius:18px;padding:32px;color:var(--text);display:grid;gap:14px}
+form.cform h3{font-size:1.2rem}
+form.cform input,form.cform textarea,form.cform select{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);transition:.2s}
+form.cform input:focus,form.cform textarea:focus,form.cform select:focus{outline:none;border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(54,174,218,.15)}
+.drop{border:2px dashed var(--sky);border-radius:12px;padding:22px;text-align:center;background:#f2fafd;cursor:pointer;transition:.25s;font-size:.92rem}
+.drop.over{background:#e2f4fb;transform:scale(1.01)}
+.drop b{font-family:var(--font-title);color:var(--navy)}
+.files{font-size:.84rem;color:var(--navy);display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sent{display:none;background:#e7f6d0;color:var(--navy);padding:12px;border-radius:8px;font-weight:700;font-size:.92rem}
+
+/* Footer */
+footer.site{background:var(--navy-deep);color:#9aa6c4;padding:60px 0 30px;font-size:.92rem}
+footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-bottom:40px}
+footer.site h4{color:#fff;font-size:1rem;margin-bottom:14px}
+footer.site ul{list-style:none;display:grid;gap:8px}
+footer.site a:hover{color:var(--green)}
+footer.site .logo-w{background:#fff;display:inline-block;padding:10px 14px;border-radius:10px;margin-bottom:16px}
+footer.site .logo-w img{height:44px}
+.disclaimer{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;font-size:.8rem;line-height:1.6}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--sky),var(--green));width:0;z-index:100}
+
+@media (max-width:1020px){
+  nav{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease);padding:100px 30px;box-shadow:-20px 0 40px rgba(0,0,0,.15)}
+  nav.open{transform:none;visibility:visible}
+  nav ul{flex-direction:column;gap:6px}
+  nav a{padding:12px 0;display:block}
+  nav a::after{bottom:6px}
+  .burger{display:block;z-index:60}
+  .hero .wrap,.tool-head,.diag,.split,.contact .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:460px;width:100%;margin:0 auto;order:-1}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .values-grid,.buy-grid{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr;gap:12px}
+  .process::before,.process .fill{display:none}
+  .p-step{display:flex;align-items:center;gap:16px;text-align:left}
+  .p-step .n{margin:0}
+  .res-grid,.testi{grid-template-columns:1fr}
+  footer.site .cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .topbar .soc{display:none}
+  .topbar .wrap{justify-content:center}
+  .topbar a{padding:0 10px;font-size:.8rem}
+  .opts{grid-template-columns:1fr}
+  .hero-art{max-width:300px}
+  .two{grid-template-columns:1fr}
+  .steps-nav button{font-size:.68rem}
+  header.main .wrap{height:76px}
+  .logo img{height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"Sanergie",
+  "description":"Conseil en optimisation des coûts d'énergie : vérification et optimisation de factures d'électricité et de gaz, achat d'énergie et stratégie d'achat pour les entreprises.",
+  "url":"https://www.sanergie.fr/",
+  "telephone":"+33951718145",
+  "email":"contact@sanergie.fr",
+  "address":{"@type":"PostalAddress","streetAddress":"301 impasse des bois","postalCode":"42630","addressLocality":"Régny","addressCountry":"FR"},
+  "areaServed":{"@type":"Country","name":"France"},
+  "sameAs":["https://www.linkedin.com/company/sanergie/","https://www.facebook.com/sanergie42"]
+}
+</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="demo">Maquette de démonstration — proposition de refonte pour Sanergie</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="soc">
+      <a href="https://www.linkedin.com/company/sanergie/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2-1.95 0-2.25 1.5-2.25 3.1V21H9z"/></svg></a>
+      <a href="https://www.facebook.com/sanergie42" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.4 10.5 5.9V8H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a>
+    </div>
+    <div class="coords">
+      <a href="tel:+33951718145"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>09 51 71 81 45</a>
+      <a href="mailto:contact@sanergie.fr"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>contact@sanergie.fr</a>
+    </div>
+  </div>
+</div>
+
+<header class="main" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Sanergie, accueil"><img src="https://www.sanergie.fr/wp-content/uploads/2020/09/LOGO-SANERGIE-Sans-fond-e1708078429246.png" alt="Sanergie"></a>
+    <nav id="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#top" class="active">Accueil</a></li>
+        <li><a href="#qui">Qui sommes-nous</a></li>
+        <li><a href="#achat">Acheter de l’énergie</a></li>
+        <li><a href="#verification">Vérification de factures</a></li>
+        <li><a href="#diagnostic" class="new">Pré-diagnostic<span>nouveau</span></a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Avec notre analyse,</div>
+      <h1><span class="line"><span>Réduisez</span></span><span class="line"><span>vos factures</span></span><span class="line"><span>d'énergie</span></span></h1>
+      <p class="lead">Nous mettons à votre service seize ans d’expertise à haute valeur ajoutée sur l’optimisation des factures d’énergie afin de vous assurer le prix juste.</p>
+      <div class="ctas">
+        <a href="#diagnostic" class="btn">Faire mon pré-diagnostic <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#qui" class="btn ghost">En savoir plus sur Sanergie</a>
+      </div>
+      <div class="chips"><span class="chip">Audit à nos frais</span><span class="chip">Sans changement de contrat</span><span class="chip">Sans engagement</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="circuit" viewBox="0 0 500 460">
+        <g id="paths"></g>
+      </svg>
+      <img class="bolt" src="https://www.sanergie.fr/wp-content/uploads/2023/03/Logo-S-seul-285x300.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Sanergie en chiffres">
+  <div class="wrap">
+    <div class="stat rv"><b><span class="count" data-to="12.7" data-dec="1">0</span><small>%</small></b><span>d'économies en moyenne</span></div>
+    <div class="stat rv d1"><b><span class="count" data-to="50">0</span><small>+</small></b><span>entreprises accompagnées</span></div>
+    <div class="stat rv d2"><b><span class="count" data-to="100">0</span><small>GWh</small></b><span>quantité d'énergie gérée</span></div>
+    <div class="stat rv d3"><b><span class="count" data-to="16">0</span><small>ans</small></b><span>d'expertise à votre service</span></div>
+  </div>
+</section>
+
+<section id="qui">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <div class="eyebrow">À propos de Sanergie</div>
+        <h2 class="h2">Votre partenaire <em>d'optimisation</em> des coûts d'énergie</h2>
+      </div>
+      <div class="rv d1">
+        <p class="lead"><strong>Sanergie</strong> est née de la collaboration entre un expert du domaine et un gestionnaire, réunissant ainsi une expertise métier et une rigueur analytique. Notre priorité absolue est d’obtenir des résultats concrets et de vous satisfaire pleinement en mettant en place des optimisations précises.</p>
+        <p style="margin-top:1rem">Présents physiquement en <strong>Rhône-Alpes</strong>, nous intervenons <strong>partout en France</strong> pour vous rencontrer et travailler avec vous. Nous nous rémunérons sur les économies réalisées. Si toutefois nous n’en trouvons pas, il n’y aura pas de facturation.</p>
+      </div>
+    </div>
+    <div class="values-grid">
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Partenariat à long terme</h3>
+        <p>Notre accompagnement s'inscrit dans un suivi constant avec une remise de rapport d'analyse annuel de vos coûts et consommations. Vous bénéficiez de l'appui d'un expert en énergie unique, disponible et à votre écoute.</p>
+      </article>
+      <article class="card rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M7 8l-3 7h6zM17 8l-3 7h6z"/></svg></div>
+        <h3>Le client reste décisionnaire</h3>
+        <p>En tant que consultants, nous travaillons en autonomie tout en prenant soin de vous laisser toujours le contrôle sur toutes les décisions à prendre, en vous fournissant une connaissance et une compréhension complètes de toutes les causes.</p>
+      </article>
+      <article class="card rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></div>
+        <h3>Transparence et Indépendance</h3>
+        <p>Notre objectif est de vous offrir une transparence immédiate et une vision à long terme tout en n'ayant aucun lien financier ou contractuel avec les fournisseurs d'énergie.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OUTIL CENTRAL : PRÉ-DIAGNOSTIC ===================== -->
+<section class="tool" id="diagnostic">
+  <div class="wrap">
+    <div class="tool-head">
+      <div class="rv">
+        <div class="eyebrow">Pré-diagnostic en ligne</div>
+        <h2 class="h2">Combien pèse <em>vraiment</em> votre facture&nbsp;?</h2>
+      </div>
+      <p class="lead rv d1">Trois questions pour situer votre dépense, voir sur quelles parties de la facture nous intervenons, et nous transmettre vos factures en un geste. L’audit complet reste à nos frais.</p>
+    </div>
+
+    <div class="diag rv">
+      <div class="diag-form">
+        <div class="steps-nav" role="tablist" aria-label="Étapes du pré-diagnostic">
+          <button type="button" class="on" data-go="0"><b>1</b>Énergies</button>
+          <button type="button" data-go="1"><b>2</b>Volume</button>
+          <button type="button" data-go="2"><b>3</b>Votre situation</button>
+        </div>
+
+        <div class="step on" data-step="0">
+          <h3>Quelles énergies voulez-vous faire analyser&nbsp;?</h3>
+          <p class="hint">Sanergie vérifie aussi bien les factures d’électricité (ENEDIS) que de gaz (GRDF).</p>
+          <div class="opts">
+            <div class="opt"><input type="radio" name="en" id="en1" value="elec" checked><label for="en1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Électricité<small>Fourniture, réseau, taxes</small></label></div>
+            <div class="opt"><input type="radio" name="en" id="en2" value="gaz"><label for="en2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c3 4 6 7 6 11a6 6 0 01-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 2-9z"/></svg>Gaz<small>Contrat et acheminement</small></label></div>
+            <div class="opt"><input type="radio" name="en" id="en3" value="both"><label for="en3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L3 11h4l-1 6 6-8H8zM17 8c2 2.5 3 4 3 6a4 4 0 01-8 0c0-2 2-4 5-6z"/></svg>Les deux<small>Électricité et gaz</small></label></div>
+          </div>
+          <div class="step-actions"><span></span><button type="button" class="btn" data-next>Continuer</button></div>
+        </div>
+
+        <div class="step" data-step="1">
+          <h3>Votre volume annuel</h3>
+          <p class="hint">Un ordre de grandeur suffit : il figure sur vos dernières factures.</p>
+          <div class="field">
+            <div class="row"><label class="t" for="spend">Dépense annuelle d’énergie (HT)</label><output id="spendOut">50 000 €</output></div>
+            <input type="range" id="spend" min="0" max="100" value="45" aria-describedby="spendOut">
+          </div>
+          <div class="field">
+            <div class="row"><label class="t" for="meters">Nombre de compteurs / sites</label><output id="metersOut">1</output></div>
+            <input type="range" id="meters" min="1" max="30" value="1">
+          </div>
+          <div class="step-actions"><button type="button" class="btn ghost" data-prev>Retour</button><button type="button" class="btn" data-next>Continuer</button></div>
+        </div>
+
+        <div class="step" data-step="2">
+          <h3>Qu’avez-vous déjà fait vérifier&nbsp;?</h3>
+          <p class="hint">Le prix de l’énergie se décompose en trois parties. Cochez celles qui ont déjà été optimisées.</p>
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-part="f"><div><b>Fourniture</b><span>Mise en concurrence récente, stratégie d’achat définie</span></div></label>
+            <label class="check"><input type="checkbox" data-part="r"><div><b>Réseau</b><span>Souscriptions et options tarifaires d’accès au réseau revues</span></div></label>
+            <label class="check"><input type="checkbox" data-part="x"><div><b>Taxes</b><span>Droits à taux réduits ou exonérations vérifiés</span></div></label>
+          </div>
+          <div class="step-actions"><button type="button" class="btn ghost" data-prev>Retour</button><a href="#contact" class="btn green">Envoyer mes factures</a></div>
+        </div>
+      </div>
+
+      <aside class="diag-out" aria-live="polite">
+        <h3>Votre repère</h3>
+        <div class="big"><span id="estim">6 350</span> € <small>/ an</small></div>
+        <p class="out-note">Ordre de grandeur calculé sur la moyenne d’économies constatée chez nos clients (12,7 %). Ce n’est pas une promesse&nbsp;: seul l’audit de vos factures donne le vrai chiffre.</p>
+        <div class="bill">
+          <div class="bar"><div class="seg f" id="sf">Fourniture</div><div class="seg r" id="sr">Réseau</div><div class="seg x" id="sx">Taxes</div></div>
+          <div class="bill-legend" id="legend">Les trois parties de votre facture restent à analyser. Dans ces trois composantes, nous avons identifié 17 leviers permettant de faire baisser le prix.</div>
+        </div>
+        <div class="case" id="caseBox">
+          <b id="caseTitle">Cas réel le plus proche : Industriel 1</b>
+          <p id="caseText">Sciage et rabotage du bois — 271 MWh, 43 k€, électricité, 1 compteur.</p>
+          <div class="meters">
+            <div class="m"><small>Remboursement</small><i style="--w:21%"></i><small id="c1">21 % · 9 k€</small></div>
+            <div class="m"><small>Coûts évités</small><i style="--w:44%"></i><small id="c2">44 % · 19 k€</small></div>
+          </div>
+        </div>
+        <a href="#contact" class="btn green">Demander l’audit gratuit</a>
+      </aside>
+    </div>
+
+    <div class="terms rv">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Audit à nos frais</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Sans changement de contrat</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Neutre en trésorerie</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Gain de temps</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Sans engagement</span>
+    </div>
+  </div>
+</section>
+
+<section id="verification">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Vérification de vos factures d'énergie</div>
+      <h2 class="h2">Maîtrisez vos coûts avec <em>Sanergie</em></h2>
+      <p style="margin-top:1rem">Le prix de l’énergie se décompose en trois parties, avec chez nous trois savoir-faire différents. Chaque montant inscrit sur vos factures est considéré comme erroné jusqu’à ce qu’il soit vérifié.</p>
+      <div class="trio">
+        <div><i>1</i><p><b>Ingénierie tarifaire</b><br>Le réseau électrique avec l’optimisation des souscriptions.</p></div>
+        <div><i>2</i><p><b>Fiscaliste</b><br>Les différentes taxes avec la recherche de vos droits à des taux réduits ou exonération.</p></div>
+        <div><i>3</i><p><b>Acheteur</b><br>L’achat de l’énergie avec une stratégie d’achat et une vraie projection budgétaire.</p></div>
+      </div>
+    </div>
+    <div class="tabs rv d1">
+      <div class="tablist" role="tablist" aria-label="Nos vérifications">
+        <button role="tab" aria-selected="true" aria-controls="t1" id="b1">Contrats</button>
+        <button role="tab" aria-selected="false" aria-controls="t2" id="b2" tabindex="-1">Transport</button>
+        <button role="tab" aria-selected="false" aria-controls="t3" id="b3" tabindex="-1">Mesures</button>
+        <button role="tab" aria-selected="false" aria-controls="t4" id="b4" tabindex="-1">Fiscalité</button>
+        <button role="tab" aria-selected="false" aria-controls="t5" id="b5" tabindex="-1">Accès réseau</button>
+        <button role="tab" aria-selected="false" aria-controls="t6" id="b6" tabindex="-1">Capacité</button>
+        <button role="tab" aria-selected="false" aria-controls="t7" id="b7" tabindex="-1">Efficacité</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="t1" aria-labelledby="b1"><h3>Analyse approfondie des contrats</h3><p>Nous effectuons une vérification rigoureuse des contrats énergétiques en cours pour garantir que les prix facturés correspondent aux accords contractuels. Lorsque les écarts ne sont pas justifiés, nous veillons à faire appliquer correctement le contrat pour les factures futures et à rembourser les divergences constatées sur les factures passées.</p></div>
+      <div class="tabpanel" role="tabpanel" id="t2" aria-labelledby="b2" hidden><h3>Coûts de transport et de distribution</h3><p>Les coûts de transport et de distribution de l'électricité (ENEDIS) et du gaz (GRDF) sont réglementés, mais ils ne sont pas toujours transparents sur les factures. Nous sommes en mesure de vérifier ces coûts et de les corriger au besoin, et d'optimiser les tarifs d'accès au réseau en analysant les données de consommation et en découpant les profils horaires.</p></div>
+      <div class="tabpanel" role="tabpanel" id="t3" aria-labelledby="b3" hidden><h3>Vérification des mesures d'énergie</h3><p>Nous avons l'expérience pour résoudre les erreurs entre les consommations facturées et celles constatées sur le compteur. Nous pouvons également faire admettre des erreurs à ENEDIS lorsque les mesures d'énergie ne sont pas justes.</p></div>
+      <div class="tabpanel" role="tabpanel" id="t4" aria-labelledby="b4" hidden><h3>Optimisation fiscale</h3><p>Une facture d'énergie peut comporter jusqu'à 5 taxes différentes, avec divers taux et cas d'exonérations possibles. Sanergie met à votre disposition son expertise pour optimiser votre fiscalité énergétique, en vous accompagnant dans les démarches pour faire valoir vos droits.</p></div>
+      <div class="tabpanel" role="tabpanel" id="t5" aria-labelledby="b5" hidden><h3>Révisions tarifaires des coûts d'accès au réseau</h3><p>Les coûts d'accès au réseau évoluent régulièrement. Nous effectuons un suivi constant pour vous assurer que les changements ne perturbent pas l'équilibre de vos options tarifaires.</p></div>
+      <div class="tabpanel" role="tabpanel" id="t6" aria-labelledby="b6" hidden><h3>Recalcul du mécanisme de capacité</h3><p>Le mécanisme de capacité est parfois négligé lors de l'analyse des contrats d'énergie. Nous veillons à ce qu'il soit appliqué conformément à vos accords contractuels, en examinant les factures pour garantir une facturation précise.</p></div>
+      <div class="tabpanel" role="tabpanel" id="t7" aria-labelledby="b7" hidden><h3>Efficacité énergétique</h3><p>Grâce à des données de consommation détaillées, nous avons une vision précise de vos profils énergétiques et identifions avec vous les dépenses inutiles. Chez Sanergie, nous croyons que l'énergie la moins chère est celle que vous ne consommez pas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="achat">
+  <div class="wrap">
+    <div class="eyebrow rv">Appel d'offres</div>
+    <p class="quote rv">Si c'est gratuit, <em>c'est que le produit c'est vous.</em></p>
+    <p class="lead rv d1" style="margin-top:1.4rem;color:#c9d1e6">Il est important que votre conseiller en énergie soit rémunéré par son client, contrairement aux courtiers qui le sont par le fournisseur. Un courtier rémunéré par un fournisseur n'est pas totalement indépendant et peut ne pas être totalement objectif.</p>
+    <div class="buy-grid">
+      <div class="rv"><h3>Choix du fournisseur</h3><p>Il y a plus de 40 fournisseurs différents pour le gaz et l'électricité. Notre rôle est de sélectionner ceux qui sont les plus appropriés pour répondre à vos besoins, en tenant compte de la fiabilité de leur facturation.</p></div>
+      <div class="rv d1"><h3>Synthèse du coût réel</h3><p>À chaque appel d'offres, votre consultant Sanergie vous fournit une synthèse détaillée : devis indicatifs pour suivre le marché, ou devis fermes pour formaliser un contrat.</p></div>
+      <div class="rv d2"><h3>Stratégie d'achat</h3><p>Anticiper les prix plutôt que subir le calendrier : analyse des risques, types de prix, engagements de consommation et durée des offres.</p></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div><span>Fourniture</span><span>Réseau</span><span>Taxes</span><span>Contrats</span><span>Mesures</span><span>Capacité</span><span>Stratégie d'achat</span><span>Efficacité</span></div><div><span>Fourniture</span><span>Réseau</span><span>Taxes</span><span>Contrats</span><span>Mesures</span><span>Capacité</span><span>Stratégie d'achat</span><span>Efficacité</span></div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Un partenariat gagnant-gagnant avec Sanergie</div>
+    <h2 class="h2 rv">Les différentes étapes <em>du processus</em></h2>
+    <div class="process" id="process">
+      <div class="fill"></div>
+      <div class="p-step"><div class="n">1</div><h4>Récupération et analyse des données</h4></div>
+      <div class="p-step"><div class="n">2</div><h4>Présentation du rapport</h4></div>
+      <div class="p-step"><div class="n">3</div><h4>Validation et action</h4></div>
+      <div class="p-step"><div class="n">4</div><h4>La réduction des coûts</h4></div>
+      <div class="p-step"><div class="n">5</div><h4>Le partenariat à long terme</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="wrap">
+    <div class="eyebrow rv">Exemples de résultats</div>
+    <h2 class="h2 rv">Notre culture <em>du résultat</em></h2>
+    <div class="res-grid">
+      <article class="res rv" data-bars>
+        <h3>Industriel 1</h3>
+        <p class="act">Sciage et rabotage du bois</p>
+        <dl><div><dt>Volume</dt><dd>271 MWh, 43 k€</dd></div><div><dt>Énergie couverte</dt><dd>Électricité</dd></div><div><dt>Compteurs</dt><dd>1</dd></div></dl>
+        <div class="gain"><div class="lbl"><span>Remboursement</span><b>21 % · 9 k€</b></div><i style="--w:21%"></i></div>
+        <div class="gain g2"><div class="lbl"><span>Coûts évités dans la durée</span><b>44 % · 19 k€</b></div><i style="--w:44%"></i></div>
+      </article>
+      <article class="res rv d1" data-bars>
+        <h3>Industriel 2</h3>
+        <p class="act">Groupe de 7 sites industriels dans la métallurgie</p>
+        <dl><div><dt>Volume</dt><dd>3 700 MWh, 307 k€</dd></div><div><dt>Énergie couverte</dt><dd>Électricité et gaz</dd></div><div><dt>Compteurs</dt><dd>12</dd></div></dl>
+        <div class="gain"><div class="lbl"><span>Remboursement</span><b>9,6 % · 29,5 k€</b></div><i style="--w:9.6%"></i></div>
+        <div class="gain g2"><div class="lbl"><span>Coûts évités dans l’année</span><b>6,5 % · 20 k€</b></div><i style="--w:6.5%"></i></div>
+      </article>
+    </div>
+    <div class="testi">
+      <blockquote class="rv">Intervention claire, adaptée et très appréciée lors d’une matinale dédiée à la crise énergétique à destination des artisans et entrepreneurs de la fédération BTP Rhône et Métropole.<footer>Frederic Wolf</footer></blockquote>
+      <blockquote class="rv d1">Un super accompagnement qui nous permet de maitriser nos dépenses énergétiques et nous sécurise sur plusieurs années.<footer>Fl. Aub.</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div style="text-align:center" class="rv"><div class="eyebrow">FAQs</div><h2 class="h2">Toutes vos questions <em>sur l'énergie</em></h2></div>
+    <div class="faq rv">
+      <details open><summary>De quoi est composée ma facture d'électricité ?</summary><p>Une facture d'électricité est composée de trois parties : la fourniture, le réseau et les taxes. La fourniture fait l'objet d'un contrat de gré à gré avec un fournisseur. L'accès au réseau est entièrement réglementé, il est le même quel que soit le fournisseur, mais nécessite un suivi pour assurer un choix optimal des options tarifaires. La partie taxe relève d'une fiscalité dont les règles sont nationales.</p></details>
+      <details><summary>Comment baisser sa facture d'énergie ?</summary><p>Vous pouvez baisser le prix, baisser la consommation, ou produire votre propre énergie. Le premier axe à maîtriser, c'est le prix. La mise en concurrence est l'action la plus facile, mais elle offre souvent des gains marginaux : dans les trois composantes du prix, nous avons identifié 17 leviers permettant de le faire baisser.</p></details>
+      <details><summary>Quand optimiser ma consommation d'énergie ?</summary><p>L'énergie la moins chère est celle que nous ne consommons pas. Le début de la maîtrise, c'est la mesure : la première chose pour commencer à réduire votre consommation est de récupérer vos consommations détaillées et vos factures, et d'en faire l'analyse complète.</p></details>
+      <details><summary>Comment Sanergie est-elle rémunérée ?</summary><p>Nous nous rémunérons sur les économies réalisées. Si toutefois nous n’en trouvons pas, il n’y aura pas de facturation.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Vous avez une question ?</div>
+      <h2 class="h2">N'hésitez pas à nous contacter pour réduire votre facture d'énergie</h2>
+      <p style="margin-top:1rem">Nos experts en énergie sont à votre disposition pour répondre à toutes vos demandes.</p>
+      <div class="coord">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>301 impasse des bois, 42630 Régny</div>
+        <a href="tel:+33951718145"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>09 51 71 81 45</a>
+        <a href="mailto:contact@sanergie.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contact@sanergie.fr</a>
+      </div>
+    </div>
+    <form class="cform rv d1" id="cform" novalidate>
+      <h3>Demande d’audit</h3>
+      <div class="two"><input name="nom" placeholder="Nom et entreprise *" required aria-label="Nom et entreprise"><input name="tel" placeholder="Téléphone" aria-label="Téléphone"></div>
+      <input name="email" type="email" placeholder="Email *" required aria-label="Email">
+      <input name="resume" id="resume" readonly aria-label="Résumé du pré-diagnostic" placeholder="Résumé du pré-diagnostic (rempli automatiquement)">
+      <label class="drop" id="drop" tabindex="0"><input type="file" id="file" multiple accept=".pdf,.jpg,.jpeg,.png" hidden><b>Déposez vos dernières factures</b><br>PDF ou photo — ou cliquez pour les choisir</label>
+      <div class="files" id="files"></div>
+      <textarea name="msg" rows="3" placeholder="Votre message" aria-label="Message"></textarea>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <div class="sent" id="sent">Démonstration : dans le site final, la demande et les factures arriveront directement à contact@sanergie.fr.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><span class="logo-w"><img src="https://www.sanergie.fr/wp-content/uploads/2020/09/LOGO-SANERGIE-Sans-fond-e1708078429246.png" alt="Sanergie"></span><p>Une expertise solide au service de vos économies d'énergie.<br>301 impasse des bois, 42630 Régny<br>09 51 71 81 45 · contact@sanergie.fr</p></div>
+      <div><h4>Navigation</h4><ul><li><a href="#top">Accueil</a></li><li><a href="#qui">Qui sommes-nous</a></li><li><a href="#achat">Acheter de l'énergie</a></li><li><a href="#verification">Vérification et optimisation de factures</a></li><li><a href="#diagnostic">Pré-diagnostic</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Liens utiles</h4><ul><li><a href="#faq">FAQs</a></li><li><a href="https://www.sanergie.fr/actualites/" target="_blank" rel="noopener">Actualités</a></li><li><a href="https://www.linkedin.com/company/sanergie/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/sanergie42" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    </div>
+    <p class="disclaimer">Maquette de démonstration non contractuelle, réalisée à partir des contenus publics du site sanergie.fr (textes, chiffres, exemples de résultats et témoignages repris tels quels). Logo hotlinké depuis le site actuel ; couleurs et polices reprises du site et ajustables. Aucune photo d’illustration utilisée. Le pré-diagnostic affiche un simple ordre de grandeur basé sur la moyenne publiée de 12,7 % : ce n’est ni un devis ni un engagement. Le formulaire et le dépôt de factures ne transmettent rien dans cette démonstration.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Circuit du hero (rappel de l'illustration du site actuel) */
+  const g=$('#paths');
+  const lines=[[0,40,150,40],[0,70,100,70,130,110,240,110],[0,130,60,130,90,170,200,170],[0,190,130,190,170,240,270,240],[0,250,90,250,120,300,240,300],[0,310,180,310],[0,350,70,350,100,395,230,395],[0,420,140,420]];
+  lines.forEach((l,i)=>{let d='M'+l[0]+' '+l[1];for(let k=2;k<l.length;k+=2)d+=' L'+l[k]+' '+l[k+1];
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.style.animationDelay=(i*.12)+'s';g.appendChild(p);
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',l[l.length-2]);c.setAttribute('cy',l[l.length-1]);c.setAttribute('r',i%3?3:5);c.style.animationDelay=(1.2+i*.12)+'s';g.appendChild(c);
+    if(!reduce&&i%2===0){const pc=document.createElementNS('http://www.w3.org/2000/svg','circle');pc.setAttribute('r',3.5);pc.setAttribute('class','pulse');
+      const a=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');a.setAttribute('dur',(3+i*.4)+'s');a.setAttribute('repeatCount','indefinite');a.setAttribute('path',d);a.setAttribute('begin',(2+i*.3)+'s');pc.appendChild(a);g.appendChild(pc);}
+  });
+
+  /* Header, progression, menu */
+  const hdr=$('#hdr'),prog=$('#progress');
+  addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>40);const h=document.documentElement;prog.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+  const burger=$('#burger'),nav=$('#nav');
+  burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+  const secs=['top','qui','achat','verification','diagnostic','contact'].map(id=>document.getElementById(id));
+  addEventListener('scroll',()=>{let cur='top';secs.forEach(s=>{if(s&&s.getBoundingClientRect().top<160)cur=s.id});$$('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))},{passive:true});
+
+  /* Révélations + compteurs */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+    t.querySelectorAll&&t.querySelectorAll('.count').forEach(count);io.unobserve(t)}),{threshold:.18});
+  $$('.rv,#process,.stat').forEach(el=>io.observe(el));
+  function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,dec=+(el.dataset.dec||0);const t0=performance.now(),D=reduce?1:1800;
+    (function f(t){const k=Math.min(1,(t-t0)/D),v=to*(1-Math.pow(1-k,3));el.textContent=v.toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)})(t0);}
+
+  /* Onglets */
+  const tabs=$$('[role=tab]');
+  tabs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sel((i+1)%tabs.length,1);if(e.key==='ArrowLeft')sel((i-1+tabs.length)%tabs.length,1)})});
+  function sel(i,f){tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=i!==j});if(f)tabs[i].focus();}
+
+  /* ===== Pré-diagnostic ===== */
+  const steps=$$('.step'),sn=$$('.steps-nav button');let cur=0;
+  function go(i){cur=i;steps.forEach((s,j)=>s.classList.toggle('on',j===i));sn.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});}
+  sn.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+  $$('[data-next]').forEach(b=>b.addEventListener('click',()=>go(Math.min(2,cur+1))));
+  $$('[data-prev]').forEach(b=>b.addEventListener('click',()=>go(Math.max(0,cur-1))));
+  const spend=$('#spend'),meters=$('#meters');
+  // échelle logarithmique : 5 000 € à 2 000 000 €
+  const val=p=>{const v=5000*Math.pow(400,p/100);const r=v<20000?500:v<100000?1000:v<500000?5000:10000;return Math.round(v/r)*r};
+  const fmt=n=>n.toLocaleString('fr-FR');
+  const cases={
+    i1:{t:'Industriel 1',d:'Sciage et rabotage du bois — 271 MWh, 43 k€, électricité, 1 compteur.',a:21,ta:'21 % · 9 k€',b:44,tb:'44 % · 19 k€',lb:'Coûts évités dans la durée'},
+    i2:{t:'Industriel 2',d:'Groupe de 7 sites dans la métallurgie — 3 700 MWh, 307 k€, électricité et gaz, 12 compteurs.',a:9.6,ta:'9,6 % · 29,5 k€',b:6.5,tb:'6,5 % · 20 k€',lb:'Coûts évités dans l’année'}
+  };
+  let shown=0;
+  function upd(){
+    const s=val(+spend.value),m=+meters.value;
+    spend.style.setProperty('--p',spend.value+'%');meters.style.setProperty('--p',((m-1)/29*100)+'%');
+    $('#spendOut').textContent=fmt(s)+' €';$('#metersOut').textContent=m+(m>1?' compteurs':' compteur');
+    const target=Math.round(s*0.127/50)*50;animate(target);
+    const en=document.querySelector('input[name=en]:checked').value;
+    const c=(s>150000||m>3||en==='both')?cases.i2:cases.i1;
+    $('#caseTitle').textContent='Cas réel le plus proche : '+c.t;$('#caseText').textContent=c.d;
+    const ms=$$('#caseBox .m');ms[0].querySelector('i').style.setProperty('--w',c.a+'%');ms[0].lastElementChild.textContent=c.ta;
+    ms[1].querySelector('i').style.setProperty('--w',c.b+'%');ms[1].lastElementChild.textContent=c.tb;ms[1].firstElementChild.textContent=c.lb;
+    const done=$$('[data-part]').filter(x=>x.checked).map(x=>x.dataset.part);
+    ['f','r','x'].forEach(k=>$('#s'+k).classList.toggle('dim',done.includes(k)));
+    const names={f:'fourniture',r:'réseau',x:'taxes'};const left=['f','r','x'].filter(k=>!done.includes(k));
+    $('#legend').textContent=left.length===3?'Les trois parties de votre facture restent à analyser. Dans ces trois composantes, nous avons identifié 17 leviers permettant de faire baisser le prix.':
+      left.length===0?'Même déjà optimisée, une facture se contrôle : chaque montant est considéré comme erroné jusqu’à ce qu’il soit vérifié.':
+      'Reste à analyser : '+left.map(k=>names[k]).join(' et ')+'. Chaque montant est considéré comme erroné jusqu’à ce qu’il soit vérifié.';
+    const enTxt={elec:'Électricité',gaz:'Gaz',both:'Électricité et gaz'}[en];
+    $('#resume').value=enTxt+' · '+fmt(s)+' €/an · '+m+(m>1?' compteurs':' compteur')+(done.length?' · déjà optimisé : '+done.map(k=>names[k]).join(', '):'');
+  }
+  function animate(to){const from=shown,t0=performance.now(),D=reduce?1:600;(function f(t){const k=Math.min(1,(t-t0)/D);shown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));$('#estim').textContent=fmt(shown);if(k<1)requestAnimationFrame(f)})(t0)}
+  [spend,meters].forEach(i=>i.addEventListener('input',upd));
+  $$('input[name=en],[data-part]').forEach(i=>i.addEventListener('change',upd));
+  upd();
+
+  /* Dépôt de factures (démo locale) */
+  const drop=$('#drop'),file=$('#file'),list=$('#files');
+  const show=fs=>{list.innerHTML='';[...fs].forEach(f=>{const d=document.createElement('div');d.textContent='✓ '+f.name+' ('+Math.max(1,Math.round(f.size/1024))+' Ko)';list.appendChild(d)})};
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}});
+  file.addEventListener('change',()=>show(file.files));
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>show(e.dataTransfer.files));
+  $('#cform').addEventListener('submit',e=>{e.preventDefault();$('#sent').style.display='block'});
+})();
+</script>
+</body>
+</html>
