@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auberge de Marols — Restaurant à Marols, dans le Forez | Cuisine traditionnelle</title>
+<meta name="description" content="Restaurant au cœur du village de caractère de Marols, dans le Forez, à 827 m d'altitude : cuisine traditionnelle et gourmande, formule du midi, repas de groupe jusqu'à 80 personnes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CHARTE — reprise du site actuel aubergedemarols.fr
+   (variables relevées dans sa feuille de style Webflow)
+   Ajuster ici si l'auberge fournit ses codes exacts.
+   ============================================================ */
+:root{
+  --rouge:#a72648;      /* --rouge du site actuel (enseigne, coquille) */
+  --gold:#c9a96a;       /* --gold du site actuel */
+  --sand:#947c4e;       /* .label.sand / .button-line.sand */
+  --ink:#25303f;        /* --text-color du site actuel */
+  --night:#060606;      /* boutons secondaires */
+  --mist:#afc9d0;       /* pied de page et formulaires */
+  --paper:#f4f1ed;      /* fond clair */
+  --white:#fff;
+  --serif:"Cormorant Garamond", Georgia, serif;   /* titres du site actuel */
+  --sans:"Nunito", system-ui, sans-serif;         /* texte du site actuel */
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* Bandeau démo */
+.demo{background:var(--ink);color:var(--mist);font-size:.78rem;text-align:center;padding:7px 16px;letter-spacing:.04em}
+
+/* Navigation */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(244,241,237,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(37,48,63,.08);transition:box-shadow .3s}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(37,48,63,.08)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px;color:var(--rouge);transition:transform .6s var(--ease)}
+.brand:hover svg{transform:rotate(-14deg)}
+.brand b{font-family:var(--serif);font-weight:500;font-size:1.45rem;color:var(--ink);letter-spacing:.01em}
+.brand small{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin-top:-3px}
+.menu{display:flex;gap:30px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-size:.92rem;position:relative;padding:4px 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+.menu a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rouge);color:#fff!important;text-decoration:none;padding:12px 22px;border:0;border-radius:2px;font-family:var(--sans);font-weight:600;font-size:.92rem;letter-spacing:.04em;cursor:pointer;white-space:nowrap;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px);background:#8f1e3c}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff!important}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:1.5px;background:var(--ink);margin:6px auto;transition:.3s}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100svh - 100px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:0;background:url(https://aubergedemarols.fr/images/facade.jpg) center/cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,6,6,.15) 0%,rgba(37,48,63,.35) 45%,rgba(37,48,63,.88) 100%)}
+.hero-in{position:relative;z-index:2;padding:0 0 72px}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(2.8rem,1.6rem + 6vw,6.6rem);font-weight:300;margin:18px 0 10px;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lead{font-size:clamp(1.05rem,.95rem + .5vw,1.3rem);max-width:46ch;opacity:.92}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero .btn.ghost{color:#fff!important;border-color:rgba(255,255,255,.7)}
+.hero .btn.ghost:hover{background:#fff;color:var(--ink)!important}
+.status{position:absolute;z-index:3;right:max(16px,calc((100% - 1180px)/2));top:28px;background:rgba(244,241,237,.95);color:var(--ink);padding:12px 18px;border-radius:2px;font-size:.86rem;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.dot{width:9px;height:9px;border-radius:50%;background:#7a8a8f;flex:none}
+.dot.on{background:#3d9a5a;box-shadow:0 0 0 0 rgba(61,154,90,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,154,90,0)}100%{box-shadow:0 0 0 0 rgba(61,154,90,0)}}
+.alt{position:absolute;z-index:2;right:max(16px,calc((100% - 1180px)/2));bottom:72px;text-align:right;font-family:var(--serif)}
+.alt b{display:block;font-size:clamp(3rem,2rem + 4vw,5.5rem);font-weight:300;line-height:1;color:var(--gold)}
+.alt span{font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+
+/* Sections */
+section{padding:clamp(70px,8vw,120px) 0}
+.kicker{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--sand);font-weight:700;margin-bottom:14px;display:block}
+h2{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.6rem);margin-bottom:20px}
+h2 em{font-style:italic;color:var(--rouge)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+/* Bienvenue */
+.welcome{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center}
+.welcome p{margin-bottom:16px;max-width:56ch}
+.stack{position:relative;height:clamp(420px,48vw,600px)}
+.stack figure{position:absolute;overflow:hidden;box-shadow:0 24px 60px rgba(37,48,63,.18)}
+.stack img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.stack figure:hover img{transform:scale(1.06)}
+.stack .a{left:0;top:0;width:62%;height:80%}
+.stack .b{right:0;bottom:0;width:52%;height:62%;border:8px solid var(--paper)}
+.stack .shell{position:absolute;left:44%;top:-24px;width:110px;height:auto;object-fit:contain;z-index:2;filter:drop-shadow(0 8px 14px rgba(0,0,0,.12));animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-6deg) translateY(-6px)}}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(37,48,63,.12);margin-top:34px;border:1px solid rgba(37,48,63,.12)}
+.facts div{background:var(--paper);padding:18px 16px}
+.facts b{font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--rouge);display:block;line-height:1}
+.facts span{font-size:.8rem;color:#55606e}
+
+/* Restaurant / carte */
+.dark{background:var(--ink);color:#fff}
+.dark .kicker{color:var(--gold)}
+.dark h2 em{color:var(--gold)}
+.resto-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:end;margin-bottom:46px}
+.resto-top p{color:#d6dde3;max-width:52ch}
+.formule{border:1px solid rgba(201,169,106,.5);padding:26px 28px;position:relative}
+.formule b{font-family:var(--serif);font-size:3.4rem;color:var(--gold);font-weight:400;line-height:1}
+.formule small{display:block;color:var(--mist);font-size:.82rem;margin-top:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:34px}
+.tab{background:none;border:0;color:#c8d0d8;font-family:var(--sans);font-size:.92rem;padding:14px 18px;cursor:pointer;position:relative;letter-spacing:.03em}
+.tab[aria-selected=true]{color:#fff}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--gold)}
+.panel{display:none;animation:fade .6s var(--ease)}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.menus{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);padding:28px 26px;transition:transform .4s var(--ease),border-color .4s}
+.mcard:hover{transform:translateY(-6px);border-color:var(--gold)}
+.mcard h3{font-size:1.7rem;color:#fff}
+.mcard .p{font-family:var(--serif);color:var(--gold);font-size:1.25rem;margin:6px 0 16px}
+.mcard ul{list-style:none;font-size:.9rem;color:#d6dde3}
+.mcard li{padding:8px 0;border-top:1px dashed rgba(255,255,255,.12)}
+.mcard li i{color:var(--gold);font-style:normal;font-size:.78rem;display:block;letter-spacing:.1em;text-transform:uppercase}
+.carte{display:grid;grid-template-columns:1fr 1fr;gap:10px 60px}
+.carte h3{grid-column:1/-1;font-size:1.6rem;color:var(--gold);margin-top:18px}
+.dish{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.dish span{flex:1}
+.dish small{display:block;color:#aab6c0;font-size:.82rem}
+.dish b{font-family:var(--serif);font-size:1.25rem;color:var(--gold);font-weight:500}
+.note{font-size:.8rem;color:#aab6c0;margin-top:24px}
+.platephoto{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:56px;align-items:stretch}
+.platephoto figure{overflow:hidden;min-height:300px}
+.platephoto img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.platephoto figure:hover img{transform:scale(1.05)}
+.platephoto .txt{border:1px solid rgba(255,255,255,.12);padding:34px;display:flex;flex-direction:column;justify-content:center}
+.platephoto .txt h3{font-size:2rem;margin-bottom:12px}
+.platephoto .txt p{color:#d6dde3}
+
+/* Composer / réserver (outil central) */
+.tool{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:#fff;box-shadow:0 30px 80px rgba(37,48,63,.12)}
+.steps{padding:clamp(24px,4vw,48px)}
+.step{border-bottom:1px solid #ece7e0;padding:22px 0}
+.step:first-child{padding-top:0}
+.step h3{font-size:1.45rem;display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.step h3 i{font-style:normal;font-family:var(--sans);font-size:.75rem;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--sand)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border:1px solid #e2dcd3;background:var(--paper);padding:10px 4px;text-align:center;cursor:pointer;font-family:var(--sans);font-size:.78rem;color:var(--ink);transition:.25s;border-radius:2px}
+.day b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500}
+.day:hover:not(:disabled){border-color:var(--gold)}
+.day[aria-pressed=true]{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.day:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #d9d2c6;background:#fff;padding:10px 16px;border-radius:40px;cursor:pointer;font-family:var(--sans);font-size:.88rem;color:var(--ink);transition:.25s}
+.chip:hover:not(:disabled){border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.counter{display:flex;align-items:center;gap:14px}
+.counter button{width:44px;height:44px;border:1px solid #d9d2c6;background:#fff;font-size:1.3rem;cursor:pointer;color:var(--ink);transition:.2s}
+.counter button:hover{border-color:var(--rouge);color:var(--rouge)}
+.counter output{font-family:var(--serif);font-size:2.2rem;min-width:56px;text-align:center}
+.hint{font-size:.82rem;color:#6a7480;margin-top:10px}
+.ticket{background:var(--ink);color:#fff;padding:clamp(24px,4vw,44px);position:relative;display:flex;flex-direction:column}
+.ticket::before{content:"";position:absolute;left:-9px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 12px,#fff 7px,transparent 7.5px) 0 0/18px 24px repeat-y}
+.ticket h3{font-size:1.8rem;margin-bottom:4px}
+.ticket .sub{color:var(--mist);font-size:.85rem;margin-bottom:22px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:.92rem}
+.line span:first-child{color:#aab6c0}
+.total{margin-top:auto;padding-top:22px}
+.total b{font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--gold);display:block;line-height:1;transition:transform .3s var(--ease)}
+.total b.bump{transform:scale(1.08)}
+.total small{color:#aab6c0;font-size:.78rem}
+.ticket .btn{margin-top:22px;justify-content:center;width:100%}
+.ticket .tel{display:block;text-align:center;margin-top:12px;color:var(--mist);font-size:.88rem}
+
+/* Chambres / groupes */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(37,48,63,.12)}
+.card figure{height:300px;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card:hover img{transform:scale(1.05)}
+.card .c{padding:30px}
+.card h3{font-size:1.9rem;margin-bottom:10px}
+.card p{color:#4a5563;font-size:.95rem}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rouge);margin-bottom:10px;font-weight:700}
+
+/* Horaires & contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
+.hours{list-style:none;border-top:1px solid rgba(37,48,63,.15)}
+.hours li{display:flex;justify-content:space-between;padding:13px 4px;border-bottom:1px solid rgba(37,48,63,.15);font-size:.95rem;transition:background .3s}
+.hours li.today{background:#fff;font-weight:700;color:var(--rouge);padding-inline:12px}
+.hours li span:last-child{text-align:right}
+.coords p{margin-bottom:10px}
+.coords a{text-decoration:none;border-bottom:1px solid var(--gold)}
+.map{margin-top:22px;height:260px;border:0;width:100%;filter:grayscale(.4) sepia(.15)}
+.warn{display:inline-block;margin-top:16px;font-size:.84rem;background:#fff;border-left:3px solid var(--rouge);padding:10px 14px}
+
+footer{background:var(--ink);color:var(--mist);padding:56px 0 30px;font-size:.86rem}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;margin-bottom:34px}
+footer h4{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:#fff;margin-bottom:10px}
+footer a{text-decoration:none}
+footer .legal{border-top:1px solid rgba(175,201,208,.2);padding-top:20px;font-size:.76rem;line-height:1.6;color:#9fb3ba}
+
+/* Barre mobile */
+.mbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--paper);border-top:1px solid #e2dcd3;padding:10px 16px;gap:10px}
+.mbar a{flex:1;justify-content:center}
+
+@media (max-width:920px){
+  .menu{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:var(--paper);padding:26px 16px 30px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .menu.open{transform:none;visibility:visible}
+  .hero::before{background:linear-gradient(180deg,rgba(6,6,6,.2) 0%,rgba(37,48,63,.6) 35%,rgba(37,48,63,.92) 100%)}
+  .burger{display:block}
+  .welcome,.resto-top,.tool,.duo,.contact,.platephoto,.foot{grid-template-columns:1fr}
+  .menus{grid-template-columns:1fr}
+  .carte{grid-template-columns:1fr}
+  .alt{display:none}
+  .ticket::before{display:none}
+  .mbar{display:flex}
+  body{padding-bottom:66px}
+  .status{left:16px;right:auto;top:16px;font-size:.8rem}
+}
+@media (max-width:520px){
+  .days{grid-template-columns:repeat(4,1fr)}
+  .facts{grid-template-columns:1fr}
+  .stack .a{width:78%}
+  .stack .shell{width:80px;left:auto;right:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Auberge de Marols",
+  "url":"https://aubergedemarols.fr/",
+  "telephone":"+33983064096",
+  "email":"info@aubergedemarols.fr",
+  "servesCuisine":"Cuisine traditionnelle française",
+  "priceRange":"€€",
+  "image":"https://aubergedemarols.fr/images/facade.jpg",
+  "address":{"@type":"PostalAddress","streetAddress":"6 rue des Pèlerins","postalCode":"42560","addressLocality":"Marols","addressRegion":"Loire","addressCountry":"FR"},
+  "areaServed":["Marols","Forez","Montbrison","Saint-Jean-Soleymieux","Saint-Bonnet-le-Château"],
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"13:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"19:30","closes":"20:30"}
+  ],
+  "acceptsReservations":true
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de refonte pour l'Auberge de Marols</div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Auberge de Marols, accueil">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M32 58 C14 50 6 34 9 20 C12 9 22 5 32 5 C42 5 52 9 55 20 C58 34 50 50 32 58Z"/><path d="M32 58V8M32 58L16 12M32 58L48 12M32 58L10 28M32 58L54 28"/><path d="M26 30h12M32 22v20" stroke-width="3"/></svg>
+      <span><b>Auberge de Marols</b><small>Restaurant · Forez</small></span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#bienvenue">Accueil</a></li>
+      <li><a href="#restaurant">Restaurant</a></li>
+      <li><a href="#sejour">Chambres &amp; groupes</a></li>
+      <li><a href="#contact">Nous contacter</a></li>
+      <li><a class="btn" href="#reserver">Réserver</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="Présentation">
+  <div class="hero-bg" role="img" aria-label="Façade en pierre de l'Auberge de Marols"></div>
+  <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusTxt">Horaires du jour</span></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow reveal">Village de caractère · Loire</span>
+    <h1 class="reveal d1">L'Auberge <em>de Marols</em></h1>
+    <p class="lead reveal d2">Située en plein cœur du Forez et perchée à 827 mètres. Une cuisine traditionnelle, familiale et gourmande, au milieu des remparts et des ateliers d'artistes.</p>
+    <div class="ctas reveal d3">
+      <a class="btn" href="#reserver">Faire une réservation</a>
+      <a class="btn ghost" href="#restaurant">Découvrir nos menus</a>
+    </div>
+  </div>
+  <div class="alt reveal d2"><b>827</b><span>mètres d'altitude</span></div>
+</section>
+
+<section id="bienvenue">
+  <div class="wrap welcome">
+    <div>
+      <span class="kicker reveal">Bienvenue à l'Auberge de Marols</span>
+      <h2 class="reveal d1">Un village médiéval, <em>une table de pays</em></h2>
+      <p class="reveal d2">La commune de Marols fait partie du classement des « Villages de Caractère » de la Loire depuis 2011. Habité par un peu plus de 400 habitants, ce village médiéval accueille 15 artistes — titre de Village d'artistes obtenu en 2013 — dont 7 résidents toute l'année.</p>
+      <p class="reveal d2">L'église Saint-Pierre, la porte fortifiée, les remparts et la chapelle Saint-Roch sont à quelques pas de l'auberge, rue des Pèlerins, sur le chemin de Saint-Jacques-de-Compostelle.</p>
+      <div class="facts reveal d3">
+        <div><b data-count="2011">2011</b><span>Village de Caractère</span></div>
+        <div><b data-count="15">15</b><span>artistes dans le village</span></div>
+        <div><b data-count="80">80</b><span>couverts au restaurant</span></div>
+      </div>
+    </div>
+    <div class="stack reveal d1">
+      <figure class="a"><img src="https://aubergedemarols.fr/images/Groupe-1-copie-3.jpg" alt="Terrasse en bois de l'auberge devant la façade en pierre" loading="lazy"></figure>
+      <figure class="b"><img src="https://aubergedemarols.fr/images/Groupe-1-copie-2.jpg" alt="Table dressée devant une fenêtre cintrée donnant sur l'église" loading="lazy"></figure>
+      <img class="shell" src="https://aubergedemarols.fr/images/MAROLSAN3.png" alt="Coquille Saint-Jacques — Marols, chemin de Compostelle" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="restaurant">
+  <div class="wrap">
+    <div class="resto-top">
+      <div>
+        <span class="kicker reveal">Le Restaurant</span>
+        <h2 class="reveal d1">Une cuisine traditionnelle, <em>familiale et gourmande</em></h2>
+        <p class="reveal d2">Escargots à la Forézienne et fourme de Montbrison, faisselle de la Laiterie du Forez, bavette de veau de nos régions aux morilles : la carte suit les saisons et le terroir. Toute la carte se consulte ici, sans PDF à télécharger.</p>
+      </div>
+      <div class="formule reveal d2">
+        <span class="kicker">Formule du midi</span>
+        <b>17 €</b>
+        <small>Entrée, plat, dessert et café — du lundi au vendredi midi. Non servie le week-end et les jours fériés.</small>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="p-menus">Nos menus</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p-carte">La carte</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p-desserts">Desserts &amp; coupes</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="p-enfants">Enfants &amp; ados</button>
+    </div>
+
+    <div class="panel on" id="p-menus" role="tabpanel">
+      <div class="menus">
+        <article class="mcard"><h3>Menu du Terroir</h3><div class="p">27 € · 30 €</div>
+          <ul><li><i>Entrée</i>Cassolette d'escargots à la Forézienne · ou Dôme aux saveurs d'automne, lard séché</li><li><i>Plat</i>Sauté de cerf mijoté au vin rouge · ou Filet de poisson du moment, crème citron et basilic</li><li><i>Fromage / dessert</i>Assiette de 3 fromages ou faisselle · Desserts gourmands ou coupe de glace</li></ul></article>
+        <article class="mcard"><h3>Menu Gourmand</h3><div class="p">34 € · 37 €</div>
+          <ul><li><i>Entrée</i>Foie gras maison au pain d'épices · ou Ravioles aux cuisses de grenouilles maison</li><li><i>Plat</i>Bavette de veau de nos régions, sauce aux morilles · ou Pavé de grenadier rôti</li><li><i>Fromage / dessert</i>Assiette de 3 fromages ou faisselle · Desserts gourmands ou coupe de glace</li></ul></article>
+        <article class="mcard"><h3>Menu Dégustation</h3><div class="p">45 €</div>
+          <ul><li><i>Entrées</i>Foie gras maison au pain d'épices, puis cassolette d'escargots à la Forézienne</li><li><i>Plat</i>Bavette de veau de nos régions, sauce aux morilles</li><li><i>Fromage &amp; dessert</i>Assiette de 3 fromages ou faisselle · Desserts gourmands ou coupe de glace</li></ul></article>
+      </div>
+      <p class="note">Premier prix : entrée, plat, fromage ou dessert · second prix : entrée, plat, fromage et dessert. Prix nets, service et TVA inclus — carte de septembre 2026.</p>
+    </div>
+
+    <div class="panel" id="p-carte" role="tabpanel">
+      <div class="carte">
+        <h3>Entrées</h3>
+        <div class="dish"><span>Dôme aux saveurs d'automne, lard séché<small>Courge butternut, bœuf séché Bresaola, noisettes</small></span><b>12</b></div>
+        <div class="dish"><span>Cassolette d'escargots à la Forézienne<small>Champignons, croûtons, sauce à la fourme de Montbrison</small></span><b>14</b></div>
+        <div class="dish"><span>Ravioles aux cuisses de grenouilles maison<small>Crème légère au persil</small></span><b>16</b></div>
+        <div class="dish"><span>Foie gras maison au pain d'épices<small>Et son toast grillé</small></span><b>18</b></div>
+        <h3>Plats</h3>
+        <div class="dish"><span>Sauté de cerf mijoté au vin rouge<small>Comme un bourguignon</small></span><b>15</b></div>
+        <div class="dish"><span>Filet de poisson du moment<small>Crème citron et basilic</small></span><b>16</b></div>
+        <div class="dish"><span>Pavé de grenadier rôti<small>Sauce aux saveurs asiatiques</small></span><b>18</b></div>
+        <div class="dish"><span>Bavette de veau de nos régions<small>Sauce aux morilles</small></span><b>20</b></div>
+        <div class="dish"><span>Burger à la fourme de Montbrison<small>Hors menu</small></span><b>17</b></div>
+        <h3>Fromages</h3>
+        <div class="dish"><span>Faisselle à la crème de la « Laiterie du Forez »</span><b>4</b></div>
+        <div class="dish"><span>Assiette de 3 fromages de nos régions</span><b>7</b></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-desserts" role="tabpanel">
+      <div class="carte">
+        <div class="dish"><span>Crème brûlée</span><b>6</b></div>
+        <div class="dish"><span>Assortiment de desserts gourmands</span><b>8</b></div>
+        <div class="dish"><span>Coupe 2 boules<small>Vanille, chocolat, caramel, rhum-raisins · sorbets framboise, citron, fraise, passion</small></span><b>5</b></div>
+        <div class="dish"><span>Coupe 3 boules</span><b>7,5</b></div>
+        <div class="dish"><span>L'exotique · La dame blanche · Caramel, chocolat ou fraise liégeois</span><b>8</b></div>
+        <div class="dish"><span>La tropicale · Le colonel</span><b>10</b></div>
+        <div class="dish"><span>La créole<small>Glace rhum-raisins, rhum Diplomatico, chantilly</small></span><b>12</b></div>
+        <div class="dish"><span>Supplément chantilly</span><b>1</b></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-enfants" role="tabpanel">
+      <div class="menus">
+        <article class="mcard"><h3>Menu Enfant</h3><div class="p">12 € · jusqu'à 10 ans</div><ul><li>Steak haché ou tenders de poulet, frites et salade</li><li>Deux boules de glace ou crème brûlée</li><li>Sirop à l'eau ou diabolo</li></ul></article>
+        <article class="mcard"><h3>Menu Ado</h3><div class="p">19 € · jusqu'à 16 ans</div><ul><li>Burger cheddar, frites et salade</li><li>Trilogie de desserts gourmands ou coupe de glace</li><li>Jus de fruit ou soda</li></ul></article>
+      </div>
+    </div>
+
+    <div class="platephoto">
+      <figure class="reveal"><img src="https://aubergedemarols.fr/images/craquant-de-sesame-crevettes.jpg" alt="Assiette de crevettes sur galette croustillante au sésame" loading="lazy"></figure>
+      <div class="txt reveal d1">
+        <span class="kicker">Familles, anniversaires, entreprises</span>
+        <h3>Vos repas, jusqu'à 80 personnes</h3>
+        <p>L'auberge accueille tous vos repas de famille, anniversaires et repas d'entreprise. Le composeur ci-dessous permet de préparer votre demande, menu par menu.</p>
+        <p style="margin-top:20px"><a class="btn" href="#reserver">Préparer ma demande</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserver">
+  <div class="wrap">
+    <span class="kicker reveal">Réserver une table</span>
+    <h2 class="reveal d1">Composez votre table, <em>on s'occupe du reste</em></h2>
+    <p class="reveal d2" style="max-width:60ch;margin-bottom:40px">Choisissez un jour : seuls les services réellement ouverts sont proposés. Indiquez le nombre de convives et les menus, l'estimation se calcule au fur et à mesure et la demande part directement à l'auberge.</p>
+
+    <div class="tool reveal">
+      <div class="steps">
+        <div class="step">
+          <h3><i>1</i>Le jour</h3>
+          <div class="days" id="days"></div>
+          <p class="hint">Fermé le mercredi. Service du soir le vendredi et le samedi.</p>
+        </div>
+        <div class="step">
+          <h3><i>2</i>Le service</h3>
+          <div class="chips" id="services">
+            <button class="chip" data-s="midi">Midi · 12h00 – 13h30</button>
+            <button class="chip" data-s="soir">Soir · 19h30 – 20h30</button>
+          </div>
+        </div>
+        <div class="step">
+          <h3><i>3</i>Les convives</h3>
+          <div class="counter"><button type="button" id="minus" aria-label="Retirer un convive">−</button><output id="guests" aria-live="polite">2</output><button type="button" id="plus" aria-label="Ajouter un convive">+</button><span class="hint" style="margin:0">jusqu'à 80 personnes</span></div>
+        </div>
+        <div class="step" style="border:0">
+          <h3><i>4</i>Le menu</h3>
+          <div class="chips" id="menusPick"></div>
+          <p class="hint" id="menuHint">Le choix des plats se fait sur place ; le menu sert à estimer le budget.</p>
+        </div>
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <h3>Votre demande</h3>
+        <p class="sub">Auberge de Marols · 6 rue des Pèlerins</p>
+        <div class="line"><span>Jour</span><span id="tDay">—</span></div>
+        <div class="line"><span>Service</span><span id="tSrv">—</span></div>
+        <div class="line"><span>Convives</span><span id="tGst">2</span></div>
+        <div class="line"><span>Menu</span><span id="tMenu">—</span></div>
+        <div class="total"><small>Estimation (hors boissons)</small><b id="tTotal">— €</b><small>Prix indicatifs d'après la carte en ligne, non contractuels.</small></div>
+        <a class="btn" id="send" href="mailto:info@aubergedemarols.fr">Envoyer ma demande</a>
+        <a class="tel" href="tel:+33983064096">ou appeler le 09 83 06 40 96</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sejour" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal">Séjourner à Marols</span>
+    <h2 class="reveal d1">Une halte <em>sur le chemin</em></h2>
+    <div class="duo">
+      <article class="card reveal">
+        <figure><img src="https://aubergedemarols.fr/images/Groupe-1.jpg" alt="Façade latérale de l'auberge" loading="lazy"></figure>
+        <div class="c"><span class="tag">Chambres d'hôtes</span><h3>Deux chambres, simples et confortables</h3><p>Au cœur du village, l'auberge abrite deux chambres d'hôtes et accueille les marcheurs pour une halte sur le chemin de Saint-Jacques-de-Compostelle. Disponibilités et tarifs sur demande.</p><p style="margin-top:16px"><a class="btn ghost" href="tel:+33983064096">Demander une chambre</a></p></div>
+      </article>
+      <article class="card reveal d1">
+        <figure><img src="https://aubergedemarols.fr/images/Groupe-1-copie-2.jpg" alt="Salle de l'auberge, vue sur l'église" loading="lazy"></figure>
+        <div class="c"><span class="tag">Événements</span><h3>Une salle pour vos réunions de famille</h3><p>Repas de famille, anniversaires, repas d'entreprise : jusqu'à 80 convives. Dans un village d'artistes, l'auberge expose aussi des œuvres d'artistes locaux.</p><p style="margin-top:16px"><a class="btn ghost" href="#reserver">Préparer un repas de groupe</a></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#fff">
+  <div class="wrap contact">
+    <div>
+      <span class="kicker reveal">Horaires</span>
+      <h2 class="reveal d1">Quand <em>venir</em></h2>
+      <ul class="hours reveal d2" id="hours">
+        <li data-d="1"><span>Lundi</span><span>12h00 – 13h30</span></li>
+        <li data-d="2"><span>Mardi</span><span>12h00 – 13h30</span></li>
+        <li data-d="3"><span>Mercredi</span><span>Fermé</span></li>
+        <li data-d="4"><span>Jeudi</span><span>12h00 – 13h30</span></li>
+        <li data-d="5"><span>Vendredi</span><span>12h00 – 13h30 · 19h30 – 20h30</span></li>
+        <li data-d="6"><span>Samedi</span><span>12h00 – 13h30 · 19h30 – 20h30</span></li>
+        <li data-d="0"><span>Dimanche</span><span>12h00 – 13h30</span></li>
+      </ul>
+      <p class="hint">Heures de prise de commande. Horaires donnés à titre indicatif, ils peuvent varier selon la fréquentation.</p>
+      <span class="warn">Les chiens ne sont pas admis dans l'établissement.</span>
+    </div>
+    <div class="coords">
+      <span class="kicker reveal">Nous contacter</span>
+      <h2 class="reveal d1">Rue des <em>Pèlerins</em></h2>
+      <p class="reveal d2">6 rue des Pèlerins, 42560 Marols</p>
+      <p class="reveal d2"><a href="tel:+33983064096">09 83 06 40 96</a></p>
+      <p class="reveal d2"><a href="mailto:info@aubergedemarols.fr">info@aubergedemarols.fr</a></p>
+      <iframe class="map" title="Plan d'accès à l'Auberge de Marols" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.02%2C45.47%2C4.08%2C45.50&amp;layer=mapnik&amp;marker=45.4835%2C4.0465"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h4>Auberge de Marols</h4><p>Restaurant au cœur du village de caractère de Marols, dans le Forez.</p></div>
+      <div><h4>Adresse</h4><p>6 rue des Pèlerins<br>42560 Marols</p></div>
+      <div><h4>Contact</h4><p><a href="tel:+33983064096">09 83 06 40 96</a><br><a href="mailto:info@aubergedemarols.fr">info@aubergedemarols.fr</a></p></div>
+    </div>
+    <p class="legal">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par l'établissement. Textes, horaires, menus et prix repris du site aubergedemarols.fr et de la carte de septembre 2026 ; prix indicatifs, non contractuels. Couleurs et typographies reprises de la feuille de style du site actuel. Toutes les photos sont celles publiées par l'auberge sur son site ; une photo de la salle et des chambres reste à fournir. L'envoi de la demande ouvre la messagerie du visiteur : la réservation n'est confirmée qu'après réponse de l'auberge.</p>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn ghost" href="tel:+33983064096">Appeler</a><a class="btn" href="#reserver">Réserver</a></div>
+
+<script>
+(function(){
+  // Navigation
+  const nav=document.querySelector('header.nav'),burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // Révélations au défilement
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
+  document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+  // Horaires réels (0 = dimanche)
+  const H={0:['midi'],1:['midi'],2:['midi'],3:[],4:['midi'],5:['midi','soir'],6:['midi','soir']};
+  const SLOTS={midi:[12*60,13*60+30],soir:[19*60+30,20*60+30]};
+  const now=new Date(),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+  const open=H[d].some(s=>m>=SLOTS[s][0]&&m<=SLOTS[s][1]);
+  let txt;
+  if(open)txt='Service en cours';
+  else if(!H[d].length)txt="Fermé aujourd'hui (mercredi)";
+  else{const nx=H[d].find(s=>m<SLOTS[s][0]);txt=nx?(nx==='midi'?"Ouvert ce midi dès 12h00":"Ouvert ce soir dès 19h30"):"Service terminé pour aujourd'hui"}
+  document.getElementById('statusTxt').textContent=txt;
+  if(open)document.getElementById('dot').classList.add('on');
+  const today=document.querySelector('#hours li[data-d="'+d+'"]');if(today)today.classList.add('today');
+
+  // Onglets de la carte
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p));
+  }));
+
+  // Composeur de réservation
+  const MENUS=[
+    {id:'formule',n:'Formule du midi',p:17,midiSemaine:true},
+    {id:'t27',n:'Menu du Terroir',p:27},{id:'t30',n:'Menu du Terroir complet',p:30},
+    {id:'g34',n:'Menu Gourmand',p:34},{id:'g37',n:'Menu Gourmand complet',p:37},
+    {id:'deg',n:'Menu Dégustation',p:45},{id:'carte',n:'À la carte',p:null}
+  ];
+  const st={date:null,srv:null,g:2,menu:null};
+  // services encore réservables pour une date (on écarte ceux déjà passés aujourd'hui)
+  function avail(dt){const t=new Date();const isToday=dt.toDateString()===t.toDateString();
+    return H[dt.getDay()].filter(s=>!isToday||m<SLOTS[s][0]);}
+  const daysEl=document.getElementById('days'),fmt=new Intl.DateTimeFormat('fr-FR',{weekday:'short'}),fmtL=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  for(let i=0;i<14;i++){
+    const dt=new Date();dt.setHours(0,0,0,0);dt.setDate(dt.getDate()+i);
+    const b=document.createElement('button');b.type='button';b.className='day';
+    b.innerHTML=fmt.format(dt).replace('.','')+'<b>'+dt.getDate()+'</b>';
+    b.setAttribute('aria-pressed','false');
+    b.setAttribute('aria-label',fmtL.format(dt));
+    if(!avail(dt).length)b.disabled=true;
+    b.addEventListener('click',()=>{daysEl.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st.date=dt;
+      if(st.srv&&!avail(dt).includes(st.srv))st.srv=null;render()});
+    daysEl.appendChild(b);
+  }
+  const srvEl=document.getElementById('services');
+  srvEl.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{if(c.disabled)return;st.srv=c.dataset.s;render()}));
+  const mp=document.getElementById('menusPick');
+  MENUS.forEach(mn=>{const c=document.createElement('button');c.type='button';c.className='chip';c.dataset.m=mn.id;c.textContent=mn.n+(mn.p?' · '+mn.p+' €':'');
+    c.addEventListener('click',()=>{if(c.disabled)return;st.menu=mn;render()});mp.appendChild(c)});
+  document.getElementById('minus').onclick=()=>{st.g=Math.max(1,st.g-1);render()};
+  document.getElementById('plus').onclick=()=>{st.g=Math.min(80,st.g+1);render()};
+
+  function render(){
+    const day=st.date?st.date.getDay():null;
+    srvEl.querySelectorAll('.chip').forEach(c=>{c.disabled=st.date!==null&&!avail(st.date).includes(c.dataset.s);c.setAttribute('aria-pressed',st.srv===c.dataset.s)});
+    const weekdayLunch=st.srv==='midi'&&day!==null&&day>=1&&day<=5;
+    if(st.menu&&st.menu.midiSemaine&&!weekdayLunch)st.menu=null;
+    mp.querySelectorAll('.chip').forEach(c=>{const mn=MENUS.find(x=>x.id===c.dataset.m);c.disabled=!!mn.midiSemaine&&!weekdayLunch&&st.date!==null&&st.srv!==null;c.setAttribute('aria-pressed',st.menu&&st.menu.id===mn.id)});
+    document.getElementById('guests').textContent=st.g;
+    document.getElementById('tDay').textContent=st.date?fmtL.format(st.date):'—';
+    document.getElementById('tSrv').textContent=st.srv?(st.srv==='midi'?'Midi':'Soir'):'—';
+    document.getElementById('tGst').textContent=st.g+(st.g>1?' personnes':' personne');
+    document.getElementById('tMenu').textContent=st.menu?st.menu.n:'—';
+    const tot=document.getElementById('tTotal');
+    const v=st.menu&&st.menu.p?st.menu.p*st.g:null;
+    tot.textContent=v?v.toLocaleString('fr-FR')+' €':(st.menu?'Selon la carte':'— €');
+    tot.classList.add('bump');setTimeout(()=>tot.classList.remove('bump'),250);
+    const body=['Bonjour,','','Je souhaite réserver une table :',
+      '- Jour : '+(st.date?fmtL.format(st.date):'à préciser'),
+      '- Service : '+(st.srv?(st.srv==='midi'?'midi':'soir'):'à préciser'),
+      '- Nombre de personnes : '+st.g,
+      '- Menu envisagé : '+(st.menu?st.menu.n:'à préciser'),'','Nom :','Téléphone :','','Merci.'].join('\n');
+    document.getElementById('send').href='mailto:info@aubergedemarols.fr?subject='+encodeURIComponent('Demande de réservation'+(st.date?' — '+fmtL.format(st.date):''))+'&body='+encodeURIComponent(body);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
