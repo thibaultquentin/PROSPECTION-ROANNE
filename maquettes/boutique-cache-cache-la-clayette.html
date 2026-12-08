@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache-Cache — Lingerie et mode enfant à La Clayette | Sud Brionnais</title>
+<meta name="description" content="Boutique Cache-Cache à La Clayette depuis 1994 : lingerie féminine, lingerie de nuit, sous-vêtements hommes et vêtements enfants 0-12 ans. Conseil personnalisé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Rochester&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   CHARTE — reprise du site actuel lingerie-laclayette.fr
+   (couleurs relevées à l'écran, à ajuster avec les codes exacts)
+   ========================================================== */
+:root{
+  --aubergine:#3f253e;      /* logo, pictos de gamme */
+  --aubergine-dk:#2a1829;
+  --corail:#ff867f;         /* sous-titre du logo, téléphone */
+  --corail-dk:#e9665f;
+  --anis:#e8f7b4;           /* fond clair de l'accueil */
+  --vert:#8cbb5b;           /* bandeau « Notre gamme de vêtements » */
+  --vert-dk:#6f9b42;
+  --blanc:#ffffff;
+  --texte:#333333;
+  --gris:#f2f2f2;
+  --f-texte:'Quicksand',sans-serif;   /* police du site actuel */
+  --f-script:'Rochester',cursive;     /* titres manuscrits du site actuel */
+  --radius:14px;
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--corail);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.script{font-family:var(--f-script);font-weight:400}
+
+/* bandeau démo */
+.demo{background:var(--aubergine-dk);color:#f6e9f5;font-size:.78rem;text-align:center;padding:6px 16px;letter-spacing:.02em}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(63,37,62,.08);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(63,37,62,.10)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0}
+.logo img{height:56px;width:auto;transition:height .3s var(--ease)}
+header.scrolled .logo img{height:44px}
+.menu{display:flex;gap:18px;list-style:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.menu a{white-space:nowrap;text-decoration:none;color:var(--aubergine);position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--corail);transition:right .3s var(--ease)}
+.menu a:hover::after,.menu a.active::after{right:0}
+.nav-right{display:flex;align-items:center;gap:14px}
+.tel{color:var(--corail-dk);font-weight:700;text-decoration:none;white-space:nowrap}
+.status{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--gris);color:var(--aubergine);white-space:nowrap}
+.status.open{background:var(--anis);color:var(--vert-dk)}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.status.open i{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,155,66,.6)}70%{box-shadow:0 0 0 8px rgba(111,155,66,0)}100%{box-shadow:0 0 0 0 rgba(111,155,66,0)}}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--aubergine);margin:5px auto;transition:.3s}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;font-size:.95rem;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-corail{background:var(--corail);color:#fff;box-shadow:0 8px 22px rgba(255,134,127,.35)}
+.btn-corail:hover{background:var(--corail-dk)}
+.btn-ghost{border-color:currentColor;color:var(--aubergine);background:transparent}
+.btn-light{background:#fff;color:var(--aubergine)}
+
+/* hero */
+.hero{position:relative;height:min(88vh,760px);min-height:520px;overflow:hidden;color:#fff;background:var(--aubergine)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 7s linear}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(42,24,41,.88) 0%,rgba(42,24,41,.55) 45%,rgba(42,24,41,.05) 80%)}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:640px}
+.hero .since{display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--anis);margin-bottom:14px}
+.hero h1{font-size:clamp(2.3rem,1.6rem + 3.4vw,4.2rem);line-height:1.05;font-weight:700}
+.hero h1 .script{display:block;color:var(--corail);font-size:1.15em;line-height:1.1;margin-top:6px}
+.hero p{margin:22px 0 30px;font-size:1.08rem;max-width:520px;color:#f3e8f2}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-ghost{color:#fff}
+.dots{position:absolute;z-index:3;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:28px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
+.dots button.on{background:var(--corail)}
+.word{display:inline-block;opacity:0;transform:translateY(24px);animation:up .8s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* bande infos */
+.strip{background:var(--vert);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip div{padding:18px 14px;text-align:center;font-weight:600;font-size:.92rem;border-right:1px solid rgba(255,255,255,.25)}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:var(--f-script);font-weight:400;font-size:1.6rem;line-height:1;margin-bottom:2px}
+
+/* sections */
+section{padding:clamp(64px,8vw,110px) 0}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--corail-dk);font-weight:700}
+.h2{font-family:var(--f-script);font-weight:400;font-size:clamp(2.4rem,1.8rem + 2.6vw,3.8rem);color:var(--aubergine);line-height:1.1;margin:6px 0 16px}
+.lead{max-width:640px;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* présentation */
+.intro{background:var(--anis)}
+.intro-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.intro-photo{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.3;box-shadow:0 30px 60px rgba(63,37,62,.18)}
+.intro-photo img{width:100%;height:100%;object-fit:cover;object-position:30% center;transition:transform 1.2s var(--ease)}
+.intro-photo:hover img{transform:scale(1.05)}
+.badge-94{position:absolute;right:-8px;bottom:22px;background:var(--aubergine);color:#fff;padding:16px 22px;border-radius:14px 0 0 14px;text-align:center}
+.badge-94 b{font-family:var(--f-script);font-weight:400;font-size:2.4rem;display:block;line-height:1;color:var(--corail)}
+.intro ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
+.intro li{display:flex;gap:12px;align-items:flex-start}
+.intro li::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--corail);margin-top:8px}
+
+/* gamme */
+.gamme{background:var(--vert);color:#fff;position:relative;overflow:hidden}
+.gamme .h2{color:#fff;text-align:center}
+.gamme .lead{margin:0 auto 46px;text-align:center;color:#f4fbe8}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.tab{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:11px 20px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .25s,color .25s,transform .25s}
+.tab svg{width:20px;height:20px}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--aubergine);color:#fff}
+.panel{display:none;grid-template-columns:1fr 1.1fr;gap:0;background:#fff;color:var(--texte);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px rgba(42,24,41,.25)}
+.panel.on{display:grid;animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel-img{position:relative;min-height:340px}
+.panel-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel-tx{padding:clamp(26px,4vw,48px)}
+.panel-tx h3{font-family:var(--f-script);font-weight:400;font-size:2.4rem;color:var(--aubergine);line-height:1.1;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chips span{background:var(--anis);color:var(--aubergine);font-weight:600;font-size:.84rem;padding:6px 12px;border-radius:99px}
+.panel-brands{font-size:.88rem;color:#666}
+
+/* outil taille */
+.outil{background:linear-gradient(180deg,#fff 0%,#fbf6fb 100%)}
+.outil-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:start}
+.card{background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(63,37,62,.12);padding:clamp(22px,3.4vw,40px);border:1px solid rgba(63,37,62,.06)}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps span{flex:1;height:5px;border-radius:5px;background:#eee;transition:background .4s}
+.steps span.on{background:var(--corail)}
+.field{margin-bottom:22px}
+.field label{display:flex;justify-content:space-between;font-weight:700;color:var(--aubergine);margin-bottom:8px}
+.field output{font-variant-numeric:tabular-nums;color:var(--corail-dk)}
+.field small{display:block;color:#777;font-size:.82rem;margin-top:4px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--corail) var(--p,50%),#eee var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--aubergine);cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--aubergine);cursor:grab}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2px solid rgba(63,37,62,.15);background:#fff;border-radius:99px;padding:8px 14px;font-family:inherit;font-weight:600;color:var(--aubergine);cursor:pointer;transition:.2s}
+.pill[aria-pressed=true]{background:var(--aubergine);border-color:var(--aubergine);color:#fff}
+.result{margin-top:8px;border-radius:18px;background:var(--aubergine);color:#fff;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.size{font-size:3.2rem;font-weight:700;line-height:1;color:var(--anis);min-width:120px;text-align:center}
+.size small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e7d4e6;margin-top:6px}
+.result p{font-size:.92rem;color:#f1e4f0}
+.result .tip{grid-column:1/-1;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;font-size:.88rem}
+.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.rdv h3{font-family:var(--f-script);font-weight:400;font-size:2.2rem;color:var(--aubergine);line-height:1.1;margin-bottom:6px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.day{border:2px solid rgba(63,37,62,.12);background:#fff;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font-family:inherit;color:var(--aubergine);transition:.2s}
+.day b{display:block;font-size:1.25rem}
+.day small{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.day[aria-pressed=true]{background:var(--corail);border-color:var(--corail);color:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;min-height:40px}
+.slot{border:0;background:var(--anis);color:var(--aubergine);font-weight:700;border-radius:10px;padding:8px 12px;cursor:pointer;font-family:inherit;transition:.2s}
+.slot[aria-pressed=true]{background:var(--aubergine);color:#fff}
+.recap{background:var(--gris);border-radius:12px;padding:14px 16px;font-size:.9rem;margin-bottom:16px;min-height:50px}
+.rdv-actions{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:.78rem;color:#777;margin-top:12px}
+
+/* bonnes affaires */
+.promo{background:var(--aubergine);color:#fff;overflow:hidden}
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.promo .h2{color:#fff}
+.offer{position:relative;border-radius:var(--radius);overflow:hidden;min-height:300px;display:flex;align-items:flex-end}
+.offer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.offer:hover img{transform:scale(1.05)}
+.offer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(42,24,41,.9))}
+.offer div{position:relative;z-index:2;padding:22px}
+.offer .tag{display:inline-block;background:var(--corail);color:#fff;font-weight:700;font-size:.8rem;border-radius:99px;padding:4px 12px;margin-bottom:10px}
+.offer p{font-size:.95rem}
+.offer s{opacity:.7}
+.offer strong{color:var(--anis)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.service{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px;transition:transform .3s var(--ease),background .3s}
+.service:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.service h4{font-family:var(--f-script);font-weight:400;font-size:1.9rem;color:var(--corail);line-height:1}
+.service p{font-size:.92rem;color:#ecdcea;margin-top:8px}
+
+/* marques */
+.marques{padding:60px 0;background:#fff}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:46px;width:max-content;animation:defile 38s linear infinite;align-items:center}
+.marquee:hover .track{animation-play-state:paused}
+.track img{height:70px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:.3s}
+.track img:hover{filter:none;opacity:1}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* galerie boutique */
+.galerie{background:var(--anis)}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px;margin-top:30px}
+.gal figure{border-radius:12px;overflow:hidden;position:relative}
+.gal figure:nth-child(1){grid-column:span 3;grid-row:span 2}
+.gal figure:nth-child(2){grid-column:span 3}
+.gal figure:nth-child(3){grid-column:span 3}
+.gal figure:nth-child(4),.gal figure:nth-child(5),.gal figure:nth-child(6){grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gal figure:hover img{transform:scale(1.07)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+.hours{list-style:none;margin:20px 0}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(63,37,62,.15)}
+.hours li.today{color:var(--corail-dk);font-weight:700}
+.map{border-radius:var(--radius);overflow:hidden;min-height:360px;box-shadow:0 20px 50px rgba(63,37,62,.12)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0}
+.paiements{margin-top:18px;font-size:.92rem}
+
+footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-size:.88rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot img{height:44px;filter:brightness(0) invert(1);opacity:.9}
+.mention{margin-top:26px;font-size:.76rem;color:#a98fa6;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:none;width:58px;height:58px;border-radius:50%;background:var(--corail);color:#fff;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(255,134,127,.5);text-decoration:none}
+.fab svg{width:24px}
+
+@media (max-width:1250px){.status{display:none}}
+@media (max-width:1100px){.menu{gap:14px;font-size:.74rem}}
+@media (max-width:960px){
+  .menu{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:#fff;flex-direction:column;padding:90px 30px;gap:20px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-20px 0 40px rgba(0,0,0,.1)}
+  .menu.open{transform:none;visibility:visible}
+  .burger{display:block;z-index:70}
+  .status{display:none}
+  .intro-grid,.outil-grid,.contact-grid,.promo-grid{grid-template-columns:1fr}
+  .panel.on{grid-template-columns:1fr}
+  .panel-img{min-height:240px}
+  .services{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div:nth-child(2){border-right:0}
+  .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+  .gal figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .fab{display:flex}
+}
+@media (max-width:560px){
+  .tel{display:none}
+  .logo img{height:44px}
+  .days{grid-template-columns:repeat(5,1fr);gap:5px}
+  .result{grid-template-columns:1fr;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"ClothingStore",
+ "name":"Cache-Cache",
+ "description":"Boutique de lingerie féminine, lingerie de nuit, sous-vêtements hommes et vêtements enfants 0-12 ans à La Clayette depuis 1994.",
+ "url":"https://www.lingerie-laclayette.fr/",
+ "telephone":"+33385268190",
+ "email":"sev.cache-cache@orange.fr",
+ "founder":"Séverine Bonin",
+ "foundingDate":"1994",
+ "address":{"@type":"PostalAddress","streetAddress":"2 rue du Château","postalCode":"71800","addressLocality":"La Clayette","addressCountry":"FR"},
+ "areaServed":["La Clayette","Chauffailles","Marcigny","Charolles","Paray-le-Monial"],
+ "openingHoursSpecification":[
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"12:00"},
+  {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:30","closes":"19:00"}
+ ],
+ "paymentAccepted":"Carte cadeau, tickets Cadhoc, Kadéos"
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de refonte du site de la boutique Cache-Cache</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Cache-Cache, accueil"><img src="https://www.lingerie-laclayette.fr/images/logo.png" alt="Cache-Cache — Lingerie féminine, mode enfant"></a>
+    <ul class="menu" id="menu">
+      <li><a href="#top" class="active">Accueil</a></li>
+      <li><a href="#gamme" data-tab="lingerie">Lingerie</a></li>
+      <li><a href="#gamme" data-tab="enfants">Vêtements enfants</a></li>
+      <li><a href="#gamme" data-tab="nuit">Lingerie de nuit</a></li>
+      <li><a href="#gamme" data-tab="hommes">Hommes</a></li>
+      <li><a href="#bonnes-affaires">Bonnes affaires</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="status" id="status"><i></i><span>…</span></span>
+      <a class="tel" href="tel:+33385268190">03 85 26 81 90</a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0" aria-label="Accueil">
+  <div class="slide on"><img src="https://www.lingerie-laclayette.fr/galerie/crop/48501vno-48530vno-0494-ah26-l-full-bd-9fe8593a8a33.jpg" alt="Ensemble de lingerie dentelle rouge"></div>
+  <div class="slide"><img src="https://www.lingerie-laclayette.fr/galerie/crop/img_0545-7380ad8a6732.jpeg" alt="Lingerie présentée en boutique à La Clayette"></div>
+  <div class="slide"><img src="https://www.lingerie-laclayette.fr/galerie/crop/img-0839-e5f6ad6ce374.jpeg" alt="Intérieur de la boutique Cache-Cache"></div>
+  <div class="slide"><img src="https://www.lingerie-laclayette.fr/galerie/crop/48507vno-48540vno-1-0156-e-lb-web-fa83a11a198d.jpg" alt="Soutien-gorge en dentelle"></div>
+  <div class="wrap hero-in">
+    <span class="since">La Clayette · depuis 1994</span>
+    <h1><span class="word">Lingerie,</span> <span class="word" style="animation-delay:.12s">nuit</span> <span class="word" style="animation-delay:.24s">&amp; mode enfant</span>
+      <span class="script word" style="animation-delay:.45s">Séverine Bonin vous accueille</span></h1>
+    <p>Un large choix de lingerie de grandes marques et des conseils pour trouver le modèle le mieux adapté à votre morphologie.</p>
+    <div class="hero-ctas">
+      <a href="#taille" class="btn btn-corail">Trouver ma taille</a>
+      <a href="#taille" class="btn btn-ghost" data-go="rdv">Préparer un essayage</a>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>1994</b>Boutique ouverte à La Clayette</div>
+    <div><b>0 – 12 ans</b>Petit Bateau &amp; Mayoral</div>
+    <div><b>Carte</b>de fidélité proposée</div>
+    <div><b>Cadeau</b>Carte du montant de votre choix</div>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="intro-photo reveal">
+      <img src="https://www.lingerie-laclayette.fr/galerie/crop/img_0037-55743cc0393b.jpeg" alt="Rayons de la boutique Cache-Cache">
+      <div class="badge-94"><b>Cache-Cache</b>2, rue du Château</div>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Cache-Cache</span>
+      <h2 class="h2">Séverine Bonin vous accueille dans sa boutique à La Clayette !</h2>
+      <p class="lead">Depuis 1994, Séverine Bonin vous propose un large choix en lingerie et lingerie de nuit, dans une sélection de marques renommées. Durant toutes ces années, elle a acquis une solide expérience lui permettant de vous conseiller pour le choix le mieux adapté à votre morphologie.</p>
+      <ul>
+        <li>Écoute client</li>
+        <li>Conseils</li>
+        <li>Produits de grandes marques</li>
+      </ul>
+      <a href="#gamme" class="btn btn-ghost">Découvrir notre gamme</a>
+    </div>
+  </div>
+</section>
+
+<section class="gamme" id="gamme">
+  <div class="wrap">
+    <h2 class="h2 reveal">Notre Gamme de Vêtements</h2>
+    <p class="lead reveal">À la boutique, près de Chauffailles, Marcigny, Charolles et Paray-le-Monial.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-t="lingerie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6c2 5 5 7 8 7s6-2 8-7M7 13v5M17 13v5M4 18h16"/></svg>Lingerie</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="enfants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c0 2-2 3-4 3S8 6 8 4z"/></svg>Vêtements enfants</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="nuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3v4l-3 4v10h12V11l-3-4V3M9 7h6"/></svg>Lingerie de nuit</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="hommes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v4l-3 9h-4l-2-5-2 5H6l-3-9z"/></svg>Hommes</button>
+    </div>
+
+    <div class="panel on" id="p-lingerie" role="tabpanel">
+      <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/images/btn1.jpg" alt="Lingerie féminine"></div>
+      <div class="panel-tx">
+        <h3>Lingerie</h3>
+        <p><strong>Le confort et la beauté, à tout prix !</strong> Un large choix de lingerie de marque pour vous embellir, de jour comme de nuit. Vous pouvez bien évidemment essayer divers articles pour trouver le modèle et la taille qui s'adaptent à votre morphologie et à votre style.</p>
+        <div class="chips"><span>Soutiens-gorge avec ou sans armatures</span><span>Culottes</span><span>Bas</span><span>Porte-jarretelles</span><span>Gainants</span></div>
+        <p class="panel-brands">Simone Pérèle, Chantelle, Empreinte, Triumph, Playtex, Sloggi, Rosepomme…</p>
+        <a href="#taille" class="btn btn-corail" style="margin-top:18px">Calculer ma taille</a>
+      </div>
+    </div>
+    <div class="panel" id="p-enfants" role="tabpanel">
+      <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/galerie/crop/img_0229-3ef815416f77.jpeg" alt="Vêtements enfants en boutique"></div>
+      <div class="panel-tx">
+        <h3>Vêtements enfants</h3>
+        <p>Un large choix de vêtements enfants, garçons et filles, de 0 à 12 ans. Les marques Petit Bateau &amp; Mayoral habillent les enfants avec des articles de qualité, solides et confortables.</p>
+        <div class="chips"><span>Vêtements 0-12 ans</span><span>Sous-vêtements enfants</span><span>Pyjamas</span><span>Doudous</span><span>Chaussettes &amp; collants</span></div>
+        <p class="panel-brands">Petit Bateau, Mayoral</p>
+      </div>
+    </div>
+    <div class="panel" id="p-nuit" role="tabpanel">
+      <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/images/btn3.jpg" alt="Lingerie de nuit"></div>
+      <div class="panel-tx">
+        <h3>Lingerie de nuit</h3>
+        <p>Pour passer une bonne nuit, il est essentiel de se sentir bien à l'aise dans ses vêtements ! Plus ou moins légère en fonction des saisons, la lingerie de nuit est avant tout confortable, douce et agréable à porter.</p>
+        <div class="chips"><span>Pyjamas</span><span>Chemises de nuit</span><span>Nuisettes</span><span>Déshabillés</span><span>Liquettes</span></div>
+      </div>
+    </div>
+    <div class="panel" id="p-hommes" role="tabpanel">
+      <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/galerie/crop/img_0586-8d3bba7425e7.jpeg" alt="Rayon homme de la boutique"></div>
+      <div class="panel-tx">
+        <h3>Hommes</h3>
+        <p>Un choix de sous-vêtements hommes, avec les meilleures marques de lingerie masculine, comme Sloggi ou Eminence. Les dernières nouveautés sont disponibles en boutique.</p>
+        <div class="chips"><span>Boxers</span><span>Slips</span><span>Caleçons</span><span>Débardeurs</span><span>T-shirts</span></div>
+        <p class="panel-brands">Eminence, Sloggi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="outil" id="taille">
+  <div class="wrap">
+    <span class="kicker reveal">Avant de venir</span>
+    <h2 class="h2 reveal">Trouver ma taille, préparer mon essayage</h2>
+    <p class="lead reveal" style="margin-bottom:40px">Deux mesures au mètre ruban suffisent pour avoir une idée de votre taille. Ensuite, choisissez un moment pour venir essayer : Séverine prépare quelques modèles adaptés avant votre arrivée.</p>
+    <div class="outil-grid">
+      <div class="card reveal" id="calc">
+        <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+        <div class="field">
+          <label for="tdp">Tour de dessous de poitrine <output id="o-tdp">75 cm</output></label>
+          <input type="range" id="tdp" min="60" max="120" value="75">
+          <small>Mètre ruban bien à plat, juste sous la poitrine, sans serrer.</small>
+        </div>
+        <div class="field">
+          <label for="tp">Tour de poitrine <output id="o-tp">91 cm</output></label>
+          <input type="range" id="tp" min="70" max="150" value="91">
+          <small>Au niveau de la pointe des seins, sans comprimer.</small>
+        </div>
+        <div class="field">
+          <label>Je recherche plutôt</label>
+          <div class="pills" id="envie">
+            <button class="pill" aria-pressed="true" data-v="armatures">Avec armatures</button>
+            <button class="pill" aria-pressed="false" data-v="sans">Sans armatures</button>
+            <button class="pill" aria-pressed="false" data-v="maintien">Grand maintien</button>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="size" id="size">75C<small>taille indicative</small></div>
+          <p id="size-tx">Bonnet C sur un tour de dos 75.</p>
+          <div class="tip" id="tip">La taille varie d'une marque à l'autre : l'essayage en boutique reste la meilleure façon de valider.</div>
+        </div>
+      </div>
+
+      <div class="card rdv reveal" id="rdv">
+        <h3>Préparer mon essayage</h3>
+        <p>Choisissez un jour et un créneau parmi les horaires d'ouverture.</p>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <div class="field" style="margin-bottom:14px">
+          <label for="nom">Votre prénom</label>
+          <input id="nom" type="text" placeholder="Prénom" style="width:100%;padding:12px 14px;border-radius:10px;border:2px solid rgba(63,37,62,.12);font-family:inherit;font-size:1rem">
+        </div>
+        <div class="recap" id="recap">Choisissez un jour puis un créneau.</div>
+        <div class="rdv-actions">
+          <a class="btn btn-corail" id="send" href="#">Envoyer ma demande</a>
+          <button class="btn btn-ghost" id="ics" type="button">Ajouter à mon agenda</button>
+        </div>
+        <p class="note">La demande part par mail à la boutique avec votre taille calculée ; Séverine confirme le créneau. Vous pouvez aussi appeler au 03 85 26 81 90.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promo" id="bonnes-affaires">
+  <div class="wrap">
+    <span class="kicker reveal" style="color:var(--corail)">Bonnes affaires</span>
+    <h2 class="h2 reveal">En ce moment en boutique</h2>
+    <div class="promo-grid">
+      <article class="offer reveal">
+        <img src="https://www.lingerie-laclayette.fr/galerie/crop/48501vno-48530vno-0494-ah26-l-full-bd-9fe8593a8a33.jpg" alt="Ensemble grand maintien dentelle">
+        <div><span class="tag">– 10 %</span>
+          <p>Soutien-gorge armatures grand maintien, disponible du D à G : <s>96 €</s> <strong>86,40 €</strong><br>Tanga : <s>52,80 €</s> <strong>47,50 €</strong></p></div>
+      </article>
+      <article class="offer reveal">
+        <img src="https://www.lingerie-laclayette.fr/galerie/crop/48507vno-48540vno-1-0156-e-lb-web-fa83a11a198d.jpg" alt="Ensemble sans armatures dentelle">
+        <div><span class="tag">– 10 %</span>
+          <p>Soutien-gorge sans armatures T.1 à T.5 : <s>91,20 €</s> <strong>82,10 €</strong><br>Shorty : <s>59,50 €</s> <strong>53,55 €</strong></p></div>
+      </article>
+    </div>
+    <div class="services">
+      <div class="service reveal"><h4>Carte de fidélité</h4><p>Une carte de fidélité vous est proposée en boutique.</p></div>
+      <div class="service reveal"><h4>Carte cadeau</h4><p>Offrez une carte cadeau du montant de votre choix.</p></div>
+      <div class="service reveal"><h4>Cadhoc &amp; Kadéos</h4><p>Les tickets Cadhoc et Kadéos sont acceptés.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="marques" aria-label="Nos marques">
+  <div class="wrap" style="text-align:center;margin-bottom:26px"><h2 class="h2" style="font-size:2.6rem">Nos Marques</h2></div>
+  <div class="marquee"><div class="track" id="track">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/simone-perele-1596100545.jpg" alt="Simone Pérèle">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/chantelle-1596100544.jpg" alt="Chantelle">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/empreinte-1596100544.jpg" alt="Empreinte">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/triumph-1596100546.jpg" alt="Triumph">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/playtex-logo-1596100545.png" alt="Playtex">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/sloggi-1596100545.jpg" alt="Sloggi">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/rosepomme-1596100545.jpg" alt="Rosepomme">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/berthe-aux-grands-pieds-1596100545.jpg" alt="Berthe aux grands pieds">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/labonal-1596100546.jpg" alt="Labonal">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/perrin-1596100545.png" alt="Perrin">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/petit-bateau-1596100546.jpg" alt="Petit Bateau">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/mayoral-logo-1596100546.png" alt="Mayoral">
+    <img src="https://www.lingerie-laclayette.fr/galerie/crop/logo-eminence-homme-1596100543.png" alt="Eminence">
+  </div></div>
+</section>
+
+<section class="galerie">
+  <div class="wrap">
+    <span class="kicker reveal">Galerie</span>
+    <h2 class="h2 reveal">La boutique, 2 rue du Château</h2>
+    <div class="gal">
+      <figure class="reveal"><img loading="lazy" src="https://www.lingerie-laclayette.fr/galerie/crop/img-0839-e5f6ad6ce374.jpeg" alt="Intérieur de la boutique"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://www.lingerie-laclayette.fr/galerie/crop/img_0545-7380ad8a6732.jpeg" alt="Présentation lingerie"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://www.lingerie-laclayette.fr/galerie/crop/img_0229-3ef815416f77.jpeg" alt="Rayon enfants"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://www.lingerie-laclayette.fr/galerie/crop/img_0037-55743cc0393b.jpeg" alt="Rayon lingerie"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://www.lingerie-laclayette.fr/galerie/crop/img_0586-8d3bba7425e7.jpeg" alt="Rayon homme"></figure>
+      <figure class="reveal"><img loading="lazy" src="https://www.lingerie-laclayette.fr/galerie/crop/img_0551-f47d0ad31c4c.jpeg" alt="Vitrine lingerie"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="kicker">Où nous trouver ?</span>
+      <h2 class="h2">Venez nous rendre visite</h2>
+      <p>Nous sommes à votre écoute et là pour vous conseiller dans votre choix.</p>
+      <p style="margin-top:16px"><strong>Cache-Cache</strong><br>2, rue du Château<br>71800 La Clayette</p>
+      <ul class="hours" id="hours"></ul>
+      <div class="hero-ctas">
+        <a href="tel:+33385268190" class="btn btn-corail">03 85 26 81 90</a>
+        <a href="mailto:sev.cache-cache@orange.fr" class="btn btn-ghost">sev.cache-cache@orange.fr</a>
+      </div>
+      <p class="paiements">Carte de fidélité · Carte cadeau · Tickets Cadhoc et Kadéos acceptés</p>
+    </div>
+    <div class="map reveal"><iframe title="Plan d'accès Cache-Cache La Clayette" loading="lazy" src="https://www.google.com/maps?q=2+rue+du+Ch%C3%A2teau+71800+La+Clayette&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="https://www.lingerie-laclayette.fr/images/logo.png" alt="Cache-Cache">
+      <span>Lingerie · Lingerie de nuit · Hommes · Vêtements enfants 0-12 ans</span>
+      <a href="tel:+33385268190" style="color:#fff;font-weight:700;text-decoration:none">03 85 26 81 90</a>
+    </div>
+    <p class="mention">Maquette de démonstration non contractuelle réalisée pour la boutique Cache-Cache (EI, La Clayette). Textes, horaires, prix et marques repris du site actuel lingerie-laclayette.fr ; prix des bonnes affaires à mettre à jour selon les offres en cours. Toutes les photos et logos proviennent du site actuel de la boutique (aucune photo d'illustration ajoutée). Couleurs relevées à l'écran et ajustables. Le calcul de taille est indicatif (grille française courante) et ne remplace pas l'essayage ; la demande d'essayage est une démonstration (envoi par mail, sans réservation automatique).</p>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+33385268190" aria-label="Appeler la boutique"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header */
+addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>20),{passive:true});
+const burger=$('#burger'),menu=$('#menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+$$('.menu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');if(a.dataset.tab)showTab(a.dataset.tab)}));
+
+/* slider */
+const slides=$$('.slide'),dots=$('#dots');let cur=0,timer;
+slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Image '+(i+1));b.onclick=()=>go(i,true);dots.appendChild(b)});
+function go(i,manual){slides[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');dots.children[cur].classList.add('on');if(manual){clearInterval(timer);start()}}
+function start(){if(!reduce)timer=setInterval(()=>go(cur+1),6000)}
+dots.children[0].classList.add('on');start();
+
+/* horaires + statut */
+const J=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const H={2:1,3:1,4:1,5:1,6:1};
+const now=new Date(),d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+const open=H[d]&&((m>=540&&m<720)||(m>=870&&m<1140));
+const st=$('#status');st.classList.toggle('open',!!open);
+st.querySelector('span').textContent=open?'Ouvert maintenant':(H[d]&&m<870&&m>=720?'Réouverture à 14h30':'Fermé');
+const hl=$('#hours');[1,2,3,4,5,6,0].forEach(k=>{const li=document.createElement('li');if(k===d)li.className='today';li.innerHTML=`<span>${J[k]}</span><span>${H[k]?'9h – 12h · 14h30 – 19h':'Fermé'}</span>`;hl.appendChild(li)});
+
+/* onglets gamme */
+function showTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t))}
+$$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+
+/* calculateur de taille (grille FR indicative) */
+const tdp=$('#tdp'),tp=$('#tp');let envie='armatures',taille='75C';
+const cups=['AA','A','B','C','D','E','F','G','H'];
+function paint(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+function calc(){
+  paint(tdp);paint(tp);
+  const a=+tdp.value,b=+tp.value;
+  $('#o-tdp').textContent=a+' cm';$('#o-tp').textContent=b+' cm';
+  const tour=Math.min(120,Math.max(70,Math.round(a/5)*5));
+  const diff=b-a;let i=Math.round((diff-10)/2);i=Math.max(0,Math.min(cups.length-1,i));
+  const cup=cups[i];const nt=tour+cup;
+  const el=$('#size');
+  if(nt!==taille){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+  taille=nt;el.firstChild.textContent=nt;
+  let tx=`Bonnet ${cup} sur un tour de dos ${tour}.`;
+  if(diff<10)tx='Écart très faible entre les deux mesures : vérifiez la prise de mesure, ou parlez-en en boutique.';
+  $('#size-tx').textContent=tx;
+  let tip="La taille varie d'une marque à l'autre : l'essayage en boutique reste la meilleure façon de valider.";
+  if(envie==='maintien'&&'DEFG'.includes(cup))tip='Bonne nouvelle : le soutien-gorge armatures grand maintien est en ce moment disponible du D au G, à –10 % en boutique.';
+  else if(envie==='maintien')tip='Pour un grand maintien, Séverine vous conseillera la forme la plus adaptée à votre morphologie.';
+  else if(envie==='sans')tip='Les modèles sans armatures se taillent souvent en T.1 à T.5 : Séverine vous indiquera la correspondance à l\'essayage.';
+  $('#tip').textContent=tip;updRecap();
+}
+[tdp,tp].forEach(r=>r.addEventListener('input',calc));
+$$('#envie .pill').forEach(p=>p.onclick=()=>{$$('#envie .pill').forEach(x=>x.setAttribute('aria-pressed',x===p));envie=p.dataset.v;calc()});
+
+/* essayage : 5 prochains jours d'ouverture */
+const days=$('#days'),slots=$('#slots');let selDay=null,selSlot=null;
+const list=[];let t=new Date();t.setHours(0,0,0,0);
+while(list.length<5){t=new Date(t.getTime()+864e5);if(H[t.getDay()])list.push(new Date(t))}
+const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+list.forEach((dt,i)=>{const b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<small>${J[dt.getDay()].slice(0,3)}</small><b>${dt.getDate()}</b><small>${MO[dt.getMonth()]}</small>`;
+  b.onclick=()=>{$$('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));selDay=dt;selSlot=null;drawSlots()};days.appendChild(b)});
+const SL=['9h00','10h00','11h00','14h30','15h30','16h30','17h30'];
+function drawSlots(){slots.innerHTML='';SL.forEach(s=>{const b=document.createElement('button');b.className='slot';b.textContent=s;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{$$('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));selSlot=s;updRecap()};slots.appendChild(b)});updRecap()}
+$('#nom').addEventListener('input',updRecap);
+function label(){return selDay?`${J[selDay.getDay()]} ${selDay.getDate()} ${MO[selDay.getMonth()]}`:''}
+function updRecap(){
+  const r=$('#recap');
+  if(!selDay){r.textContent='Choisissez un jour puis un créneau.';return}
+  if(!selSlot){r.textContent=label()+' — choisissez un créneau.';return}
+  r.innerHTML=`<strong>${label()} à ${selSlot}</strong> · taille indicative <strong>${taille}</strong> · ${({armatures:'avec armatures',sans:'sans armatures',maintien:'grand maintien'})[envie]}`;
+  const body=`Bonjour,\n\nJe souhaiterais venir essayer de la lingerie le ${label()} vers ${selSlot}.\nTaille calculée sur le site : ${taille} (${({armatures:'avec armatures',sans:'sans armatures',maintien:'grand maintien'})[envie]}).\n\n${$('#nom').value||''}`;
+  $('#send').href='mailto:sev.cache-cache@orange.fr?subject='+encodeURIComponent('Demande d\'essayage – '+label()+' '+selSlot)+'&body='+encodeURIComponent(body);
+}
+$('#send').addEventListener('click',e=>{if(!selSlot){e.preventDefault();$('#recap').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300})}});
+$('#ics').onclick=()=>{
+  if(!selSlot){$('#recap').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}
+  const [h,mn]=selSlot.split('h').map(Number);const s=new Date(selDay);s.setHours(h,mn||0);const e=new Date(s.getTime()+45*6e4);
+  const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cache-Cache//FR','BEGIN:VEVENT','UID:'+Date.now()+'@cache-cache','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(e),'SUMMARY:Essayage lingerie – Cache-Cache','LOCATION:2 rue du Château\\, 71800 La Clayette','DESCRIPTION:Taille indicative '+taille+'. Tél. 03 85 26 81 90','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='essayage-cache-cache.ics';a.click();
+};
+$$('[data-go=rdv]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#rdv').scrollIntoView({behavior:'smooth',block:'center'}),400)));
+calc();
+
+/* marquee : duplique pour boucle continue */
+const tr=$('#track');tr.innerHTML+=tr.innerHTML;
+
+/* reveals */
+if('IntersectionObserver' in window&&!reduce){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+}else $$('.reveal').forEach(el=>el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
