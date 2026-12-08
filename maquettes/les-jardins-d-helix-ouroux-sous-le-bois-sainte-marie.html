@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Jardins d'Hélix — Élevage d'escargots, ferme-auberge et chambre d'hôtes en Brionnais</title>
+<meta name="description" content="Élevage d'escargots Gros Gris en plein air depuis 2015 à Ouroux-sous-le-Bois-Sainte-Marie : vente à la ferme sur rendez-vous, ferme-auberge La Grange d'Hélix et chambre d'hôtes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   CHARTE — Les Jardins d'Hélix
+   L'entreprise n'a pas de site internet (page Facebook uniquement) :
+   aucune charte graphique n'a pu être récupérée. Les couleurs ci-dessous
+   sont APPROCHÉES à partir de la ferme elle-même (pierre dorée du
+   Brionnais, volets vert sauge, tuiles) et s'ajustent ici en quelques
+   lignes le jour où un logo ou des codes couleur sont fournis.
+   ===================================================================== */
+:root{
+  --pierre:#ecdcb8;        /* pierre dorée claire */
+  --pierre-fonce:#b48a4a;  /* pierre dorée soutenue */
+  --volet:#6f9580;         /* volets vert sauge */
+  --volet-fonce:#3d5c4d;   /* vert profond (boutons, titres) */
+  --tuile:#9a4e33;         /* tuile : petits accents uniquement */
+  --encre:#2a2b25;
+  --fond:#f8f4ea;
+  --blanc:#fffdf8;
+  --font-titre:'Literata', Georgia, serif;
+  --font-texte:'Work Sans', system-ui, sans-serif;
+  --r:18px;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-texte);color:var(--encre);background:var(--fond);line-height:1.6;font-size:clamp(1rem,.95rem + .25vw,1.1rem);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-titre);line-height:1.15;color:var(--volet-fonce)}
+h2{font-size:clamp(1.9rem,1.4rem + 2vw,3rem);margin-bottom:.6em}
+h3{font-size:1.3rem;margin-bottom:.4em}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{padding:clamp(64px,9vw,120px) 0}
+.kicker{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--tuile);margin-bottom:.8em;display:block}
+:focus-visible{outline:3px solid var(--tuile);outline-offset:3px;border-radius:4px}
+
+/* bandeau démo */
+.demo{background:var(--volet-fonce);color:#f1ece0;font-size:.8rem;text-align:center;padding:6px 16px}
+
+/* progression : un escargot qui avance avec la lecture */
+.trail{position:fixed;left:0;right:0;top:0;height:4px;z-index:60;pointer-events:none}
+.trail i{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,transparent,var(--pierre-fonce));opacity:.6}
+.trail svg{position:absolute;top:2px;width:26px;height:20px;transform:translateX(-50%);transition:left .2s linear}
+
+/* navigation */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(248,244,234,.86);backdrop-filter:blur(10px) saturate(150%);border-bottom:1px solid rgba(61,92,77,.12);transition:box-shadow .3s}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(42,43,37,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-titre);font-weight:700;color:var(--volet-fonce);font-size:1.2rem}
+.logo svg{width:34px;height:34px}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:.95rem}
+.nav ul a{text-decoration:none;position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--volet);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--volet-fonce);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit;font-weight:600;transition:transform .25s var(--ease),background .25s,box-shadow .25s;min-height:44px}
+.btn:hover{transform:translateY(-2px);background:#2f4a3d;box-shadow:0 10px 24px rgba(61,92,77,.25)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--volet-fonce);box-shadow:inset 0 0 0 2px var(--volet-fonce)}
+.btn.ghost:hover{background:var(--volet-fonce);color:#fff}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--encre);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{position:relative;padding:0;min-height:calc(100svh - 96px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.hero-img{position:absolute;inset:0;background:url(assets/les-jardins-d-helix/ferme.jpg) center 60%/cover;transform:scale(1.08);animation:heroIn 2.4s var(--ease) forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,20,.05) 25%,rgba(20,28,22,.78) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,90px)}
+.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.35);color:#fff;font-size:clamp(2.4rem,1.6rem + 4.2vw,5.2rem);max-width:15ch;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--pierre)}
+.hero p.lead{text-shadow:0 1px 12px rgba(0,0,0,.5);max-width:56ch;margin:18px 0 28px;font-size:clamp(1.02rem,.95rem + .4vw,1.25rem);color:#f3eee2}
+.hero .btn{background:var(--pierre);color:var(--encre)}
+.hero .btn:hover{background:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.15)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .spiral{position:absolute;right:clamp(-120px,-6vw,-40px);top:8%;width:clamp(260px,34vw,520px);z-index:2;opacity:.85}
+.hero .spiral path{fill:none;stroke:var(--pierre);stroke-width:2.2;stroke-linecap:round}
+.line{display:block;overflow:hidden}
+.line > span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.line:nth-child(2) > span{animation-delay:.15s}
+@keyframes up{to{transform:none}}
+.fade-in{opacity:0;animation:fi 1s .55s var(--ease) forwards}
+@keyframes fi{to{opacity:1}}
+
+/* ruban d'infos */
+.ribbon{background:var(--volet-fonce);color:#eef0e8;padding:0;overflow:hidden}
+.ribbon .track{display:flex;gap:48px;white-space:nowrap;padding:16px 0;animation:marquee 38s linear infinite;width:max-content}
+.ribbon span{font-family:var(--font-titre);font-size:1.05rem;display:inline-flex;align-items:center;gap:48px}
+.ribbon span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pierre-fonce)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* trois portes */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.door{background:var(--blanc);border-radius:var(--r);padding:30px 28px 28px;position:relative;overflow:hidden;border:1px solid rgba(61,92,77,.12);transition:transform .4s var(--ease),box-shadow .4s}
+.door:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(42,43,37,.1)}
+.door .num{font-family:var(--font-titre);font-size:3.4rem;color:var(--pierre);line-height:1;position:absolute;right:20px;top:14px}
+.door p{color:#4a4a42;margin-bottom:18px}
+.door a.more{font-weight:600;color:var(--volet-fonce);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.door a.more span{transition:transform .3s}
+.door:hover a.more span{transform:translateX(5px)}
+.door .when{display:inline-block;font-size:.8rem;font-weight:600;background:var(--pierre);color:#5a4321;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+
+/* élevage */
+.elevage{background:var(--blanc)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0}
+.fact{border-left:3px solid var(--volet);padding:4px 0 4px 16px}
+.fact b{display:block;font-family:var(--font-titre);font-size:1.7rem;color:var(--volet-fonce);line-height:1.2}
+.fact small{color:#5a5a50}
+.cycle{position:relative;aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%}
+.cycle svg{width:100%;height:100%}
+.cycle .ring{fill:none;stroke:var(--pierre);stroke-width:2}
+.cycle .prog{fill:none;stroke:var(--volet-fonce);stroke-width:3;stroke-linecap:round}
+.step-btns{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.step-btns button{font:inherit;font-size:.9rem;padding:9px 16px;border-radius:999px;border:1px solid var(--volet);background:transparent;color:var(--volet-fonce);cursor:pointer;transition:.25s;min-height:40px}
+.step-btns button[aria-pressed="true"]{background:var(--volet-fonce);color:#fff;border-color:var(--volet-fonce)}
+.cycle-text{text-align:center;min-height:5.5em;margin-top:14px;color:#44443c;transition:opacity .3s}
+.engagements{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.engagements span{background:var(--fond);border:1px solid rgba(61,92,77,.2);padding:8px 14px;border-radius:999px;font-size:.9rem}
+
+/* produits */
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+.prod{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:var(--blanc);border-radius:var(--r);padding:18px;border:1px solid rgba(61,92,77,.12)}
+.tofill{aspect-ratio:1;border-radius:12px;border:2px dashed rgba(154,78,51,.4);display:grid;place-items:center;text-align:center;font-size:.78rem;color:var(--tuile);padding:10px;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(236,220,184,.35) 10px 20px)}
+
+/* grange */
+.grange{background:var(--volet-fonce);color:#ecefe6;position:relative;overflow:hidden}
+.grange h2,.grange h3{color:#fff}
+.grange .kicker{color:var(--pierre)}
+.grange .photo{border-radius:var(--r);overflow:hidden;position:relative}
+.grange .photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform 1.2s var(--ease)}
+.grange .photo:hover img{transform:scale(1.04)}
+.services{display:grid;gap:10px;margin:22px 0}
+.service{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.15);padding:10px 0}
+.service b{font-weight:600}
+.dates{margin-top:26px}
+.dates h3{font-size:1.05rem;font-family:var(--font-texte);font-weight:600;color:var(--pierre)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:inherit;font-size:.88rem;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:10px;cursor:pointer;transition:.25s;text-align:left;min-height:44px}
+.chip:hover{background:var(--pierre);color:var(--encre);border-color:var(--pierre)}
+.chip small{display:block;opacity:.75;font-size:.75rem}
+
+/* chambre */
+.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.room-list{list-style:none;display:grid;gap:12px;margin-top:18px}
+.room-list li{display:flex;gap:12px;align-items:flex-start}
+.room-list li::before{content:"";flex:0 0 10px;height:10px;margin-top:.55em;border-radius:50%;background:var(--volet)}
+.quote{font-family:var(--font-titre);font-style:italic;font-size:clamp(1.2rem,1rem + .8vw,1.6rem);color:var(--volet-fonce);border-left:3px solid var(--pierre-fonce);padding-left:20px;margin:10px 0 24px}
+.quote small{display:block;font-family:var(--font-texte);font-style:normal;font-size:.8rem;color:#6a6a5e;margin-top:8px}
+
+/* planificateur */
+.planner{background:var(--pierre);position:relative}
+.planner-card{background:var(--blanc);border-radius:24px;box-shadow:0 30px 60px rgba(90,67,33,.15);overflow:hidden;display:grid;grid-template-columns:280px 1fr}
+.tabs{background:var(--fond);padding:22px;display:flex;flex-direction:column;gap:8px;border-right:1px solid rgba(61,92,77,.12)}
+.tab{font:inherit;text-align:left;background:transparent;border:0;padding:14px 16px;border-radius:12px;cursor:pointer;color:#4a4a42;transition:.25s;min-height:44px}
+.tab b{display:block;color:var(--volet-fonce);font-weight:600}
+.tab small{font-size:.82rem}
+.tab[aria-selected="true"]{background:var(--volet-fonce);color:#e9ede4}
+.tab[aria-selected="true"] b{color:#fff}
+.panel{padding:clamp(22px,3vw,40px);display:none}
+.panel.on{display:block;animation:fi .5s var(--ease)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:.92rem}
+.field select,.field input,.field textarea{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid rgba(42,43,37,.22);background:#fff;min-height:44px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid rgba(42,43,37,.22);border-radius:10px;overflow:hidden;width:max-content;background:#fff}
+.stepper button{font:inherit;width:44px;height:44px;border:0;background:var(--fond);cursor:pointer;font-size:1.2rem}
+.stepper output{min-width:52px;text-align:center;font-weight:600}
+.summary{background:var(--fond);border-radius:14px;padding:18px;margin:8px 0 18px;font-size:.95rem;border:1px dashed rgba(61,92,77,.35)}
+.summary b{color:var(--volet-fonce)}
+.note{font-size:.82rem;color:#6a6a5e;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.seats{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.seats i{width:14px;height:14px;border-radius:4px;background:var(--pierre);transition:background .3s}
+.seats i.on{background:var(--volet-fonce)}
+
+/* la ferme */
+.ferme-life{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.life{padding:26px;border-radius:var(--r);background:var(--blanc);border:1px solid rgba(61,92,77,.12)}
+.life svg{width:46px;height:46px;margin-bottom:14px;color:var(--volet-fonce)}
+.wide-photo{margin-top:40px;border-radius:24px;overflow:hidden;position:relative;height:clamp(240px,40vw,460px)}
+.wide-photo img{width:100%;height:130%;object-fit:cover;position:absolute;top:-15%;will-change:transform}
+
+/* contact */
+.contact{background:var(--blanc)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,56px)}
+.coords{display:grid;gap:14px;margin-top:20px}
+.coords a,.coords div{display:flex;gap:14px;align-items:flex-start;text-decoration:none;padding:14px 16px;border-radius:14px;background:var(--fond);transition:.25s}
+.coords a:hover{background:var(--pierre)}
+.coords svg{flex:0 0 22px;height:22px;color:var(--volet-fonce);margin-top:2px}
+.coords small{display:block;color:#6a6a5e;font-size:.82rem}
+.map{border-radius:var(--r);overflow:hidden;min-height:360px;border:1px solid rgba(61,92,77,.15)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;filter:saturate(.75)}
+
+footer{background:var(--encre);color:#cfcabd;padding:48px 0 32px;font-size:.9rem}
+footer .wrap{display:grid;gap:18px}
+footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+
+/* mobile bar */
+.mobile-cta{display:none}
+
+@media (max-width:900px){
+  .nav ul{position:fixed;inset:96px 0 auto 0;background:var(--fond);flex-direction:column;padding:20px 24px 28px;gap:16px;transform:translateY(-130%);transition:transform .45s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .nav ul.open{transform:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .doors,.ferme-life,.products{grid-template-columns:1fr}
+  .split,.room-grid,.contact-grid{grid-template-columns:1fr}
+  .planner-card{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(61,92,77,.12);padding:12px}
+  .tab{flex:0 0 auto}
+  .tab small{display:none}
+  .row{grid-template-columns:1fr}
+  .hero .spiral{opacity:.4}
+  .prod{grid-template-columns:110px 1fr}
+  .mobile-cta{display:flex;position:fixed;bottom:12px;left:16px;right:16px;z-index:55;gap:10px}
+  .mobile-cta a{flex:1;justify-content:center}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"Les Jardins d'Hélix",
+  "description":"Élevage d'escargots Gros Gris en plein air depuis 2015, vente à la ferme sur rendez-vous, ferme-auberge La Grange d'Hélix et chambre d'hôtes.",
+  "image":"assets/les-jardins-d-helix/ferme.jpg",
+  "telephone":"+33647122242",
+  "email":"val.tesch@orange.fr",
+  "address":{"@type":"PostalAddress","streetAddress":"106 route de Chassagne","postalCode":"71800","addressLocality":"Ouroux-sous-le-Bois-Sainte-Marie","addressRegion":"Saône-et-Loire","addressCountry":"FR"},
+  "areaServed":["Charolais-Brionnais","Sud Brionnais","La Clayette","Saône-et-Loire"],
+  "sameAs":["https://www.facebook.com/les.jardins.d.helix/"],
+  "foundingDate":"2015"
+}
+</script>
+</head>
+<body>
+
+<div class="demo">Maquette de démonstration — proposition de site pour Les Jardins d'Hélix</div>
+<div class="trail" aria-hidden="true"><i id="trailLine"></i>
+  <svg id="trailSnail" viewBox="0 0 26 20"><path d="M3 17h16c3 0 5-2 5-4" fill="none" stroke="#3d5c4d" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="10" r="6.5" fill="#ecdcb8" stroke="#b48a4a" stroke-width="1.6"/><path d="M12 10a2.2 2.2 0 1 1 2.2 2.2A4 4 0 1 1 8 10" fill="none" stroke="#b48a4a" stroke-width="1.3"/><path d="M22 13l2-6M24 13l1.5-5" stroke="#3d5c4d" stroke-width="1.2" stroke-linecap="round"/></svg>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Les Jardins d'Hélix, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ecdcb8"/><path d="M20 20a2.8 2.8 0 1 1 2.8 2.8 6 6 0 1 1-8.6-5.4 9.4 9.4 0 1 1 1.4 14.2" fill="none" stroke="#3d5c4d" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Les Jardins d'Hélix
+    </a>
+    <ul id="menu">
+      <li><a href="#elevage">L'élevage</a></li>
+      <li><a href="#produits">Escargots</a></li>
+      <li><a href="#grange">La Grange d'Hélix</a></li>
+      <li><a href="#chambre">La chambre</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#planifier" class="btn">Réserver / commander</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Présentation">
+  <div class="hero-img" role="img" aria-label="La ferme des Jardins d'Hélix, maison en pierre dorée et volets verts"></div>
+  <svg class="spiral" viewBox="0 0 400 400" aria-hidden="true"><path id="spiralPath" d="M200 200 m0 0 a10 10 0 1 1 10 10 a22 22 0 1 1 -24 -24 a38 38 0 1 1 42 42 a58 58 0 1 1 -64 -64 a82 82 0 1 1 90 90 a110 110 0 1 1 -120 -120 a140 140 0 1 1 152 152"/></svg>
+  <div class="wrap">
+    <span class="kicker fade-in" style="color:var(--pierre);text-shadow:0 1px 8px rgba(0,0,0,.6)">Ouroux-sous-le-Bois-Sainte-Marie · Charolais-Brionnais</span>
+    <h1><span class="line"><span>Escargots élevés</span></span><span class="line"><span><em>en plein air</em>, depuis 2015</span></span></h1>
+    <p class="lead fade-in">Une petite ferme du Brionnais où les Gros Gris naissent, grandissent et sont transformés sur place. Vente à la ferme, ferme-auberge aux beaux jours, et une chambre d'hôtes dans la maison.</p>
+    <div class="ctas fade-in">
+      <a href="#planifier" class="btn">Réserver une table ou commander</a>
+      <a href="tel:+33647122242" class="btn ghost">06 47 12 22 42</a>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="track">
+  <span>Gros Gris élevés en plein air</span><span>Sans OGM</span><span>Sans produits phytosanitaires</span><span>Sans antibiotiques</span><span>Vente à la ferme sur rendez-vous</span><span>Ferme-auberge de mai à septembre</span><span>Chambre d'hôtes toutes saisons</span>
+  <span>Gros Gris élevés en plein air</span><span>Sans OGM</span><span>Sans produits phytosanitaires</span><span>Sans antibiotiques</span><span>Vente à la ferme sur rendez-vous</span><span>Ferme-auberge de mai à septembre</span><span>Chambre d'hôtes toutes saisons</span>
+</div></div>
+
+<section id="portes">
+  <div class="wrap">
+    <span class="kicker rv">Bienvenue chez Valérie et Paul</span>
+    <h2 class="rv d1">Trois façons de venir<br>aux Jardins d'Hélix</h2>
+    <div class="doors">
+      <article class="door rv">
+        <span class="num">01</span>
+        <span class="when">Toute l'année, sur rendez-vous</span>
+        <h3>Acheter à la ferme</h3>
+        <p>Escargots en verrines ou surgelés, préparés sur place. On prend rendez-vous, on passe les chercher.</p>
+        <a class="more" href="#planifier" data-tab="commande">Préparer ma commande <span>→</span></a>
+      </article>
+      <article class="door rv d1">
+        <span class="num">02</span>
+        <span class="when">De mai à septembre</span>
+        <h3>S'attabler à la Grange</h3>
+        <p>La ferme-auberge de 20 couverts, au cœur de l'élevage : nos escargots, des spécialités du terroir et des produits locaux.</p>
+        <a class="more" href="#planifier" data-tab="table">Voir les prochaines dates <span>→</span></a>
+      </article>
+      <article class="door rv d2">
+        <span class="num">03</span>
+        <span class="when">Toutes saisons</span>
+        <h3>Dormir à la ferme</h3>
+        <p>Une chambre double au rez-de-chaussée d'une ferme du XVIII<sup>e</sup> siècle, avec terrasse privée sur cour.</p>
+        <a class="more" href="#planifier" data-tab="chambre">Demander des dates <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="elevage" id="elevage">
+  <div class="wrap split">
+    <div>
+      <span class="kicker rv">L'élevage</span>
+      <h2 class="rv d1">L'un des plus petits élevages professionnels d'escargots de France</h2>
+      <p class="rv d2">Installés depuis 2015 dans un petit village du Sud Bourgogne, au cœur du Charolais-Brionnais, nous élevons chaque année des Gros Gris (<i>Helix aspersa maxima</i>) en plein air, de manière raisonnée.</p>
+      <div class="facts rv d2">
+        <div class="fact"><b>2015</b><small>installation à Ouroux</small></div>
+        <div class="fact"><b>≈ 80 000</b><small>escargots élevés chaque année</small></div>
+        <div class="fact"><b>Plein air</b><small>élevage raisonné</small></div>
+        <div class="fact"><b>100 % sur place</b><small>naissance, élevage, transformation</small></div>
+      </div>
+      <div class="engagements rv d3">
+        <span>Sans OGM</span><span>Sans produits phytosanitaires</span><span>Sans antibiotiques</span><span>Bien-être animal</span>
+      </div>
+    </div>
+    <div class="rv d2">
+      <div class="cycle">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <circle class="ring" cx="150" cy="150" r="120"/>
+          <circle class="prog" id="cycleProg" cx="150" cy="150" r="120" stroke-dasharray="754" stroke-dashoffset="754" transform="rotate(-90 150 150)"/>
+          <g id="cycleSnail" style="transition:transform .9s cubic-bezier(.22,.8,.26,1);transform-origin:150px 150px">
+            <circle cx="150" cy="30" r="14" fill="#ecdcb8" stroke="#b48a4a" stroke-width="2"/>
+            <path d="M150 30a4 4 0 1 1 4 4 8 8 0 1 1-12-6" fill="none" stroke="#b48a4a" stroke-width="1.8"/>
+          </g>
+          <text x="150" y="140" text-anchor="middle" font-family="Literata, serif" font-size="20" fill="#3d5c4d" id="cycleTitle">Naître</text>
+          <text x="150" y="168" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="12" fill="#6a6a5e" id="cycleSub">étape 1 sur 3</text>
+        </svg>
+      </div>
+      <div class="step-btns" role="group" aria-label="Les étapes de l'élevage">
+        <button aria-pressed="true" data-step="0">Naître</button>
+        <button aria-pressed="false" data-step="1">Grandir</button>
+        <button aria-pressed="false" data-step="2">Transformer</button>
+      </div>
+      <p class="cycle-text" id="cycleText" aria-live="polite">Nos escargots naissent ici, à la ferme : rien n'est acheté à l'extérieur.</p>
+    </div>
+  </div>
+</section>
+
+<section id="produits">
+  <div class="wrap">
+    <span class="kicker rv">Nos escargots</span>
+    <h2 class="rv d1">À emporter, à la ferme</h2>
+    <p class="rv d2" style="max-width:60ch">Vente à la ferme toute l'année, sur rendez-vous. Préparez votre commande en ligne : nous vous recontactons pour fixer le moment du retrait.</p>
+    <div class="products">
+      <article class="prod rv">
+        <div class="tofill">Photo des verrines<br>à fournir par le client</div>
+        <div><h3>Escargots en verrines</h3><p>Préparés sur place, prêts à déguster ou à offrir.</p><a class="more btn ghost" style="margin-top:12px" href="#planifier" data-tab="commande">Commander</a></div>
+      </article>
+      <article class="prod rv d1">
+        <div class="tofill">Photo des surgelés<br>à fournir par le client</div>
+        <div><h3>Escargots surgelés</h3><p>Pour les avoir sous la main pour les fêtes ou un repas de famille.</p><a class="more btn ghost" style="margin-top:12px" href="#planifier" data-tab="commande">Commander</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="grange" id="grange">
+  <div class="wrap split">
+    <div class="photo rv"><img src="assets/les-jardins-d-helix/cour-printemps.jpg" alt="Vieux vélo et jonquilles dans la cour de la ferme" loading="lazy"></div>
+    <div>
+      <span class="kicker rv">Ferme-auberge</span>
+      <h2 class="rv d1">La Grange d'Hélix</h2>
+      <p class="rv d2">Au cœur de notre élevage d'escargots, notre ferme-auberge vous accueille pour ravir vos papilles. Découvrez dans vos assiettes nos escargots associés à des spécialités terroir et des produits locaux. Laissez-vous surprendre.</p>
+      <div class="services rv d2">
+        <div class="service"><b>Vendredi soir</b><span>19h – 21h</span></div>
+        <div class="service"><b>Samedi soir</b><span>19h – 21h</span></div>
+        <div class="service"><b>Dimanche midi</b><span>11h30 – 13h30</span></div>
+      </div>
+      <p class="rv d3" style="font-size:.95rem;opacity:.9">De mai à septembre, les deuxième et troisième week-ends de chaque mois. 20 couverts : réservation vivement recommandée.</p>
+      <div class="dates rv d3">
+        <h3>Prochains services</h3>
+        <div class="chips" id="nextDates"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chambre">
+  <div class="wrap room-grid">
+    <div>
+      <span class="kicker rv">Chambre d'hôtes</span>
+      <h2 class="rv d1">Une nuit au calme, dans une ferme du XVIII<sup>e</sup></h2>
+      <p class="quote rv d2">« Calme et tranquillité en pleine douce campagne brionnaise préservée. »<small>Extrait de la fiche de la chambre, office de tourisme du Charolais-Brionnais</small></p>
+      <p class="rv d2">Une ferme traditionnelle restaurée avec soin, sur un domaine d'un hectare : dépendances réhabilitées autour d'une cour close végétalisée, terrasses, et une vue dégagée sur la campagne. Labellisée Gîtes de France.</p>
+    </div>
+    <div class="rv d2">
+      <ul class="room-list">
+        <li>Chambre au rez-de-chaussée de la maison des propriétaires</li>
+        <li>Lit double 160 × 200 cm, TV</li>
+        <li>Salle d'eau privée « ouverte » derrière une verrière (douche + WC)</li>
+        <li>Terrasse privée sur cour</li>
+        <li>Petit-déjeuner dans la pièce de vie ou en terrasse aux beaux jours</li>
+        <li>Wifi (fibre), chauffage par pompe à chaleur, parking privé</li>
+        <li>Supérette à 6 km, restaurants et supermarchés à 11 km</li>
+      </ul>
+      <a href="#planifier" class="btn" data-tab="chambre" style="margin-top:26px">Demander mes dates</a>
+    </div>
+  </div>
+</section>
+
+<section class="planner" id="planifier">
+  <div class="wrap">
+    <span class="kicker rv">Réserver · Commander</span>
+    <h2 class="rv d1">Préparez votre venue en deux minutes</h2>
+    <p class="rv d2" style="max-width:62ch;margin-bottom:34px">Aujourd'hui, tout passe par téléphone. Ici, chacun prépare sa demande — une table, une commande, une nuit — et vous la recevez complète, par mail ou par SMS.</p>
+    <div class="planner-card rv">
+      <div class="tabs" role="tablist" aria-label="Type de demande">
+        <button class="tab" role="tab" id="t-table" aria-selected="true" aria-controls="p-table" data-p="table"><b>Une table</b><small>La Grange d'Hélix</small></button>
+        <button class="tab" role="tab" id="t-commande" aria-selected="false" aria-controls="p-commande" data-p="commande"><b>Des escargots</b><small>Retrait à la ferme</small></button>
+        <button class="tab" role="tab" id="t-chambre" aria-selected="false" aria-controls="p-chambre" data-p="chambre"><b>Une nuit</b><small>Chambre d'hôtes</small></button>
+      </div>
+
+      <div class="panel on" id="p-table" role="tabpanel" aria-labelledby="t-table">
+        <div class="field"><label for="tService">Service</label><select id="tService"></select></div>
+        <div class="field"><label>Nombre de couverts</label>
+          <div class="stepper"><button type="button" data-d="-1" aria-label="Moins">−</button><output id="tCount">2</output><button type="button" data-d="1" aria-label="Plus">+</button></div>
+          <div class="seats" id="seats" aria-hidden="true"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="tName">Votre nom</label><input id="tName" autocomplete="name" placeholder="Nom"></div>
+          <div class="field"><label for="tTel">Téléphone</label><input id="tTel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="summary" id="tSummary" aria-live="polite"></div>
+        <div class="actions">
+          <a class="btn" id="tMail" href="#">Envoyer par mail</a>
+          <a class="btn ghost" id="tSms" href="#">Par SMS</a>
+          <button class="btn ghost" id="tIcs" type="button">Ajouter à mon agenda</button>
+        </div>
+        <p class="note">Dates calculées selon le rythme annoncé (2<sup>e</sup> et 3<sup>e</sup> week-ends, mai à septembre) : la réservation n'est confirmée qu'après votre retour.</p>
+      </div>
+
+      <div class="panel" id="p-commande" role="tabpanel" aria-labelledby="t-commande">
+        <div class="row">
+          <div class="field"><label>Escargots en verrines</label><div class="stepper" data-target="cV"><button type="button" data-d="-1" aria-label="Moins">−</button><output id="cV">0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
+          <div class="field"><label>Escargots surgelés</label><div class="stepper" data-target="cS"><button type="button" data-d="-1" aria-label="Moins">−</button><output id="cS">0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
+        </div>
+        <div class="field"><label for="cWhen">Retrait souhaité</label><select id="cWhen"><option>Dès que possible</option><option>En semaine</option><option>Le week-end</option><option>Pour les fêtes de fin d'année</option></select></div>
+        <div class="row">
+          <div class="field"><label for="cName">Votre nom</label><input id="cName" autocomplete="name" placeholder="Nom"></div>
+          <div class="field"><label for="cTel">Téléphone</label><input id="cTel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="summary" id="cSummary" aria-live="polite"></div>
+        <div class="actions"><a class="btn" id="cMail" href="#">Envoyer ma commande</a><a class="btn ghost" id="cSms" href="#">Par SMS</a></div>
+        <p class="note">Quantités et formats indicatifs, à ajuster selon votre gamme réelle. Aucun prix n'est affiché tant qu'il n'a pas été validé par vous.</p>
+      </div>
+
+      <div class="panel" id="p-chambre" role="tabpanel" aria-labelledby="t-chambre">
+        <div class="row">
+          <div class="field"><label for="rIn">Arrivée</label><input id="rIn" type="date"></div>
+          <div class="field"><label for="rOut">Départ</label><input id="rOut" type="date"></div>
+        </div>
+        <div class="field"><label><input type="checkbox" id="rTable" style="min-height:auto;margin-right:8px">Je souhaite aussi dîner à la Grange d'Hélix si elle est ouverte</label></div>
+        <div class="row">
+          <div class="field"><label for="rName">Votre nom</label><input id="rName" autocomplete="name" placeholder="Nom"></div>
+          <div class="field"><label for="rTel">Téléphone</label><input id="rTel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+        </div>
+        <div class="summary" id="rSummary" aria-live="polite"></div>
+        <div class="actions"><a class="btn" id="rMail" href="#">Demander ces dates</a></div>
+        <p class="note">Chambre pour 2 personnes. Les disponibilités et le tarif sont confirmés par retour.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ferme">
+  <div class="wrap">
+    <span class="kicker rv">La ferme</span>
+    <h2 class="rv d1">Une micro-ferme, et ses habitants</h2>
+    <div class="ferme-life">
+      <div class="life rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 36V22l-4-8 8 4h14c6 0 10 4 10 10v8M14 36v-8M32 36v-6"/><path d="M6 14l-2-6 6 4"/></svg><h3>Les ânes</h3><p>Paisibles, parqués sur place en saison.</p></div>
+      <div class="life rv d1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="22" cy="28" rx="14" ry="9"/><path d="M14 24l4 4 4-4 4 4 4-4M36 26c3-1 6 0 7 2s-2 3-5 2M12 35l-2 4M32 35l2 4"/></svg><h3>Les tortues d'Hermann</h3><p>Des pensionnaires insolites, dans leur parc.</p></div>
+      <div class="life rv d2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 30c0-8 5-14 12-14 3-5 9-5 10 0-2 0-4 2-4 4 4 2 6 6 6 10 0 6-6 10-13 10s-11-4-11-10z"/><path d="M22 40v4M28 40v4M34 20h4"/></svg><h3>Le poulailler</h3><p>Et une cour close, avec jardinet arboré et terrasses.</p></div>
+    </div>
+    <div class="wide-photo rv"><img id="parallax" src="assets/les-jardins-d-helix/ferme.jpg" alt="La cour de la ferme et la maison en pierre" loading="lazy"></div>
+    <p class="rv" style="margin-top:22px;max-width:70ch">Le domaine se trouve en lisière de prairies, sur un site protégé en ZNIEFF pour ses richesses faunistiques et floristiques, aux confins d'un village réputé pour ses murets en pierres sèches.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="kicker rv">Nous trouver</span>
+      <h2 class="rv d1">Contact</h2>
+      <div class="coords rv d2">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>106 route de Chassagne<br>71800 Ouroux-sous-le-Bois-Sainte-Marie</span></div>
+        <a href="tel:+33647122242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>06 47 12 22 42<small>Élevage et ferme-auberge</small></span></a>
+        <a href="tel:+33770282200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>07 70 28 22 00<small>Chambre d'hôtes</small></span></a>
+        <a href="mailto:val.tesch@orange.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>val.tesch@orange.fr</span></a>
+        <a href="https://www.facebook.com/les.jardins.d.helix/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg><span>Suivre la ferme sur Facebook</span></a>
+      </div>
+      <p class="rv d3" style="margin-top:18px;font-size:.92rem;color:#5a5a50">Vente à la ferme toute l'année sur rendez-vous. Visites de préférence de juin à mi-septembre.</p>
+    </div>
+    <div class="map rv d2">
+      <iframe title="Carte : Ouroux-sous-le-Bois-Sainte-Marie" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.26%2C46.33%2C4.36%2C46.39&amp;layer=mapnik&amp;marker=46.362%2C4.31"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="mobile-cta"><a class="btn" href="#planifier">Réserver</a><a class="btn ghost" style="background:var(--blanc)" href="tel:+33647122242">Appeler</a></div>
+
+<footer>
+  <div class="wrap">
+    <div style="font-family:var(--font-titre);font-size:1.3rem;color:#fff">Les Jardins d'Hélix</div>
+    <div>Élevage d'escargots · Ferme-auberge La Grange d'Hélix · Chambre d'hôtes — Ouroux-sous-le-Bois-Sainte-Marie (71)</div>
+    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les informations proviennent des fiches publiques de l'office de tourisme du Charolais-Brionnais et du Sud Brionnais. Les deux photos (ferme, cour) sont celles publiées pour l'établissement ; les photos des produits restent à fournir. L'entreprise n'ayant pas de site, les couleurs sont approchées à partir de la ferme elle-même et restent ajustables. Les dates de la ferme-auberge sont calculées à partir du rythme annoncé et doivent être confirmées.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EMAIL = 'val.tesch@orange.fr', SMS = '+33647122242';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  /* nav */
+  const nav = $('#nav'), burger = $('#burger'), menu = $('#menu');
+  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  /* escargot de progression + spirale + parallax */
+  const snail = $('#trailSnail'), line = $('#trailLine'), sp = $('#spiralPath'), par = $('#parallax');
+  const L = sp.getTotalLength(); sp.style.strokeDasharray = L; sp.style.strokeDashoffset = reduce ? 0 : L;
+  if (!reduce) setTimeout(() => { sp.style.transition = 'stroke-dashoffset 3.2s cubic-bezier(.22,.8,.26,1)'; sp.style.strokeDashoffset = L * .35; }, 300);
+  const onScroll = () => {
+    const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    snail.style.left = (2 + p * 96) + '%'; line.style.width = (2 + p * 96) + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 10);
+    if (!reduce) {
+      sp.style.strokeDashoffset = L * Math.max(0, .35 - h.scrollTop / 1600);
+      const r = par.parentElement.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) par.style.transform = `translateY(${(r.top / innerHeight - .5) * -60}px)`;
+    }
+    $$('.nav ul a').forEach(a => { const s = $(a.getAttribute('href')); if (s) { const b = s.getBoundingClientRect(); a.classList.toggle('active', b.top < 140 && b.bottom > 140); } });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* cycle élevage */
+  const steps = [
+    ['Naître', 'Nos escargots naissent ici, à la ferme : rien n\'est acheté à l\'extérieur.'],
+    ['Grandir', 'Ils grandissent en plein air, sans OGM, sans produits phytosanitaires et sans antibiotiques.'],
+    ['Transformer', 'Ils sont transformés sur place, en verrines ou surgelés, prêts pour la vente à la ferme.']
+  ];
+  const prog = $('#cycleProg'), cs = $('#cycleSnail');
+  const setStep = i => {
+    $$('.step-btns button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    prog.style.transition = 'stroke-dashoffset .9s cubic-bezier(.22,.8,.26,1)';
+    prog.style.strokeDashoffset = 754 - 754 * (i + 1) / 3;
+    cs.style.transform = `rotate(${120 * (i + 1)}deg)`;
+    $('#cycleTitle').textContent = steps[i][0]; $('#cycleSub').textContent = `étape ${i + 1} sur 3`;
+    const t = $('#cycleText'); t.style.opacity = 0; setTimeout(() => { t.textContent = steps[i][1]; t.style.opacity = 1; }, 200);
+  };
+  $$('.step-btns button').forEach(b => b.addEventListener('click', () => { setStep(+b.dataset.step); auto = false; }));
+  let auto = !reduce, cur = 0;
+  const cycIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { setStep(0); cycIO.disconnect(); const iv = setInterval(() => { if (!auto) return clearInterval(iv); cur = (cur + 1) % 3; setStep(cur); }, 3600); } }, { threshold: .4 });
+  cycIO.observe($('.cycle'));
+
+  /* dates ferme-auberge : 2e et 3e week-ends (samedi), mai à septembre */
+  const fmt = d => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const services = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (let y = today.getFullYear(); y <= today.getFullYear() + 1; y++) for (let m = 4; m <= 8; m++) {
+    const sats = []; const d = new Date(y, m, 1);
+    while (d.getMonth() === m) { if (d.getDay() === 6) sats.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    [sats[1], sats[2]].forEach(sat => {
+      const fri = new Date(sat); fri.setDate(sat.getDate() - 1);
+      const sun = new Date(sat); sun.setDate(sat.getDate() + 1);
+      [[fri, 'soir', '19:00', '21:00'], [sat, 'soir', '19:00', '21:00'], [sun, 'midi', '11:30', '13:30']].forEach(([dt, mo, a, b]) => { if (dt >= today) services.push({ dt, mo, a, b }); });
+    });
+  }
+  const next = services.slice(0, 9);
+  const sel = $('#tService');
+  next.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${fmt(s.dt)} — ${s.mo} (${s.a.replace(':', 'h')})`; sel.appendChild(o); });
+  const chips = $('#nextDates');
+  next.slice(0, 6).forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button';
+    b.innerHTML = `${fmt(s.dt)}<small>${s.mo} · ${s.a.replace(':', 'h')}</small>`;
+    b.addEventListener('click', () => { sel.value = i; openTab('table'); $('#planifier').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); update(); });
+    chips.appendChild(b);
+  });
+
+  /* onglets */
+  const openTab = p => {
+    $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.p === p));
+    $$('.panel').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+  };
+  $$('.tab').forEach(t => t.addEventListener('click', () => openTab(t.dataset.p)));
+  $$('[data-tab]').forEach(a => a.addEventListener('click', () => openTab(a.dataset.tab)));
+
+  /* steppers */
+  $$('.stepper').forEach(st => st.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const out = st.querySelector('output'); const max = out.id === 'tCount' ? 20 : 50, min = out.id === 'tCount' ? 1 : 0;
+    out.textContent = Math.min(max, Math.max(min, +out.textContent + +b.dataset.d)); update();
+  })));
+  $$('input,select').forEach(el => el.addEventListener('input', update));
+
+  const mail = (subj, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const sms = body => `sms:${SMS}?&body=${encodeURIComponent(body)}`;
+  function update() {
+    /* table */
+    const s = next[+sel.value || 0], n = +$('#tCount').textContent, nm = $('#tName').value || '…', tel = $('#tTel').value || '…';
+    $('#seats').innerHTML = Array.from({ length: 20 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+    if (s) {
+      const txt = `Bonjour, je souhaite réserver ${n} couvert${n > 1 ? 's' : ''} à la Grange d'Hélix le ${fmt(s.dt)} (${s.mo}, ${s.a.replace(':', 'h')}). Nom : ${nm}. Tél : ${tel}.`;
+      $('#tSummary').innerHTML = `<b>${n} couvert${n > 1 ? 's' : ''}</b> · ${fmt(s.dt)}, ${s.mo} · sur 20 places au total`;
+      $('#tMail').href = mail('Réservation — La Grange d\'Hélix', txt); $('#tSms').href = sms(txt);
+    }
+    /* commande */
+    const v = +$('#cV').textContent, f = +$('#cS').textContent;
+    const items = [v && `${v} verrine${v > 1 ? 's' : ''}`, f && `${f} sachet${f > 1 ? 's' : ''} surgelé${f > 1 ? 's' : ''}`].filter(Boolean);
+    const ctxt = `Bonjour, je souhaite commander : ${items.join(' + ') || '(à préciser)'}. Retrait : ${$('#cWhen').value}. Nom : ${$('#cName').value || '…'}. Tél : ${$('#cTel').value || '…'}.`;
+    $('#cSummary').innerHTML = items.length ? `<b>${items.join(' + ')}</b> · retrait ${$('#cWhen').value.toLowerCase()}` : 'Choisissez vos quantités ci-dessus.';
+    $('#cMail').href = mail('Commande d\'escargots — retrait à la ferme', ctxt); $('#cSms').href = sms(ctxt);
+    /* chambre */
+    const a = $('#rIn').value, d = $('#rOut').value; let nights = 0;
+    if (a && d) nights = Math.round((new Date(d) - new Date(a)) / 864e5);
+    const ds = x => x ? new Date(x).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '…';
+    $('#rSummary').innerHTML = nights > 0 ? `<b>${nights} nuit${nights > 1 ? 's' : ''}</b> · du ${ds(a)} au ${ds(d)}${$('#rTable').checked ? ' · avec dîner à la Grange si ouverte' : ''}` : 'Choisissez vos dates d\'arrivée et de départ.';
+    $('#rMail').href = mail('Chambre d\'hôtes — demande de disponibilité', `Bonjour, la chambre est-elle disponible du ${ds(a)} au ${ds(d)} (${nights > 0 ? nights : '?'} nuit(s)) pour 2 personnes ?${$('#rTable').checked ? ' Nous aimerions aussi dîner à la Grange d\'Hélix si elle est ouverte.' : ''} Nom : ${$('#rName').value || '…'}. Tél : ${$('#rTel').value || '…'}.`);
+  }
+  const t = new Date(); $('#rIn').min = t.toISOString().slice(0, 10); $('#rOut').min = $('#rIn').min;
+  update();
+
+  /* export .ics */
+  $('#tIcs').addEventListener('click', () => {
+    const s = next[+sel.value || 0]; if (!s) return;
+    const z = (dt, hm) => { const [h, m] = hm.split(':'); const x = new Date(dt); x.setHours(+h, +m, 0, 0); return x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0') + 'T' + String(x.getHours()).padStart(2, '0') + String(x.getMinutes()).padStart(2, '0') + '00'; };
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Les Jardins d Helix//FR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@jardins-helix', 'DTSTART:' + z(s.dt, s.a), 'DTEND:' + z(s.dt, s.b), 'SUMMARY:La Grange d\'Hélix (à confirmer)', 'LOCATION:106 route de Chassagne\\, 71800 Ouroux-sous-le-Bois-Sainte-Marie', 'DESCRIPTION:Demande de réservation ferme-auberge - 06 47 12 22 42', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'grange-d-helix.ics'; a.click();
+  });
+})();
+</script>
+</body>
+</html>
