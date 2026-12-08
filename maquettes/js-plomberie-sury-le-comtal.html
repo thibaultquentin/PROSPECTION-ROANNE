@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS Plomberie — Plombier chauffagiste à Sury-le-Comtal et alentours</title>
+<meta name="description" content="JS Plomberie, plombier chauffagiste installé à Sury-le-Comtal depuis 2002 : chaudières gaz et fioul, pompes à chaleur, climatisation, chauffe-eau thermodynamiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CHARTE — JS Plomberie n'a pas de site ni de charte publiée.
+   Couleurs et polices ci-dessous : PROPOSITION, à remplacer
+   par le logo / les couleurs du véhicule ou des devis.
+   ========================================================= */
+:root{
+  --bleu: #0d4a7a;        /* bleu « eau » principal */
+  --bleu-fonce: #082f4f;  /* fonds sombres */
+  --bleu-clair: #e8f2fa;  /* fonds de sections */
+  --cuivre: #c8692e;      /* accent : cuivre des raccords */
+  --cuivre-clair: #f6e4d6;
+  --flamme: #e8a13a;      /* chauffage */
+  --texte: #14212d;
+  --gris: #5b6a77;
+  --blanc: #ffffff;
+  --font-titre: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-texte: "Barlow", "Segoe UI", sans-serif;
+  --rayon: 14px;
+  --ease: cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-texte);color:var(--texte);background:var(--blanc);line-height:1.6;font-size:17px;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-titre);line-height:1.05;letter-spacing:.01em}
+h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.2rem);text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cuivre)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--cuivre)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:var(--font-texte);transition:transform .25s var(--ease),background .25s,box-shadow .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-cuivre{background:var(--cuivre);color:#fff;box-shadow:0 10px 24px -10px rgba(200,105,46,.7)}
+.btn-cuivre:hover{background:#b25a23}
+.btn-ligne{border-color:currentColor;background:transparent}
+.btn-ligne:hover{background:rgba(255,255,255,.12)}
+:focus-visible{outline:3px solid var(--flamme);outline-offset:3px;border-radius:6px}
+
+/* Bandeau démo */
+.demo{background:var(--texte);color:#cfd8e0;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+.demo strong{color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:#e3e9ee;box-shadow:0 8px 24px -18px rgba(8,47,79,.5)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.logo-mark{width:44px;height:44px;border-radius:12px;background:var(--bleu);display:grid;place-items:center;color:#fff;font-family:var(--font-titre);font-weight:800;font-size:1.25rem;position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:var(--cuivre);transform:translateY(100%);transition:transform .4s var(--ease)}
+.logo:hover .logo-mark::after{transform:none}
+.logo-mark span{position:relative;z-index:1}
+.logo-txt{font-family:var(--font-titre);font-weight:800;font-size:1.35rem;text-transform:uppercase;line-height:1}
+.logo-txt small{display:block;font-family:var(--font-texte);font-weight:500;font-size:.72rem;letter-spacing:.12em;color:var(--gris)}
+.menu{display:flex;gap:1.6rem;list-style:none}
+.menu a{text-decoration:none;font-weight:600;font-size:.95rem;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--cuivre);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover::after,.menu a.actif::after{transform:scaleX(1)}
+.nav-tel{display:flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;color:var(--bleu);white-space:nowrap}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--texte);margin:5px auto;transition:transform .3s,opacity .3s}
+@media (max-width:900px){
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:#fff;padding:1.2rem 16px 1.6rem;gap:1rem;box-shadow:0 20px 30px -20px rgba(0,0,0,.3);transform:translateY(-130%);transition:transform .4s var(--ease)}
+  .menu.ouvert{transform:none}
+  .burger{display:block}
+  .nav-tel .txt{display:none}
+}
+
+/* Hero */
+.hero{position:relative;background:var(--bleu-fonce);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:clamp(3rem,6vw,5.5rem) 0}
+.hero h1{font-size:clamp(2.7rem,1.6rem + 4.6vw,5.4rem);text-transform:uppercase;margin:1rem 0 1.2rem}
+.hero h1 em{font-style:normal;color:var(--flamme)}
+.hero p.lead{font-size:1.15rem;color:#cfe0ee;max-width:34rem}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero .eyebrow{color:var(--flamme)}
+.hero .eyebrow::before{background:var(--flamme)}
+.hero-infos{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;font-size:.92rem;color:#b9cfe1}
+.hero-infos b{display:block;color:#fff;font-family:var(--font-titre);font-size:1.6rem;letter-spacing:.02em}
+.pipes{width:100%;height:auto}
+.pipes .tube{fill:none;stroke:#2d6a99;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.pipes .flux{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:10 22;animation:flux 1.6s linear infinite}
+.pipes .chaud{stroke:var(--flamme)}
+.pipes .froid{stroke:#7cc4f2;animation-direction:reverse}
+.pipes .raccord{fill:var(--cuivre)}
+@keyframes flux{to{stroke-dashoffset:-64}}
+.goutte{animation:goutte 2.4s var(--ease) infinite}
+@keyframes goutte{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(46px);opacity:1}100%{transform:translateY(52px);opacity:0}}
+.flamme-svg{transform-origin:50% 100%;animation:flamme 1.2s ease-in-out infinite alternate}
+@keyframes flamme{from{transform:scaleY(.9) skewX(-2deg)}to{transform:scaleY(1.08) skewX(2deg)}}
+.vague{position:absolute;left:0;right:0;bottom:-1px;height:60px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visuel{max-width:420px;margin:0 auto}}
+
+/* Bandeau défilant */
+.defile{background:var(--cuivre);color:#fff;overflow:hidden;white-space:nowrap;padding:.8rem 0;font-family:var(--font-titre);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.06em}
+.defile-piste{display:inline-flex;gap:2.5rem;animation:defile 30s linear infinite}
+.defile-piste span::after{content:"•";margin-left:2.5rem;opacity:.6}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+.entete{max-width:44rem;margin-bottom:3rem}
+.entete p{color:var(--gris);margin-top:1rem;font-size:1.05rem}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.carte{position:relative;background:#fff;border:1px solid #e1e8ee;border-radius:var(--rayon);padding:1.8rem 1.6rem 1.6rem;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.carte::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--bleu),var(--cuivre));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.carte:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(8,47,79,.45);border-color:transparent}
+.carte:hover::before{transform:scaleX(1)}
+.carte .ico{width:58px;height:58px;border-radius:14px;background:var(--bleu-clair);display:grid;place-items:center;margin-bottom:1.2rem;transition:background .3s,transform .4s var(--ease)}
+.carte:hover .ico{background:var(--cuivre-clair);transform:rotate(-6deg)}
+.carte h3{font-size:1.55rem;text-transform:uppercase;margin-bottom:.5rem}
+.carte p{color:var(--gris);font-size:.98rem}
+.carte .num{position:absolute;right:1.2rem;top:1rem;font-family:var(--font-titre);font-weight:800;font-size:3rem;color:#eef3f7;line-height:1}
+
+/* Outil */
+.outil-zone{background:var(--bleu-clair)}
+.outil{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(8,47,79,.55)}
+.outil-gauche{padding:clamp(1.5rem,3vw,2.6rem)}
+.etapes{display:flex;gap:.4rem;margin-bottom:1.6rem}
+.etapes i{flex:1;height:5px;border-radius:5px;background:#dde7ef;overflow:hidden;position:relative}
+.etapes i::after{content:"";position:absolute;inset:0;background:var(--cuivre);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.etapes i.fait::after{transform:scaleX(1)}
+.q{display:none;animation:entree .45s var(--ease)}
+.q.active{display:block}
+@keyframes entree{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.q h3{font-size:1.7rem;text-transform:uppercase;margin-bottom:.3rem}
+.q .aide{color:var(--gris);font-size:.95rem;margin-bottom:1.2rem}
+.choix{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.choix button{display:flex;align-items:center;gap:.7rem;text-align:left;padding:.9rem 1rem;border:2px solid #dde7ef;border-radius:12px;background:#fff;font:600 .98rem var(--font-texte);color:var(--texte);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.choix button:hover{border-color:var(--bleu);transform:translateY(-2px)}
+.choix button.sel{border-color:var(--cuivre);background:var(--cuivre-clair)}
+.choix button .e{font-size:1.4rem;line-height:1}
+.q textarea,.q input{width:100%;padding:.85rem 1rem;border:2px solid #dde7ef;border-radius:12px;font:inherit;resize:vertical}
+.q textarea:focus,.q input:focus{border-color:var(--bleu);outline:none}
+.q label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .35rem}
+.nav-q{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem}
+.retour{background:none;border:0;font:600 .95rem var(--font-texte);color:var(--gris);cursor:pointer;padding:.5rem 0}
+.retour[hidden]{display:block;visibility:hidden}
+.outil-droite{background:var(--bleu-fonce);color:#fff;padding:clamp(1.5rem,3vw,2.6rem);display:flex;flex-direction:column;gap:1rem;position:relative;overflow:hidden}
+.outil-droite h4{font-family:var(--font-titre);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em}
+.fiche{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.1rem 1.2rem;font-size:.95rem}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1rem}
+.fiche dt{color:#8fb3d1}
+.fiche dd{font-weight:600}
+.fiche dd.vide{color:#58789a;font-weight:400;font-style:italic}
+.bon-a-savoir{background:rgba(232,161,58,.14);border-left:4px solid var(--flamme);border-radius:0 12px 12px 0;padding:.9rem 1.1rem;font-size:.92rem;color:#f3e3c9;min-height:3rem;transition:opacity .3s}
+.bon-a-savoir b{color:#fff}
+.outil-droite .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+.outil-droite .btn{padding:.8rem 1.2rem;font-size:.95rem}
+@media (max-width:900px){.outil{grid-template-columns:1fr}}
+@media (max-width:480px){.choix{grid-template-columns:1fr}}
+
+/* Rappel entretien */
+.rappel{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:center}
+.rappel-carte{background:#fff;border:1px solid #e1e8ee;border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 24px 48px -36px rgba(8,47,79,.5)}
+.rappel-carte label{display:block;font-weight:600;font-size:.9rem;margin:1rem 0 .35rem}
+.rappel-carte select,.rappel-carte input{width:100%;padding:.8rem 1rem;border:2px solid #dde7ef;border-radius:12px;font:inherit;background:#fff}
+.echeance{margin-top:1.4rem;display:flex;align-items:center;gap:1.2rem;padding:1.1rem 1.2rem;border-radius:14px;background:var(--bleu-clair)}
+.jauge{--p:0;width:78px;height:78px;border-radius:50%;flex:none;background:conic-gradient(var(--c,var(--bleu)) calc(var(--p)*1%),#d4e2ee 0);display:grid;place-items:center;transition:--p .6s}
+.jauge span{width:60px;height:60px;border-radius:50%;background:var(--bleu-clair);display:grid;place-items:center;font-family:var(--font-titre);font-weight:800;font-size:1.05rem;text-align:center;line-height:1}
+.echeance p{font-size:.95rem}
+.echeance b{font-family:var(--font-titre);font-size:1.4rem;display:block}
+.rappel-carte .btn{margin-top:1.2rem}
+.regles{list-style:none;display:grid;gap:.9rem;margin-top:1.6rem}
+.regles li{display:flex;gap:.9rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:12px;background:#f6f9fb}
+.regles li b{display:block}
+.regles .pastille{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cuivre);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--font-titre)}
+@media (max-width:900px){.rappel{grid-template-columns:1fr}}
+
+/* Réalisations */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.a-fournir{aspect-ratio:4/3;border:2px dashed #c4d3df;border-radius:var(--rayon);display:grid;place-items:center;text-align:center;color:var(--gris);font-size:.92rem;padding:1rem;background:repeating-linear-gradient(135deg,#f7fafc 0 14px,#f0f5f9 14px 28px)}
+.a-fournir b{display:block;font-family:var(--font-titre);font-size:1.2rem;color:var(--bleu);text-transform:uppercase}
+@media (max-width:700px){.galerie{grid-template-columns:1fr 1fr}}
+
+/* Contact */
+.contact{background:var(--bleu-fonce);color:#fff;position:relative;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.contact h2{color:#fff}
+.coord{display:grid;gap:1rem;margin-top:2rem}
+.coord a,.coord div{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.2rem;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-decoration:none;transition:background .25s,transform .25s var(--ease)}
+.coord a:hover{background:rgba(255,255,255,.12);transform:translateX(6px)}
+.coord small{display:block;color:#8fb3d1;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+.coord strong{font-size:1.1rem}
+.coord .ic{width:44px;height:44px;border-radius:12px;background:var(--cuivre);display:grid;place-items:center;flex:none}
+.carte-map{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.15);height:100%;min-height:340px}
+.carte-map iframe{width:100%;height:100%;min-height:340px;border:0;filter:saturate(.8)}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+footer{background:#061f35;color:#8fa6ba;font-size:.85rem;padding:2rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer p{max-width:46rem}
+
+/* Bouton d'appel mobile */
+.appel-flottant{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--cuivre);display:none;place-items:center;box-shadow:0 12px 26px -8px rgba(200,105,46,.8)}
+.appel-flottant::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--cuivre);animation:onde 2s ease-out infinite}
+@keyframes onde{to{transform:scale(1.6);opacity:0}}
+@media (max-width:900px){.appel-flottant{display:grid}}
+
+/* Apparitions */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vu{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Plumber",
+  "name":"JS Plomberie",
+  "description":"Plombier chauffagiste : chaudières gaz et fioul, pompes à chaleur, climatisation, chauffe-eau thermodynamiques.",
+  "telephone":"+33477308851",
+  "email":"jsplomberie@orange.fr",
+  "address":{"@type":"PostalAddress","streetAddress":"429 route d'Epeluy","postalCode":"42450","addressLocality":"Sury-le-Comtal","addressRegion":"Loire","addressCountry":"FR"},
+  "areaServed":"Sury-le-Comtal et alentours",
+  "foundingDate":"2002",
+  "identifier":"SIRET 440 581 122 00015"
+}
+</script>
+</head>
+<body>
+
+<div class="demo"><strong>Maquette de démonstration</strong> — proposition de site pour JS Plomberie, non publiée.</div>
+
+<header id="haut">
+  <div class="wrap nav">
+    <a href="#accueil" class="logo" aria-label="JS Plomberie, accueil">
+      <span class="logo-mark"><span>JS</span></span>
+      <span class="logo-txt">JS Plomberie<small>Sury-le-Comtal</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">Nos métiers</a></li>
+      <li><a href="#demande">Votre demande</a></li>
+      <li><a href="#entretien">Entretien</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-tel" href="tel:+33477308851">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span class="txt">04 77 30 88 51</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="accueil">
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv">Plomberie · Chauffage · Climatisation</span>
+      <h1 class="rv d1">Votre plombier <em>chauffagiste</em> à Sury-le-Comtal</h1>
+      <p class="lead rv d2">Chaudières gaz et fioul, pompes à chaleur, climatisation et chauffe-eau thermodynamiques : JS Plomberie installe, remplace et entretient vos équipements depuis 2002.</p>
+      <div class="ctas rv d3">
+        <a href="#demande" class="btn btn-cuivre">Préparer ma demande
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="tel:+33477308851" class="btn btn-ligne">04 77 30 88 51</a>
+      </div>
+      <div class="hero-infos rv d4">
+        <div><b>2002</b>installée à Sury-le-Comtal</div>
+        <div><b>Gaz · Fioul · PAC</b>chauffage toutes énergies</div>
+        <div><b>Eau &amp; gaz</b>installations sanitaires</div>
+      </div>
+    </div>
+    <div class="hero-visuel rv d2" aria-hidden="true">
+      <svg class="pipes" viewBox="0 0 420 420">
+        <!-- ballon / chaudière -->
+        <rect x="150" y="40" width="120" height="170" rx="18" fill="#123f63" stroke="#2d6a99" stroke-width="3"/>
+        <rect x="172" y="66" width="76" height="12" rx="6" fill="#2d6a99"/>
+        <circle cx="210" cy="120" r="26" fill="#0b3352" stroke="#2d6a99" stroke-width="3"/>
+        <g transform="translate(198 100)"><path class="flamme-svg" d="M12 36c-9 0-14-6-14-13 0-8 7-12 9-20 3 6 4 9 8 12 2-3 2-6 2-8 4 4 9 10 9 16 0 7-5 13-14 13z" fill="#e8a13a"/></g>
+        <rect x="178" y="170" width="64" height="18" rx="5" fill="#0b3352"/>
+        <circle cx="194" cy="179" r="4" fill="#7cc4f2"/><circle cx="210" cy="179" r="4" fill="#e8a13a"/><circle cx="226" cy="179" r="4" fill="#2d6a99"/>
+        <!-- tubes -->
+        <path class="tube" d="M185 210 V270 H70 V380"/>
+        <path class="tube" d="M235 210 V300 H350 V380"/>
+        <path class="tube" d="M210 210 V340"/>
+        <path class="flux chaud" d="M235 210 V300 H350 V380"/>
+        <path class="flux froid" d="M185 210 V270 H70 V380"/>
+        <path class="flux chaud" d="M210 210 V340" style="animation-duration:2.2s"/>
+        <!-- raccords cuivre -->
+        <rect class="raccord" x="176" y="262" width="18" height="16" rx="3"/>
+        <rect class="raccord" x="61" y="262" width="18" height="16" rx="3"/>
+        <rect class="raccord" x="226" y="292" width="18" height="16" rx="3"/>
+        <rect class="raccord" x="341" y="292" width="18" height="16" rx="3"/>
+        <!-- robinet -->
+        <path d="M200 340 h20 v12 h18 v14 h-12 v-6 h-26z" fill="#c8692e"/>
+        <g class="goutte"><path d="M232 370c0 0-6 8-6 12a6 6 0 0 0 12 0c0-4-6-12-6-12z" fill="#7cc4f2"/></g>
+        <!-- radiateur -->
+        <g transform="translate(300 330)"><rect width="90" height="56" rx="8" fill="#123f63" stroke="#2d6a99" stroke-width="3"/>
+          <g stroke="#e8a13a" stroke-width="5" stroke-linecap="round"><path d="M18 12v32"/><path d="M36 12v32"/><path d="M54 12v32"/><path d="M72 12v32"/></g></g>
+        <!-- évier -->
+        <g transform="translate(20 330)"><rect width="100" height="40" rx="8" fill="#123f63" stroke="#2d6a99" stroke-width="3"/><path d="M14 12h72" stroke="#7cc4f2" stroke-width="4" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+  <svg class="vague" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 60 480 0 720 26 S 1200 56 1440 22 V60 H0z" fill="#c8692e"/></svg>
+</section>
+
+<div class="defile" aria-hidden="true">
+  <div class="defile-piste">
+    <span>Chaudières gaz</span><span>Chaudières fioul</span><span>Pompes à chaleur</span><span>Climatisation</span><span>Chauffe-eau thermodynamiques</span><span>Installations eau &amp; gaz</span>
+    <span>Chaudières gaz</span><span>Chaudières fioul</span><span>Pompes à chaleur</span><span>Climatisation</span><span>Chauffe-eau thermodynamiques</span><span>Installations eau &amp; gaz</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="eyebrow">Nos métiers</span>
+      <h2 style="margin-top:.8rem">Chauffage, eau chaude et plomberie</h2>
+      <p>Une petite entreprise locale qui suit vos installations de la pose jusqu'à l'entretien.</p>
+    </div>
+    <div class="services">
+      <article class="carte rv d1"><span class="num">01</span>
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 16c-2 0-3-1.3-3-2.8 0-1.8 1.6-2.6 2-4.2.7 1.3 1 2 1.8 2.6.4-.6.4-1.3.4-1.7.9.9 1.8 2.1 1.8 3.3 0 1.5-1 2.8-3 2.8z"/><path d="M9 5h6"/></svg></div>
+        <h3>Chaudières gaz et fioul</h3>
+        <p>Installation, remplacement et entretien de chaudières gaz ou fioul.</p>
+      </article>
+      <article class="carte rv d2"><span class="num">02</span>
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="12" r="4"/><path d="M9 8v8M5 12h8M16 9h3M16 12h3M16 15h3"/></svg></div>
+        <h3>Pompes à chaleur</h3>
+        <p>Pose et suivi de pompes à chaleur pour le chauffage de la maison.</p>
+      </article>
+      <article class="carte rv d3"><span class="num">03</span>
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6.9l14.2 10.2M19.1 6.9 4.9 17.1"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></svg></div>
+        <h3>Climatisation</h3>
+        <p>Installation de climatisation pour garder la fraîcheur l'été.</p>
+      </article>
+      <article class="carte rv d4"><span class="num">04</span>
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M10 8h4M12 12v5"/></svg></div>
+        <h3>Chauffe-eau thermodynamiques</h3>
+        <p>Remplacement de ballon électrique par un chauffe-eau thermodynamique.</p>
+      </article>
+      <article class="carte rv d2"><span class="num">05</span>
+        <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h9a3 3 0 0 1 3 3v1M4 6v8M16 14v2"/><path d="M16 19c0 0-1.5 1.8-1.5 2.6a1.5 1.5 0 0 0 3 0c0-.8-1.5-2.6-1.5-2.6z"/></svg></div>
+        <h3>Installations eau &amp; gaz</h3>
+        <p>Travaux d'installation d'eau et de gaz, raccordements et réseaux sanitaires.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="demande" class="outil-zone">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="eyebrow">Votre demande en 4 questions</span>
+      <h2 style="margin-top:.8rem">Dites-nous ce qu'il se passe</h2>
+      <p>Répondez à quelques questions : votre demande arrive complète, avec l'essentiel pour vous rappeler ou préparer un devis sans aller-retour.</p>
+    </div>
+    <div class="outil rv">
+      <div class="outil-gauche">
+        <div class="etapes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="q active" data-q="0">
+          <h3>Quel est votre besoin ?</h3>
+          <p class="aide">Choisissez la situation la plus proche.</p>
+          <div class="choix" data-champ="besoin">
+            <button type="button" data-v="Panne / dépannage"><span class="e">⚠️</span>Panne</button>
+            <button type="button" data-v="Entretien annuel"><span class="e">🔧</span>Entretien</button>
+            <button type="button" data-v="Remplacement d'un équipement"><span class="e">🔄</span>Remplacement</button>
+            <button type="button" data-v="Nouvelle installation"><span class="e">➕</span>Nouvelle installation</button>
+          </div>
+        </div>
+
+        <div class="q" data-q="1">
+          <h3>Quel équipement ?</h3>
+          <p class="aide">L'appareil concerné par votre demande.</p>
+          <div class="choix" data-champ="equipement">
+            <button type="button" data-v="Chaudière gaz"><span class="e">🔥</span>Chaudière gaz</button>
+            <button type="button" data-v="Chaudière fioul"><span class="e">🛢️</span>Chaudière fioul</button>
+            <button type="button" data-v="Pompe à chaleur"><span class="e">🌀</span>Pompe à chaleur</button>
+            <button type="button" data-v="Climatisation"><span class="e">❄️</span>Climatisation</button>
+            <button type="button" data-v="Chauffe-eau / ballon"><span class="e">💧</span>Chauffe-eau</button>
+            <button type="button" data-v="Plomberie / sanitaire"><span class="e">🚿</span>Plomberie</button>
+          </div>
+        </div>
+
+        <div class="q" data-q="2">
+          <h3>Depuis quand est-il en place ?</h3>
+          <p class="aide">Une estimation suffit.</p>
+          <div class="choix" data-champ="age">
+            <button type="button" data-v="Moins de 5 ans">Moins de 5 ans</button>
+            <button type="button" data-v="5 à 15 ans">5 à 15 ans</button>
+            <button type="button" data-v="Plus de 15 ans">Plus de 15 ans</button>
+            <button type="button" data-v="Pas encore installé / je ne sais pas">Je ne sais pas</button>
+          </div>
+        </div>
+
+        <div class="q" data-q="3">
+          <h3>Vos coordonnées</h3>
+          <p class="aide">Pour être recontacté.</p>
+          <label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom">
+          <label for="commune">Commune</label><input id="commune" autocomplete="address-level2" placeholder="Ex. Sury-le-Comtal">
+          <label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" placeholder="06 …">
+          <label for="msg">En quelques mots (facultatif)</label><textarea id="msg" rows="3" placeholder="Bruit anormal, fuite, code erreur affiché…"></textarea>
+        </div>
+
+        <div class="nav-q">
+          <button type="button" class="retour" id="retour" hidden>← Retour</button>
+          <button type="button" class="btn btn-cuivre" id="suivant" disabled style="opacity:.5">Suivant</button>
+        </div>
+      </div>
+
+      <aside class="outil-droite" aria-live="polite">
+        <h4>Récapitulatif de votre demande</h4>
+        <div class="fiche">
+          <dl>
+            <dt>Besoin</dt><dd id="r-besoin" class="vide">à choisir</dd>
+            <dt>Équipement</dt><dd id="r-equipement" class="vide">à choisir</dd>
+            <dt>Âge</dt><dd id="r-age" class="vide">à choisir</dd>
+            <dt>Contact</dt><dd id="r-contact" class="vide">à compléter</dd>
+          </dl>
+        </div>
+        <div class="bon-a-savoir" id="info">Choisissez votre besoin : un rappel utile s'affichera ici selon votre équipement.</div>
+        <div class="btns">
+          <a class="btn btn-cuivre" id="envoyer" href="mailto:jsplomberie@orange.fr">Envoyer par mail</a>
+          <a class="btn btn-ligne" href="tel:+33477308851">Appeler</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="entretien">
+  <div class="wrap rappel">
+    <div class="rv">
+      <span class="eyebrow">Entretien</span>
+      <h2 style="margin-top:.8rem">Quand faire votre prochain entretien ?</h2>
+      <p style="color:var(--gris);margin-top:1rem">Indiquez votre équipement et la date du dernier passage : l'échéance s'affiche, et vous pouvez l'ajouter à votre agenda en un clic.</p>
+      <ul class="regles">
+        <li><span class="pastille">1</span><div><b>Chaudière gaz ou fioul</b>Entretien obligatoire chaque année (décret n° 2009-649).</div></li>
+        <li><span class="pastille">2</span><div><b>Pompe à chaleur</b>Entretien obligatoire au moins tous les deux ans pour une puissance de 4 à 70 kW (décret n° 2020-912).</div></li>
+        <li><span class="pastille">3</span><div><b>Chaudière fioul</b>L'installation d'une chaudière fioul neuve n'est plus possible depuis le 1er juillet 2022 : à prévoir lors d'un remplacement.</div></li>
+      </ul>
+    </div>
+    <div class="rappel-carte rv d2">
+      <label for="eq">Équipement</label>
+      <select id="eq">
+        <option value="12">Chaudière gaz</option>
+        <option value="12">Chaudière fioul</option>
+        <option value="24">Pompe à chaleur (4 à 70 kW)</option>
+      </select>
+      <label for="der">Date du dernier entretien</label>
+      <input type="date" id="der">
+      <div class="echeance">
+        <div class="jauge" id="jauge"><span id="jauge-txt">—</span></div>
+        <p id="ech-txt">Renseignez la date du dernier entretien.</p>
+      </div>
+      <button type="button" class="btn btn-cuivre" id="ics">Ajouter à mon agenda</button>
+    </div>
+  </div>
+</section>
+
+<section id="realisations" style="background:#f6f9fb">
+  <div class="wrap">
+    <div class="entete rv">
+      <span class="eyebrow">Réalisations</span>
+      <h2 style="margin-top:.8rem">Nos derniers chantiers</h2>
+      <p>Emplacements réservés aux photos de chantiers de JS Plomberie (chaufferie, pompe à chaleur, salle d'eau…).</p>
+    </div>
+    <div class="galerie">
+      <div class="a-fournir rv d1"><div><b>Chaudière</b>photo à fournir par le client</div></div>
+      <div class="a-fournir rv d2"><div><b>Pompe à chaleur</b>photo à fournir par le client</div></div>
+      <div class="a-fournir rv d3"><div><b>Chauffe-eau</b>photo à fournir par le client</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow" style="color:var(--flamme)">Contact</span>
+      <h2 style="margin-top:.8rem">Un projet, une panne, un entretien ?</h2>
+      <div class="coord">
+        <a href="tel:+33477308851"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><small>Téléphone</small><strong>04 77 30 88 51</strong></span></a>
+        <a href="mailto:jsplomberie@orange.fr"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Email</small><strong>jsplomberie@orange.fr</strong></span></a>
+        <div><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Adresse</small><strong>429 route d'Epeluy, 42450 Sury-le-Comtal</strong></span></div>
+      </div>
+    </div>
+    <div class="carte-map rv d2">
+      <iframe title="Plan d'accès JS Plomberie" loading="lazy" src="https://www.google.com/maps?q=429+route+d%27Epeluy+42450+Sury-le-Comtal&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:#fff">JS Plomberie</strong> — 429 route d'Epeluy, 42450 Sury-le-Comtal — SIRET 440 581 122 00015.</p>
+    <p>Maquette de démonstration non contractuelle. JS Plomberie n'ayant pas de site ni de charte publiée, le logo, les couleurs et la typographie sont une proposition ajustable. Aucune photo réelle n'était disponible : les emplacements « à fournir » attendent vos photos de chantiers. Les rappels réglementaires sont donnés à titre indicatif.</p>
+  </div>
+</footer>
+
+<a class="appel-flottant" href="tel:+33477308851" aria-label="Appeler JS Plomberie"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<script>
+(function(){
+  /* Header + menu */
+  var header=document.getElementById('haut');
+  addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>10)},{passive:true});
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('ouvert');burger.setAttribute('aria-expanded',o)});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('ouvert');burger.setAttribute('aria-expanded','false')})});
+
+  /* Apparitions + menu actif */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+    var liens=menu.querySelectorAll('a');
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){liens.forEach(function(l){l.classList.toggle('actif',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s)});
+  } else rv.forEach(function(el){el.classList.add('vu')});
+
+  /* Outil de demande */
+  var etat={besoin:'',equipement:'',age:''},cur=0;
+  var qs=document.querySelectorAll('.q'),barres=document.querySelectorAll('.etapes i');
+  var suiv=document.getElementById('suivant'),ret=document.getElementById('retour'),info=document.getElementById('info');
+  var infos={
+    'Chaudière gaz':"<b>Bon à savoir :</b> l'entretien d'une chaudière gaz est obligatoire chaque année ; l'attestation est à conserver.",
+    'Chaudière fioul':"<b>Bon à savoir :</b> depuis le 1er juillet 2022, on ne peut plus installer de chaudière fioul neuve. En cas de remplacement, d'autres solutions sont à étudier (pompe à chaleur, gaz…).",
+    'Pompe à chaleur':"<b>Bon à savoir :</b> une pompe à chaleur de 4 à 70 kW doit être entretenue au moins tous les deux ans.",
+    'Climatisation':"<b>Bon à savoir :</b> précisez la pièce à rafraîchir et sa surface approximative dans votre message.",
+    'Chauffe-eau / ballon':"<b>Bon à savoir :</b> indiquez la contenance du ballon et le nombre de personnes au foyer pour un remplacement bien dimensionné.",
+    'Plomberie / sanitaire':"<b>Bon à savoir :</b> en cas de fuite, coupez l'arrivée d'eau générale en attendant l'intervention."
+  };
+  function maj(){
+    ['besoin','equipement','age'].forEach(function(k){var d=document.getElementById('r-'+k);d.textContent=etat[k]||'à choisir';d.classList.toggle('vide',!etat[k])});
+    var n=document.getElementById('nom').value.trim(),c=document.getElementById('commune').value.trim(),t=document.getElementById('tel').value.trim();
+    var rc=document.getElementById('r-contact');var txt=[n,c,t].filter(Boolean).join(' · ');rc.textContent=txt||'à compléter';rc.classList.toggle('vide',!txt);
+    if(etat.equipement&&infos[etat.equipement])info.innerHTML=infos[etat.equipement];
+    else if(etat.besoin==='Panne / dépannage')info.innerHTML="<b>Panne :</b> notez le code erreur éventuellement affiché sur l'appareil, il aide à préparer l'intervention.";
+    barres.forEach(function(b,i){b.classList.toggle('fait',i<cur||(i===cur&&pret()))});
+    var corps="Bonjour,\n\nVoici ma demande :\n- Besoin : "+(etat.besoin||'-')+"\n- Équipement : "+(etat.equipement||'-')+"\n- Âge de l'équipement : "+(etat.age||'-')+"\n- Nom : "+(n||'-')+"\n- Commune : "+(c||'-')+"\n- Téléphone : "+(t||'-')+"\n\n"+(document.getElementById('msg').value.trim()||'')+"\n\nMerci.";
+    document.getElementById('envoyer').href='mailto:jsplomberie@orange.fr?subject='+encodeURIComponent('Demande : '+(etat.besoin||'contact')+(etat.equipement?' – '+etat.equipement:''))+'&body='+encodeURIComponent(corps);
+    suiv.disabled=!pret();suiv.style.opacity=pret()?1:.5;
+    suiv.textContent=cur===3?'Terminer':'Suivant';
+    ret.hidden=cur===0;
+  }
+  function pret(){var champ=['besoin','equipement','age'][cur];return champ?!!etat[champ]:true}
+  document.querySelectorAll('.choix').forEach(function(g){
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      g.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+      etat[g.dataset.champ]=b.dataset.v;maj();
+      setTimeout(function(){if(cur<3&&pret())aller(cur+1)},320);
+    });
+  });
+  ['nom','commune','tel','msg'].forEach(function(id){document.getElementById(id).addEventListener('input',maj)});
+  function aller(i){qs[cur].classList.remove('active');cur=i;qs[cur].classList.add('active');maj()}
+  suiv.addEventListener('click',function(){if(cur<3)aller(cur+1);else document.getElementById('envoyer').focus()});
+  ret.addEventListener('click',function(){if(cur>0)aller(cur-1)});
+  maj();
+
+  /* Rappel d'entretien */
+  var eq=document.getElementById('eq'),der=document.getElementById('der'),jauge=document.getElementById('jauge'),jt=document.getElementById('jauge-txt'),et=document.getElementById('ech-txt');
+  var prochaine=null;
+  function calc(){
+    if(!der.value){prochaine=null;return}
+    var d=new Date(der.value+'T09:00:00'),mois=+eq.value;
+    prochaine=new Date(d);prochaine.setMonth(prochaine.getMonth()+mois);
+    var auj=new Date(),total=prochaine-d,ecoule=auj-d;
+    var p=Math.max(0,Math.min(100,ecoule/total*100));
+    var jours=Math.ceil((prochaine-auj)/864e5);
+    jauge.style.setProperty('--p',p.toFixed(0));
+    jauge.style.setProperty('--c',jours<0?'#c0392b':jours<60?'#e8a13a':'#0d4a7a');
+    jt.textContent=jours<0?'En retard':jours+' j';
+    var f=prochaine.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+    et.innerHTML=jours<0?'<b>Entretien à prévoir</b>L\'échéance était le '+f+'.':'<b>'+f+'</b>Date limite du prochain entretien.';
+  }
+  eq.addEventListener('change',calc);der.addEventListener('input',calc);
+  document.getElementById('ics').addEventListener('click',function(){
+    if(!prochaine){der.focus();return}
+    var rappel=new Date(prochaine);rappel.setDate(rappel.getDate()-30);if(rappel<new Date())rappel=new Date(Date.now()+864e5);
+    var p=function(n){return String(n).padStart(2,'0')};
+    var f=function(d){return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())};
+    var lib=eq.options[eq.selectedIndex].text;
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//JS Plomberie//Maquette//FR','BEGIN:VEVENT','UID:'+Date.now()+'@js-plomberie','DTSTAMP:'+f(new Date())+'T090000Z','DTSTART;VALUE=DATE:'+f(rappel),'DTEND;VALUE=DATE:'+f(new Date(rappel.getTime()+864e5)),'SUMMARY:Entretien '+lib+' – appeler JS Plomberie','DESCRIPTION:Échéance le '+prochaine.toLocaleDateString('fr-FR')+'. JS Plomberie : 04 77 30 88 51 – jsplomberie@orange.fr','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='entretien-js-plomberie.ics';document.body.appendChild(a);a.click();a.remove();
+  });
+})();
+</script>
+</body>
+</html>
