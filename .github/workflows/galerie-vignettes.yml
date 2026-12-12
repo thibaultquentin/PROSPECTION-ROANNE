@@ -24,7 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SORTIE: ${{ runner.temp }}/galerie
       BRANCHE: galerie-vignettes
     steps:
       - name: Dépôt (historique complet pour les dates d'ajout, sans les anciens fichiers)
@@ -37,6 +36,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          SORTIE="$RUNNER_TEMP/galerie"
+          echo "SORTIE=$SORTIE" >> "$GITHUB_ENV"
           URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
             git clone --quiet --depth 1 --branch "$BRANCHE" --single-branch "$URL" "$SORTIE"
@@ -62,8 +63,8 @@ jobs:
         run: node galerie/outils/vignettes.mjs
 
       - name: Publication dans la branche galerie-vignettes
-        working-directory: ${{ runner.temp }}/galerie
         run: |
+          cd "$SORTIE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --quiet --orphan nouveau
