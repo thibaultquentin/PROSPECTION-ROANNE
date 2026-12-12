@@ -1,0 +1,72 @@
+# Vignettes des maquettes pour la galerie du tableau de bord (onglet Galerie, partie « Basiques »).
+# Rend les maquettes nouvelles ou modifiées et range planches WebP + index.json dans la branche « galerie-vignettes »
+# (un seul commit, remplacé à chaque passage). Le tableau de bord les lit sur raw.githubusercontent.com.
+name: Vignettes de la galerie
+
+on:
+  push:
+    branches: [main, claude/galerie-vignettes]
+    paths:
+      - "maquettes/*.html"
+      - "galerie/outils/**"
+      - ".github/workflows/galerie-vignettes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: galerie-vignettes
+  cancel-in-progress: false
+
+jobs:
+  vignettes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SORTIE: ${{ runner.temp }}/galerie
+      BRANCHE: galerie-vignettes
+    steps:
+      - name: Dépôt (historique complet pour les dates d'ajout, sans les anciens fichiers)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Résultat du passage précédent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin "$BRANCHE" > /dev/null; then
+            git clone --quiet --depth 1 --branch "$BRANCHE" --single-branch "$URL" "$SORTIE"
+          else
+            mkdir -p "$SORTIE" && git -C "$SORTIE" init --quiet && git -C "$SORTIE" remote add origin "$URL"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: galerie/outils/package-lock.json
+
+      - name: Outils
+        working-directory: galerie/outils
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Rendu des vignettes
+        env:
+          EN_MEME_TEMPS: "6"
+        run: node galerie/outils/vignettes.mjs
+
+      - name: Publication dans la branche galerie-vignettes
+        working-directory: ${{ runner.temp }}/galerie
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan nouveau
+          git add -A
+          git commit --quiet -m "Vignettes de la galerie ($(jq -r '.maquettes | map(select(.r != 1)) | length' index.json) maquettes)"
+          git push --quiet --force origin "nouveau:$BRANCHE"
