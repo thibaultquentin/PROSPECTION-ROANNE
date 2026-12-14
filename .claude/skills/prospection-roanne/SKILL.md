@@ -157,7 +157,7 @@ C'est la partie la plus sensible : le format et le ton doivent être respectés 
    (Reprendre les coordonnées personnelles de l'utilisateur telles que déjà connues/mémorisées — nom, numéro de téléphone — sans les lui redemander si elles sont déjà disponibles dans le contexte ou la mémoire.)
 
 ### Sujet du mail
-Format fixe, toujours le même gabarit : `Nom de l'entreprise - Refonte de site internet (Maquette créée)`. Exemple : « Immo Factory - Refonte de site internet (Maquette créée) » (depuis le 14/12/2026, « Refonte » remplace « Optimisation », à la demande de Thibault). Ne pas varier ce gabarit d'une entreprise à l'autre, même si un objet plus accrocheur semble possible.
+Format fixe, toujours le même gabarit : `Nom de l'entreprise - Optimisation de site internet (Maquette créée)`. Exemple : « Immo Factory - Optimisation de site internet (Maquette créée) ». Ne pas varier ce gabarit d'une entreprise à l'autre, même si un objet plus accrocheur semble possible.
 
 **Nom de l'entreprise, pas nom du destinataire.** Utiliser la raison commerciale / l'enseigne telle qu'affichée publiquement (site, Google, Pages Jaunes) — jamais le nom de la personne à qui le mail est adressé, même quand le mail commence par "Bonjour Monsieur/Madame [Nom]". Quand l'entreprise est individuelle et que son enseigne reprend le nom du gérant (cas fréquent chez les artisans), utiliser l'enseigne complète telle qu'elle apparaît sur la devanture ou le site (ex. « Boucherie Jean-Yves Demont », pas simplement « Jean-Yves Demont » qui se lit comme le nom d'un particulier) : le mot d'activité (Boucherie, Menuiserie, Immobilier…) accolé au nom suffit à signaler qu'il s'agit de l'entreprise et non du destinataire personnel.
 

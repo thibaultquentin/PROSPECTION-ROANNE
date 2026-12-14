@@ -6,7 +6,7 @@ Le mail part en HTML : ci-dessous, le lien vers la maquette est représenté en 
 
 ---
 
-**Sujet :** Lassaigne Menuiserie - Refonte de site internet (Maquette créée)
+**Sujet :** Lassaigne Menuiserie - Optimisation de site internet (Maquette créée)
 
 Bonjour David,
 
