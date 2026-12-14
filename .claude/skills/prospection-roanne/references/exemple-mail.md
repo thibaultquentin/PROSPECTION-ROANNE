@@ -8,6 +8,8 @@ Le mail part en HTML : ci-dessous, le lien vers la maquette est représenté en 
 
 **Sujet :** Lassaigne Menuiserie - Optimisation de site internet (Maquette créée)
 
+(Ici l'entreprise a un site. Sans aucun site, l'objet serait « Lassaigne Menuiserie - Création de site internet (Maquette créée) ».)
+
 Bonjour David,
 
 Thibault Quentin, je conçois des sites sur mesure pour des artisans et commerces locaux.
