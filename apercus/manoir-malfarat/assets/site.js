@@ -61,8 +61,18 @@
       b.addEventListener('click',function(){go(i)});th.appendChild(b)});
     var bs=[].slice.call(th.children);
     function go(i){imgs[k].classList.remove('on');bs[k].classList.remove('on');k=i;imgs[k].classList.add('on');bs[k].classList.add('on')}
-    if(!reduce) setInterval(function(){if(!document.hidden)go((k+1)%imgs.length)},5200+Math.random()*1500);
+    /* défilement lent (retour de M. Veau du 17/12) ; un clic sur une vignette relance l'attente */
+    var tm,DELAI=9000;
+    function auto(){clearInterval(tm);if(!reduce)tm=setInterval(function(){if(!document.hidden)go((k+1)%imgs.length)},DELAI+Math.random()*2000)}
+    bs.forEach(function(b){b.addEventListener('click',auto)});auto();
   });
+
+  /* le menu suit la section affichée (Accueil, Le Manoir, Les Chambres, Réservations) */
+  var liens=[].slice.call(menu.querySelectorAll('a[href^="#"]')),cibles=liens.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function suivre(){var h=nav.offsetHeight+40,j=0;cibles.forEach(function(c,i){if(c&&c.getBoundingClientRect().top<=h)j=i});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)j=cibles.length-1;
+    liens.forEach(function(a,i){a.classList.toggle('on',i===j);if(i===j)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  addEventListener('scroll',suivre,{passive:true});addEventListener('hashchange',suivre);suivre();
 
   /* galerie + agrandissement */
   var G=[].slice.call(document.querySelectorAll('#strip button'));
