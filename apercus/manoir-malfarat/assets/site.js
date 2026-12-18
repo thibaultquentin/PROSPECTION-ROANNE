@@ -57,13 +57,13 @@
   /* galeries des chambres */
   document.querySelectorAll('[data-gal]').forEach(function(g){
     var imgs=[].slice.call(g.querySelectorAll('img')),th=g.querySelector('.thumbs'),k=0;
-    imgs.forEach(function(im,i){var b=document.createElement('button');b.type='button';b.style.backgroundImage='url('+im.getAttribute('src')+')';b.setAttribute('aria-label',T.photo+' '+(i+1));if(!i)b.classList.add('on');
+    imgs.forEach(function(im,i){var b=document.createElement('button');b.type='button';b.style.backgroundImage='url('+im.getAttribute('src').replace('/img/','/img/mini/')+')';b.setAttribute('aria-label',T.photo+' '+(i+1));if(!i)b.classList.add('on');
       b.addEventListener('click',function(){go(i)});th.appendChild(b)});
     var bs=[].slice.call(th.children);
     function go(i){imgs[k].classList.remove('on');bs[k].classList.remove('on');k=i;imgs[k].classList.add('on');bs[k].classList.add('on')}
-    /* défilement lent (retour de M. Veau du 17/12) ; un clic sur une vignette relance l'attente */
-    var tm,DELAI=9000;
-    function auto(){clearInterval(tm);if(!reduce)tm=setInterval(function(){if(!document.hidden)go((k+1)%imgs.length)},DELAI+Math.random()*2000)}
+    /* défilement : 6 à 7 s par photo (retours de M. Veau des 17 et 18/12) ; un clic sur une vignette relance l'attente */
+    var tm,DELAI=6000;
+    function auto(){clearInterval(tm);if(!reduce)tm=setInterval(function(){if(!document.hidden)go((k+1)%imgs.length)},DELAI+Math.random()*1000)}
     bs.forEach(function(b){b.addEventListener('click',auto)});auto();
   });
 
