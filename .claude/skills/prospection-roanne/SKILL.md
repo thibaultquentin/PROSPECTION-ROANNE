@@ -99,6 +99,49 @@ Dans les deux cas :
 - Nommer le fichier `nom-entreprise-ville.html` (minuscules, tirets), cohérent avec le nom qui sera donné à la conversation.
 - Ajouter un bandeau de démonstration discret en haut de page et une mention en pied de page précisant que c'est une maquette de démonstration, prix indicatifs non contractuels, et — si la charte exacte n'a pas pu être récupérée — que les couleurs sont approchées et ajustables.
 
+### Arrivée sur le site : obligatoire sur chaque maquette
+
+Demande de Thibault du 22/12/2026. Le prospect juge le site dès la première seconde : aucun saut de police, aucune apparition brutale.
+
+- **La mauvaise police ne se voit jamais.** Avec Google Fonts en `display=swap`, le titre s'affiche un instant dans une police de secours, parfois sur une ligne de plus, puis saute. Garder l'en-tête et le contenu du premier écran invisibles tant que leurs polices ne sont pas chargées, avec un plafond de 1,8 s pour ne jamais bloquer la page.
+- **Tout le premier écran se pose en fondu**, une seule fois, en 1 à 1,5 s au total : la photo en fondu, puis le titre, le texte et les boutons avec une montée légère (environ 18 px) et un petit décalage entre eux. Pas de rideau, pas d'écran de chargement, pas d'effet voyant. Un mouvement continu de la photo ne remplace pas cette entrée.
+- Sans JavaScript, tout reste visible (la classe `js` est posée par un script). Avec `prefers-reduced-motion`, le contenu s'affiche sans mouvement.
+
+Modèle à adapter aux classes de la maquette (`.hero` = premier écran, `.hero .w` = son contenu, `.hero>img` = sa photo) :
+
+```html
+<!-- premier élément de <body> -->
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- à la fin du CSS -->
+<style>
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+.js header .w,.js .hero .w>*,.js .hero>img{opacity:0}
+.pret header .w{animation:fondu .6s ease both}
+.pret .hero .w>*{animation:arrive .9s cubic-bezier(.2,.7,.2,1) both}
+.pret .hero .w>:nth-child(1){animation-delay:.15s}
+.pret .hero .w>:nth-child(2){animation-delay:.3s}
+.pret .hero .w>:nth-child(3){animation-delay:.45s}
+.pret .hero>img.la{animation:fondu 1.2s ease both}
+@media(prefers-reduced-motion:reduce){.pret header .w,.pret .hero .w>*,.pret .hero>img.la{animation:none;opacity:1}}
+</style>
+
+<!-- juste avant </body> -->
+<script>
+(function(){const d=document,h=d.documentElement,go=()=>h.classList.add('pret');
+ setTimeout(go,1800); /* jamais plus de 1,8 s d'attente */
+ const els=['h1','.hero p','.marque','header nav a'].map(q=>d.querySelector(q)).filter(Boolean);
+ Promise.all(els.map(e=>d.fonts.load(getComputedStyle(e).font,e.textContent))).then(go,go);
+ const i=d.querySelector('.hero>img');if(i){const la=()=>i.classList.add('la');i.decode().then(la,la);setTimeout(la,4000)}
+})();
+</script>
+```
+
+Lister dans `els` un élément pour chaque police et chaque graisse visibles au premier écran. Si la photo a déjà une animation continue, mettre les deux dans la même propriété `animation`, sinon l'une efface l'autre.
+
+**Vérifier avant de publier**, au format ordinateur et au format téléphone : recharger la page et contrôler que le titre n'apparaît jamais dans une autre police, que le fondu se voit, et que tout le premier écran est bien visible à la fin.
+
 ### Photos : priorité et sourcing
 
 Ne jamais laisser un emplacement photo vide par défaut, et ne jamais y mettre n'importe quelle image trouvée sur le web. Appliquer cet ordre de priorité, catégorie par catégorie (chaque rubrique/produit de la maquette peut suivre une branche différente) :
