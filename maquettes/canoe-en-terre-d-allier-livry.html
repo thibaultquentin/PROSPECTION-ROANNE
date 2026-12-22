@@ -207,6 +207,16 @@ footer p+p{margin-top:8px}
 @media(max-width:480px){.tel{display:none}.marque{font-size:1.12rem}.t-g>div{padding:24px 16px}.t-g strong{font-size:3rem}.t-g strong.txt{font-size:1.8rem}.res{padding:20px}.champs{gap:12px}.demo{font-size:12px}.hero .w{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.js .jauge i{transform:none}}
 @media print{body>*:not(main),main>*:not(.compo),.carte,.champs,.nuit,.envoi,.compo .intro{display:none!important}.outil{display:block}.res{color:#000;background:#fff;border:1px solid #000}.res h3{color:#000}.js .rv{opacity:1;transform:none}}
+
+/* arrivée : rien ne s'affiche avant la bonne police, puis tout se pose en fondu */
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+.js header .w,.js .hero .w>*,.js .hero>img{opacity:0}
+.pret header .w{animation:fondu .6s ease both}
+.pret .hero .w>*{animation:arrive .9s cubic-bezier(.2,.7,.2,1) both}
+.pret .hero .w>:nth-child(1){animation-delay:.15s}.pret .hero .w>:nth-child(2){animation-delay:.3s}.pret .hero .w>:nth-child(3){animation-delay:.45s}
+.pret .hero>img.la{animation:fondu 1.2s ease both,flotte 14s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.pret header .w,.pret .hero .w>*,.pret .hero>img.la{opacity:1}}
 </style>
 </head>
 <body>
@@ -452,6 +462,14 @@ if('IntersectionObserver' in window){
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>o.observe(e));
  const a=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#menu a').forEach(l=>l.classList.toggle('on',l.hash=='#'+e.target.id))}),{rootMargin:'-40% 0px -55%'});$$('section[id]').forEach(s=>a.observe(s));
 }else $$('.rv').forEach(e=>e.classList.add('vu'));
+})();
+</script>
+<script>
+(function(){const d=document,h=d.documentElement,go=()=>h.classList.add('pret');
+ setTimeout(go,1800); /* jamais plus de 1,8 s d'attente */
+ const els=['h1','.hero p','.marque','.nav nav a'].map(q=>d.querySelector(q)).filter(Boolean);
+ Promise.all(els.map(e=>d.fonts.load(getComputedStyle(e).font,e.textContent))).then(go,go);
+ const i=d.querySelector('.hero>img'),la=()=>i.classList.add('la');i.decode().then(la,la);setTimeout(la,4000);
 })();
 </script>
 </body>
