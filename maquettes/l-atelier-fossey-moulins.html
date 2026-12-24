@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'atelier Fossey — Pâtissier chocolatier à Moulins | Bûches et commandes de fêtes</title>
+<title>L'atelier Fossey — Pâtissier chocolatier à Moulins | Commande en ligne</title>
 <meta name="description" content="Pâtisserie-chocolaterie de Frédéric Fossey à Moulins : bûches de Noël, entremets, macarons, pièces montées et chocolats, à commander en ligne pour les fêtes.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -261,13 +261,13 @@ footer a{color:#fff}
     <a class="logo" href="#accueil"><span>F</span>L'atelier Fossey</a>
     <ul id="menu">
       <li><a href="#accueil">Accueil</a></li>
-      <li><a href="#fetes">Carte de Noël</a></li>
+      <li><a href="#fetes">Commander</a></li>
       <li><a href="#galerie">Galerie</a></li>
       <li><a href="#evenements">Événements</a></li>
       <li><a href="#apropos">À propos de nous</a></li>
       <li><a href="#contact">Nous contacter</a></li>
     </ul>
-    <a class="btn btn-clair" href="#fetes">Commander pour les fêtes</a>
+    <a class="btn btn-clair" href="#fetes">Commander en ligne</a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -280,7 +280,7 @@ footer a{color:#fff}
       <h1><span class="ligne"><span>L'atelier Fossey</span></span><span class="ligne"><span>Moulins</span></span></h1>
       <p class="baseline">La pâtisserie est un art, une émotion, un souvenir, des bruits et des odeurs...</p>
       <div class="hero-actions">
-        <a class="btn btn-clair" href="#fetes">Commander ma bûche de Noël</a>
+        <a class="btn btn-clair" href="#fetes">Composer ma commande</a>
         <a class="btn btn-ligne" style="border-color:#fff;color:#fff" href="#galerie">Voir nos créations</a>
       </div>
       <div class="compte" id="compteHero" aria-live="polite">
@@ -330,9 +330,9 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="entete-outil reveal">
       <div>
-        <p class="surtitre">Carte de Noël 2026</p>
+        <p class="surtitre">Exemple avec votre carte de Noël 2026</p>
         <h2>Composez votre commande des fêtes</h2>
-        <p>Toute la carte de Noël et de la Saint-Sylvestre, en un seul endroit : choisissez vos bûches, le nombre de parts, la boutique et le jour de retrait. Votre demande part directement à l'atelier.</p>
+        <p>Toute la carte de Noël et de la Saint-Sylvestre, en un seul endroit : choisissez vos bûches, le nombre de parts, la boutique et le jour de retrait. Votre demande part directement à l'atelier. La même page peut servir ensuite pour les galettes, Pâques ou la Fête des Mères.</p>
       </div>
       <div class="echeances">
         <div class="echeance" id="ecNoel"><small>Commandes de Noël</small><b>Lun. 21 déc. · 17h</b><span class="reste"></span></div>
@@ -465,6 +465,7 @@ footer a{color:#fff}
     <div class="horaires-fetes reveal">
       <b>Pendant les fêtes :</b> nos deux boutiques sont ouvertes du 14 décembre 2026 au 3 janvier 2027 inclus, afin de fêter l'Épiphanie ensemble. Fermeture le 1er janvier 2027. Les galettes des rois sont disponibles à partir du 26 décembre.
     </div>
+    <script>if(new Date()>new Date('2027-01-03T23:59:59'))document.querySelector('.horaires-fetes').remove()</script>
   </div>
 </section>
 
@@ -605,7 +606,9 @@ function maj(){
 
 /* Échéances de commande (carte : lundi 21/12 17h pour Noël, lundi 28/12 17h pour la Saint-Sylvestre) */
 const LIM_NOEL=new Date('2026-12-21T17:00:00+01:00'), LIM_SYL=new Date('2026-12-28T17:00:00+01:00');
-function reste(d){const ms=d-new Date(); if(ms<=0) return null; const j=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return j>0?`encore ${j} j ${h} h`:`encore ${h} h`;}
+/* Démonstration : l'outil se cale au 14 décembre 2026, pour rester utilisable une fois la carte de Noël passée */
+const maintenant=()=>new Date('2026-12-14T10:00:00+01:00');
+function reste(d){const ms=d-maintenant(); if(ms<=0) return null; const j=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return j>0?`encore ${j} j ${h} h`:`encore ${h} h`;}
 function echeances(){
   [['ecNoel',LIM_NOEL],['ecSyl',LIM_SYL]].forEach(([id,d])=>{const el=document.getElementById(id),r=reste(d); el.querySelector('.reste').textContent=r||'commandes closes'; el.classList.toggle('passee',!r);});
   const r=LIM_NOEL-new Date(); const cj=document.getElementById('cJours');
@@ -616,8 +619,8 @@ function verifier(){
   const jour=document.getElementById('jour').value;
   if(jour==='2027-01-01'){a.textContent='Nos boutiques sont fermées le 1er janvier : choisissez un autre jour.';return false;}
   const familles=[...panier.values()].map(v=>v.famille);
-  if(familles.includes('Noël') && new Date()>LIM_NOEL){a.textContent='Les commandes de Noël sont closes depuis le 21 décembre à 17h.';return false;}
-  if(familles.includes('Saint-Sylvestre') && new Date()>LIM_SYL){a.textContent='Les commandes de la Saint-Sylvestre sont closes depuis le 28 décembre à 17h.';return false;}
+  if(familles.includes('Noël') && maintenant()>LIM_NOEL){a.textContent='Les commandes de Noël sont closes depuis le 21 décembre à 17h.';return false;}
+  if(familles.includes('Saint-Sylvestre') && maintenant()>LIM_SYL){a.textContent='Les commandes de la Saint-Sylvestre sont closes depuis le 28 décembre à 17h.';return false;}
   return true;
 }
 document.getElementById('jour').addEventListener('change',verifier);
