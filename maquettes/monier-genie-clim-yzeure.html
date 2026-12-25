@@ -233,6 +233,8 @@ footer a{color:#fff;text-decoration:none}
 }
 /* menu : le titre s'arrête sous l'en-tête, pas derrière */
 #contact{scroll-margin-top:74px}
+/* outil : les étiquettes passent sous le titre au lieu de sortir de l'écran */
+.tool>*{min-width:0}@media(max-width:640px){.result{padding:22px 18px}.reco h5{flex-wrap:wrap}.badge{white-space:normal}}
 </style>
 <!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
 <style>
@@ -502,7 +504,7 @@ footer a{color:#fff;text-decoration:none}
       <div><h4>Contact</h4><p><a href="tel:+33470443275">04&nbsp;70&nbsp;44&nbsp;32&nbsp;75</a><br><a href="mailto:rodrigues@moniergenieclim.fr">rodrigues@moniergenieclim.fr</a></p></div>
       <div><h4>Adresse</h4><p>Parc de Mothe, rue des Époux Contoux<br>03400 Yzeure</p></div>
     </div>
-    <p class="f-note">Maquette de démonstration réalisée sans le site de l'entreprise, qui n'était pas accessible&nbsp;: logo, couleurs et typographies sont proposés et se changent en quelques lignes. Toutes les photos sont des photos d'illustration (Unsplash) en attendant les photos de chantiers de l'entreprise&nbsp;; la photo de l'équipe reste à fournir. Avis cités&nbsp;: plateforme Effy. Les indications sur les aides de l'outil d'orientation reflètent les règles de MaPrimeRénov' par geste en vigueur depuis le 1er septembre 2026, sont indicatives et non contractuelles, et doivent être confirmées pour chaque dossier.</p>
+    <p class="f-note">Maquette de démonstration réalisée sans le site de l'entreprise, qui n'était pas accessible&nbsp;: logo, couleurs et typographies sont proposés et se changent en quelques lignes. Toutes les photos sont des photos d'illustration (Unsplash) en attendant les photos de chantiers de l'entreprise&nbsp;; la photo de l'équipe reste à fournir. Avis cités&nbsp;: plateforme Effy. Les indications sur les aides de l'outil d'orientation reflètent les règles en vigueur depuis le 11 décembre 2026 (fin de MaPrimeRénov' par geste, prime énergie renforcée), sont indicatives et non contractuelles, et doivent être confirmées pour chaque dossier.</p>
   </div>
 </footer>
 
@@ -544,10 +546,10 @@ footer a{color:#fff;text-decoration:none}
   // outil d'orientation
   var ans={};
   var S={
-    pac_ae:{t:'PAC air-eau',d:'Remplace la chaudière sur vos radiateurs existants, produit aussi l\'eau chaude.',aid:['ok','Aide MaPrimeRénov\' par geste possible']},
-    pac_geo:{t:'PAC géothermique',d:'Capte la chaleur du sol : il faut du terrain pour les capteurs.',aid:['ok','Aide MaPrimeRénov\' par geste possible']},
+    pac_ae:{t:'PAC air-eau',d:'Remplace la chaudière sur vos radiateurs existants, produit aussi l\'eau chaude.',aid:['ok','Prime énergie (CEE) renforcée']},
+    pac_geo:{t:'PAC géothermique',d:'Capte la chaleur du sol : il faut du terrain pour les capteurs.',aid:['ok','Prime énergie (CEE) renforcée']},
     pac_aa:{t:'PAC air-air (climatisation)',d:'Chauffe l\'hiver et rafraîchit l\'été, pièce par pièce.',aid:['no','Plus d\'aide par geste (rénovation d\'ampleur seulement)']},
-    hyb:{t:'PAC hybride',d:'Associe une pompe à chaleur et une chaudière en appoint.',aid:['no','Plus financée par MaPrimeRénov\' (appoint fossile)']},
+    hyb:{t:'PAC hybride',d:'Associe une pompe à chaleur et une chaudière en appoint.',aid:['no','Prime énergie : à vérifier']},
     gaz:{t:'Chaudière gaz à condensation',d:'Remplacement simple d\'une ancienne chaudière gaz, meilleur rendement.',aid:['no','Pas d\'aide MaPrimeRénov\'']},
     fioul:{t:'Chaudière fioul à condensation',d:'Modernisation d\'une installation fioul existante.',aid:['no','Pas d\'aide MaPrimeRénov\'']},
     bois_ch:{t:'Chaudière bois',d:'Chauffage central au bois pour les maisons avec place de stockage.',aid:['chk','Aides : à vérifier selon l\'équipement']},
@@ -579,9 +581,11 @@ footer a{color:#fff;text-decoration:none}
   function render(){
     if(!ans.energie||!ans.priorite||!ans.terrain)return;
     var keys=reco(),h='<span class="kicker">Solutions adaptées</span>';
-    keys.forEach(function(k){var s=S[k];var c=s.aid[0]==='ok'?'b-ok':s.aid[0]==='no'?'b-no':'b-chk';
-      h+='<div class="reco"><h5>'+s.t+'<span class="badge '+c+'">'+s.aid[1]+'</span></h5><p>'+s.d+'</p></div>';});
-    h+='<div class="result-foot"><a class="btn btn-warm" href="#contact" id="toDevis">Demander un devis pour ce projet →</a><small>Indications générales : la solution définitive se décide après visite. Règles d\'aides en vigueur depuis le 1er septembre 2026, à confirmer pour votre dossier.</small></div>';
+    /* la prime renforcée suppose de remplacer une chaudière fioul ou gaz */
+    var chaudiere=ans.energie==='fioul'||ans.energie==='gaz';
+    keys.forEach(function(k){var s=S[k],aid=s.aid[0]==='ok'&&!chaudiere?['chk',ans.energie==='neuf'?'Pas de prime en construction neuve':'Prime énergie : à vérifier']:s.aid;var c=aid[0]==='ok'?'b-ok':aid[0]==='no'?'b-no':'b-chk';
+      h+='<div class="reco"><h5>'+s.t+'<span class="badge '+c+'">'+aid[1]+'</span></h5><p>'+s.d+'</p></div>';});
+    h+='<div class="result-foot"><a class="btn btn-warm" href="#contact" id="toDevis">Demander un devis pour ce projet →</a><small>Indications générales : la solution définitive se décide après visite. Règles d\'aides en vigueur depuis le 11 décembre 2026, à confirmer pour votre dossier.</small></div>';
     res.innerHTML=h;
     document.getElementById('toDevis').addEventListener('click',function(){
       var lab={fioul:'chaudière fioul',gaz:'chaudière gaz',elec:'chauffage électrique',bois:'chauffage bois',neuf:'construction neuve'};

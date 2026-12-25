@@ -351,7 +351,7 @@ footer .mention{margin-top:2rem;border-top:1px solid #333;padding-top:1.2rem;lin
         <span class="eyebrow rv">Histoire d'un vignoble</span>
         <h2 class="rv d1">Un voyage au cœur des terroirs des Côtes du Forez</h2>
         <p class="rv d2">Le vignoble s'étend sur <strong>7 communes</strong>, offrant une remarquable diversité de paysages et de sols. <strong>Des terroirs volcaniques aux terroirs granitiques</strong>, chaque parcelle révèle une identité unique et donne naissance à des cuvées aux caractères singuliers.</p>
-        <p class="rv d3">Animés par une même passion, Laurent et Christine perpétuent un savoir-faire familial en élaborant des <strong>vins de terroir</strong>, atypiques et parfois exotiques. L'exploitation est située à 30&nbsp;km de Saint-Étienne et 10 km de Montbrison, sur les contreforts des Monts du Forez, en appellations <strong>Côtes du Forez</strong> et <strong>Vin de France</strong>.</p>
+        <p class="rv d3">Animés par une même passion, Laurent et Christine perpétuent un savoir-faire familial en élaborant des <strong>vins de terroir</strong>, atypiques et parfois exotiques. L'exploitation est située à 30&nbsp;km de Saint-Étienne et 10&nbsp;km de Montbrison, sur les contreforts des Monts du Forez, en appellations <strong>Côtes du Forez</strong> et <strong>Vin de France</strong>.</p>
       </div>
       <div class="ph rv" id="ph1"><img src="assets/vin-et-pic-boisset-saint-priest/vignoble-2.webp" alt="Rangs de vigne du domaine" loading="lazy"><span class="tag">Label Vignobles &amp; Découvertes</span></div>
     </div>
@@ -555,7 +555,7 @@ function fiche(id){
   <dl>${v.mil?`<dt>Millésime</dt><dd>${v.mil}</dd>`:""}
    <dt>Cépage</dt><dd>${v.cep||"à préciser par le domaine"}</dd>
    ${v.extra?`<dt>Élaboration</dt><dd>${v.extra}</dd>`:""}
-   <dt>Contenance</dt><dd>${v.cl} cl</dd><dt>Appellation</dt><dd>${v.app}</dd></dl>
+   <dt>Contenance</dt><dd>${v.cl} cl</dd><dt>Appellation</dt><dd>${v.app}</dd></dl>
   ${v.fam==="hybride"?`<p class="note">${NOTE_HYB}</p>`:""}
   <div class="stepper"><button aria-label="Retirer une bouteille" data-d="-1">−</button><output id="q">${colis[v.id]||0}</output><button aria-label="Ajouter une bouteille" data-d="1">+</button><span style="font-size:.9rem;color:#666">bouteille(s) dans le colis</span></div>`;
   $("#fiche").animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:350});
@@ -573,7 +573,7 @@ function rendu(){
   const t=total();
   $("#nb").textContent=t+(t>1?" bouteilles":" bouteille");
   const ids=Object.keys(colis);
-  $("#liste").innerHTML=ids.length?ids.map(id=>{const v=VINS.find(x=>x.id===id);return `<li><span>${colis[id]} × ${v.nom} <small style="color:#888">(${v.cl} cl)</small></span><button aria-label="Retirer ${v.nom}" data-r="${id}">✕</button></li>`}).join(""):`<li class="vide" style="border:0">Votre colis est vide.</li>`;
+  $("#liste").innerHTML=ids.length?ids.map(id=>{const v=VINS.find(x=>x.id===id);return `<li><span>${colis[id]} × ${v.nom} <small style="color:#888">(${v.cl} cl)</small></span><button aria-label="Retirer ${v.nom}" data-r="${id}">✕</button></li>`}).join(""):`<li class="vide" style="border:0">Votre colis est vide.</li>`;
   const c=t%6===0&&t>0?6:t%6;
   $("#carton").innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<c?"on":""}"></i>`).join("");
   const cartons=Math.floor(t/6);
@@ -594,14 +594,14 @@ $("#horaires").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===dow?"today":""
   const l=$("#live");l.classList.toggle("ouvert",o);
   l.querySelector("span").textContent=o?"Le caveau est ouvert en ce moment":"Le caveau est fermé — prochain créneau ci-dessous";})();
 // créneaux de retrait : 10 prochains jours d'ouverture
-const opts=[];for(let i=1;opts.length<10&&i<40;i++){const dt=new Date(today);dt.setDate(today.getDate()+i);const d=dt.getDay();if(!H[d])continue;
+const opts=[];for(let i=1;opts.length<10&&i<40;i++){const dt=new Date(today);dt.setDate(today.getDate()+i);const d=dt.getDay();if(!H[d]||[101,501,1225].includes((dt.getMonth()+1)*100+dt.getDate()))continue;
   H[d].forEach(r=>opts.push({dt,r,l:`${JOURS[d]} ${dt.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})} · ${r[0]}–${r[1]}`}));}
 $("#jour").innerHTML=opts.map((o,i)=>`<option value="${i}">${o.l}</option>`).join("");
 
 $("#envoyer").addEventListener("click",()=>{
   if(!total()){toast("Ajoutez au moins une bouteille à votre colis");return}
   const o=opts[$("#jour").value];
-  const lignes=Object.keys(colis).map(id=>{const v=VINS.find(x=>x.id===id);return `- ${colis[id]} x ${v.nom} (${v.cl} cl)`}).join("\n");
+  const lignes=Object.keys(colis).map(id=>{const v=VINS.find(x=>x.id===id);return `- ${colis[id]} x ${v.nom} (${v.cl} cl)`}).join("\n");
   const corps=`Bonjour,\n\nJe souhaite réserver le colis suivant, à retirer au caveau :\n${lignes}\n\nTotal : ${total()} bouteille(s)\nRetrait souhaité : ${o.l}\n\nNom : ${$("#nom").value||"…"}\n\nMerci de me confirmer la disponibilité et le montant.\n`;
   location.href=`mailto:vin_et_pic@orange.fr?subject=${encodeURIComponent("Réservation d'un colis au caveau")}&body=${encodeURIComponent(corps)}`;
 });

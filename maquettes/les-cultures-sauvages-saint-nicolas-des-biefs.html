@@ -261,6 +261,8 @@ footer strong{color:#fff}
 section.hero{padding-top:0;padding-bottom:0}
 /* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
 @media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(2.6rem, 1.6rem + 5vw, 5.6rem),9.5vh)}}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+#recapCmd li{gap:4px 16px}#recapCmd li>:last-child{text-align:right}
 </style>
 <!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
 <style>
@@ -425,7 +427,7 @@ section.hero{padding-top:0;padding-bottom:0}
             <output id="kg" aria-live="polite">10</output><span>kg</span>
             <button type="button" id="plus" aria-label="Ajouter 5 kg">+</button>
           </div>
-          <p class="hint">Par tranche de 5 kg — les conditionnements exacts sont à confirmer avec la ferme.</p>
+          <p class="hint">Par tranche de 5&nbsp;kg — les conditionnements exacts sont à confirmer avec la ferme.</p>
         </div>
         <div class="field">
           <span class="lbl">Pour quel usage&nbsp;?</span>
@@ -463,7 +465,7 @@ section.hero{padding-top:0;padding-bottom:0}
             <text x="95" y="175" text-anchor="middle" font-family="Young Serif, serif" font-size="15" fill="#5a4030">BIO · Saint-Nicolas</text>
           </svg>
         </div>
-        <div><div class="big" id="kgBig">10 kg</div><div style="color:#b9b8d3">de pommes de terre bio</div></div>
+        <div><div class="big" id="kgBig">10&nbsp;kg</div><div style="color:#b9b8d3">de pommes de terre bio</div></div>
         <ul class="recap" id="recapCmd"></ul>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
           <a class="btn btn-chair" id="sendMail" href="#">Envoyer par mail</a>
@@ -509,7 +511,7 @@ section.hero{padding-top:0;padding-bottom:0}
           <circle cx="178" cy="94" r="13" fill="#1c1b2e"/><circle cx="178" cy="94" r="5" fill="#b9d27a"/>
           <path d="M120 26c0-8 10-8 10-16M134 26c0-8 10-8 10-16" stroke="#b9b8d3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"><animate attributeName="opacity" values=".1;.7;.1" dur="2.4s" repeatCount="indefinite"/></path>
         </svg>
-        <div><div class="big" id="kgFt">≈ 20 kg</div><div style="color:#b9b8d3">de pommes de terre de la ferme</div></div>
+        <div><div class="big" id="kgFt">≈ 20&nbsp;kg</div><div style="color:#b9b8d3">de pommes de terre de la ferme</div></div>
         <ul class="recap" id="recapFt"></ul>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
           <a class="btn btn-chair" id="sendFt" href="#">Demander une réservation</a>
@@ -616,7 +618,7 @@ POS.forEach(([x,y],i)=>{const e=document.createElementNS('http://www.w3.org/2000
   e.setAttribute('fill',i%3?'#d9b56c':'#c99f52');e.setAttribute('stroke','#8a6a3a');e.setAttribute('stroke-width','1.5');e.setAttribute('class','spud');e.style.transformOrigin=`${x}px ${y}px`;e.style.transform='translateY(-80px) scale(0)';e.style.opacity=0;spudsG.appendChild(e)});
 let kg=10;const kgO=$('#kg'),kgB=$('#kgBig');
 function fill(){const n=Math.min(POS.length,Math.round(kg/50*POS.length));[...spudsG.children].forEach((e,i)=>{const on=i<n;e.style.transitionDelay=(on?i*25:0)+'ms';e.style.transform=on?`rotate(${(i*37)%20-10}deg)`:'translateY(-80px) scale(0)';e.style.opacity=on?1:0})}
-function setKg(v){kg=Math.max(5,Math.min(100,v));kgO.textContent=kg;kgB.textContent=kg+' kg';fill();recapCmd()}
+function setKg(v){kg=Math.max(5,Math.min(100,v));kgO.textContent=kg;kgB.textContent=kg+' kg';fill();recapCmd()}
 $('#plus').onclick=()=>setKg(kg+5);$('#minus').onclick=()=>setKg(kg-5);
 
 function val(n){const c=document.querySelector(`input[name="${n}"]:checked`);return c?c.value:''}
@@ -626,15 +628,15 @@ function li(a,b){return `<li><span>${a}</span><b>${b}</b></li>`}
 function esc(s){return s.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}
 let txtCmd='',txtFt='';
 function recapCmd(){const ex=extras();
-  $('#recapCmd').innerHTML=li('Pommes de terre',kg+' kg')+li('Usage',val('usage'))+li('En plus',ex.length?ex.join(', '):'—')+li('Retrait',fdate($('#retrait').value));
-  txtCmd=`Bonjour,\n\nJe souhaite commander :\n- ${kg} kg de pommes de terre bio (usage : ${val('usage')})\n- En plus, si disponible : ${ex.length?ex.join(', '):'rien'}\nRetrait souhaité à la ferme : ${fdate($('#retrait').value)}\n\nNom : ${$('#nom').value||'…'}\nTéléphone : ${$('#tel').value||'…'}\n\nMerci !`;
+  $('#recapCmd').innerHTML=li('Pommes de terre',kg+' kg')+li('Usage',val('usage'))+li('En plus',ex.length?ex.join(', '):'—')+li('Retrait',fdate($('#retrait').value));
+  txtCmd=`Bonjour,\n\nJe souhaite commander :\n- ${kg} kg de pommes de terre bio (usage : ${val('usage')})\n- En plus, si disponible : ${ex.length?ex.join(', '):'rien'}\nRetrait souhaité à la ferme : ${fdate($('#retrait').value)}\n\nNom : ${$('#nom').value||'…'}\nTéléphone : ${$('#tel').value||'…'}\n\nMerci !`;
   $('#sendMail').href=`mailto:${MAIL}?subject=${encodeURIComponent('Commande de pommes de terre')}&body=${encodeURIComponent(txtCmd)}`;
   $('#sendSms').href=`sms:${SMS}?&body=${encodeURIComponent(txtCmd)}`}
 ['#nom','#tel','#retrait'].forEach(s=>$(s).addEventListener('input',recapCmd));
 $$('#usage input,#extras input').forEach(i=>i.addEventListener('change',recapCmd));
 
 const pers=$('#pers');
-function recapFt(){const p=+pers.value,k=Math.ceil(p*.25);$('#persOut').textContent=p;$('#kgFt').textContent='≈ '+k+' kg';
+function recapFt(){const p=+pers.value,k=Math.ceil(p*.25);$('#persOut').textContent=p;$('#kgFt').textContent='≈ '+k+' kg';
   $('#recapFt').innerHTML=li('Événement',val('evt'))+li('Personnes',p)+li('Date',fdate($('#dateFt').value))+li('Commune',esc($('#lieu').value)||'—');
   txtFt=`Bonjour,\n\nJe souhaite réserver le food truck de frites bio :\n- Événement : ${val('evt')}\n- Nombre de personnes : environ ${p}\n- Date : ${fdate($('#dateFt').value)}\n- Commune : ${$('#lieu').value||'…'}\n\nNom : ${$('#nomFt').value||'…'}\nTéléphone : ${$('#telFt').value||'…'}\n\nMerci de me dire si la date est disponible.`;
   $('#sendFt').href=`mailto:${MAIL}?subject=${encodeURIComponent('Réservation du food truck de frites bio')}&body=${encodeURIComponent(txtFt)}`}

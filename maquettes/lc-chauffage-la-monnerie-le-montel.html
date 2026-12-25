@@ -406,14 +406,14 @@ h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.07em)}
       <div class="tool-grid">
         <div class="panel">
           <div class="field">
-            <label for="surf">Surface chauffée <output id="surfOut">110 m²</output></label>
+            <label for="surf">Surface chauffée <output id="surfOut">110&nbsp;m²</output></label>
             <input type="range" id="surf" min="40" max="300" step="5" value="110">
           </div>
           <div class="field">
             <span class="lbl">Isolation de la maison</span>
             <div class="seg" id="iso" role="group" aria-label="Isolation">
               <button type="button" data-v="210" aria-pressed="false">Faible<small>avant 1975</small></button>
-              <button type="button" data-v="140" aria-pressed="true">Moyenne<small>1975-2000</small></button>
+              <button type="button" data-v="140" aria-pressed="true">Moyenne<small>1975-&#8288;2000</small></button>
               <button type="button" data-v="85" aria-pressed="false">Bonne<small>récente / rénovée</small></button>
             </div>
           </div>
@@ -452,7 +452,7 @@ h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.07em)}
             <a class="btn btn-ember" id="sendBtn" href="#">Envoyer ma situation à LC Chauffage</a>
             <a class="btn btn-ghost" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="tel:+33473943911">Appeler</a>
           </div>
-          <p class="tool-note">Estimation indicative, hors abonnement, entretien et coût d'installation. Prix de l'énergie modifiables ci-contre&nbsp;: ordres de grandeur relevés fin 2026, à ajuster selon vos factures. Les aides (MaPrimeRénov', CEE) dépendent de votre situation et ne sont pas intégrées&nbsp;: LC Chauffage vous indique celles auxquelles votre projet ouvre droit.</p>
+          <p class="tool-note">Estimation indicative, hors abonnement, entretien et coût d'installation. Prix de l'énergie modifiables&nbsp;: ordres de grandeur relevés fin 2026, à ajuster selon vos factures. Les aides (prime énergie CEE) dépendent de votre situation et ne sont pas intégrées&nbsp;: LC Chauffage vous indique celles auxquelles votre projet ouvre droit.</p>
         </div>
       </div>
     </div>
@@ -607,7 +607,7 @@ h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.07em)}
     });
   });
   const surf = $('#surf');
-  surf.addEventListener('input', () => { S.surf = +surf.value; $('#surfOut').textContent = surf.value + ' m²'; calc(); });
+  surf.addEventListener('input', () => { S.surf = +surf.value; $('#surfOut').textContent = surf.value + ' m²'; calc(); });
   ['pF','pE','pG','pB'].forEach(id => document.getElementById(id).addEventListener('input', calc));
 
   const fmt = n => Math.round(n).toLocaleString('fr-FR');
@@ -617,10 +617,10 @@ h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.07em)}
     const need = S.surf * S.iso * S.alt; // kWh utiles / an
     const pF = +$('#pF').value || 0, pE = +$('#pE').value || 0, pG = +$('#pG').value || 0, pB = +$('#pB').value || 0;
     const sys = [
-      {k:'fioul', n:'Chaudière fioul', d:'rendement ~85 %', c: need/0.85/10*pF, cls:''},
-      {k:'elec',  n:'Radiateurs électriques', d:'rendement 100 %', c: need*pE, cls:''},
-      {k:'buche', n:'Chaudière bûches', d:'rendement ~80 %', c: need/0.80/1700*pB, cls:'wood'},
-      {k:'gran',  n:'Chaudière granulés', d:'rendement ~90 %', c: need/0.90/4800*pG, cls:'wood'},
+      {k:'fioul', n:'Chaudière fioul', d:'rendement ~85 %', c: need/0.85/10*pF, cls:''},
+      {k:'elec',  n:'Radiateurs électriques', d:'rendement 100 %', c: need*pE, cls:''},
+      {k:'buche', n:'Chaudière bûches', d:'rendement ~80 %', c: need/0.80/1700*pB, cls:'wood'},
+      {k:'gran',  n:'Chaudière granulés', d:'rendement ~90 %', c: need/0.90/4800*pG, cls:'wood'},
       {k:'pac',   n:'PAC air-eau', d:'COP saisonnier ~3', c: need/3*pE, cls:'pac'}
     ];
     const max = Math.max(...sys.map(s => s.c));
@@ -629,17 +629,17 @@ h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.07em)}
       <div class="bar ${s.cls} ${s.k===S.cur?'current':''}">
         <div class="n">${s.n}${s.k===S.cur?'<span class="badge-cur">ACTUEL</span>':''}<small>${s.d}</small></div>
         <div class="t"><div class="f" data-w="${(s.c/max*100).toFixed(1)}"></div></div>
-        <div class="v">${fmt(s.c)} €</div>
+        <div class="v">${fmt(s.c)} €</div>
       </div>`).join('');
     requestAnimationFrame(() => document.querySelectorAll('.bar .f').forEach(f => f.style.width = f.dataset.w + '%'));
     const cur = sys.find(s => s.k === S.cur);
     const best = sys.filter(s => s.k !== S.cur).sort((a,b) => a.c - b.c)[0];
     const diff = cur.c - best.c;
     $('#saving').innerHTML = diff > 30
-      ? `Avec votre maison, passer de <b style="font-size:inherit;color:#fff">${cur.n.toLowerCase()}</b> à <b style="font-size:inherit;color:#fff">${best.n.toLowerCase()}</b> représenterait environ <b>${fmt(diff)} € de moins par an</b> en énergie.`
+      ? `Avec votre maison, passer de <b style="font-size:inherit;color:#fff">${cur.n.toLowerCase()}</b> à <b style="font-size:inherit;color:#fff">${best.n.toLowerCase()}</b> représenterait environ <b>${fmt(diff)} € de moins par an</b> en énergie.`
       : `Votre solution actuelle est déjà parmi les plus économiques. LC Chauffage peut vérifier son état et son réglage.`;
     last = {need, cur, best, diff};
-    const body = `Bonjour,\n\nJe souhaite être recontacté au sujet de mon chauffage.\n\n- Surface chauffée : ${S.surf} m²\n- Isolation : ${document.querySelector('#iso [aria-pressed=true]').innerText.split('\n')[0]}\n- Altitude : ${document.querySelector('#alt [aria-pressed=true]').innerText.split('\n')[0]}\n- Chauffage actuel : ${cur.n}\n- Solution qui m'intéresse : ${best.n}\n\nNom :\nCommune :\nTéléphone :\n`;
+    const body = `Bonjour,\n\nJe souhaite être recontacté au sujet de mon chauffage.\n\n- Surface chauffée : ${S.surf} m²\n- Isolation : ${document.querySelector('#iso [aria-pressed=true]').innerText.split('\n')[0]}\n- Altitude : ${document.querySelector('#alt [aria-pressed=true]').innerText.split('\n')[0]}\n- Chauffage actuel : ${cur.n}\n- Solution qui m'intéresse : ${best.n}\n\nNom :\nCommune :\nTéléphone :\n`;
     $('#sendBtn').href = 'mailto:sarl.lcchauffage@orange.fr?subject=' + encodeURIComponent('Demande depuis le site — ' + best.n) + '&body=' + encodeURIComponent(body);
   }
   calc();

@@ -404,7 +404,7 @@ footer{border-top:1px solid var(--ligne);padding:46px 0 30px;color:#9a958b;font-
   <div class="wrap hero-in">
     <div>
       <p class="caps or" style="margin:0 0 22px">Pommiers · Beaujolais — depuis 1973</p>
-      <h1 class="titre-bloc"><span><b>Artisan</b></span><span><b>Menuisier</b></span><span><b>Ebéniste</b></span></h1>
+      <h1 class="titre-bloc"><span><b>Artisan</b></span><span><b>Menuisier</b></span><span><b>Ébéniste</b></span></h1>
       <div class="hero-bas">
         <a href="#projet" class="btn plein">Décrire mon projet</a>
         <a href="#realisations" class="btn">Voir les réalisations</a>
@@ -458,7 +458,7 @@ footer{border-top:1px solid var(--ligne);padding:46px 0 30px;color:#9a958b;font-
 
 <section class="sec" id="savoir-faire">
   <div class="wrap">
-    <div class="entete rv"><div class="num">02</div><div><p class="caps or" style="margin:0 0 8px">Savoir-faire</p><h2>Du parquet au pont de bateau</h2><p>Huit métiers dans un même atelier. Survolez une carte pour voir une réalisation, ou lancez directement votre demande.</p></div></div>
+    <div class="entete rv"><div class="num">02</div><div><p class="caps or" style="margin:0 0 8px">Savoir-faire</p><h2>Du parquet au pont de bateau</h2><p>Huit métiers dans un même atelier. Survolez ou touchez une carte pour voir une réalisation, ou lancez directement votre demande.</p></div></div>
     <div class="sf-grille" id="sf-grille"></div>
   </div>
 </section>
@@ -475,7 +475,7 @@ footer{border-top:1px solid var(--ligne);padding:46px 0 30px;color:#9a958b;font-
 
 <section class="sec" id="projet">
   <div class="wrap">
-    <div class="entete rv"><div class="num">04</div><div><p class="caps or" style="margin:0 0 8px">Votre projet</p><h2>Préparez votre demande<br>en quatre étapes</h2><p>Type de travaux, matières, contexte, coordonnées&nbsp;: la fiche se remplit à droite au fil de vos choix, avec des réalisations de l'atelier qui s'en rapprochent. Elle part ensuite par mail à l'atelier.</p></div></div>
+    <div class="entete rv"><div class="num">04</div><div><p class="caps or" style="margin:0 0 8px">Votre projet</p><h2>Préparez votre demande<br>en quatre étapes</h2><p>Type de travaux, matières, contexte, coordonnées&nbsp;: la fiche se remplit au fil de vos choix, avec des réalisations de l'atelier qui s'en rapprochent. Elle part ensuite par mail à l'atelier.</p></div></div>
     <div class="projet">
       <div>
         <div class="etapes" id="etapes">
@@ -639,7 +639,7 @@ document.querySelectorAll('[data-count]').forEach(b=>io2.observe(b));
 
 /* ---------- Savoir-faire ---------- */
 const sfg=document.getElementById('sf-grille');
-SF.forEach((s,i)=>{const n=countSF(s);const el=document.createElement('article');el.className='sf rv';el.innerHTML=`<div class="fond"><img src="${IMG+s.img}.jpg" alt="" loading="lazy"></div><span class="n">0${i+1}</span><h3>${s.t}</h3><p>${s.d}</p><div class="liens">${n?`<a href="#realisations" data-f="${s.k}">Voir ${n} réalisation${n>1?'s':''} →</a>`:''}<button data-p="${s.k}">Préparer ma demande →</button></div>`;sfg.appendChild(el);io.observe(el)});
+SF.forEach((s,i)=>{const n=countSF(s);const el=document.createElement('article');el.className='sf rv';el.onclick=()=>{};el.innerHTML=`<div class="fond"><img src="${IMG+s.img}.jpg" alt="" loading="lazy"></div><span class="n">0${i+1}</span><h3>${s.t}</h3><p>${s.d}</p><div class="liens">${n?`<a href="#realisations" data-f="${s.k}">Voir ${n} réalisation${n>1?'s':''} →</a>`:''}<button data-p="${s.k}">Préparer ma demande →</button></div>`;sfg.appendChild(el);io.observe(el)});
 function matchSF(r,s){if(s.cats.some(c=>r.cats.includes(c)))return true;if(s.kw){const t=(r.t+' '+r.d).toLowerCase();return s.kw.some(k=>t.includes(k))}return false}
 function countSF(s){return REAL.filter(r=>matchSF(r,s)).length}
 sfg.addEventListener('click',e=>{const a=e.target.closest('[data-f]'),b=e.target.closest('[data-p]');if(a){setFiltre('sf:'+a.dataset.f)}if(b){choisirType(b.dataset.p);document.getElementById('projet').scrollIntoView({behavior:'smooth'})}});
@@ -689,7 +689,7 @@ document.getElementById('projet').addEventListener('change',()=>majFiche());
 const ref='VER-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(100+Math.random()*900);
 document.getElementById('ref').textContent=ref;
 function val(id){return document.getElementById(id).value.trim()}
-function donnees(){const ty=document.querySelector('input[name=type]:checked');const s=ty?SF.find(x=>x.k===ty.value):null;const mats=[...cm.querySelectorAll('input:checked')].map(i=>MAT.find(m=>m.k===i.value));const dims=[['L',val('f-l')],['H',val('f-h')],['P',val('f-p')]].filter(d=>d[1]).map(d=>d[0]+' '+d[1]+' cm').join(' × ');
+function donnees(){const ty=document.querySelector('input[name=type]:checked');const s=ty?SF.find(x=>x.k===ty.value):null;const mats=[...cm.querySelectorAll('input:checked')].map(i=>MAT.find(m=>m.k===i.value));const dims=[['L',val('f-l')],['H',val('f-h')],['P',val('f-p')]].filter(d=>d[1]).map(d=>d[0]+' '+d[1]+' cm').join(' × ');
  return{s,mats,pour:document.querySelector('input[name=pour]:checked').value,lieu:val('f-lieu'),etat:val('f-etat'),dims,delai:val('f-delai'),plan:val('f-plan'),desc:val('f-desc'),nom:val('f-nom'),tel:val('f-tel'),mail:val('f-mail'),rappel:val('f-rappel')}}
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function majFiche(fin){const d=donnees();const L=[['Travaux',d.s&&d.s.t],['Matières',d.mats.map(m=>m.t).join(', ')],['Pour',d.pour],['Lieu',d.lieu],['Bâti',d.etat],['Dimensions',d.dims],['Échéance',d.delai],['Documents',d.plan],['Projet',d.desc&&(d.desc.length>120?d.desc.slice(0,120)+'…':d.desc)],['Contact',[d.nom,d.tel].filter(Boolean).join(' · ')]];

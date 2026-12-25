@@ -283,6 +283,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(50,26,19,.46) 38%,rgba(50,26,19,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
 @media (max-width:800px){.hero-in::before{background:rgba(50,26,19,.42)}}
 .hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+#hours li{gap:4px 16px}#hours li>span:last-child{text-align:right}
 </style>
 <!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
 <style>
@@ -387,7 +389,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </ul>
       <div class="since">
         <div><b>2003</b><span>ouverture de la chocolaterie</span></div>
-        <div><b>100 %</b><span>pur beurre de cacao</span></div>
+        <div><b>100&nbsp;%</b><span>pur beurre de cacao</span></div>
       </div>
     </div>
   </div>
@@ -437,9 +439,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         </div>
         <div class="compo"><b>Dans le coffret&nbsp;:</b> <span id="compo"></span> praliné, pâte d'amandes, caramel, ainsi que des ganaches (traditionnelle, aux fruits, aux épices et même aux notes florales).</div>
         <div class="price-card">
-          <div><div class="p" id="prix">44,65 €</div><div class="k" id="kilo">127,57 € le kilo · TTC</div></div>
+          <div><div class="p" id="prix">44,65&nbsp;€</div><div class="k" id="kilo">127,57&nbsp;€ le kilo · TTC</div></div>
           <div class="qty"><button id="moins" aria-label="Retirer un coffret">−</button><b id="q">1</b><button id="plus" aria-label="Ajouter un coffret">+</button></div>
-          <div class="total"><span id="totLib">1 coffret</span><span id="tot">44,65 €</span></div>
+          <div class="total"><span id="totLib">1 coffret</span><span id="tot">44,65&nbsp;€</span></div>
         </div>
         <div class="actions">
           <a class="btn" id="buy" href="https://chocolatier-alaminedechocolat.com/chocolats/64-boite-triangle-350-gr-noir-et-lait.html" target="_blank" rel="noopener">Commander en ligne</a>
@@ -512,7 +514,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="card reveal">
         <h3>Horaires d'ouverture</h3>
         <ul class="hours" id="hours"></ul>
-        <p class="liv"><b>Livraison&nbsp;:</b> Colissimo sous 48 h (2 jours ouvrables), en France métropolitaine.</p>
+        <p class="liv"><b>Livraison&nbsp;:</b> Colissimo sous 48&nbsp;h (2 jours ouvrables), en France métropolitaine.</p>
       </div>
       <div class="card dark coord reveal">
         <h3>A la Mine de Chocolat</h3>
@@ -556,7 +558,7 @@ const COFFRETS=[
 ];
 const LIB={NL:"Noir et Lait",N:"Noir",L:"Lait"};
 const COMPO={NL:"un mélange de chocolat noir et lait :",N:"du chocolat noir :",L:"du chocolat au lait :"};
-const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const eur=n=>n.toFixed(2).replace(".",",")+" €";
 
 /* ---------- Coffret : remplissage du triangle ---------- */
 const piecesG=document.getElementById("pieces");
@@ -664,8 +666,8 @@ TAB.forEach(t=>{
   const a=document.createElement("article");a.className="tab";a.dataset.f=t[0];
   a.innerHTML=`<div class="im"><img loading="lazy" src="${B}${t[5]}-large_default/tablette.jpg" alt="${t[2]}"></div>
   <div class="bd"><h3>${t[2]}</h3><p>${t[3]}</p>
-  <div class="cacao-bar" title="${t[1]} % de cacao"><i data-w="${t[1]}"></i></div>
-  <div class="meta"><span>${t[1]} % cacao · ${eur(t[4])}</span><a href="${B}${t[6]}" target="_blank" rel="noopener">Voir →</a></div></div>`;
+  <div class="cacao-bar" title="${t[1]} % de cacao"><i data-w="${t[1]}"></i></div>
+  <div class="meta"><span>${t[1]} % cacao · ${eur(t[4])}</span><a href="${B}${t[6]}" target="_blank" rel="noopener">Voir →</a></div></div>`;
   gridT.appendChild(a);
 });
 const fillBars=()=>gridT.querySelectorAll(".tab:not(.hide) .cacao-bar i").forEach(i=>{i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=i.dataset.w+"%"))});
@@ -682,7 +684,7 @@ const f=t=>t[0]+"h"+String(t[1]).padStart(2,"0");
 const now=new Date(), d=now.getDay(), mins=now.getHours()*60+now.getMinutes();
 const ul=document.getElementById("hours");
 [1,2,3,4,5,6,0].forEach(j=>{const li=document.createElement("li");if(j===d)li.className="today";
-  li.innerHTML=`<span>${JOURS[j]}</span><span>${H[j]?f(H[j][0])+" – "+f(H[j][1])+" · "+f(H[j][2])+" – "+f(H[j][3]):"Fermé"}</span>`;ul.appendChild(li)});
+  li.innerHTML=`<span>${JOURS[j]}</span><span>${H[j]?f(H[j][0])+"\u00a0–\u2060\u00a0"+f(H[j][1])+" · "+f(H[j][2])+"\u00a0–\u2060\u00a0"+f(H[j][3]):"Fermé"}</span>`;ul.appendChild(li)});
 const badge=document.getElementById("badge");
 if(H[d]){const m=H[d].map(t=>t[0]*60+t[1]);const open=(mins>=m[0]&&mins<m[1])||(mins>=m[2]&&mins<m[3]);
   badge.querySelector("span").textContent=open?"Ouvert maintenant":"Fermé pour le moment";badge.classList.toggle("on",open)}

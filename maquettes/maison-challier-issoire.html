@@ -446,7 +446,7 @@ document.getElementById("occasion").onchange=render;
 
 // Jours / créneaux de retrait (horaires réels, à partir de demain)
 const daySel=document.getElementById("day"),slotSel=document.getElementById("slot");
-for(let i=1;daySel.options.length<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!H[d.getDay()])continue;const o=new Option(DAYS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1),d.getDay());daySel.add(o)}
+for(let i=1;daySel.options.length<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!H[d.getDay()]||[101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))continue;const o=new Option(DAYS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1),d.getDay());daySel.add(o)}
 function fillSlots(){slotSel.innerHTML="";const h=H[+daySel.value];for(let m=h[0]+60;m<=h[1]-30;m+=30)slotSel.add(new Option(fmt(m),fmt(m)));render()}
 daySel.onchange=fillSlots;slotSel.onchange=render;
 
@@ -457,7 +457,7 @@ function render(){
   const lines=document.getElementById("lines");lines.innerHTML="";
   const meats=sel.filter(s=>!(s in SPECIAL));
   if(!sel.length){lines.innerHTML='<p class="empty">Choisissez au moins un produit.</p>'}
-  meats.forEach(m=>{const tot=Math.round(guests*gpp/(meats.length||1)/50)*50;lines.insertAdjacentHTML("beforeend",`<div class="line"><span>${m}</span><em>≈ ${tot>=1000?(tot/1000).toFixed(2).replace(".",",")+" kg":tot+" g"}</em></div>`)});
+  meats.forEach(m=>{const tot=Math.round(guests*gpp/(meats.length||1)/50)*50;lines.insertAdjacentHTML("beforeend",`<div class="line"><span>${m}</span><em>≈ ${tot>=1000?(tot/1000).toFixed(2).replace(".",",")+" kg":tot+" g"}</em></div>`)});
   sel.filter(s=>s in SPECIAL).forEach(s=>{let q=s==="Rôtisserie"?(Math.ceil(guests/4)+" pièce(s)"):s==="Plat cuisiné"?guests+" part(s)":Math.round(guests*60/10)*10+" g";lines.insertAdjacentHTML("beforeend",`<div class="line"><span>${s}</span><em>${q}</em></div>`)});
   const dTxt=daySel.options[daySel.selectedIndex]?daySel.options[daySel.selectedIndex].text:"";
   document.getElementById("when").textContent=`${guests} convive(s) · ${occ.dataset.l} · retrait ${dTxt} à ${slotSel.value||"—"}`;

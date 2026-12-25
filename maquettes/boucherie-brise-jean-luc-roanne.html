@@ -526,11 +526,11 @@ footer .mention{margin-top:1.5rem;border-top:1px solid #38423d;padding-top:1.2re
   document.querySelectorAll('input[name=app]').forEach(i=>i.onchange=()=>{etat.app=+i.value;maj()});
   // jours de retrait : 7 prochains jours sauf dimanche/lundi (horaires réels à confirmer)
   const jour=document.getElementById('jour'),J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-  for(let d=1,n=0;n<6&&d<14;d++){const dt=new Date();dt.setDate(dt.getDate()+d);if(dt.getDay()===0||dt.getDay()===1)continue;
+  for(let d=1,n=0;n<6&&d<14;d++){const dt=new Date();dt.setDate(dt.getDate()+d);if(dt.getDay()===0||dt.getDay()===1||[101,501,1225].includes((dt.getMonth()+1)*100+dt.getDate()))continue;
     const o=document.createElement('option');o.textContent=J[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1);jour.appendChild(o);n++}
   [jour,document.getElementById('moment')].forEach(s=>s.onchange=maj);
 
-  const fmt=kg=>kg>=1?(Math.round(kg*10)/10).toString().replace('.',',')+' kg':Math.round(kg*1000/50)*50+' g';
+  const fmt=kg=>kg>=1?(Math.round(kg*10)/10).toString().replace('.',',')+' kg':Math.round(kg*1000/50)*50+' g';
   function maj(){
     const ul=document.getElementById('t-liste');ul.innerHTML='';
     const pers=etat.adultes+etat.enfants*.5;let tot=0;

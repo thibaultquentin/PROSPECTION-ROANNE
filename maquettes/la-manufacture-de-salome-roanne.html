@@ -232,6 +232,8 @@ footer .mention{margin-top:14px;font-size:12.5px;line-height:1.6;color:#8a8a8a}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* questions : la croix tourne sur place, sans se décaler */
+summary::after{align-self:flex-start;flex:none}
 </style>
 <script type="application/ld+json">
 {
@@ -462,7 +464,7 @@ footer .mention{margin-top:14px;font-size:12.5px;line-height:1.6;color:#8a8a8a}
       <span class="kicker">Créations sur mesure</span>
       <h2>Une pièce unique, à votre idée</h2>
       <p>A la Manufacture de Salomé, je me spécialise dans la création de pièces sur mesure. Que vous ayez des exigences spécifiques en matière de tissu, je suis là pour réaliser vos souhaits. Mes créations sur mesure sont entièrement personnalisées pour vous.</p>
-      <p style="margin-top:12px">Exemple&nbsp;: la <b style="color:#000">couverture personnalisée</b>, proposée à 54,99 €.</p>
+      <p style="margin-top:12px">Exemple&nbsp;: la <b style="color:#000">couverture personnalisée</b>, proposée à 54,99&nbsp;€.</p>
       <p style="margin-top:20px"><a class="btn" href="#contact">Parlons de votre projet</a></p>
     </div>
   </div>
@@ -497,7 +499,7 @@ footer .mention{margin-top:14px;font-size:12.5px;line-height:1.6;color:#8a8a8a}
       <p style="margin-top:12px">Micro-entreprise locale, je crois en une consommation durable qui allie respect de l'environnement et économie au quotidien. Mes créations écoresponsables sont pensées pour apporter confort et sérénité tout en réduisant notre empreinte écologique.</p>
       <div class="testis">
         <blockquote>«&nbsp;Ne bouge pas même après lavage, je recommande&nbsp;»<cite>Extrait de la page Témoignages du site actuel</cite></blockquote>
-        <blockquote>«&nbsp;10 ans que j'utilise des serviettes hygiéniques lavables, je ne changerais pour rien au monde&nbsp;»<cite>Extrait de la page Témoignages du site actuel</cite></blockquote>
+        <blockquote>«&nbsp;10&nbsp;ans que j'utilise des serviettes hygiéniques lavables, je ne changerais pour rien au monde&nbsp;»<cite>Extrait de la page Témoignages du site actuel</cite></blockquote>
       </div>
     </div>
   </div>
@@ -527,7 +529,7 @@ footer .mention{margin-top:14px;font-size:12.5px;line-height:1.6;color:#8a8a8a}
 
 <footer>
   <div class="wrap">
-    <div class="row"><span>© 2024 - 2026 La Manufacture de Salome</span><span>Couture et tapisserie faites main · Roanne</span></div>
+    <div class="row"><span>© La Manufacture de Salomé</span><span>Couture et tapisserie faites main · Roanne</span></div>
     <p class="mention">Maquette de démonstration réalisée à partir du site actuel lamanufacturedesalome.fr&nbsp;: textes, prix et photos sont ceux publiés sur le site (prix au 8 décembre 2026, susceptibles d'avoir changé). Charte reprise du site actuel (noir et blanc, typographies Franklin Gothic et Open Sans) et ajustable. L'outil de devis ne calcule aucun prix&nbsp;: il prépare simplement la demande. Adresse précise de l'atelier à confirmer.</p>
   </div>
 </footer>
@@ -554,7 +556,7 @@ const items=[
  {c:"enfant",n:"Tapis à langer",p:"10,00",o:"20,00",img:"image4-high.jpg",u:"21383944/tapis-a-langer"}
 ];
 const g=document.getElementById('grid');
-g.innerHTML=items.map(i=>`<a class="card rv" data-c="${i.c}" href="${S+i.u}"><div class="ph"><img loading="lazy" src="${P+i.img}" alt="${i.n}">${i.b?`<span class="badge">${i.b}</span>`:''}${i.o?'<span class="badge promo">Promotion !</span>':''}</div><h3>${i.n}</h3><div class="price">${i.p} €${i.o?`<s>${i.o} €</s>`:''}</div></a>`).join('');
+g.innerHTML=items.map(i=>`<a class="card rv" data-c="${i.c}" href="${S+i.u}"><div class="ph"><img loading="lazy" src="${P+i.img}" alt="${i.n}">${i.b?`<span class="badge">${i.b}</span>`:''}${i.o?'<span class="badge promo">Promotion !</span>':''}</div><h3>${i.n}</h3><div class="price">${i.p} €${i.o?`<s>${i.o} €</s>`:''}</div></a>`).join('');
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed','false'));t.setAttribute('aria-pressed','true');
   const f=t.dataset.f;document.querySelectorAll('.card').forEach(c=>{const show=f==='all'||c.dataset.c===f;c.classList.toggle('hide',!show);if(show){c.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')))}});
@@ -591,7 +593,7 @@ function upd(){
 }
 document.querySelectorAll('.opts').forEach(grp=>grp.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
   grp.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked','false'));b.setAttribute('aria-checked','true');st[grp.dataset.k]=b.dataset.v;upd();
-  if(grp.dataset.k!=='tissu'&&cur<3)setTimeout(()=>{cur++;upd()},280);}));
+  if(grp.dataset.k!=='tissu'&&cur<3){const ici=cur;setTimeout(()=>{if(cur===ici){cur++;upd()}},280);}}));
 document.querySelectorAll('[data-k="finitions"] input').forEach(c=>c.addEventListener('change',()=>{st.fin=[...document.querySelectorAll('[data-k="finitions"] input:checked')].map(x=>x.value);upd()}));
 document.getElementById('plus').onclick=()=>{st.q=Math.min(20,st.q+1);upd()};
 document.getElementById('minus').onclick=()=>{st.q=Math.max(1,st.q-1);upd()};

@@ -296,6 +296,8 @@ footer{background:var(--olive-d);color:#d9dccd;padding:44px 0 30px;font-size:14p
 @media (hover:none){
   .gallery figure figcaption{transform:none;opacity:1}
 }
+/* outil : la liste « Retrait ou livraison » suit la largeur du téléphone */
+.panel{min-width:0}.nav-step{flex-wrap:wrap}.field input,.field select,.field textarea{width:100%;min-width:0}
 </style>
 <script type="application/ld+json">
 {
@@ -514,11 +516,11 @@ footer{background:var(--olive-d);color:#d9dccd;padding:44px 0 30px;font-size:14p
 
         <div class="step" data-step="2">
           <h3>Quelle harmonie de couleurs&nbsp;?</h3>
-          <p class="hint">L'aperçu évolue à droite. Les fleurs exactes dépendent des arrivages.</p>
+          <p class="hint">L'aperçu évolue avec vos choix. Les fleurs exactes dépendent des arrivages.</p>
           <div class="choices swatches" id="colors"></div>
           <div class="field" style="margin-top:18px">
             <label for="budget">Budget que vous souhaitez y consacrer</label>
-            <div class="range-row"><input type="range" id="budget" min="20" max="300" step="5" value="50"><output class="budget-out" id="budgetOut">50 €</output></div>
+            <div class="range-row"><input type="range" id="budget" min="20" max="300" step="5" value="50"><output class="budget-out" id="budgetOut">50&nbsp;€</output></div>
             <small style="color:#b9c6bd">Indicatif&nbsp;: la fleuriste vous propose une création adaptée à ce montant.</small>
           </div>
         </div>
@@ -729,7 +731,7 @@ function renderModes(){
 }
 $$('input[name=occ]').forEach(i=>i.onchange=()=>{S.occ=i.value;S.types=new Set([OCC[S.occ].types[0]]);renderTypes();renderModes();render()});
 $$('input[name=col]').forEach(i=>i.onchange=()=>{S.col=i.value;render(true)});
-$('#budget').oninput=e=>{S.budget=+e.target.value;$('#budgetOut').textContent=S.budget+(S.budget>=300?' € et +':' €');render()};
+$('#budget').oninput=e=>{S.budget=+e.target.value;$('#budgetOut').textContent=S.budget+(S.budget>=300?' € et +':' €');render()};
 $('#mode').onchange=e=>{S.mode=e.target.value;render()};
 ['message','name','phone'].forEach(id=>$('#'+id).oninput=e=>{S[id==='message'?'msg':id]=e.target.value;render()});
 
@@ -759,7 +761,7 @@ const st=document.createElement('style');st.textContent='@keyframes pop{from{tra
 function fmtDate(v){if(!v)return'À préciser';return new Date(v+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
 function render(anim){
   $('#pvTitle').textContent=OCC[S.occ].title;
-  const rows=[['Occasion',OCC[S.occ].t],['Création',[...S.types].join(', ')||'À préciser'],['Couleurs',COL[S.col].t],['Budget',S.budget+(S.budget>=300?' € et +':' €')],['Date',fmtDate(S.date)],['Retrait / livraison',S.mode||'À préciser']];
+  const rows=[['Occasion',OCC[S.occ].t],['Création',[...S.types].join(', ')||'À préciser'],['Couleurs',COL[S.col].t],['Budget',S.budget+(S.budget>=300?' € et +':' €')],['Date',fmtDate(S.date)],['Retrait / livraison',S.mode||'À préciser']];
   if(S.msg)rows.push(['Carte','« '+S.msg.slice(0,60)+(S.msg.length>60?'…':'')+' »']);
   $('#recap').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${r[1].replace(/</g,'&lt;')}</span></li>`).join('');
   flowers(anim);
