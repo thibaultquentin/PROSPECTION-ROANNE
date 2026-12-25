@@ -444,7 +444,7 @@ footer p+p{margin-top:8px}
             <input id="tel" placeholder="Votre téléphone" autocomplete="tel" aria-label="Votre téléphone">
             <textarea id="msg" placeholder="Nom et race de votre animal, remarques (craintif, première fois…)" aria-label="Remarques"></textarea>
           </div>
-          <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.88rem"><input type="checkbox" id="spa"> Mon chien vient de la SPA de Montceau-les-Mines</label>
+          <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.88rem"><input type="checkbox" id="spa"> Mon animal vient de la SPA de Montceau-les-Mines</label>
         </div>
       </div>
       <aside class="result rv d1" aria-live="polite">
@@ -655,6 +655,7 @@ footer p+p{margin-top:8px}
     const dt=new Date(mon);dt.setDate(mon.getDate()+i);
     const b=document.createElement('button');b.type='button';b.className='day';b.setAttribute('aria-pressed','false');
     b.innerHTML=DAYS[dt.getDay()].slice(0,3)+'<small>'+dt.getDate()+'/'+(dt.getMonth()+1)+'</small>';
+    if([101,501,1225].includes((dt.getMonth()+1)*100+dt.getDate())){b.disabled=true;b.title='Jour férié';b.style.opacity='.4';b.style.cursor='not-allowed'}
     b.addEventListener('click',()=>{daysEl.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selDay=dt;selSlot=null;renderSlots();summary()});
     daysEl.appendChild(b);
   }
@@ -671,7 +672,7 @@ footer p+p{margin-top:8px}
     const a=val('animal'),p=document.querySelector('input[name=presta]:checked').nextElementSibling.textContent;
     const taille=a==='chien'?' ('+['petit','moyen','grand'][+val('taille')]+' gabarit)':'';
     const when=selDay?DAYS[selDay.getDay()]+' '+selDay.toLocaleDateString('fr-FR')+(selSlot!==null?' vers '+selSlot+'h':''):'à convenir';
-    return `Bonjour Paola,\nJe souhaite prendre rendez-vous pour mon ${a}${taille} : ${p}, ${ETAT[+etat.value]}.\nCréneau souhaité : ${when}.\nEstimation affichée : ${document.getElementById('price').textContent}.\n${document.getElementById('spa').checked?'Mon chien vient de la SPA de Montceau-les-Mines.\n':''}${document.getElementById('msg').value?document.getElementById('msg').value+'\n':''}${document.getElementById('nom').value} ${document.getElementById('tel').value}`.trim();
+    return `Bonjour Paola,\nJe souhaite prendre rendez-vous pour mon ${a}${taille} : ${p}, ${ETAT[+etat.value]}.\nCréneau souhaité : ${when}.\nEstimation affichée : ${document.getElementById('price').textContent}.\n${document.getElementById('spa').checked?'Mon animal vient de la SPA de Montceau-les-Mines.\n':''}${document.getElementById('msg').value?document.getElementById('msg').value+'\n':''}${document.getElementById('nom').value} ${document.getElementById('tel').value}`.trim();
   }
   function summary(){
     const t=text();

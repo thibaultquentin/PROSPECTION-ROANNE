@@ -636,7 +636,7 @@ function fiche(){return `Bonjour,\n\nVoici mon projet :\n- Projet : ${st.type}\n
 send.onclick=e=>{e.preventDefault();location.href='mailto:florentinpoyet@gmail.com?subject='+encodeURIComponent('Projet sur mesure – '+st.type)+'&body='+encodeURIComponent(fiche())};
 // Jours d'ouverture (lun-ven) + samedi sur RDV
 const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-let d=new Date();d.setHours(0,0,0,0);let n=0;while(n<12){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;const o=document.createElement('option');o.value=d.toISOString().slice(0,10);o.dataset.sat=d.getDay()===6;o.text=`${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}${d.getDay()===6?' (sur RDV)':''}`;jour.add(o);n++}
+let d=new Date();d.setHours(0,0,0,0);let n=0;while(n<12){d.setDate(d.getDate()+1);if(d.getDay()===0||[101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))continue;const o=document.createElement('option');o.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');o.dataset.sat=d.getDay()===6;o.text=`${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}${d.getDay()===6?' (sur RDV)':''}`;jour.add(o);n++}
 ['10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'].forEach(h=>heure.add(new Option(h.replace(':','h'),h)));
 ics.onclick=()=>{const dt=jour.value.replace(/-/g,''),[h,m]=heure.value.split(':');const end=String(+h+1).padStart(2,'0')+m;
  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Florentin Poyet//Maquette//FR','BEGIN:VEVENT','UID:'+Date.now()+'@florentinpoyet','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
