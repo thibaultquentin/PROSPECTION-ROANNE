@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Scie Musicale Alexis Faucomprez — Scie musicale et lame sonore sur mesure</title>
 <meta name="description" content="Alexis Faucomprez, facteur d'instruments et artisan d'art, fabrique à la main des scies musicales et lames sonores depuis 2006, adaptées à la taille du musicien.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,8 +61,8 @@ nav.main a:hover{color:var(--contrast)}
 nav.main a:hover::after{transform:scaleX(1)}
 .burger{display:none;background:none;border:0;color:var(--contrast);width:44px;height:44px;cursor:pointer}
 @media(max-width:920px){
-  nav.main{position:fixed;inset:72px 0 auto 0;background:var(--base);flex-direction:column;padding:20px 24px 28px;gap:14px;transform:translateY(-130%);transition:transform .4s var(--ease);border-bottom:1px solid rgba(255,255,255,.08)}
-  nav.main.open{transform:none}
+  nav.main{position:fixed;inset:72px 0 auto 0;background:var(--base);flex-direction:column;padding:20px 24px 28px;gap:14px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;border-bottom:1px solid rgba(255,255,255,.08)}
+  nav.main.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .top .btn{display:none}
 }
@@ -212,6 +213,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#stages,#top{scroll-margin-top:90px}
 </style>
 <script type="application/ld+json">
 {
@@ -229,6 +232,42 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
   "knowsAbout":["scie musicale","lame sonore","facture instrumentale","cours de scie musicale"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -238,7 +277,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
   <div class="wrap">
     <a class="logo" href="#top"><img src="https://www.sciemusicale.fr/wp-content/uploads/Logo-Alexis-600-white-symbole.png" alt="Logo Alexis">Scie Musicale</a>
     <nav class="main" id="nav" aria-label="Navigation principale">
-      <a href="#histoire">Qui suis-je ?</a>
+      <a href="#histoire">Qui suis-je&nbsp;?</a>
       <a href="#instruments">Les instruments</a>
       <a href="#composer">Catalogue</a>
       <a href="#stages">News</a>
@@ -263,7 +302,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
     </div>
     <div class="hero__visual rv d2" id="heroVis">
       <img src="https://www.sciemusicale.fr/wp-content/uploads/lame_sonore_pk.jpg" alt="Lame sonore fabriquée par Alexis Faucomprez">
-      <div class="hero__tag">Instruments prêts à expédier · Livraison 48 h</div>
+      <div class="hero__tag">Instruments prêts à expédier · Livraison 48&nbsp;h</div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true"><path id="wavePath" fill="none" stroke="#D9825C" stroke-width="1.5" d=""/><path id="wavePath2" fill="none" stroke="#6D533C" stroke-width="1" d=""/></svg>
@@ -272,8 +311,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
 <div class="facts">
   <ul class="wrap">
     <li><b>Depuis 2006</b>Création de la première lame</li>
-    <li><b>Livraison 48 h</b>Instruments de diverses tailles prêts à expédier</li>
-    <li><b>Méthode + 1 h de cours</b>Pour bien démarrer</li>
+    <li><b>Livraison 48&nbsp;h</b>Instruments de diverses tailles prêts à expédier</li>
+    <li><b>Méthode + 1&nbsp;h de cours</b>Pour bien démarrer</li>
     <li><b>Kit micro piezo</b>Jack inséré dans la crosse, en option</li>
     <li><b>4 octaves</b>Tessiture violon, de A2 à A6</li>
   </ul>
@@ -296,7 +335,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
           <ul>
             <li>Manche en hêtre ciré, visserie laiton</li>
             <li>3 octaves jouables, son puissant et clair à la fois</li>
-            <li>Découpe dans le sens du laminage : plus de puissance et de sustain</li>
+            <li>Découpe dans le sens du laminage&nbsp;: plus de puissance et de sustain</li>
             <li>Forme pyramidale pour une onde plus riche à l'archet</li>
             <li>Idéale pour débutants comme pour professionnels accomplis</li>
           </ul>
@@ -311,7 +350,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
           <ul>
             <li>Poignée d'inflexion pour plus de contrôle et de précision</li>
             <li>Tessiture de plus de 3 octaves jouables</li>
-            <li>Crosse ergonomique : du vibrato subtil au grand trémolo</li>
+            <li>Crosse ergonomique&nbsp;: du vibrato subtil au grand trémolo</li>
             <li>Manche et poignée en cerisier, chêne, frêne ou noyer</li>
             <li>Visserie laiton ou chromée</li>
           </ul>
@@ -342,8 +381,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
         </svg>
       </div>
       <div class="keys" id="keys" aria-hidden="true"></div>
-      <div class="tess__read" aria-live="polite"><span>Note : <b id="noteName">—</b></span><span>Étendue jouable : <b id="rangeTxt">A2 → A6</b></span></div>
-      <p class="note-sim">Son produit par une simulation électronique dans le navigateur, pas l'enregistrement d'un instrument : les vraies lames s'écoutent dans les vidéos plus bas.</p>
+      <div class="tess__read" aria-live="polite"><span>Note&nbsp;: <b id="noteName">—</b></span><span>Étendue jouable&nbsp;: <b id="rangeTxt">A2 → A6</b></span></div>
+      <p class="note-sim">Son produit par une simulation électronique dans le navigateur, pas l'enregistrement d'un instrument&nbsp;: les vraies lames s'écoutent dans les vidéos plus bas.</p>
     </div>
   </div>
 </section>
@@ -353,7 +392,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
     <div class="sec-head rv">
       <p class="eyebrow">Catalogue sur mesure</p>
       <h2>Composez votre instrument, je vous réponds personnellement</h2>
-      <p>Chaque lame est adaptée à la morphologie du musicien. Choisissez vos options : le récapitulatif part directement par e-mail ou WhatsApp. Pour les tarifs, je réponds à chaque demande.</p>
+      <p>Chaque lame est adaptée à la morphologie du musicien. Choisissez vos options&nbsp;: le récapitulatif part directement par e-mail ou WhatsApp. Pour les tarifs, je réponds à chaque demande.</p>
     </div>
     <div class="conf">
       <div>
@@ -376,7 +415,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
             <button class="opt" aria-pressed="false" data-v="Chromée" data-lame>Chromée</button>
           </div></div>
         <div class="step rv"><h3><i>4</i>Votre taille, pour adapter la lame</h3>
-          <div class="range"><input type="range" id="taille" min="140" max="205" value="172" aria-label="Taille du musicien en centimètres"><output id="tailleOut">172 cm</output></div>
+          <div class="range"><input type="range" id="taille" min="140" max="205" value="172" aria-label="Taille du musicien en centimètres"><output id="tailleOut">172&nbsp;cm</output></div>
           <p style="color:var(--contrast-3);font-size:.9rem;margin-top:8px">La longueur de la lame et de la crosse est ajustée à votre morphologie.</p></div>
         <div class="step rv"><h3><i>5</i>Votre pratique et vos options</h3>
           <div class="opts" data-key="usage" style="margin-bottom:14px">
@@ -386,7 +425,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
           </div>
           <label class="check"><input type="checkbox" id="piezo"> Kit micro piezo + jack inséré dans la crosse</label>
           <label class="check"><input type="checkbox" id="visio"> Cours particulier en visio</label>
-          <p style="color:var(--contrast-3);font-size:.9rem;margin-top:6px">Méthode d'apprentissage et 1 h de cours accompagnent l'instrument.</p>
+          <p style="color:var(--contrast-3);font-size:.9rem;margin-top:6px">Méthode d'apprentissage et 1&nbsp;h de cours accompagnent l'instrument.</p>
         </div>
       </div>
       <aside class="recap rv d1" aria-live="polite">
@@ -401,11 +440,11 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
           <dt>Instrument</dt><dd id="rType">à choisir</dd>
           <dt>Bois</dt><dd id="rBois">à choisir</dd>
           <dt>Visserie</dt><dd id="rVis">à choisir</dd>
-          <dt>Taille</dt><dd id="rTaille">172 cm</dd>
+          <dt>Taille</dt><dd id="rTaille">172&nbsp;cm</dd>
           <dt>Pratique</dt><dd id="rUsage">à préciser</dd>
           <dt>Options</dt><dd id="rOpt">aucune</dd>
         </dl>
-        <p class="price">Tarif : sur demande, je vous réponds avec plaisir.</p>
+        <p class="price">Tarif&nbsp;: sur demande, je vous réponds avec plaisir.</p>
         <div class="btns">
           <a class="btn btn--main" id="mailBtn" href="mailto:sciemusicale@orange.fr">Envoyer ma demande par e-mail</a>
           <a class="btn btn--ghost" id="waBtn" href="https://wa.me/33625774316" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
@@ -424,12 +463,12 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
     </div>
     <div class="quotes rv">
       <div class="q-track" id="qTrack">
-        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/scie_musicale-_cirquedusole.jpg" alt="Scie musicale pour le Cirque du Soleil"><blockquote>« La scie musicale a été introduite dans le show hier, et ça marche à merveille ! Cachi (l'artiste) l'aime déjà beaucoup car le son est vraiment meilleur que sa précédente lame. »</blockquote><cite>Dralion, Cirque du Soleil — Japon</cite></figure>
-        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/IMG_1476-petit.jpg" alt="Lames sonores à l'atelier"><blockquote>« Merci pour ce bel instrument ! »</blockquote><cite>Olivia Ruiz — chanteuse, France</cite></figure>
-        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/emiliebera_sciemusicale.jpg" alt="Emilie Bera avec sa scie musicale"><blockquote>« Elle est fabuleuse ! Elle est belle, un véritable travail soigné, le bois est sublime, mais en plus son son est incroyable. »</blockquote><cite>Emilie Bera — actrice, performer, professeure de théâtre</cite></figure>
-        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/IMG_1478-petit.jpg" alt="Instruments à l'atelier"><blockquote>« Question tessiture, question finition, c'est incomparable ! Je suis plus que complètement satisfait, au point d'avoir rangé l'autre… »</blockquote><cite>Jean-Claude Welche — artiste, musicien, Belgique</cite></figure>
-        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/klaus-wunderhits.jpg" alt="Klaus WunderHits"><blockquote>« Thank you for your wonderful saw; I like the finished details of the wood, the warm tone and of course the tone-range of the saw. »</blockquote><cite>Klaus WunderHits — musicien, Danemark</cite></figure>
-        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/buddynut_musical_saw.jpg" alt="Buddy Nutt"><blockquote>« I'm really pleased with the musical saw and the handle. Please feel free to use me as a reference anytime. »</blockquote><cite>Buddy Nut — artiste, musicien, États-Unis</cite></figure>
+        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/scie_musicale-_cirquedusole.jpg" alt="Scie musicale pour le Cirque du Soleil"><blockquote>«&nbsp;La scie musicale a été introduite dans le show hier, et ça marche à merveille&nbsp;! Cachi (l'artiste) l'aime déjà beaucoup car le son est vraiment meilleur que sa précédente lame.&nbsp;»</blockquote><cite>Dralion, Cirque du Soleil — Japon</cite></figure>
+        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/IMG_1476-petit.jpg" alt="Lames sonores à l'atelier"><blockquote>«&nbsp;Merci pour ce bel instrument&nbsp;!&nbsp;»</blockquote><cite>Olivia Ruiz — chanteuse, France</cite></figure>
+        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/emiliebera_sciemusicale.jpg" alt="Emilie Bera avec sa scie musicale"><blockquote>«&nbsp;Elle est fabuleuse&nbsp;! Elle est belle, un véritable travail soigné, le bois est sublime, mais en plus son son est incroyable.&nbsp;»</blockquote><cite>Emilie Bera — actrice, performer, professeure de théâtre</cite></figure>
+        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/IMG_1478-petit.jpg" alt="Instruments à l'atelier"><blockquote>«&nbsp;Question tessiture, question finition, c'est incomparable&nbsp;! Je suis plus que complètement satisfait, au point d'avoir rangé l'autre…&nbsp;»</blockquote><cite>Jean-Claude Welche — artiste, musicien, Belgique</cite></figure>
+        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/klaus-wunderhits.jpg" alt="Klaus WunderHits"><blockquote>«&nbsp;Thank you for your wonderful saw; I like the finished details of the wood, the warm tone and of course the tone-range of the saw.&nbsp;»</blockquote><cite>Klaus WunderHits — musicien, Danemark</cite></figure>
+        <figure class="q"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/buddynut_musical_saw.jpg" alt="Buddy Nutt"><blockquote>«&nbsp;I'm really pleased with the musical saw and the handle. Please feel free to use me as a reference anytime.&nbsp;»</blockquote><cite>Buddy Nut — artiste, musicien, États-Unis</cite></figure>
       </div>
       <div class="q-nav"><button id="qPrev" aria-label="Témoignage précédent">←</button><button id="qNext" aria-label="Témoignage suivant">→</button></div>
     </div>
@@ -444,7 +483,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
     </div>
     <div class="vids">
       <button class="vid rv" data-yt="LDKBhd3tWM0" aria-label="Lire la vidéo TEDx consacrée à la scie musicale"><img loading="lazy" src="https://i.ytimg.com/vi/LDKBhd3tWM0/hqdefault.jpg" alt=""><span class="play"><span>▶</span></span><span class="cap">Le TEDx consacré à la scie musicale</span></button>
-      <button class="vid rv d1" data-yt="FvaunCOh9Jk" aria-label="Lire la vidéo Emilie Simon, Salle Pleyel"><img loading="lazy" src="https://i.ytimg.com/vi/FvaunCOh9Jk/hqdefault.jpg" alt=""><span class="play"><span>▶</span></span><span class="cap">Emilie Simon, Salle Pleyel, « A night with Franky »</span></button>
+      <button class="vid rv d1" data-yt="FvaunCOh9Jk" aria-label="Lire la vidéo Emilie Simon, Salle Pleyel"><img loading="lazy" src="https://i.ytimg.com/vi/FvaunCOh9Jk/hqdefault.jpg" alt=""><span class="play"><span>▶</span></span><span class="cap">Emilie Simon, Salle Pleyel, «&nbsp;A night with Franky&nbsp;»</span></button>
     </div>
   </div>
 </section>
@@ -453,7 +492,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
   <div class="wrap story">
     <div class="story__img rv"><img loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/IMG_1477-petit.jpg" alt="Instruments fabriqués à l'atelier"></div>
     <div class="rv d1">
-      <p class="eyebrow">Qui suis-je ?</p>
+      <p class="eyebrow">Qui suis-je&nbsp;?</p>
       <h2 style="font-size:clamp(2rem,1.4rem + 2.4vw,3.2rem);margin-top:.35em">Musicien, facteur de lame sonore et de scie musicale</h2>
       <p>Passionné de musique électronique, je cherchais un instrument qui se joue partout, sans courant. Le theremin m'a mené à la scie musicale, mais je n'ai trouvé que des instruments hors de prix ou sans réelle qualité sonore.</p>
       <p>Après des mois de recherche sur les aciers et les brevets, j'ai créé ma première lame en 2006. Clowns, théâtres, compagnies et musiciens ont suivi, au point de créer ma société en novembre 2006.</p>
@@ -473,7 +512,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
     <div class="stages">
       <div class="stage rv"><h3>Avec l'instrument</h3><p>Une méthode d'apprentissage et une heure de cours pour sortir vos premières notes dès la réception.</p></div>
       <div class="stage rv d1"><h3>Cours en visio</h3><p>Cours particulier en visio à la demande, en France comme à l'étranger.</p></div>
-      <div class="stage rv d2"><h3>Stages &amp; masterclass</h3><p>Stages de scie musicale organisés à Riorges, Rennes ou Plombières-les-Bains, et masterclass : les prochaines dates sont annoncées ici.</p></div>
+      <div class="stage rv d2"><h3>Stages &amp; masterclass</h3><p>Stages de scie musicale organisés à Riorges, Rennes ou Plombières-les-Bains, et masterclass&nbsp;: les prochaines dates sont annoncées ici.</p></div>
     </div>
   </div>
 </section>
@@ -482,13 +521,13 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
   <div class="wrap contact__grid">
     <div class="rv">
       <p class="eyebrow">Contact</p>
-      <h2 class="big-cta" style="margin-top:.35em">Un conseil, un achat ? Appelez-moi.</h2>
+      <h2 class="big-cta" style="margin-top:.35em">Un conseil, un achat&nbsp;? Appelez-moi.</h2>
       <p style="color:var(--contrast-2);margin-top:16px">Je réponds à toutes vos questions avec plaisir, en français ou en anglais. <em>Write me, you can phone.</em></p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn--main" href="tel:+33625774316">Appeler le 06 25 77 43 16</a><a class="btn btn--ghost" href="#composer">Composer ma lame</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn--main" href="tel:+33625774316">Appeler le 06&nbsp;25&nbsp;77&nbsp;43&nbsp;16</a><a class="btn btn--ghost" href="#composer">Composer ma lame</a></div>
     </div>
     <ul class="c-list rv d1">
-      <li><span>Portable / WhatsApp</span><a href="tel:+33625774316">06 25 77 43 16</a></li>
-      <li><span>Fixe</span><a href="tel:+33477717808">04 77 71 78 08</a></li>
+      <li><span>Portable / WhatsApp</span><a href="tel:+33625774316">06&nbsp;25&nbsp;77&nbsp;43&nbsp;16</a></li>
+      <li><span>Fixe</span><a href="tel:+33477717808">04&nbsp;77&nbsp;71&nbsp;78&nbsp;08</a></li>
       <li><span>E-mail</span><a href="mailto:sciemusicale@orange.fr">sciemusicale@orange.fr</a></li>
       <li><span>Adresse postale</span><a href="https://www.google.com/maps/search/?api=1&query=149+all%C3%A9e+de+la+Lib%C3%A9ration+42153+Riorges" target="_blank" rel="noopener">149 allée de la Libération, 42153 Riorges</a></li>
       <li><span>Communauté</span><a href="http://www.facebook.com/groups/50948762619/" target="_blank" rel="noopener">Les Amis de la scie musicale</a></li>
@@ -501,7 +540,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-s
   <div class="wrap">
     <img class="arts" loading="lazy" src="https://www.sciemusicale.fr/wp-content/uploads/logos-artisanat-1280x128.jpg" alt="Logos artisanat">
     <p>Alexis© Artisan d'Art — spécialiste de la lame sonore et de la scie musicale. Restauration et fabrication d'instruments de musique — RCS Roanne A 492 507 249.</p>
-    <p class="legal">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Textes, témoignages, coordonnées et informations repris du site actuel sciemusicale.fr. Toutes les photos et vidéos sont celles déjà publiées par l'artisan sur son site ; aucune image d'illustration n'a été ajoutée. Couleurs et polices reprises du thème actuel, ajustables. Le son de la section « Tessiture » est une simulation électronique. Aucun tarif n'est affiché : les prix restent communiqués sur demande.</p>
+    <p class="legal">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Textes, témoignages, coordonnées et informations repris du site actuel sciemusicale.fr. Toutes les photos et vidéos sont celles déjà publiées par l'artisan sur son site&nbsp;; aucune image d'illustration n'a été ajoutée. Couleurs et polices reprises du thème actuel, ajustables. Le son de la section «&nbsp;Tessiture&nbsp;» est une simulation électronique. Aucun tarif n'est affiché&nbsp;: les prix restent communiqués sur demande.</p>
   </div>
 </footer>
 
@@ -548,15 +587,15 @@ function refreshAvail(){document.querySelectorAll('[data-key="bois"] .opt,[data-
   if(st.type==='Scie musicale'){selectIn('bois','Hêtre ciré');selectIn('vis','Laiton')}}
 function selectIn(key,v){const g=document.querySelector(`[data-key="${key}"]`);g.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));st[key]=v}
 document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;selectIn(g.dataset.key,b.dataset.v);if(g.dataset.key==='type')refreshAvail();render()}));
-$('taille').addEventListener('input',e=>{st.taille=+e.target.value;$('tailleOut').textContent=st.taille+' cm';render()});
+$('taille').addEventListener('input',e=>{st.taille=+e.target.value;$('tailleOut').textContent=st.taille+' cm';render()});
 ['piezo','visio'].forEach(id=>$(id).addEventListener('change',render));
 const woods={'Cerisier':'#8a4b34','Chêne':'#a9834f','Frêne':'#c8ae84','Noyer':'#5a3e2b','Hêtre ciré':'#b98d5f'};
-function render(){$('rType').textContent=st.type||'à choisir';$('rBois').textContent=st.bois||'à choisir';$('rVis').textContent=st.vis||'à choisir';$('rTaille').textContent=st.taille+' cm';$('rUsage').textContent=st.usage||'à préciser';
+function render(){$('rType').textContent=st.type||'à choisir';$('rBois').textContent=st.bois||'à choisir';$('rVis').textContent=st.vis||'à choisir';$('rTaille').textContent=st.taille+' cm';$('rUsage').textContent=st.usage||'à préciser';
   const o=[];if($('piezo').checked)o.push('Kit micro piezo + jack');if($('visio').checked)o.push('Cours en visio');$('rOpt').textContent=o.length?o.join(', '):'aucune';
   $('recapTitle').textContent=st.type?st.type+' sur mesure':'Instrument sur mesure';
   $('pvHandle').setAttribute('fill',woods[st.bois]||'#6D533C');$('pvScrew').setAttribute('fill',st.vis==='Chromée'?'#d9d9d9':'#c9a24a');
   const L=200+(st.taille-140)*2;$('pvBlade').setAttribute('d',`M54 26 L${54+L} ${st.type==='Scie musicale'?40:38} L${54+L} 44 L54 46 Z`);
-  const body=`Bonjour Alexis,\n\nJe souhaiterais un instrument sur mesure :\n- Instrument : ${st.type||'à définir'}\n- Bois : ${st.bois||'à définir'}\n- Visserie : ${st.vis||'à définir'}\n- Ma taille : ${st.taille} cm\n- Pratique : ${st.usage||'à préciser'}\n- Options : ${o.length?o.join(', '):'aucune'}\n\nPourriez-vous m'indiquer le tarif et le délai ?\n\nMerci,`;
+  const body=`Bonjour Alexis,\n\nJe souhaiterais un instrument sur mesure :\n- Instrument : ${st.type||'à définir'}\n- Bois : ${st.bois||'à définir'}\n- Visserie : ${st.vis||'à définir'}\n- Ma taille : ${st.taille} cm\n- Pratique : ${st.usage||'à préciser'}\n- Options : ${o.length?o.join(', '):'aucune'}\n\nPourriez-vous m'indiquer le tarif et le délai ?\n\nMerci,`;
   $('mailBtn').href='mailto:sciemusicale@orange.fr?subject='+encodeURIComponent('Demande '+(st.type||'scie musicale / lame sonore')+' sur mesure')+'&body='+encodeURIComponent(body);
   $('waBtn').href='https://wa.me/33625774316?text='+encodeURIComponent(body)}
 render();

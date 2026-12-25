@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>La Muscadine — Pâtisserie chocolaterie à Saint-Just-Saint-Rambert | Entremets, glaces</title>
 <meta name="description" content="La Muscadine, maîtres pâtissiers à Saint-Just-Saint-Rambert : entremets, tartes, desserts glacés et chocolats 100 % maison, à commander en ligne et retirer en boutique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,8 +64,8 @@ header.scrolled .nav img{height:40px}
 .burger{display:none;background:none;border:0;width:44px;height:44px}
 .burger span{display:block;height:2px;background:var(--encre);margin:6px 8px;transition:.3s}
 @media(max-width:900px){
-  .nav ul{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 24px 30px;gap:1.2rem;transform:translateY(-110%);transition:transform .45s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
-  .nav ul.open{transform:none}
+  .nav ul{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 24px 30px;gap:1.2rem;transform:translateY(-110%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block;z-index:60}
   .nav .btn{display:none}
 }
@@ -245,6 +246,16 @@ footer a{color:#fff}
   .reveal{opacity:1;transform:none}
   .hero h1 .l span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact{scroll-margin-top:72px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:480px){.uni{aspect-ratio:2/3}.uni h3{font-size:1.75rem}}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .uni .arrow{opacity:1;transform:none}
+}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.uni div{left:0;right:0;bottom:0;padding:0 1.1rem 1.1rem;padding-top:64px;background:linear-gradient(transparent,rgba(61,35,90,.5) 58px,rgba(61,35,90,.6))}
 </style>
 <script type="application/ld+json">
 {
@@ -267,6 +278,42 @@ footer a{color:#fff}
   "sameAs":["https://www.instagram.com/lamuscadine/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -277,7 +324,7 @@ footer a{color:#fff}
     <a href="#top" aria-label="La Muscadine, accueil"><img src="https://www.lamuscadine.com/wp-content/uploads/2020/03/logo700.png" alt="La Muscadine — Maîtres pâtissiers à Saint-Just-Saint-Rambert" width="200" height="52"></a>
     <ul id="menu">
       <li><a href="#planner">Catalogue</a></li>
-      <li><a href="#quisommesnous">Qui sommes nous ?</a></li>
+      <li><a href="#quisommesnous">Qui sommes nous&nbsp;?</a></li>
       <li><a href="#realisations">Réalisations</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -294,17 +341,17 @@ footer a{color:#fff}
       <h1>
         <span class="l"><span>Notre passion</span></span>
         <span class="l"><span>se retrouve dans chacune</span></span>
-        <span class="l"><span>de nos créations !</span></span>
+        <span class="l"><span>de nos créations&nbsp;!</span></span>
       </h1>
-      <p class="lead">Choix des produits, méthode, savoir-faire… rien n’est laissé au hasard !</p>
+      <p class="lead">Choix des produits, méthode, savoir-faire… rien n’est laissé au hasard&nbsp;!</p>
       <div class="ctas">
         <a class="btn" href="#planner">Trouver le dessert pour ma tablée</a>
-        <a class="btn ghost" href="tel:+33477364860">04 77 36 48 60</a>
+        <a class="btn ghost" href="tel:+33477364860">04&nbsp;77&nbsp;36&nbsp;48&nbsp;60</a>
       </div>
       <div class="badges">
         <span class="badge" id="liveBadge"><i></i><span>Horaires</span></span>
         <span class="badge"><i></i>Paiement sécurisé, retrait en boutique dès le lendemain</span>
-        <span class="badge"><i></i>Garanti 100 % maison</span>
+        <span class="badge"><i></i>Garanti 100&nbsp;% maison</span>
       </div>
     </div>
     <div class="mosaic" aria-hidden="true">
@@ -328,7 +375,7 @@ footer a{color:#fff}
     <div class="head reveal">
       <p class="eyebrow">Catalogue de produits</p>
       <h2>Le bon dessert pour votre tablée</h2>
-      <p>Indiquez le nombre de convives, ce que vous avez envie de servir et les allergènes à éviter : la sélection se resserre sur les entremets, tartes et desserts glacés du catalogue, avec la bonne taille et le prix affiché en boutique.</p>
+      <p>Indiquez le nombre de convives, ce que vous avez envie de servir et les allergènes à éviter&nbsp;: la sélection se resserre sur les entremets, tartes et desserts glacés du catalogue, avec la bonne taille et le prix affiché en boutique.</p>
     </div>
     <div class="planner">
       <aside class="panel reveal" aria-label="Critères">
@@ -393,11 +440,11 @@ footer a{color:#fff}
 <section id="quisommesnous">
   <div class="wrap about">
     <div class="reveal">
-      <p class="eyebrow">Qui sommes nous ?</p>
+      <p class="eyebrow">Qui sommes nous&nbsp;?</p>
       <h2>Une pâtisserie inventive, débridée et pleine de saveurs</h2>
-      <p>Les frères Julien et Richard <strong>Joassard</strong> ont <strong>repris la Muscadine en 2009</strong>. Depuis, ils unissent leurs passions et savoir-faire pour concocter une pâtisserie inventive, débridée et pleines de saveurs !</p>
-      <p>Le même soin est attaché au <strong>choix des produits</strong> qu’au procédé de fabrication : <strong>garanti 100 % maison !</strong></p>
-      <p>Laissez-vous guider et savourez une pâtisserie délicieuse et pétillante !</p>
+      <p>Les frères Julien et Richard <strong>Joassard</strong> ont <strong>repris la Muscadine en 2009</strong>. Depuis, ils unissent leurs passions et savoir-faire pour concocter une pâtisserie inventive, débridée et pleines de saveurs&nbsp;!</p>
+      <p>Le même soin est attaché au <strong>choix des produits</strong> qu’au procédé de fabrication&nbsp;: <strong>garanti 100&nbsp;% maison&nbsp;!</strong></p>
+      <p>Laissez-vous guider et savourez une pâtisserie délicieuse et pétillante&nbsp;!</p>
       <p class="quote">Adresse référencée dans la sélection des artisans pâtissiers du guide Gault&amp;Millau.</p>
       <p style="margin-top:1.6rem"><a class="btn" href="#realisations">Découvrez quelques réalisations</a></p>
     </div>
@@ -434,7 +481,7 @@ footer a{color:#fff}
       <table id="hours" aria-label="Horaires d’ouverture"></table>
       <div class="coord">
         <a href="https://www.google.com/maps/search/?api=1&query=La+Muscadine+7+avenue+Mellet+Mandard+42170+Saint-Just-Saint-Rambert" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>7 avenue Mellet Mandard, 42170 Saint-Just-Saint-Rambert</a>
-        <a href="tel:+33477364860"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>04 77 36 48 60</a>
+        <a href="tel:+33477364860"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>04&nbsp;77&nbsp;36&nbsp;48&nbsp;60</a>
         <a href="mailto:lamuscadine@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>lamuscadine@gmail.com</a>
         <a href="https://www.instagram.com/lamuscadine/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Suivez-nous sur Instagram et Facebook</a>
       </div>
@@ -446,7 +493,7 @@ footer a{color:#fff}
   </div>
   <div class="wrap" style="margin-top:4rem">
     <div class="cta reveal">
-      <h2>Un anniversaire, un repas de famille ?</h2>
+      <h2>Un anniversaire, un repas de famille&nbsp;?</h2>
       <p>Composez votre dessert en ligne, réglez en toute sécurité et passez le récupérer en boutique dès le lendemain.</p>
       <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
         <a class="btn" href="#planner">Choisir mon dessert</a>
@@ -468,10 +515,10 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="foot">
       <div><img src="https://www.lamuscadine.com/wp-content/uploads/2020/03/logo700.png" alt="La Muscadine" style="height:46px;width:auto;filter:brightness(1.15)"><p style="margin-top:1rem">Maîtres pâtissiers à Saint-Just-Saint-Rambert. Pâtisserie, chocolaterie, glacier.</p></div>
-      <div><h4>Adresse</h4><p>7 avenue Mellet Mandard<br>42170 Saint-Just-Saint-Rambert</p><p style="margin-top:.6rem"><a href="tel:+33477364860">04 77 36 48 60</a></p></div>
-      <div><h4>Horaires</h4><p>Du mardi au samedi 7h30 – 19h<br>Dimanche 7h30 – 17h30<br>Fermé le lundi</p></div>
+      <div><h4>Adresse</h4><p>7 avenue Mellet Mandard<br>42170 Saint-Just-Saint-Rambert</p><p style="margin-top:.6rem"><a href="tel:+33477364860">04&nbsp;77&nbsp;36&nbsp;48&nbsp;60</a></p></div>
+      <div><h4>Horaires</h4><p>Du mardi au samedi 7h30&nbsp;–&#8288;&nbsp;19h<br>Dimanche 7h30&nbsp;–&#8288;&nbsp;17h30<br>Fermé le lundi</p></div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à partir des informations publiques de lamuscadine.com : textes, desserts, compositions, allergènes, tailles et prix sont repris du site actuel (prix indicatifs, non contractuels, à confirmer). Photos : visuels du site actuel de La Muscadine (crédits photo : Bernard Monhonvalle et photos de la boutique). Couleurs et typographies relevées sur le site actuel, ajustables.</p>
+    <p class="mention">Maquette de démonstration réalisée à partir des informations publiques de lamuscadine.com&nbsp;: textes, desserts, compositions, allergènes, tailles et prix sont repris du site actuel (prix indicatifs, non contractuels, à confirmer). Photos&nbsp;: visuels du site actuel de La Muscadine (crédits photo&nbsp;: Bernard Monhonvalle et photos de la boutique). Couleurs et typographies relevées sur le site actuel, ajustables.</p>
   </div>
 </footer>
 
@@ -514,7 +561,7 @@ const D=[
 ];
 const AL={G:'gluten',O:'œuf',L:'lait',N:'fruits à coque',S:'soja',A:'alcool'};
 const KL={entremets:'Entremets',tarte:'Tarte',glace:'Glacé'};
-const euro=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const euro=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 
 /* meilleure combinaison de tailles disponibles pour couvrir n parts (max 3 gâteaux) */
 function combo(sizes,n){
@@ -584,8 +631,8 @@ document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=
 (function(){
   const box=$('#days'),J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   const d=new Date();let h='';
-  for(let i=1;i<=8;i++){const x=new Date(d);x.setDate(d.getDate()+i);const closed=x.getDay()===1;
-    h+=`<button class="day" ${closed?'disabled title="Boutique fermée le lundi"':''} aria-pressed="false" data-l="${J[x.getDay()]} ${x.getDate()} ${M[x.getMonth()]}">${J[x.getDay()]}<b>${x.getDate()}</b>${M[x.getMonth()]}</button>`}
+  for(let i=1;i<=8;i++){const x=new Date(d);x.setDate(d.getDate()+i);const ferie=[101,501,1225].includes((x.getMonth()+1)*100+x.getDate()),closed=x.getDay()===1||ferie;
+    h+=`<button class="day" ${closed?`disabled title="${ferie?'Jour férié':'Boutique fermée le lundi'}"`:''} aria-pressed="false" data-l="${J[x.getDay()]} ${x.getDate()} ${M[x.getMonth()]}">${J[x.getDay()]}<b>${x.getDate()}</b>${M[x.getMonth()]}</button>`}
   box.innerHTML=h;
   box.addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;
     box.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));st.day=b.dataset.l;recap()});

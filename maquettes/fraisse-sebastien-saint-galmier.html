@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Fraisse Sébastien — Plombier chauffagiste à Saint-Galmier et alentours</title>
 <meta name="description" content="Fraisse Sébastien, plombier chauffagiste à Saint-Galmier depuis 2017 : dépannage, sanitaires, rénovation de salle de bains, chauffage gaz et fioul. Devis et demande d'intervention en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,6 +193,12 @@ footer strong{color:#fff}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#activites,#contact,#intervention{scroll-margin-top:74px}
+/* le menu reste sur une ligne entre la tablette et le petit ordinateur */
+@media(min-width:901px) and (max-width:1099px){.nav ul{gap:.95rem;font-size:.84rem}.nav ul a,.nav .btn,.brand-txt{white-space:nowrap}}
+@media(min-width:901px) and (max-width:975px){.nav ul{display:none}}
+@media(max-width:480px){.callbar a{padding-left:.7rem;padding-right:.7rem;font-size:.88rem;white-space:nowrap}}
 </style>
 <script type="application/ld+json">
 {
@@ -206,6 +213,42 @@ footer strong{color:#fff}
   "address":{"@type":"PostalAddress","streetAddress":"12 lotissement Les Balcons de la Coise","postalCode":"42330","addressLocality":"Saint-Galmier","addressCountry":"FR"},
   "areaServed":{"@type":"City","name":"Saint-Galmier"}
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -226,7 +269,7 @@ footer strong{color:#fff}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary" href="tel:0622077001">☎ <span class="long">06 22 07 70 01</span></a>
+    <a class="btn btn-primary" href="tel:0622077001">☎ <span class="long">06&nbsp;22&nbsp;07&nbsp;70&nbsp;01</span></a>
   </div>
 </header>
 
@@ -235,8 +278,8 @@ footer strong{color:#fff}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow rv">Plombier chauffagiste à Saint-Galmier</span>
-      <h1 class="rv">Une fuite, une panne, un projet de <em>salle de bains</em> ?</h1>
-      <p class="lead rv">Si vous avez le projet de rénover votre salle de bains, nous remplaçons vos sanitaires et installons des systèmes de chauffage au gaz ou au fioul. En cas d'urgence, contactez-nous : nous intervenons rapidement.</p>
+      <h1 class="rv">Une fuite, une panne, un projet de <em>salle de bains</em>&nbsp;?</h1>
+      <p class="lead rv">Si vous avez le projet de rénover votre salle de bains, nous remplaçons vos sanitaires et installons des systèmes de chauffage au gaz ou au fioul. En cas d'urgence, contactez-nous&nbsp;: nous intervenons rapidement.</p>
       <div class="hero-cta rv">
         <a class="btn btn-primary" href="#intervention">Décrire mon besoin en 1 minute →</a>
         <a class="btn btn-ghost" href="tel:0622077001">Appeler maintenant</a>
@@ -273,7 +316,7 @@ footer strong{color:#fff}
       <article class="svc rv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
         <h3>Dépannage urgent</h3>
-        <p>Fuite, canalisation, sanitaire hors service : en cas d'urgence, nous nous déplaçons rapidement sur place.</p>
+        <p>Fuite, canalisation, sanitaire hors service&nbsp;: en cas d'urgence, nous nous déplaçons rapidement sur place.</p>
         <a href="#intervention" data-pick="fuite">Signaler une urgence →</a>
       </article>
       <article class="svc rv">
@@ -318,7 +361,7 @@ footer strong{color:#fff}
     <div class="panel rv" aria-live="polite">
       <!-- Étape 1 -->
       <div class="step on" data-step="1">
-        <h3>De quoi avez-vous besoin ?</h3>
+        <h3>De quoi avez-vous besoin&nbsp;?</h3>
         <p class="hint">Choisissez la situation la plus proche.</p>
         <div class="choices" id="types">
           <button class="choice" data-type="fuite" aria-pressed="false"><b>💧 Fuite / dégât des eaux</b><small>Canalisation, robinet, raccord</small></button>
@@ -328,7 +371,7 @@ footer strong{color:#fff}
           <button class="choice" data-type="sanitaire" aria-pressed="false"><b>🚽 Sanitaires</b><small>WC, lavabo, évier, douche</small></button>
           <button class="choice" data-type="autre" aria-pressed="false"><b>✏️ Autre demande</b><small>Je décris moi-même</small></button>
         </div>
-        <div class="tip" id="tipFuite"><b>En attendant l'intervention :</b> coupez l'arrivée d'eau générale (robinet souvent situé près du compteur), et si l'eau approche d'une prise ou d'un appareil électrique, coupez aussi le disjoncteur concerné.</div>
+        <div class="tip" id="tipFuite"><b>En attendant l'intervention&nbsp;:</b> coupez l'arrivée d'eau générale (robinet souvent situé près du compteur), et si l'eau approche d'une prise ou d'un appareil électrique, coupez aussi le disjoncteur concerné.</div>
         <div class="nav-btns"><span></span><button class="btn btn-primary" id="next1" disabled>Continuer →</button></div>
       </div>
 
@@ -353,7 +396,7 @@ footer strong{color:#fff}
 
       <!-- Étape 3 -->
       <div class="step" data-step="3">
-        <h3>Quand souhaitez-vous l'intervention ?</h3>
+        <h3>Quand souhaitez-vous l'intervention&nbsp;?</h3>
         <div class="urg" id="urg">
           <button class="pill" data-urg="Urgent — dès que possible" aria-pressed="false">Urgent</button>
           <button class="pill" data-urg="Dans la semaine" aria-pressed="true">Dans la semaine</button>
@@ -363,7 +406,7 @@ footer strong{color:#fff}
           <div class="field"><label for="nom">Votre nom</label><input id="nom" autocomplete="name"></div>
           <div class="field"><label for="tel">Votre téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
         </div>
-        <p class="hint" style="margin-bottom:.5rem">Votre demande :</p>
+        <p class="hint" style="margin-bottom:.5rem">Votre demande&nbsp;:</p>
         <div class="recap" id="recap"></div>
         <div class="out-btns">
           <a class="btn btn-primary" id="mailBtn" href="#">✉ Envoyer par mail</a>
@@ -400,8 +443,8 @@ footer strong{color:#fff}
       <h2>Contact</h2>
     </div>
     <div class="contact-grid">
-      <div class="c-card rv"><h3>Téléphone</h3><a class="big-call" href="tel:0622077001">06 22 07 70 01</a></div>
-      <div class="c-card rv"><h3>Email</h3><a href="mailto:sebfraisse.plomberie@hotmail.com">sebfraisse.plomberie@hotmail.com</a></div>
+      <div class="c-card rv"><h3>Téléphone</h3><a class="big-call" href="tel:0622077001">06&nbsp;22&nbsp;07&nbsp;70&nbsp;01</a></div>
+      <div class="c-card rv"><h3>Email</h3><a href="mailto:sebfraisse.plomberie@hotmail.com">sebfraisse.plomberie<wbr>@hotmail.com</a></div>
       <div class="c-card rv"><h3>Adresse</h3><p>12 lotissement Les Balcons de la Coise<br>42330 Saint-Galmier</p></div>
     </div>
   </div>
@@ -411,7 +454,7 @@ footer strong{color:#fff}
 <footer>
   <div class="wrap">
     <div><strong>Fraisse Sébastien</strong> — Plombier chauffagiste · 12 lot. Les Balcons de la Coise, 42330 Saint-Galmier · SIRET 829 447 820 00012</div>
-    <div>Maquette de démonstration non contractuelle. Couleurs et polices reprises du site actuel (turquoise, gris anthracite, Montserrat / Amaranth), ajustables. Les deux photos de la rubrique « Nos activités » sont des photos d'illustration libres de droits (Unsplash) ; la photo de l'entreprise reste à fournir. Les distances affichées par l'outil sont calculées à vol d'oiseau depuis Saint-Galmier et la zone d'intervention réelle reste à confirmer.</div>
+    <div>Maquette de démonstration non contractuelle. Couleurs et polices reprises du site actuel (turquoise, gris anthracite, Montserrat / Amaranth), ajustables. Les deux photos de la rubrique «&nbsp;Nos activités&nbsp;» sont des photos d'illustration libres de droits (Unsplash)&nbsp;; la photo de l'entreprise reste à fournir. Les distances affichées par l'outil sont calculées à vol d'oiseau depuis Saint-Galmier et la zone d'intervention réelle reste à confirmer.</div>
   </div>
 </footer>
 
@@ -461,7 +504,7 @@ footer strong{color:#fff}
     const k=Object.keys(C).find(n=>norm(n)===norm(commune.value));
     if(!k){zone.classList.remove('show');return}
     const d=Math.round(km(base,C[k]));
-    zone.innerHTML=d<2?'📍 Vous êtes à Saint-Galmier : l\'atelier est tout proche.':`📍 ${k} se trouve à environ <b>${d} km</b> de Saint-Galmier (à vol d'oiseau). ${d<=15?'Secteur proche.':'Le déplacement sera à confirmer par téléphone.'}`;
+    zone.innerHTML=d<2?'📍 Vous êtes à Saint-Galmier : l\'atelier est tout proche.':`📍 ${k} se trouve à environ <b>${d} km</b> de Saint-Galmier (à vol d'oiseau). ${d<=15?'Secteur proche.':'Le déplacement sera à confirmer par téléphone.'}`;
     zone.classList.add('show');
   });
 

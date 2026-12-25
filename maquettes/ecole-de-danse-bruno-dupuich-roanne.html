@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>École de danse Bruno Dupuich — Cours de danse à Roanne | Salon, latines, rock</title>
 <meta name="description" content="École de danse Bruno Dupuich à Roanne depuis 1991 : tango, valse, quick step, paso doble, rumba, chachacha, samba, salsa, rock et country, en cours individuels ou collectifs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +75,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .kicker::before{content:"";width:34px;height:3px;background:var(--vert)}
 h1{font-family:var(--f-nom);font-style:italic;font-weight:900;color:var(--framboise);font-size:clamp(2.8rem,1.6rem + 5vw,5.6rem);line-height:.95;margin:18px 0 6px;letter-spacing:-.01em}
 h1 .l{display:inline-block;overflow:hidden;vertical-align:bottom}
-h1 .l span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+h1 .l span{display:inline-block;transform:translateY(135%);animation:up 1s var(--ease) forwards}
 h1 .l:nth-child(2) span{animation-delay:.12s}
 @keyframes up{to{transform:none}}
 .sub{font-family:var(--f-titre);font-style:italic;font-weight:900;font-size:clamp(1.1rem,.9rem + 1vw,1.6rem);text-transform:uppercase;letter-spacing:.06em}
@@ -226,8 +227,8 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
 .callbar a{flex:1;justify-content:center}
 
 @media (max-width:900px){
-  .nav ul{position:fixed;inset:104px 0 auto 0;flex-direction:column;background:var(--blanc);padding:20px 24px;gap:14px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3);transform:translateY(-130%);transition:transform .45s var(--ease);z-index:-1}
-  .nav ul.open{transform:none}
+  .nav ul{position:absolute;inset:100% 0 auto 0;flex-direction:column;background:var(--blanc);padding:20px 24px;gap:14px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3);transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
   .hero-grid,.pres,.tool,.essai-grid,.contact-grid{grid-template-columns:1fr}
@@ -249,6 +250,12 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+h1 .l{padding:.08em .10em .18em;margin:-.08em -.10em -.18em}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie button figcaption{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -267,6 +274,42 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
   "taxID":"38087519500022"
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -278,7 +321,7 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
     <ul id="menu">
       <li><a href="#top">Accueil</a></li>
       <li><a href="#presentation">Présentation</a></li>
-      <li><a href="#danses">Quelle danse ?</a></li>
+      <li><a href="#danses">Quelle danse&nbsp;?</a></li>
       <li><a href="#photos">Photos</a></li>
       <li><a href="#actualites">Actualités</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -298,7 +341,7 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
       <p class="lead">École de danse Bruno Dupuich à Roanne (42) pour amateurs passionnés ou futurs professionnels.</p>
       <div class="ctas">
         <a class="btn btn-f" href="#danses">Trouver ma danse</a>
-        <a class="btn btn-o" href="tel:+33477708090">04 77 70 80 90</a>
+        <a class="btn btn-o" href="tel:+33477708090">04&nbsp;77&nbsp;70&nbsp;80&nbsp;90</a>
       </div>
       <div class="since">
         <div><strong data-count="1991">1991</strong><small>année d'ouverture</small></div>
@@ -309,7 +352,7 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
     <div class="mascotte">
       <div class="notes" aria-hidden="true"><i style="left:8%;top:60%;animation-delay:0s">♪</i><i style="left:84%;top:52%;animation-delay:2s">♫</i><i style="left:40%;top:70%;animation-delay:4s">♪</i></div>
       <div class="card"><img src="https://www.ecole-danse-roanne.fr/data/medias/photos/3.jpg" alt="La mascotte de l'école : le serpent au chapeau, en mosaïque" loading="eager"></div>
-      <div class="bubble">Tango, salsa <em>ou</em> rock ?</div>
+      <div class="bubble">Tango, salsa <em>ou</em> rock&nbsp;?</div>
     </div>
   </div>
   <div class="ruban" aria-label="Danses enseignées">
@@ -327,7 +370,7 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
       <div class="kicker reveal">Présentation</div>
       <h2 class="h2 reveal d1" style="margin-top:14px">Ouverte depuis 1991, <em>à Roanne</em></h2>
       <p class="reveal d2">L'école de danse Bruno Dupuich vous accueille depuis 1991 pour des cours individuels ou collectifs, débutants ou confirmés.</p>
-      <p class="reveal d2">Au programme : tango, paso doble, valse, quick step, rumba, chachacha, samba, salsa, rock et country.</p>
+      <p class="reveal d2">Au programme&nbsp;: tango, paso doble, valse, quick step, rumba, chachacha, samba, salsa, rock et country.</p>
       <div class="formules">
         <div class="reveal d1"><b>Cours collectifs</b><span>Pour apprendre en groupe, débutants ou confirmés.</span></div>
         <div class="reveal d2"><b>Cours individuels</b><span>Pour avancer à votre rythme, seul ou en couple.</span></div>
@@ -341,7 +384,7 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
 <section id="danses" class="outil">
   <div class="wrap">
     <div class="kicker reveal" style="color:#5fc27a">Outil · Trouver ma danse</div>
-    <h2 class="h2 reveal d1" style="margin-top:14px">Dix danses, <em>laquelle est pour vous ?</em></h2>
+    <h2 class="h2 reveal d1" style="margin-top:14px">Dix danses, <em>laquelle est pour vous&nbsp;?</em></h2>
     <p class="intro reveal d2">Trois questions, et l'outil vous propose les danses qui vous correspondent, avec leur rythme de base. Un clic suffit ensuite pour demander un cours d'essai.</p>
     <div class="tool">
       <div class="q reveal">
@@ -362,7 +405,7 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
           <button class="chip" data-v="couple" aria-pressed="false">En couple</button>
           <button class="chip" data-v="seul" aria-pressed="false">Seul(e)</button>
         </div>
-        <p class="more" style="margin-top:22px">Pas de mauvaise réponse : Bruno Dupuich vous orientera de toute façon lors du cours d'essai.</p>
+        <p class="more" style="margin-top:22px">Pas de mauvaise réponse&nbsp;: Bruno Dupuich vous orientera de toute façon lors du cours d'essai.</p>
       </div>
       <div class="res" aria-live="polite">
         <div class="res-head"><h3 class="sub" style="font-size:1.1rem">Nos suggestions</h3><p id="resInfo">Répondez aux questions pour affiner.</p></div>
@@ -377,10 +420,10 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
   <div class="wrap essai-grid">
     <div>
       <div class="kicker reveal">Actualités</div>
-      <h2 class="h2 reveal d1" style="margin-top:14px">Cours d'essai : <em>venez nombreux !</em></h2>
-      <p class="intro reveal d2">L'école de danse a le plaisir de vous informer des cours d'essai suivants :</p>
+      <h2 class="h2 reveal d1" style="margin-top:14px">Cours d'essai&nbsp;: <em>venez nombreux&nbsp;!</em></h2>
+      <p class="intro reveal d2">L'école de danse a le plaisir de vous informer des cours d'essai suivants&nbsp;:</p>
       <div class="agenda" id="agenda"></div>
-      <p class="note">Chaque date se met à jour toute seule : une session passée bascule automatiquement en « terminée ». Les prochaines dates s'ajoutent en une ligne.</p>
+      <p class="note">Chaque date se met à jour toute seule&nbsp;: une session passée bascule automatiquement en «&nbsp;terminée&nbsp;». Les prochaines dates s'ajoutent en une ligne.</p>
     </div>
     <form id="form" class="reveal d1" novalidate>
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -431,11 +474,11 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
 <section id="contact">
   <div class="wrap">
     <div class="kicker reveal">Contact</div>
-    <h2 class="h2 reveal d1" style="margin-top:14px">Contactez-<em>nous !</em></h2>
+    <h2 class="h2 reveal d1" style="margin-top:14px">Contactez-<em>nous&nbsp;!</em></h2>
     <div class="contact-grid">
       <div class="coord">
-        <a class="reveal" href="tel:+33477708090"><span class="ic">☎</span><span><small>Téléphone</small><strong>04 77 70 80 90</strong></span></a>
-        <a class="reveal d1" href="mailto:brunodupuich@yahoo.com"><span class="ic">✉</span><span><small>E-mail</small><strong>brunodupuich@yahoo.com</strong></span></a>
+        <a class="reveal" href="tel:+33477708090"><span class="ic">☎</span><span><small>Téléphone</small><strong>04&nbsp;77&nbsp;70&nbsp;80&nbsp;90</strong></span></a>
+        <a class="reveal d1" href="mailto:brunodupuich@yahoo.com"><span class="ic">✉</span><span><small>E-mail</small><strong>brunodupuich@<wbr>yahoo.com</strong></span></a>
         <a class="reveal d2" href="https://www.google.com/maps/search/?api=1&query=35+rue+des+Charpentiers+42300+Roanne" target="_blank" rel="noopener"><span class="ic">⌖</span><span><small>Adresse</small><strong>35 rue des Charpentiers, 42300 Roanne</strong></span></a>
         <div class="reveal d3"><span class="ic" style="background:var(--vert)">◷</span><span><small>Horaires des cours</small><strong>À compléter par l'école</strong></span></div>
       </div>
@@ -448,11 +491,11 @@ footer .mention{color:#9e958a;font-size:.8rem;margin-top:10px;max-width:900px}
 <footer>
   <div class="wrap">
     <div class="top">
-      <div><div class="nom">Bruno Dupuich</div><div>École de danse · 35 rue des Charpentiers, 42300 Roanne · 04 77 70 80 90</div></div>
+      <div><div class="nom">Bruno Dupuich</div><div>École de danse · 35 rue des Charpentiers, 42300 Roanne · 04&nbsp;77&nbsp;70&nbsp;80&nbsp;90</div></div>
       <a class="btn btn-v" href="#actualites">Demander un cours d'essai</a>
     </div>
     <div>SIRET 380 875 195 00022 · TVA intra. FR32380875195</div>
-    <p class="mention">Maquette de démonstration non contractuelle. Toutes les photos et le logo sont ceux du site actuel de l'école. Couleurs reprises du logo et de l'enseigne, relevées à l'œil : ajustables. Horaires et tarifs non publiés sur le site actuel, à compléter. Les descriptions et rythmes de base des danses sont donnés à titre indicatif ; le formulaire ouvre la messagerie du visiteur avec une demande pré-remplie.</p>
+    <p class="mention">Maquette de démonstration non contractuelle. Toutes les photos et le logo sont ceux du site actuel de l'école. Couleurs reprises du logo et de l'enseigne, relevées à l'œil&nbsp;: ajustables. Horaires et tarifs non publiés sur le site actuel, à compléter. Les descriptions et rythmes de base des danses sont donnés à titre indicatif&nbsp;; le formulaire ouvre la messagerie du visiteur avec une demande pré-remplie.</p>
   </div>
 </footer>
 

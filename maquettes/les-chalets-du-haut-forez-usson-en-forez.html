@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Les Chalets du Haut-Forez — Chalets au bord du plan d'eau | Usson-en-Forez</title>
 <meta name="description" content="Parc résidentiel de loisirs 3 étoiles à Usson-en-Forez : 12 chalets en bois et une roulotte en lisière de pinède, au bord du plan d'eau, dans les monts du Forez.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -305,7 +306,55 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#activites,#contact,#hebergements,#sejour,#table{scroll-margin-top:78px}
+@media(max-width:480px){.mbar .btn{padding-left:.7rem;padding-right:.7rem;font-size:.9rem;white-space:nowrap}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in{position:relative;z-index:1}
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(5,48,48,.5) 38%,rgba(5,48,48,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(5,48,48,.46)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:40px;padding-bottom:0}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{max-width:10.9em}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -325,7 +374,7 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
       <li><a href="#table">Notre table</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="tel" href="tel:+33626116849">06 26 11 68 49</a>
+    <a class="tel" href="tel:+33626116849">06&nbsp;26&nbsp;11&nbsp;68&nbsp;49</a>
     <a class="btn btn-sun" href="#sejour">Réserver</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
@@ -335,8 +384,8 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
   <div class="hero-bg"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/18_d7aef83/image_large" alt="Les chalets en bois au bord du plan d'eau d'Usson-en-Forez" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <span class="kicker"><i></i> Parc Résidentiel de Loisirs familial · Usson-en-Forez</span>
-    <h1 class="words"><span>Vacances</span> <span><em>100 % nature,</em></span> <span>au cœur</span> <span>des monts</span> <span>du Forez</span></h1>
-    <p>Des chalets en bois en lisière d'une belle pinède, avec un accès direct au plan d'eau : pêche, baignade et jeux aquatiques, à deux pas.</p>
+    <h1 class="words"><span>Vacances</span> <span><em>100&nbsp;% nature,</em></span> <span>au cœur</span> <span>des monts</span> <span>du Forez</span></h1>
+    <p>Des chalets en bois en lisière d'une belle pinède, avec un accès direct au plan d'eau&nbsp;: pêche, baignade et jeux aquatiques, à deux pas.</p>
     <div class="ctas">
       <a class="btn btn-sun" href="#sejour">Composer mon séjour</a>
       <a class="btn btn-ghost" href="#hebergements">Voir les hébergements</a>
@@ -361,7 +410,7 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
       <div class="facts">
         <div class="fact"><strong data-count="12">12</strong><span>chalets en bois</span></div>
         <div class="fact"><strong data-count="1">1</strong><span>roulotte bohème</span></div>
-        <div class="fact"><strong>1 ha</strong><span>au bord du plan d'eau</span></div>
+        <div class="fact"><strong>1&nbsp;ha</strong><span>au bord du plan d'eau</span></div>
         <div class="fact"><strong>Avr. → Oct.</strong><span>période d'ouverture</span></div>
       </div>
     </div>
@@ -378,40 +427,40 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
       <article class="card rv">
         <div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/134_ee69d0e/image_large" alt="Chalet en bois avec terrasse couverte" loading="lazy"><span class="tag">Grand Confort</span></div>
         <div class="bd"><h3>Chalet Charlay Grand Confort</h3>
-          <div class="specs"><span>41 m²</span><span>4 pers.</span><span>2 chambres</span><span>Lave-vaisselle</span></div>
+          <div class="specs"><span>41&nbsp;m²</span><span>4&nbsp;pers.</span><span>2 chambres</span><span>Lave-vaisselle</span></div>
           <p>Au bord de la zone de vie (barbecue, jeux pour enfants, pétanque). Grand séjour, téléviseur grand écran, plaque à induction et four.</p>
           <span class="names">Le Myrtille</span></div>
       </article>
       <article class="card rv d1">
         <div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/47_eab96dc/image_large" alt="Chalet en bois et sa terrasse" loading="lazy"><span class="tag">Familles</span></div>
         <div class="bd"><h3>Chalets Charlay</h3>
-          <div class="specs"><span>35 m²</span><span>6 pers.</span><span>3 chambres</span><span>Lave-vaisselle</span></div>
-          <p>Un lit double, deux lits simples et deux lits superposés : idéal pour les familles nombreuses.</p>
+          <div class="specs"><span>35&nbsp;m²</span><span>6&nbsp;pers.</span><span>3 chambres</span><span>Lave-vaisselle</span></div>
+          <p>Un lit double, deux lits simples et deux lits superposés&nbsp;: idéal pour les familles nombreuses.</p>
           <span class="names">Le Bouleau · Le Sureau · Le Lilas · Le Houx · Le Sapin</span></div>
       </article>
       <article class="card rv d2">
         <div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/157_709d2cf/image_large" alt="Chalet en bois avec terrasse" loading="lazy"><span class="tag">Couples & amis</span></div>
         <div class="bd"><h3>Chalets Forester</h3>
-          <div class="specs"><span>30 m²</span><span>4 pers.</span><span>2 chambres</span><span>Lave-vaisselle</span></div>
-          <p>Une chambre avec lit double, une chambre avec deux lits simples, salle à manger d'environ 9 m².</p>
+          <div class="specs"><span>30&nbsp;m²</span><span>4&nbsp;pers.</span><span>2 chambres</span><span>Lave-vaisselle</span></div>
+          <p>Une chambre avec lit double, une chambre avec deux lits simples, salle à manger d'environ 9&nbsp;m².</p>
           <span class="names">Le Cyprès · La Bruyère · Le Laurier · Le Genévrier · Le Buis</span></div>
       </article>
       <article class="card rv">
         <div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/42_eab96dc/image_large" alt="Chalet de plain-pied avec terrasse" loading="lazy"><span class="tag pmr">Accessible PMR</span></div>
         <div class="bd"><h3>Chalet Okland PMR</h3>
-          <div class="specs"><span>41 m²</span><span>4 pers.</span><span>2 chambres</span></div>
-          <p>Spécialement adapté aux personnes à mobilité réduite, au bord de la zone de vie. Salle à manger d'environ 13 m².</p>
+          <div class="specs"><span>41&nbsp;m²</span><span>4&nbsp;pers.</span><span>2 chambres</span></div>
+          <p>Spécialement adapté aux personnes à mobilité réduite, au bord de la zone de vie. Salle à manger d'environ 13&nbsp;m².</p>
           <span class="names">Le Genêt</span></div>
       </article>
       <article class="card rv d1">
         <div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/188_5ef65d8/image_large" alt="La roulotte et sa table extérieure sous parasol" loading="lazy"><span class="tag">Atypique</span></div>
         <div class="bd"><h3>La Roulotte</h3>
-          <div class="specs"><span>17 m²</span><span>4 pers.</span><span>Pièce unique</span></div>
+          <div class="specs"><span>17&nbsp;m²</span><span>4&nbsp;pers.</span><span>Pièce unique</span></div>
           <p>Gipsy, hippy, bohème… Un lit double et deux banquettes à tiroir roulant, salle d'eau avec douche et WC.</p>
           <span class="names">Gipsy, hippy, bohème…</span></div>
       </article>
     </div>
-    <p class="note rv"><b>Bon à savoir :</b> le linge de lit et de toilette n'est pas fourni (matelas, petits oreillers 50×50 et couettes sur chaque lit). L'outil ci-dessous calcule pour vous ce qu'il faut apporter.</p>
+    <p class="note rv"><b>Bon à savoir&nbsp;:</b> le linge de lit et de toilette n'est pas fourni (matelas, petits oreillers 50×50 et couettes sur chaque lit). L'outil ci-dessous calcule pour vous ce qu'il faut apporter.</p>
   </div>
 </section>
 
@@ -419,8 +468,8 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
 <section class="tool" id="sejour">
   <div class="wrap">
     <span class="eyebrow">Composer mon séjour</span>
-    <h2>Combien êtes-vous ? On vous dit où dormir.</h2>
-    <p class="lead">Indiquez la taille de votre groupe et vos dates : l'outil répartit votre tribu dans les chalets, vérifie la période d'ouverture et prépare la liste du linge à emporter. Vous n'avez plus qu'à envoyer la demande.</p>
+    <h2>Combien êtes-vous&nbsp;? On vous dit où dormir.</h2>
+    <p class="lead">Indiquez la taille de votre groupe et vos dates&nbsp;: l'outil répartit votre tribu dans les chalets, vérifie la période d'ouverture et prépare la liste du linge à emporter. Vous n'avez plus qu'à envoyer la demande.</p>
 
     <div class="tgrid">
       <form class="panel" id="f" onsubmit="return false">
@@ -477,18 +526,18 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
     </div>
     <div class="rv d1">
       <span class="eyebrow">Notre salle d'animation</span>
-      <h2>Vous faites la fête… vous dormez sur place !</h2>
-      <p class="lead">Anniversaires, baptêmes, réunions de famille, cousinades, mariages, séminaires, concerts : une salle de 80 m² avec Wi-Fi, jusqu'à 80 places assises, 60 pour un banquet.</p>
+      <h2>Vous faites la fête… vous dormez sur place&nbsp;!</h2>
+      <p class="lead">Anniversaires, baptêmes, réunions de famille, cousinades, mariages, séminaires, concerts&nbsp;: une salle de 80&nbsp;m² avec Wi-Fi, jusqu'à 80 places assises, 60 pour un banquet.</p>
       <ul class="list">
-        <li>Cuisine semi-professionnelle de 14 m², entrée indépendante pour les traiteurs</li>
+        <li>Cuisine semi-professionnelle de 14&nbsp;m², entrée indépendante pour les traiteurs</li>
         <li>Vaisselle et batterie de cuisine sur demande</li>
         <li>Sanitaires adaptés aux personnes à mobilité réduite</li>
       </ul>
       <div class="prix">
-        <div><strong>350 €</strong><span>location de la salle (tarif de base)</span></div>
-        <div><strong>3 000 €</strong><span>privatisation du site, le week-end</span></div>
+        <div><strong>350&nbsp;€</strong><span>location de la salle (tarif de base)</span></div>
+        <div><strong>3&nbsp;000&nbsp;€</strong><span>privatisation du site, le week-end</span></div>
       </div>
-      <p style="font-size:.9rem;color:var(--gris)">Privatisation possible d'avril à fin juin et de septembre à fin octobre : tout le terrain, les chalets et la salle, 60 couchages.</p>
+      <p style="font-size:.9rem;color:var(--gris)">Privatisation possible d'avril à fin juin et de septembre à fin octobre&nbsp;: tout le terrain, les chalets et la salle, 60 couchages.</p>
       <p style="margin-top:18px"><a class="btn btn-blue" href="#sejour" data-sa>Préparer mon événement</a></p>
     </div>
   </div>
@@ -506,11 +555,11 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
       <article class="act"><div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/352_4825800/image_large" alt="Promenade à poney" loading="lazy"></div>
         <div class="bd"><h3>Parc Usson Aventures</h3><p>6 parcours accrobranches adaptés à chaque âge, baptêmes et promenades à poney (juillet-août), location de VTT. Face aux chalets.</p><span class="px">Tarif préférentiel pour les résidents</span></div></article>
       <article class="act"><div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/367_4825800/image_large" alt="Vélos tout-terrain électriques" loading="lazy"></div>
-        <div class="bd"><h3>Location de VTT</h3><p>Pour parcourir les chemins de randonnée du Haut-Forez à votre rythme.</p><span class="px">07 69 15 95 12</span></div></article>
+        <div class="bd"><h3>Location de VTT</h3><p>Pour parcourir les chemins de randonnée du Haut-Forez à votre rythme.</p><span class="px">07&nbsp;69&nbsp;15&nbsp;95&nbsp;12</span></div></article>
       <article class="act"><div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/360_4825800/image_large" alt="Enfants lisant une carte d'orientation" loading="lazy"></div>
-        <div class="bd"><h3>Course d'orientation</h3><p>En autonomie : 4 parcours, 56 balises et 7 lieux à trouver au bord des chemins, en forêt, autour du plan d'eau et dans le bourg.</p><span class="px">3 € la carte</span></div></article>
+        <div class="bd"><h3>Course d'orientation</h3><p>En autonomie&nbsp;: 4 parcours, 56 balises et 7 lieux à trouver au bord des chemins, en forêt, autour du plan d'eau et dans le bourg.</p><span class="px">3&nbsp;€ la carte</span></div></article>
       <article class="act"><div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/19_d7aef83/image_large" alt="Le plan d'eau entouré de forêt" loading="lazy"></div>
-        <div class="bd"><h3>Bain de forêt</h3><p>Avec Arbre aux sens : une mini balade de 2 à 3 km, deux heures minimum, ponctuée d'ateliers sensoriels.</p><span class="px">20 € / adulte · 15 € / enfant</span></div></article>
+        <div class="bd"><h3>Bain de forêt</h3><p>Avec Arbre aux sens&nbsp;: une mini balade de 2 à 3&nbsp;km, deux heures minimum, ponctuée d'ateliers sensoriels.</p><span class="px">20&nbsp;€ / adulte · 15&nbsp;€ / enfant</span></div></article>
       <article class="act"><div class="ph"><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/30_d7aef83/image_large" alt="Le plan d'eau d'Usson-en-Forez" loading="lazy"></div>
         <div class="bd"><h3>Le plan d'eau</h3><p>Accès direct pour les amoureux de la pêche, espace baignade et jeux aquatiques.</p><span class="px">Au pied des chalets</span></div></article>
     </div>
@@ -540,10 +589,10 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
     <span class="eyebrow rv">Notre table</span>
     <h2 class="rv">Nos partenaires restaurateurs</h2>
     <div class="tables">
-      <div class="tbl rv"><h3>Snack du Parc Usson Aventures</h3><div class="d">Face aux chalets et au plan d'eau</div><a href="tel:+33769159512">07 69 15 95 12</a></div>
-      <div class="tbl rv d1"><h3>Le Cabanon</h3><div class="d">700 m · 1 min</div><p>Horaires non réguliers, appeler avant pour réserver.</p><a href="tel:+33477506870">04 77 50 68 70</a></div>
-      <div class="tbl rv d2"><h3>Restaurant Rival, chez Nathalie</h3><div class="d">1,2 km · 2 min</div><p>Cuisine traditionnelle, menu à partir de 13,50 €, sur place ou à emporter aux chalets.</p><a href="tel:+33477506365">04 77 50 63 65</a></div>
-      <div class="tbl rv d3"><h3>Chez l'hôte</h3><div class="d">1,3 km · 3 min</div><p>Le midi, plat du jour à 14 € en semaine, sur place ou à emporter aux chalets.</p><a href="tel:+33477506052">04 77 50 60 52</a></div>
+      <div class="tbl rv"><h3>Snack du Parc Usson Aventures</h3><div class="d">Face aux chalets et au plan d'eau</div><a href="tel:+33769159512">07&nbsp;69&nbsp;15&nbsp;95&nbsp;12</a></div>
+      <div class="tbl rv d1"><h3>Le Cabanon</h3><div class="d">700 m · 1&nbsp;min</div><p>Horaires non réguliers, appeler avant pour réserver.</p><a href="tel:+33477506870">04&nbsp;77&nbsp;50&nbsp;68&nbsp;70</a></div>
+      <div class="tbl rv d2"><h3>Restaurant Rival, chez Nathalie</h3><div class="d">1,2&nbsp;km · 2&nbsp;min</div><p>Cuisine traditionnelle, menu à partir de 13,50&nbsp;€, sur place ou à emporter aux chalets.</p><a href="tel:+33477506365">04&nbsp;77&nbsp;50&nbsp;63&nbsp;65</a></div>
+      <div class="tbl rv d3"><h3>Chez l'hôte</h3><div class="d">1,3&nbsp;km · 3&nbsp;min</div><p>Le midi, plat du jour à 14&nbsp;€ en semaine, sur place ou à emporter aux chalets.</p><a href="tel:+33477506052">04&nbsp;77&nbsp;50&nbsp;60&nbsp;52</a></div>
     </div>
   </div>
 </section>
@@ -567,10 +616,10 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
   <div class="wrap cgrid">
     <div class="rv">
       <span class="eyebrow">Contact</span>
-      <h2>Une question, une réservation ?</h2>
+      <h2>Une question, une réservation&nbsp;?</h2>
       <div class="cinfo">
-        <a href="tel:+33626116849"><i>📞</i>06 26 11 68 49</a>
-        <a href="mailto:chaletsduhautforez42550@gmail.com"><i>✉️</i>chaletsduhautforez42550@gmail.com</a>
+        <a href="tel:+33626116849"><i>📞</i>06&nbsp;26&nbsp;11&nbsp;68&nbsp;49</a>
+        <a href="mailto:chaletsduhautforez42550@gmail.com"><i>✉️</i><span>chaletsduhautforez42550@<wbr>gmail.com</span></a>
         <div><i>📍</i>Le plan d'eau, 600 route d'Apinac<br>42550 Usson-en-Forez</div>
       </div>
     </div>
@@ -586,10 +635,10 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
   <div class="wrap">
     <div class="fr">
       <div><img src="https://www.chaletsduhaut-forez.fr/website/image/bnb.image/421_ab87752/image_large" alt="Logo Les chalets du Haut Forez"></div>
-      <div>Parc Résidentiel de Loisirs 3 étoiles<br>600 route d'Apinac, 42550 Usson-en-Forez<br>06 26 11 68 49</div>
+      <div>Parc Résidentiel de Loisirs 3 étoiles<br>600 route d'Apinac, 42550 Usson-en-Forez<br>06&nbsp;26&nbsp;11&nbsp;68&nbsp;49</div>
       <div>Office de tourisme Loire Forez<br><a href="https://www.rendezvousenforez.com/" target="_blank" rel="noopener">rendezvousenforez.com</a></div>
     </div>
-    <p class="disc">Maquette de démonstration non contractuelle, réalisée à titre de proposition. Textes, tarifs (salle, privatisation, activités, restaurants) et photos repris du site actuel chaletsduhaut-forez.fr ; toutes les photos sont celles du parc, aucune photo d'illustration. Couleurs relevées sur le logo, ajustables. L'outil « Composer mon séjour » propose une répartition indicative : les disponibilités réelles restent à confirmer auprès du parc.</p>
+    <p class="disc">Maquette de démonstration non contractuelle, réalisée à titre de proposition. Textes, tarifs (salle, privatisation, activités, restaurants) et photos repris du site actuel chaletsduhaut-forez.fr&nbsp;; toutes les photos sont celles du parc, aucune photo d'illustration. Couleurs relevées sur le logo, ajustables. L'outil «&nbsp;Composer mon séjour&nbsp;» propose une répartition indicative&nbsp;: les disponibilités réelles restent à confirmer auprès du parc.</p>
   </div>
 </footer>
 
@@ -677,7 +726,7 @@ footer .disc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,
     var box=$('alloc');box.innerHTML='';
     a.forEach(function(u,i){
       var d=document.createElement('div');d.className='unit '+u.c;d.style.animationDelay=(i*.05)+'s';
-      d.innerHTML='<span class="ico">'+(u.k==='ro'?'🎪':u.k==='pmr'?'♿':'🏡')+'</span><span><b>'+u.n+'</b><small>'+u.t+(u.lv?' · lave-vaisselle':'')+'</small></span><em>'+u.p+' pers.</em>';
+      d.innerHTML='<span class="ico">'+(u.k==='ro'?'🎪':u.k==='pmr'?'♿':'🏡')+'</span><span><b>'+u.n+'</b><small>'+u.t+(u.lv?' · lave-vaisselle':'')+'</small></span><em>'+u.p+' pers.</em>';
       box.appendChild(d);
     });
     $('rt').textContent=el.pv.checked?'Tout le site, rien que pour vous':(a.length>1?a.length+' hébergements pour votre groupe':'Votre hébergement');

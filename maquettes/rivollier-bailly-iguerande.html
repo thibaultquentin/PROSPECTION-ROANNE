@@ -204,6 +204,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
+@media(max-width:400px){.hero .btn{padding-inline:13px}}
 </style>
 <script type="application/ld+json">
 {
@@ -222,6 +223,42 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
   ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -239,7 +276,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
       <li><a href="#realisations">Nos réalisations</a></li>
       <li><a href="#contact">Contact &amp; Devis</a></li>
     </ul>
-    <a class="tel" href="tel:+33385840677">03 85 84 06 77</a>
+    <a class="tel" href="tel:+33385840677">03&nbsp;85&nbsp;84&nbsp;06&nbsp;77</a>
     <a class="btn" href="#projet">Demander un devis</a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </div>
@@ -249,12 +286,12 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
   <div class="sun"></div><div class="drop"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="since rv">Entreprise familiale · 40 ans à Iguerande</div>
+      <div class="since rv">Entreprise familiale · 40&nbsp;ans à Iguerande</div>
       <h1 class="rv d1">Un plombier-chauffagiste <span class="hl">qualifié</span> à Iguerande, près de Marcigny</h1>
-      <p class="lead rv d2">Pompe à chaleur, chaudière, poêle, salle de bains, dépannage : une équipe de salariés expérimentés qui se déplace chez vous et établit un devis sur place, à Iguerande, Marcigny, Charlieu et alentours.</p>
+      <p class="lead rv d2">Pompe à chaleur, chaudière, poêle, salle de bains, dépannage&nbsp;: une équipe de salariés expérimentés qui se déplace chez vous et établit un devis sur place, à Iguerande, Marcigny, Charlieu et alentours.</p>
       <div class="ctas rv d3">
         <a class="btn vert" href="#projet">Mon projet de chauffage en 3 questions</a>
-        <a class="btn ghost" href="tel:+33385840677">Appeler le 03 85 84 06 77</a>
+        <a class="btn ghost" href="tel:+33385840677">Appeler le 03&nbsp;85&nbsp;84&nbsp;06&nbsp;77</a>
       </div>
     </div>
     <div class="stack rv d2">
@@ -272,7 +309,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
     <img src="https://www.rivollier-bailly.com/smarty/wireframe20/media/images/upload/quali-sol.webp" alt="Qualisol">
     <img src="https://www.rivollier-bailly.com/smarty/wireframe20/media/images/upload/quali-bois.webp" alt="Qualibois">
     <img src="https://www.rivollier-bailly.com/smarty/wireframe20/media/images/upload/qualibat.webp" alt="Qualibat">
-    <p><b>Reconnue Garante de l'Environnement (RGE)</b> — Qualipac, Qualisol, Qualigaz, Qualibat : les qualifications qui ouvrent droit aux aides de l'État.</p>
+    <p><b>Reconnue Garante de l'Environnement (RGE)</b> — Qualipac, Qualisol, Qualigaz, Qualibat&nbsp;: les qualifications qui ouvrent droit aux aides de l'État.</p>
   </div>
 </div>
 
@@ -280,14 +317,14 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
   <div class="wrap">
     <div class="kicker rv">Nos métiers</div>
     <h2 class="rv">Profitez de notre expertise pour votre rénovation énergétique</h2>
-    <p class="intro rv">Chauffage, eau chaude, salle de bains, dépannage : des prestations fiables et sur mesure, avec des fournisseurs de qualité, établies sur devis après un déplacement.</p>
+    <p class="intro rv">Chauffage, eau chaude, salle de bains, dépannage&nbsp;: des prestations fiables et sur mesure, avec des fournisseurs de qualité, établies sur devis après un déplacement.</p>
     <div class="svc-grid">
       <article class="svc rv"><span class="num">01</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/gallery/31/big/35.webp" alt="Pompe à chaleur extérieure" loading="lazy"></div><div class="bd"><h3>Énergies renouvelables</h3><p>La SAS Rivollier-Bailly réalise l'installation de votre pompe à chaleur à Iguerande ou aux alentours, ainsi que vos systèmes solaires thermiques.</p><a class="more" href="#projet">Estimer mes aides</a></div></article>
       <article class="svc rv d1"><span class="num">02</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/gallery/31/big/43.webp" alt="Chaudière installée en chaufferie" loading="lazy"></div><div class="bd"><h3>Chaudière</h3><p>Installation ou remplacement de votre chaudière — gaz, fioul, bois bûche ou granulés — pour une performance énergétique optimale.</p><a class="more" href="#contact">Demander un devis</a></div></article>
       <article class="svc rv d2"><span class="num">03</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/gallery/31/big/41.webp" alt="Poêle installé dans un salon" loading="lazy"></div><div class="bd"><h3>Poêle</h3><p>Installation d'un poêle à granulés ou d'un poêle à bois pour une chaleur maîtrisée au quotidien.</p><a class="more" href="#contact">Demander un devis</a></div></article>
       <article class="svc rv"><span class="num">04</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/gallery/31/big/63.webp" alt="Salle de bains rénovée" loading="lazy"></div><div class="bd"><h3>Salle de bains</h3><p>Rénovation de salles de bains clés en main, y compris l'accès PMR, avec notre réseau d'artisans de confiance.</p><a class="more" href="#realisations">Voir les réalisations</a></div></article>
       <article class="svc rv d1"><span class="num">05</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/upload/img-5674.jpg" alt="Nourrice de distribution en plomberie" loading="lazy"></div><div class="bd"><h3>Plomberie</h3><p>Plomberie générale et sanitaire, en neuf comme en rénovation, avec des matériaux de premier choix.</p><a class="more" href="#contact">Demander un devis</a></div></article>
-      <article class="svc rv d2"><span class="num">06</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/gallery/31/big/36.webp" alt="Ballon d'eau chaude et module intérieur" loading="lazy"></div><div class="bd"><h3>Dépannage &amp; Entretien</h3><p>Dépannages de plomberie et de chauffage, entretien annuel de chaudières et d'autres équipements : un service rapide et efficace.</p><a class="more" href="#entretien">Programmer mon entretien</a></div></article>
+      <article class="svc rv d2"><span class="num">06</span><div class="ph"><img src="https://www.rivollier-bailly.com/media/images/gallery/31/big/36.webp" alt="Ballon d'eau chaude et module intérieur" loading="lazy"></div><div class="bd"><h3>Dépannage &amp; Entretien</h3><p>Dépannages de plomberie et de chauffage, entretien annuel de chaudières et d'autres équipements&nbsp;: un service rapide et efficace.</p><a class="more" href="#entretien">Programmer mon entretien</a></div></article>
     </div>
   </div>
 </section>
@@ -296,14 +333,14 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
 <section class="tool" id="projet">
   <div class="wrap">
     <div class="kicker rv">Nouveau · votre projet en 3 questions</div>
-    <h2 class="rv">Quel chauffage pour votre maison, et quelles aides ?</h2>
-    <p class="intro rv">Depuis le 1er septembre 2026, les règles de MaPrimeRénov' ont changé : certains équipements ne sont plus aidés seuls. Répondez à trois questions, voyez ce que nous installons pour votre cas et l'aide de l'État que vous pouvez viser, puis envoyez-nous le résumé pour préparer la visite.</p>
+    <h2 class="rv">Quel chauffage pour votre maison, et quelles aides&nbsp;?</h2>
+    <p class="intro rv">MaPrimeRénov' n'aide plus les travaux seuls depuis le 9 décembre 2026&nbsp;: pour une pompe à chaleur, une prime énergie renforcée a pris le relais. Répondez à trois questions, voyez ce que nous installons pour votre cas et l'aide que vous pouvez viser, puis envoyez-nous le résumé pour préparer la visite.</p>
     <div class="tool-box rv">
       <div class="tool-q">
         <div class="steps"><span class="on"></span><span></span><span></span></div>
 
         <div class="q on" data-q="0">
-          <h3>1. Comment chauffez-vous aujourd'hui ?</h3>
+          <h3>1. Comment chauffez-vous aujourd'hui&nbsp;?</h3>
           <p class="hint">Le chauffage principal de la maison.</p>
           <div class="opts">
             <button class="opt" data-v="fioul"><i>🛢️</i>Chaudière fioul</button>
@@ -314,7 +351,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
         </div>
 
         <div class="q" data-q="1">
-          <h3>2. Que souhaitez-vous faire ?</h3>
+          <h3>2. Que souhaitez-vous faire&nbsp;?</h3>
           <p class="hint">On peut bien sûr en discuter lors de la visite.</p>
           <div class="opts">
             <button class="opt" data-v="principal"><i>🏠</i>Changer le chauffage principal</button>
@@ -325,7 +362,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
         </div>
 
         <div class="q" data-q="2">
-          <h3>3. Votre profil de revenus MaPrimeRénov'</h3>
+          <h3>3. Votre profil de revenus</h3>
           <p class="hint">Couleur indiquée par le simulateur officiel de France Rénov' selon votre revenu fiscal.</p>
           <div class="opts">
             <button class="opt" data-v="bleu"><span class="c" style="background:#2b5fd9"></span>Bleu — très modeste</button>
@@ -340,7 +377,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
 
       <div class="tool-r" id="result">
         <h3>Votre résultat s'affiche ici</h3>
-        <p class="empty">Choisissez vos réponses à gauche : la solution adaptée, avec une photo d'un chantier réalisé par l'équipe, et l'aide MaPrimeRénov' en vigueur à ce jour.</p>
+        <p class="empty">Répondez aux trois questions&nbsp;: la solution adaptée, avec une photo d'un chantier réalisé par l'équipe, et l'aide en vigueur à ce jour.</p>
       </div>
     </div>
   </div>
@@ -364,12 +401,12 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
   <div class="wrap zone-grid">
     <div>
       <div class="kicker rv">Zone d'intervention</div>
-      <h2 class="rv">Iguerande, Marcigny, Charlieu… et 25 km autour</h2>
+      <h2 class="rv">Iguerande, Marcigny, Charlieu… et 25&nbsp;km autour</h2>
       <p class="rv">Basés à Iguerande, entre Saône-et-Loire, Loire et Allier, nous nous déplaçons pour établir un devis sur place.</p>
       <div class="communes rv"><span>Iguerande</span><span>Marcigny</span><span>Charlieu</span><span>Saône-et-Loire</span><span>Loire</span><span>Allier</span></div>
       <div class="ent rv">
         <h3>Ne ratez plus l'entretien annuel de votre chaudière</h3>
-        <p>Indiquez la date du dernier entretien : nous ajoutons le rappel de l'année suivante à votre agenda (téléphone ou ordinateur).</p>
+        <p>Indiquez la date du dernier entretien&nbsp;: nous ajoutons le rappel de l'année suivante à votre agenda (téléphone ou ordinateur).</p>
         <div class="row"><input type="date" id="last" aria-label="Date du dernier entretien"><button class="btn vert" id="ics">Ajouter le rappel à mon agenda</button></div>
         <div class="out" id="icsout"></div>
       </div>
@@ -380,7 +417,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
         <circle cx="230" cy="230" r="200" fill="url(#g)" stroke="#0094ff" stroke-width="2" stroke-dasharray="6 6"/>
         <circle class="ring" cx="230" cy="230" r="200" fill="none" stroke="#87c642" stroke-width="3"/>
         <line x1="230" y1="230" x2="371" y2="89" stroke="#1e2842" stroke-width="1.5"/>
-        <text x="312" y="148" fill="#1e2842" font-family="Rubik" font-weight="700" font-size="16" transform="rotate(-45 312 148)">25 km</text>
+        <text x="312" y="148" fill="#1e2842" font-family="Rubik" font-weight="700" font-size="16" transform="rotate(-45 312 148)">25&nbsp;km</text>
         <circle cx="230" cy="230" r="9" fill="#ee6b29"/>
         <text x="230" y="262" text-anchor="middle" fill="#1e2842" font-family="Rubik" font-weight="800" font-size="20">IGUERANDE</text>
         <circle cx="178" cy="118" r="5" fill="#1e2842"/><text x="178" y="104" text-anchor="middle" fill="#1e2842" font-family="Jost" font-size="15">Marcigny</text>
@@ -400,7 +437,7 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
       <h2>Demandez un devis à votre plombier-chauffagiste</h2>
       <p style="margin-bottom:28px">Notre équipe vous accompagne pour vos projets de plomberie et chauffage. Nous nous déplaçons dans toute la région pour établir un devis personnalisé.</p>
       <div><span class="ic">📍</span><span><b>Adresse</b>75 Grande Rue, 71340 Iguerande</span></div>
-      <div><span class="ic">📞</span><span><b>Téléphone</b><a href="tel:+33385840677">03 85 84 06 77</a></span></div>
+      <div><span class="ic">📞</span><span><b>Téléphone</b><a href="tel:+33385840677">03&nbsp;85&nbsp;84&nbsp;06&nbsp;77</a></span></div>
       <div><span class="ic">✉️</span><span><b>E-mail</b><a href="mailto:contact@rivollier-bailly.fr">contact@rivollier-bailly.fr</a></span></div>
     </div>
     <form id="form">
@@ -418,9 +455,9 @@ footer .mention{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);paddin
   <div class="wrap">
     <div class="row">
       <img src="https://www.rivollier-bailly.com/media/images/footer-logo.webp" alt="Rivollier-Bailly">
-      <div>SAS Rivollier-Bailly · 75 Grande Rue, 71340 Iguerande · 03 85 84 06 77 · contact@rivollier-bailly.fr</div>
+      <div>SAS Rivollier-Bailly · 75 Grande Rue, 71340 Iguerande · 03&nbsp;85&nbsp;84&nbsp;06&nbsp;77 · contact@rivollier-bailly.fr</div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Couleurs, polices et textes repris du site actuel rivollier-bailly.com ; toutes les photos sont celles publiées par l'entreprise sur son site. Montants MaPrimeRénov' indicatifs (forfaits « parcours par geste » en vigueur en décembre 2026, pompe à chaleur air/eau) : ils dépendent des revenus et des conditions du dispositif, et doivent être confirmés sur france-renov.gouv.fr et lors du devis. Le formulaire et le rappel d'entretien fonctionnent en local (aucune donnée envoyée).</p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Couleurs, polices et textes repris du site actuel rivollier-bailly.com&nbsp;; toutes les photos sont celles publiées par l'entreprise sur son site. Montants de prime énergie (CEE) indicatifs&nbsp;: volumes fixés par l'arrêté du 8 décembre 2026 pour une maison de 100&nbsp;m² en résidence principale, convertis en euros au plus bas des offres relevées en décembre. Ils dépendent des revenus, du logement et du fournisseur d'énergie, et doivent être confirmés sur france-renov.gouv.fr et lors du devis. Le formulaire et le rappel d'entretien fonctionnent en local (aucune donnée envoyée).</p>
   </div>
 </footer>
 
@@ -448,7 +485,9 @@ const lb=document.getElementById('lb');lb.onclick=()=>lb.classList.remove('on');
 const A={}; let step=0;
 const qs=[...document.querySelectorAll('.q')],bars=[...document.querySelectorAll('.steps span')];
 const keys=['energie','projet','profil'];
-const PAC={bleu:5000,jaune:4000,violet:3000,rose:0};
+/* prime énergie (CEE) pour une pompe à chaleur air/eau à la place d'une chaudière fioul ou gaz :
+   arrêté du 8 décembre 2026, maison de 100 m² en zone H1, bas des offres de décembre 2026 */
+const PAC={bleu:7900,jaune:7400,violet:8000,rose:3900};
 const LAB={bleu:'Bleu (très modeste)',jaune:'Jaune (modeste)',violet:'Violet (intermédiaire)',rose:'Rose (supérieur)'};
 const TXT={fioul:'chaudière fioul',gaz:'chaudière gaz',elec:'radiateurs électriques',bois:'bois ou granulés',principal:'changer le chauffage principal',appoint:'ajouter un chauffage d\'appoint',ecs:'produire l\'eau chaude autrement',nsp:'à définir ensemble'};
 function show(i){step=i;qs.forEach((q,k)=>q.classList.toggle('on',k===i));bars.forEach((b,k)=>b.classList.toggle('on',k<=i));document.getElementById('back').style.visibility=i>0?'visible':'hidden'}
@@ -459,7 +498,7 @@ document.getElementById('reset').onclick=()=>{for(const k in A)delete A[k];docum
 function card(img,t,s){return `<div class="reco"><img src="${img}" alt=""><div><b>${t}</b><small>${s}</small></div></div>`}
 function render(){
   const R=document.getElementById('result');
-  if(!A.energie){R.innerHTML='<h3>Votre résultat s\'affiche ici</h3><p class="empty">Choisissez vos réponses à gauche.</p>';return}
+  if(!A.energie){R.innerHTML='<h3>Votre résultat s\'affiche ici</h3><p class="empty">Répondez aux trois questions.</p>';return}
   let h='<h3>Ce que nous vous proposerions</h3>',pac=false,bois=false;
   const p=A.projet||'principal';
   if(p==='principal'||p==='nsp'){
@@ -469,16 +508,16 @@ function render(){
   if(p==='appoint'){bois=true;h+=card(IMG+'41.webp','Poêle à granulés ou à bois','Une chaleur maîtrisée au quotidien, posé par notre équipe.')}
   if(p==='ecs'){h+=card(IMG+'67.webp','Ballon thermodynamique ou solaire thermique','Produire l\'eau chaude en consommant moins, avec un installateur Qualisol.')}
   if(A.profil){
-    if(pac){const m=PAC[A.profil];
-      h+= m?`<div class="aide"><small>MaPrimeRénov' — pompe à chaleur air/eau, profil ${LAB[A.profil]}</small><div class="m">jusqu'à ${m.toLocaleString('fr-FR')} €</div><small>Forfait du parcours « par geste », réservé aux travaux faits par une entreprise RGE.${A.energie==='fioul'?' La dépose de la cuve fioul peut aussi être aidée quand elle accompagne la pompe à chaleur.':''}</small></div>`
-           :`<div class="aide non"><div class="m">Pas de forfait MaPrimeRénov' pour le profil Rose</div><small>D'autres aides (primes énergie / CEE) peuvent exister : nous vérifions avec vous lors du devis.</small></div>`}
+    if(pac){const m=PAC[A.profil],chaudiere=A.energie==='fioul'||A.energie==='gaz';
+      h+= chaudiere?`<div class="aide"><small>Prime énergie (CEE), pompe à chaleur air/eau, profil ${LAB[A.profil]}</small><div class="m">environ ${m.toLocaleString('fr-FR')}\u00a0€</div><small>Estimation basse pour une maison de 100\u00a0m² en résidence principale, avec une entreprise RGE. Elle dépend du fournisseur d'énergie et s'accepte avant de signer le devis.</small></div>`
+           :`<div class="aide non"><div class="m">Prime énergie (CEE) plus faible</div><small>La prime renforcée est réservée au remplacement d'une chaudière au fioul, au gaz ou au charbon. Nous chiffrons la vôtre avec vous lors du devis.</small></div>`}
     if(bois){h+=`<div class="aide non"><div class="m">Poêles et chaudières bois : plus d'aide MaPrimeRénov' en geste seul depuis le 1er septembre 2026</div><small>Ils restent aidés dans une rénovation d'ampleur accompagnée. Nous vous orientons lors de la visite.</small></div>`}
     if(p==='ecs'){h+=`<div class="aide non"><div class="m">Aides possibles selon l'équipement</div><small>Montant à confirmer lors du devis selon votre profil.</small></div>`}
-  } else h+='<p class="note">Répondez à la question 3 pour voir l\'aide de l\'État correspondante.</p>';
+  } else h+='<p class="note">Répondez à la question 3 pour voir l\'aide correspondante.</p>';
   h+=`<a class="btn vert" href="#contact" onclick="prefill()">Envoyer ce résumé et être rappelé</a><p class="note">Montants indicatifs, à confirmer sur france-renov.gouv.fr et lors du devis sur place.</p>`;
   R.innerHTML=h;
 }
-function prefill(){document.getElementById('msg').value=`Bonjour, mon chauffage actuel : ${TXT[A.energie]||'-'}. Projet : ${TXT[A.projet]||'-'}. Profil MaPrimeRénov' : ${LAB[A.profil]||'non renseigné'}. Pouvez-vous me rappeler pour une visite ?`}
+function prefill(){document.getElementById('msg').value=`Bonjour, mon chauffage actuel : ${TXT[A.energie]||'-'}. Projet : ${TXT[A.projet]||'-'}. Profil de revenus : ${LAB[A.profil]||'non renseigné'}. Pouvez-vous me rappeler pour une visite ?`}
 
 /* ---------- Rappel d'entretien (.ics) ---------- */
 document.getElementById('ics').onclick=()=>{

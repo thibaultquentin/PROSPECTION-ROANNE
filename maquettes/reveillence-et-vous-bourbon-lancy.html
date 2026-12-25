@@ -243,7 +243,49 @@ footer .logo{font-size:1.8rem}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv,.stagger>*{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:721px) and (max-width:911px){
+  .nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;background:var(--orange);flex-direction:column;padding:1rem 1.25rem 1.4rem;gap:1rem}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -275,7 +317,7 @@ footer .logo{font-size:1.8rem}
       <p class="lead">Accompagnement en image personnelle, colorimétrie, morphostyle et morphocoiffure.<br><em>Parce que votre beauté ne se transforme pas, elle se révèle.</em></p>
       <div class="ctas">
         <a class="btn btn-navy" href="#rdv">Préparer mon rendez-vous</a>
-        <a class="btn btn-ghost" href="tel:+33685249530">06 85 24 95 30</a>
+        <a class="btn btn-ghost" href="tel:+33685249530">06&nbsp;85&nbsp;24&nbsp;95&nbsp;30</a>
       </div>
     </div>
     <div class="hero-visual rv" aria-hidden="true">
@@ -303,8 +345,8 @@ footer .logo{font-size:1.8rem}
       <span class="eyebrow">À propos</span>
       <h2 class="title-script">Une transformation…</h2>
       <p style="margin-top:1.2rem">Passionnée par la beauté et l’expression de soi, j’ai choisi de faire évoluer mon métier en me formant en tant que conseillère en image, pour aller au-delà de la transformation esthétique et aider chaque femme à révéler sa beauté intérieure comme extérieure.</p>
-      <p>J’accompagne les femmes dans une démarche de valorisation de soi à travers la coiffure et le conseil en image. Mon approche est avant tout bienveillante et personnalisée : il ne s’agit pas de transformer, mais de révéler ce qui fait la singularité et la beauté de chacune.</p>
-      <p>Qu’il s’agisse d’un changement capillaire, d’un test de colorimétrie ou d’un accompagnement complet, mon objectif est toujours le même : que vous vous sentiez belle, alignée et confiante.</p>
+      <p>J’accompagne les femmes dans une démarche de valorisation de soi à travers la coiffure et le conseil en image. Mon approche est avant tout bienveillante et personnalisée&nbsp;: il ne s’agit pas de transformer, mais de révéler ce qui fait la singularité et la beauté de chacune.</p>
+      <p>Qu’il s’agisse d’un changement capillaire, d’un test de colorimétrie ou d’un accompagnement complet, mon objectif est toujours le même&nbsp;: que vous vous sentiez belle, alignée et confiante.</p>
       <blockquote>— Nadine</blockquote>
     </div>
   </div>
@@ -358,25 +400,25 @@ footer .logo{font-size:1.8rem}
 
 <section id="quoi">
   <div class="wrap">
-    <span class="eyebrow rv">De quoi s’agit-il ?</span>
+    <span class="eyebrow rv">De quoi s’agit-il&nbsp;?</span>
     <h2 class="title-caps rv">Comprendre avant de choisir</h2>
     <div class="explain stagger">
       <article>
-        <h3>Qu’est-ce que la colorimétrie ?</h3>
+        <h3>Qu’est-ce que la colorimétrie&nbsp;?</h3>
         <p>La colorimétrie est une méthode qui permet d’identifier les couleurs qui illuminent naturellement votre visage. Elle se base sur l’analyse de votre peau, de vos yeux et de vos cheveux pour déterminer une palette qui vous met réellement en valeur. Les bonnes couleurs peuvent adoucir les traits, unifier le teint et apporter de l’éclat.</p>
-        <p class="benef">Une garde-robe plus cohérente, des choix plus simples au quotidien et plus de confiance en votre image !</p>
+        <p class="benef">Une garde-robe plus cohérente, des choix plus simples au quotidien et plus de confiance en votre image&nbsp;!</p>
       </article>
       <article>
-        <h3>Qu’est-ce que le morphostyle ?</h3>
+        <h3>Qu’est-ce que le morphostyle&nbsp;?</h3>
         <p>Le morphostyle consiste à analyser la silhouette et les proportions du corps pour déterminer les coupes et les styles vestimentaires qui vous mettent le plus en valeur. À partir de vos proportions (épaules, taille, hanches, stature), on identifie votre type de silhouette et les coupes, matières et longueurs qui la valorisent.</p>
-        <p class="benef">Une silhouette mieux mise en valeur, des choix vestimentaires plus efficaces, plus de confiance et de cohérence dans votre style !</p>
+        <p class="benef">Une silhouette mieux mise en valeur, des choix vestimentaires plus efficaces, plus de confiance et de cohérence dans votre style&nbsp;!</p>
       </article>
     </div>
 
     <div class="seasons rv">
       <div>
         <h3>Les 4 saisons de la colorimétrie</h3>
-        <p>Printemps, été, automne, hiver : chaque saison rassemble des familles de couleurs. Touchez une saison pour en voir l’esprit — votre propre palette, elle, se découvre en séance.</p>
+        <p>Printemps, été, automne, hiver&nbsp;: chaque saison rassemble des familles de couleurs. Touchez une saison pour en voir l’esprit — votre propre palette, elle, se découvre en séance.</p>
       </div>
       <div>
         <div class="tabs" role="tablist" aria-label="Saisons">
@@ -396,7 +438,7 @@ footer .logo{font-size:1.8rem}
   <div class="wrap">
     <span class="eyebrow rv">Nouveau</span>
     <h2 class="title-caps rv">Préparer mon rendez-vous</h2>
-    <p class="rv" style="max-width:44rem;margin-top:.8rem">Choisissez votre séance, indiquez vos disponibilités : votre demande arrive à Nadine, prête à être confirmée par téléphone ou par message. Plus besoin d’appeler au mauvais moment.</p>
+    <p class="rv" style="max-width:44rem;margin-top:.8rem">Choisissez votre séance, indiquez vos disponibilités&nbsp;: votre demande arrive à Nadine, prête à être confirmée par téléphone ou par message. Plus besoin d’appeler au mauvais moment.</p>
     <div class="tool-grid">
       <div>
         <div class="step rv">
@@ -424,12 +466,12 @@ footer .logo{font-size:1.8rem}
         <h3>Ma demande</h3>
         <ul id="sumList"><li class="empty" style="border:0;animation:none">Sélectionnez une ou plusieurs prestations.</li></ul>
         <div class="total"><span>Estimation</span><strong id="total">0€</strong></div>
-        <p class="small" id="sumNote">Tarifs coiffure « à partir de » : le prix final dépend de la longueur et du travail.</p>
+        <p class="small" id="sumNote">Tarifs coiffure «&nbsp;à partir de&nbsp;»&nbsp;: le prix final dépend de la longueur et du travail.</p>
         <p class="small" id="sumDispo" style="margin-top:.5rem"></p>
         <div class="actions">
           <a class="btn btn-white" id="sendMail" href="#">Envoyer ma demande par mail</a>
           <a class="btn btn-navy" id="sendSms" href="#">Envoyer par SMS</a>
-          <a class="btn btn-ghost" href="tel:+33685249530">Ou appeler le 06 85 24 95 30</a>
+          <a class="btn btn-ghost" href="tel:+33685249530">Ou appeler le 06&nbsp;85&nbsp;24&nbsp;95&nbsp;30</a>
         </div>
       </aside>
     </div>
@@ -443,15 +485,15 @@ footer .logo{font-size:1.8rem}
     <div class="reviews stagger">
       <figure class="bubble">
         <span class="who">S.</span><span class="what">Retour sur une séance Morphocoiffure</span>
-        <blockquote>« Essayer la Morphocoiffure avec Nadine, ça veut dire la laisser nous conseiller et nous orienter vers d’autres styles parfois assez loin de nos habitudes mais qui reflètent notre personnalité. On adopte ou pas le changement… On aime ou on doute… Au final, il faut savoir oser et quelque part, se retrouver !! »</blockquote>
+        <blockquote>«&nbsp;Essayer la Morphocoiffure avec Nadine, ça veut dire la laisser nous conseiller et nous orienter vers d’autres styles parfois assez loin de nos habitudes mais qui reflètent notre personnalité. On adopte ou pas le changement… On aime ou on doute… Au final, il faut savoir oser et quelque part, se retrouver !!&nbsp;»</blockquote>
       </figure>
       <figure class="bubble">
         <span class="who">C.</span><span class="what">Retour sur RDV Colorimétrie 4 Saisons</span>
-        <blockquote>« Nadine est très professionnelle et attentive. Elle prend le temps d’expliquer et d’écouter. Je me suis sentie à l’aise. Je suis ressortie motivée et reboostée ! J’ai plaisir à appliquer les conseils de Nadine quotidiennement. Merci pour ta gentillesse et ton écoute ! »</blockquote>
+        <blockquote>«&nbsp;Nadine est très professionnelle et attentive. Elle prend le temps d’expliquer et d’écouter. Je me suis sentie à l’aise. Je suis ressortie motivée et reboostée&nbsp;! J’ai plaisir à appliquer les conseils de Nadine quotidiennement. Merci pour ta gentillesse et ton écoute&nbsp;!&nbsp;»</blockquote>
       </figure>
       <figure class="bubble">
         <span class="who">S.</span><span class="what">Retour sur RDV Colorimétrie</span>
-        <blockquote>« J’ai passé un bon moment, inhabituel pour moi mais qui m’a apporté plusieurs choses… […] C’est impressionnant comme la couleur et la matière influent positivement et négativement, c’était flagrant ! Et notre plus belle victoire d’étape, c’est que sans rien dire, les proches remarquent et complimentent aussi sur la coiffure et la couleur ! »</blockquote>
+        <blockquote>«&nbsp;J’ai passé un bon moment, inhabituel pour moi mais qui m’a apporté plusieurs choses… […] C’est impressionnant comme la couleur et la matière influent positivement et négativement, c’était flagrant&nbsp;! Et notre plus belle victoire d’étape, c’est que sans rien dire, les proches remarquent et complimentent aussi sur la coiffure et la couleur&nbsp;!&nbsp;»</blockquote>
       </figure>
     </div>
     <p class="src rv">Témoignages repris du site actuel de Réveillence &amp; Vous (extraits, orthographe corrigée).</p>
@@ -464,10 +506,10 @@ footer .logo{font-size:1.8rem}
     <div class="contact-grid">
       <div class="info rv">
         <p><strong>Prise de rendez-vous par téléphone</strong></p>
-        <p><a class="big" href="tel:+33685249530">06 85 24 95 30</a></p>
+        <p><a class="big" href="tel:+33685249530">06&nbsp;85&nbsp;24&nbsp;95&nbsp;30</a></p>
         <p><a href="mailto:reveillenceetvous@gmail.com">reveillenceetvous@gmail.com</a></p>
         <p>12 rue des Nouettes<br>71140 Bourbon-Lancy</p>
-        <p>Retrouvez toute notre actualité sur Facebook et Instagram !</p>
+        <p>Retrouvez toute notre actualité sur Facebook et Instagram&nbsp;!</p>
         <p style="margin-top:1.4rem"><a class="btn btn-navy" href="#rdv" style="border:0">Préparer mon rendez-vous</a></p>
         <div class="todo">Emplacement photo de Nadine ou du salon — à fournir par la cliente</div>
       </div>
@@ -484,8 +526,8 @@ footer .logo{font-size:1.8rem}
 <footer>
   <div class="wrapf">
     <span class="logo">Réveillence <small>&amp; Vous</small></span>
-    <p>Coiffure &amp; conseil en image — 12 rue des Nouettes, 71140 Bourbon-Lancy — 06 85 24 95 30 — SIRET 43967606500048</p>
-    <p style="opacity:.8">Maquette de démonstration, non contractuelle. Textes, tarifs, témoignages et photos repris du site actuel de Réveillence &amp; Vous (les photos sont les siennes) ; les teintes de la section « 4 saisons » sont des illustrations. Couleurs relevées sur le site actuel ; polices approchées et ajustables. Horaires d’ouverture non publiés : à compléter. La demande de rendez-vous prépare un mail ou un SMS, elle ne réserve pas de créneau.</p>
+    <p>Coiffure &amp; conseil en image — 12 rue des Nouettes, 71140 Bourbon-Lancy — 06&nbsp;85&nbsp;24&nbsp;95&nbsp;30 — SIRET 43967606500048</p>
+    <p style="opacity:.8">Maquette de démonstration, non contractuelle. Textes, tarifs, témoignages et photos repris du site actuel de Réveillence &amp; Vous (les photos sont les siennes)&nbsp;; les teintes de la section «&nbsp;4 saisons&nbsp;» sont des illustrations. Couleurs relevées sur le site actuel&nbsp;; polices approchées et ajustables. Horaires d’ouverture non publiés&nbsp;: à compléter. La demande de rendez-vous prépare un mail ou un SMS, elle ne réserve pas de créneau.</p>
   </div>
 </footer>
 

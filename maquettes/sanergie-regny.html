@@ -32,8 +32,8 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:var(--font-text);color:var(--text);background:var(--bg);line-height:1.65;font-size:16.5px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--font-text);color:var(--text);background:var(--bg);line-height:1.65;font-size:16.5px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--font-title);color:var(--ink);line-height:1.12}
@@ -114,7 +114,7 @@ nav a.new span{font-size:.62rem;background:var(--green);color:var(--navy-deep);p
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
 .stat b{font-family:var(--font-title);font-size:clamp(2.4rem,1.8rem + 2vw,3.6rem);font-weight:800;color:#fff;display:block;line-height:1}
 .stat b small{font-size:.55em;color:var(--green);margin-left:2px}
-.stat span{color:#c9d6ef;font-size:.95rem}
+.stat>span{color:#c9d6ef;font-size:.95rem}
 .stat{border-left:3px solid var(--sky);padding-left:18px}
 
 /* Valeurs */
@@ -302,7 +302,7 @@ footer.site .logo-w img{height:44px}
 .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--sky),var(--green));width:0;z-index:100}
 
 @media (max-width:1020px){
-  nav{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease);padding:100px 30px;box-shadow:-20px 0 40px rgba(0,0,0,.15)}
+  nav{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease);padding:100px 30px;box-shadow:-20px 0 40px rgba(0,0,0,.15)}
   nav.open{transform:none;visibility:visible}
   nav ul{flex-direction:column;gap:6px}
   nav a{padding:12px 0;display:block}
@@ -336,6 +336,19 @@ footer.site .logo-w img{height:44px}
   html{scroll-behavior:auto}
 }
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:1021px) and (max-width:1179px){
+  nav{position:fixed;inset:0px 0px 0px auto;height:100dvh;overflow-y:auto;width:min(320px, 85vw);background:rgb(255, 255, 255);transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease);padding:100px 30px;box-shadow:rgba(0, 0, 0, 0.15) -20px 0px 40px}
+  nav.open{transform:none;visibility:visible}
+  nav ul{flex-direction:column;gap:6px}
+  nav a{padding:12px 0px;display:block}
+  nav a::after{bottom:6px}
+  .burger{display:block;z-index:60}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .line{overflow:visible;clip-path:inset(-.08em -.06em -.10em)}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.gain .lbl{gap:4px 14px}.gain .lbl b{white-space:nowrap}
 </style>
 <script type="application/ld+json">
 {
@@ -351,6 +364,42 @@ footer.site .logo-w img{height:44px}
   "sameAs":["https://www.linkedin.com/company/sanergie/","https://www.facebook.com/sanergie42"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -363,7 +412,7 @@ footer.site .logo-w img{height:44px}
       <a href="https://www.facebook.com/sanergie42" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.5 2 10.5 3.4 10.5 5.9V8H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a>
     </div>
     <div class="coords">
-      <a href="tel:+33951718145"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>09 51 71 81 45</a>
+      <a href="tel:+33951718145"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>09&nbsp;51&nbsp;71&nbsp;81&nbsp;45</a>
       <a href="mailto:contact@sanergie.fr"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg>contact@sanergie.fr</a>
     </div>
   </div>
@@ -481,9 +530,9 @@ footer.site .logo-w img{height:44px}
 
         <div class="step" data-step="1">
           <h3>Votre volume annuel</h3>
-          <p class="hint">Un ordre de grandeur suffit : il figure sur vos dernières factures.</p>
+          <p class="hint">Un ordre de grandeur suffit&nbsp;: il figure sur vos dernières factures.</p>
           <div class="field">
-            <div class="row"><label class="t" for="spend">Dépense annuelle d’énergie (HT)</label><output id="spendOut">50 000 €</output></div>
+            <div class="row"><label class="t" for="spend">Dépense annuelle d’énergie (HT)</label><output id="spendOut">50&nbsp;000&nbsp;€</output></div>
             <input type="range" id="spend" min="0" max="100" value="45" aria-describedby="spendOut">
           </div>
           <div class="field">
@@ -508,17 +557,17 @@ footer.site .logo-w img{height:44px}
       <aside class="diag-out" aria-live="polite">
         <h3>Votre repère</h3>
         <div class="big"><span id="estim">6 350</span> € <small>/ an</small></div>
-        <p class="out-note">Ordre de grandeur calculé sur la moyenne d’économies constatée chez nos clients (12,7 %). Ce n’est pas une promesse&nbsp;: seul l’audit de vos factures donne le vrai chiffre.</p>
+        <p class="out-note">Ordre de grandeur calculé sur la moyenne d’économies constatée chez nos clients (12,7&nbsp;%). Ce n’est pas une promesse&nbsp;: seul l’audit de vos factures donne le vrai chiffre.</p>
         <div class="bill">
           <div class="bar"><div class="seg f" id="sf">Fourniture</div><div class="seg r" id="sr">Réseau</div><div class="seg x" id="sx">Taxes</div></div>
           <div class="bill-legend" id="legend">Les trois parties de votre facture restent à analyser. Dans ces trois composantes, nous avons identifié 17 leviers permettant de faire baisser le prix.</div>
         </div>
         <div class="case" id="caseBox">
-          <b id="caseTitle">Cas réel le plus proche : Industriel 1</b>
-          <p id="caseText">Sciage et rabotage du bois — 271 MWh, 43 k€, électricité, 1 compteur.</p>
+          <b id="caseTitle">Cas réel le plus proche&nbsp;: Industriel 1</b>
+          <p id="caseText">Sciage et rabotage du bois — 271&nbsp;MWh, 43&nbsp;k€, électricité, 1 compteur.</p>
           <div class="meters">
-            <div class="m"><small>Remboursement</small><i style="--w:21%"></i><small id="c1">21 % · 9 k€</small></div>
-            <div class="m"><small>Coûts évités</small><i style="--w:44%"></i><small id="c2">44 % · 19 k€</small></div>
+            <div class="m"><small>Remboursement</small><i style="--w:21%"></i><small id="c1">21&nbsp;% · 9&nbsp;k€</small></div>
+            <div class="m"><small>Coûts évités</small><i style="--w:44%"></i><small id="c2">44&nbsp;% · 19&nbsp;k€</small></div>
           </div>
         </div>
         <a href="#contact" class="btn green">Demander l’audit gratuit</a>
@@ -575,8 +624,8 @@ footer.site .logo-w img{height:44px}
     <p class="lead rv d1" style="margin-top:1.4rem;color:#c9d1e6">Il est important que votre conseiller en énergie soit rémunéré par son client, contrairement aux courtiers qui le sont par le fournisseur. Un courtier rémunéré par un fournisseur n'est pas totalement indépendant et peut ne pas être totalement objectif.</p>
     <div class="buy-grid">
       <div class="rv"><h3>Choix du fournisseur</h3><p>Il y a plus de 40 fournisseurs différents pour le gaz et l'électricité. Notre rôle est de sélectionner ceux qui sont les plus appropriés pour répondre à vos besoins, en tenant compte de la fiabilité de leur facturation.</p></div>
-      <div class="rv d1"><h3>Synthèse du coût réel</h3><p>À chaque appel d'offres, votre consultant Sanergie vous fournit une synthèse détaillée : devis indicatifs pour suivre le marché, ou devis fermes pour formaliser un contrat.</p></div>
-      <div class="rv d2"><h3>Stratégie d'achat</h3><p>Anticiper les prix plutôt que subir le calendrier : analyse des risques, types de prix, engagements de consommation et durée des offres.</p></div>
+      <div class="rv d1"><h3>Synthèse du coût réel</h3><p>À chaque appel d'offres, votre consultant Sanergie vous fournit une synthèse détaillée&nbsp;: devis indicatifs pour suivre le marché, ou devis fermes pour formaliser un contrat.</p></div>
+      <div class="rv d2"><h3>Stratégie d'achat</h3><p>Anticiper les prix plutôt que subir le calendrier&nbsp;: analyse des risques, types de prix, engagements de consommation et durée des offres.</p></div>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div><span>Fourniture</span><span>Réseau</span><span>Taxes</span><span>Contrats</span><span>Mesures</span><span>Capacité</span><span>Stratégie d'achat</span><span>Efficacité</span></div><div><span>Fourniture</span><span>Réseau</span><span>Taxes</span><span>Contrats</span><span>Mesures</span><span>Capacité</span><span>Stratégie d'achat</span><span>Efficacité</span></div></div>
@@ -605,16 +654,16 @@ footer.site .logo-w img{height:44px}
       <article class="res rv" data-bars>
         <h3>Industriel 1</h3>
         <p class="act">Sciage et rabotage du bois</p>
-        <dl><div><dt>Volume</dt><dd>271 MWh, 43 k€</dd></div><div><dt>Énergie couverte</dt><dd>Électricité</dd></div><div><dt>Compteurs</dt><dd>1</dd></div></dl>
-        <div class="gain"><div class="lbl"><span>Remboursement</span><b>21 % · 9 k€</b></div><i style="--w:21%"></i></div>
-        <div class="gain g2"><div class="lbl"><span>Coûts évités dans la durée</span><b>44 % · 19 k€</b></div><i style="--w:44%"></i></div>
+        <dl><div><dt>Volume</dt><dd>271&nbsp;MWh, 43&nbsp;k€</dd></div><div><dt>Énergie couverte</dt><dd>Électricité</dd></div><div><dt>Compteurs</dt><dd>1</dd></div></dl>
+        <div class="gain"><div class="lbl"><span>Remboursement</span><b>21&nbsp;% · 9&nbsp;k€</b></div><i style="--w:21%"></i></div>
+        <div class="gain g2"><div class="lbl"><span>Coûts évités dans la durée</span><b>44&nbsp;% · 19&nbsp;k€</b></div><i style="--w:44%"></i></div>
       </article>
       <article class="res rv d1" data-bars>
         <h3>Industriel 2</h3>
         <p class="act">Groupe de 7 sites industriels dans la métallurgie</p>
-        <dl><div><dt>Volume</dt><dd>3 700 MWh, 307 k€</dd></div><div><dt>Énergie couverte</dt><dd>Électricité et gaz</dd></div><div><dt>Compteurs</dt><dd>12</dd></div></dl>
-        <div class="gain"><div class="lbl"><span>Remboursement</span><b>9,6 % · 29,5 k€</b></div><i style="--w:9.6%"></i></div>
-        <div class="gain g2"><div class="lbl"><span>Coûts évités dans l’année</span><b>6,5 % · 20 k€</b></div><i style="--w:6.5%"></i></div>
+        <dl><div><dt>Volume</dt><dd>3 700&nbsp;MWh, 307&nbsp;k€</dd></div><div><dt>Énergie couverte</dt><dd>Électricité et gaz</dd></div><div><dt>Compteurs</dt><dd>12</dd></div></dl>
+        <div class="gain"><div class="lbl"><span>Remboursement</span><b>9,6&nbsp;% · 29,5&nbsp;k€</b></div><i style="--w:9.6%"></i></div>
+        <div class="gain g2"><div class="lbl"><span>Coûts évités dans l’année</span><b>6,5&nbsp;% · 20&nbsp;k€</b></div><i style="--w:6.5%"></i></div>
       </article>
     </div>
     <div class="testi">
@@ -628,10 +677,10 @@ footer.site .logo-w img{height:44px}
   <div class="wrap">
     <div style="text-align:center" class="rv"><div class="eyebrow">FAQs</div><h2 class="h2">Toutes vos questions <em>sur l'énergie</em></h2></div>
     <div class="faq rv">
-      <details open><summary>De quoi est composée ma facture d'électricité ?</summary><p>Une facture d'électricité est composée de trois parties : la fourniture, le réseau et les taxes. La fourniture fait l'objet d'un contrat de gré à gré avec un fournisseur. L'accès au réseau est entièrement réglementé, il est le même quel que soit le fournisseur, mais nécessite un suivi pour assurer un choix optimal des options tarifaires. La partie taxe relève d'une fiscalité dont les règles sont nationales.</p></details>
-      <details><summary>Comment baisser sa facture d'énergie ?</summary><p>Vous pouvez baisser le prix, baisser la consommation, ou produire votre propre énergie. Le premier axe à maîtriser, c'est le prix. La mise en concurrence est l'action la plus facile, mais elle offre souvent des gains marginaux : dans les trois composantes du prix, nous avons identifié 17 leviers permettant de le faire baisser.</p></details>
-      <details><summary>Quand optimiser ma consommation d'énergie ?</summary><p>L'énergie la moins chère est celle que nous ne consommons pas. Le début de la maîtrise, c'est la mesure : la première chose pour commencer à réduire votre consommation est de récupérer vos consommations détaillées et vos factures, et d'en faire l'analyse complète.</p></details>
-      <details><summary>Comment Sanergie est-elle rémunérée ?</summary><p>Nous nous rémunérons sur les économies réalisées. Si toutefois nous n’en trouvons pas, il n’y aura pas de facturation.</p></details>
+      <details open><summary>De quoi est composée ma facture d'électricité&nbsp;?</summary><p>Une facture d'électricité est composée de trois parties&nbsp;: la fourniture, le réseau et les taxes. La fourniture fait l'objet d'un contrat de gré à gré avec un fournisseur. L'accès au réseau est entièrement réglementé, il est le même quel que soit le fournisseur, mais nécessite un suivi pour assurer un choix optimal des options tarifaires. La partie taxe relève d'une fiscalité dont les règles sont nationales.</p></details>
+      <details><summary>Comment baisser sa facture d'énergie&nbsp;?</summary><p>Vous pouvez baisser le prix, baisser la consommation, ou produire votre propre énergie. Le premier axe à maîtriser, c'est le prix. La mise en concurrence est l'action la plus facile, mais elle offre souvent des gains marginaux&nbsp;: dans les trois composantes du prix, nous avons identifié 17 leviers permettant de le faire baisser.</p></details>
+      <details><summary>Quand optimiser ma consommation d'énergie&nbsp;?</summary><p>L'énergie la moins chère est celle que nous ne consommons pas. Le début de la maîtrise, c'est la mesure&nbsp;: la première chose pour commencer à réduire votre consommation est de récupérer vos consommations détaillées et vos factures, et d'en faire l'analyse complète.</p></details>
+      <details><summary>Comment Sanergie est-elle rémunérée&nbsp;?</summary><p>Nous nous rémunérons sur les économies réalisées. Si toutefois nous n’en trouvons pas, il n’y aura pas de facturation.</p></details>
     </div>
   </div>
 </section>
@@ -639,12 +688,12 @@ footer.site .logo-w img{height:44px}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Vous avez une question ?</div>
+      <div class="eyebrow">Vous avez une question&nbsp;?</div>
       <h2 class="h2">N'hésitez pas à nous contacter pour réduire votre facture d'énergie</h2>
       <p style="margin-top:1rem">Nos experts en énergie sont à votre disposition pour répondre à toutes vos demandes.</p>
       <div class="coord">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>301 impasse des bois, 42630 Régny</div>
-        <a href="tel:+33951718145"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>09 51 71 81 45</a>
+        <a href="tel:+33951718145"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>09&nbsp;51&nbsp;71&nbsp;81&nbsp;45</a>
         <a href="mailto:contact@sanergie.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>contact@sanergie.fr</a>
       </div>
     </div>
@@ -657,7 +706,7 @@ footer.site .logo-w img{height:44px}
       <div class="files" id="files"></div>
       <textarea name="msg" rows="3" placeholder="Votre message" aria-label="Message"></textarea>
       <button class="btn" type="submit">Envoyer ma demande</button>
-      <div class="sent" id="sent">Démonstration : dans le site final, la demande et les factures arriveront directement à contact@sanergie.fr.</div>
+      <div class="sent" id="sent">Démonstration&nbsp;: dans le site final, la demande et les factures arriveront directement à contact@sanergie.fr.</div>
     </form>
   </div>
 </section>
@@ -666,11 +715,11 @@ footer.site .logo-w img{height:44px}
 <footer class="site">
   <div class="wrap">
     <div class="cols">
-      <div><span class="logo-w"><img src="https://www.sanergie.fr/wp-content/uploads/2020/09/LOGO-SANERGIE-Sans-fond-e1708078429246.png" alt="Sanergie"></span><p>Une expertise solide au service de vos économies d'énergie.<br>301 impasse des bois, 42630 Régny<br>09 51 71 81 45 · contact@sanergie.fr</p></div>
+      <div><span class="logo-w"><img src="https://www.sanergie.fr/wp-content/uploads/2020/09/LOGO-SANERGIE-Sans-fond-e1708078429246.png" alt="Sanergie"></span><p>Une expertise solide au service de vos économies d'énergie.<br>301 impasse des bois, 42630 Régny<br>09&nbsp;51&nbsp;71&nbsp;81&nbsp;45 · contact@sanergie.fr</p></div>
       <div><h4>Navigation</h4><ul><li><a href="#top">Accueil</a></li><li><a href="#qui">Qui sommes-nous</a></li><li><a href="#achat">Acheter de l'énergie</a></li><li><a href="#verification">Vérification et optimisation de factures</a></li><li><a href="#diagnostic">Pré-diagnostic</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Liens utiles</h4><ul><li><a href="#faq">FAQs</a></li><li><a href="https://www.sanergie.fr/actualites/" target="_blank" rel="noopener">Actualités</a></li><li><a href="https://www.linkedin.com/company/sanergie/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.facebook.com/sanergie42" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
-    <p class="disclaimer">Maquette de démonstration non contractuelle, réalisée à partir des contenus publics du site sanergie.fr (textes, chiffres, exemples de résultats et témoignages repris tels quels). Logo hotlinké depuis le site actuel ; couleurs et polices reprises du site et ajustables. Aucune photo d’illustration utilisée. Le pré-diagnostic affiche un simple ordre de grandeur basé sur la moyenne publiée de 12,7 % : ce n’est ni un devis ni un engagement. Le formulaire et le dépôt de factures ne transmettent rien dans cette démonstration.</p>
+    <p class="disclaimer">Maquette de démonstration non contractuelle, réalisée à partir des contenus publics du site sanergie.fr (textes, chiffres, exemples de résultats et témoignages repris tels quels). Logo hotlinké depuis le site actuel&nbsp;; couleurs et polices reprises du site et ajustables. Aucune photo d’illustration utilisée. Le pré-diagnostic affiche un simple ordre de grandeur basé sur la moyenne publiée de 12,7&nbsp;%&nbsp;: ce n’est ni un devis ni un engagement. Le formulaire et le dépôt de factures ne transmettent rien dans cette démonstration.</p>
   </div>
 </footer>
 
@@ -728,7 +777,7 @@ footer.site .logo-w img{height:44px}
   function upd(){
     const s=val(+spend.value),m=+meters.value;
     spend.style.setProperty('--p',spend.value+'%');meters.style.setProperty('--p',((m-1)/29*100)+'%');
-    $('#spendOut').textContent=fmt(s)+' €';$('#metersOut').textContent=m+(m>1?' compteurs':' compteur');
+    $('#spendOut').textContent=fmt(s)+' €';$('#metersOut').textContent=m+(m>1?' compteurs':' compteur');
     const target=Math.round(s*0.127/50)*50;animate(target);
     const en=document.querySelector('input[name=en]:checked').value;
     const c=(s>150000||m>3||en==='both')?cases.i2:cases.i1;
@@ -742,7 +791,7 @@ footer.site .logo-w img{height:44px}
       left.length===0?'Même déjà optimisée, une facture se contrôle : chaque montant est considéré comme erroné jusqu’à ce qu’il soit vérifié.':
       'Reste à analyser : '+left.map(k=>names[k]).join(' et ')+'. Chaque montant est considéré comme erroné jusqu’à ce qu’il soit vérifié.';
     const enTxt={elec:'Électricité',gaz:'Gaz',both:'Électricité et gaz'}[en];
-    $('#resume').value=enTxt+' · '+fmt(s)+' €/an · '+m+(m>1?' compteurs':' compteur')+(done.length?' · déjà optimisé : '+done.map(k=>names[k]).join(', '):'');
+    $('#resume').value=enTxt+' · '+fmt(s)+' €/an · '+m+(m>1?' compteurs':' compteur')+(done.length?' · déjà optimisé : '+done.map(k=>names[k]).join(', '):'');
   }
   function animate(to){const from=shown,t0=performance.now(),D=reduce?1:600;(function f(t){const k=Math.min(1,(t-t0)/D);shown=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));$('#estim').textContent=fmt(shown);if(k<1)requestAnimationFrame(f)})(t0)}
   [spend,meters].forEach(i=>i.addEventListener('input',upd));

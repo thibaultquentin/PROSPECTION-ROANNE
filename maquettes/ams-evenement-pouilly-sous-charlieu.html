@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>AMS Évènement — Sonorisation, éclairage et animation de mariages dans le Roannais</title>
 <meta name="description" content="AMS Évènement, à Pouilly-sous-Charlieu : sonorisation, éclairage, animation de mariages, soirées et journées commerciales agricoles dans le Roannais et en Rhône-Alpes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,7 +190,7 @@ section{padding:clamp(64px,8vw,110px) 0}
 .recap{font-size:.92rem;color:#cfd4d7;border-top:1px dashed rgba(255,255,255,.15);padding-top:14px;margin-top:4px}
 .recap strong{color:#fff}
 .note{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(255,59,48,.12);border:1px solid rgba(255,59,48,.35);color:#ffd2cf;font-size:.88rem;display:none}
-.note.show{display:block}
+.note.visible{display:block}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 
 /* Déroulé mariage */
@@ -279,7 +280,50 @@ footer strong{color:#cfd4d7}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-content{position:relative;z-index:1}
+.hero-content::before{content:"";position:absolute;z-index:-1;top:0;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(32,32,36,.3) 38%,rgba(32,32,36,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-content::before{background:rgba(32,32,36,.45)}}
+.hero .kicker,.hero h1 span{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -287,7 +331,7 @@ footer strong{color:#cfd4d7}
 
 <div class="topbar">
   <div class="wrap">
-    <span>Contactez-nous : <a href="tel:+33672860111">06 72 86 01 11</a></span>
+    <span>Contactez-nous&nbsp;: <a href="tel:+33672860111">06&nbsp;72&nbsp;86&nbsp;01&nbsp;11</a></span>
     <span>Suivez-nous sur <a href="https://www.facebook.com/amsevenement/" target="_blank" rel="noopener">Facebook</a></span>
   </div>
 </div>
@@ -327,10 +371,10 @@ footer strong{color:#cfd4d7}
   <div class="wrap hero-content">
     <span class="kicker">AMS Évènement · Roannais</span>
     <h1>Animation - Musique<span>Sonorisation</span></h1>
-    <p class="lead">Ams, votre partenaire événements : prestations de sonorisation, éclairage, événementiel, spectacle, mariages, installation, mais aussi vente de matériel neuf et occasion.</p>
+    <p class="lead">Ams, votre partenaire événements&nbsp;: prestations de sonorisation, éclairage, événementiel, spectacle, mariages, installation, mais aussi vente de matériel neuf et occasion.</p>
     <div class="cta">
       <a class="btn btn-red" href="#composer">Composer ma soirée</a>
-      <a class="btn btn-ghost" href="tel:+33672860111">06 72 86 01 11</a>
+      <a class="btn btn-ghost" href="tel:+33672860111">06&nbsp;72&nbsp;86&nbsp;01&nbsp;11</a>
     </div>
     <div class="bars"><span>Mariage</span><span>Soirée dansante</span><span>Anniversaire</span><span>Inauguration</span><span>Séminaire</span><span>Gala</span><span>CE</span></div>
   </div>
@@ -339,7 +383,7 @@ footer strong{color:#cfd4d7}
 <!-- 3 PILIERS -->
 <section class="light" id="sono">
   <div class="wrap">
-    <span class="kicker" style="color:var(--teal)">Pourquoi choisir AMS ?</span>
+    <span class="kicker" style="color:var(--teal)">Pourquoi choisir AMS&nbsp;?</span>
     <h2 class="sec-title rv" style="margin-top:12px">Le partenaire technique de vos <em>manifestations</em> et événements</h2>
     <p class="sec-lead rv">Fort de ses années d’expérience, de sa formation électrotechnique et musicale, Vincent saura optimiser et adapter vos besoins techniques et artistiques.</p>
     <div class="pillars">
@@ -347,7 +391,7 @@ footer strong{color:#cfd4d7}
         <div class="ph"><img src="https://www.amsevenement.com/images/sono2.jpg" alt="Matériel de sonorisation AMS" loading="lazy"><span class="tag">Sono - Lights</span></div>
         <div class="bd">
           <h3>Sonorisation - Éclairage</h3><h4>Prestations sono - lights</h4>
-          <p>Du cocktail à la convention, du concert à la soirée de gala : diffusion en line source ou multi-diffusion, micros HF, lyres beam, spot et wash LED, show laser.</p>
+          <p>Du cocktail à la convention, du concert à la soirée de gala&nbsp;: diffusion en line source ou multi-diffusion, micros HF, lyres beam, spot et wash LED, show laser.</p>
         </div>
       </article>
       <article class="pillar rv">
@@ -386,7 +430,7 @@ footer strong{color:#cfd4d7}
   <div class="wrap">
     <span class="kicker">Nouveau</span>
     <h2 class="sec-title rv" style="margin-top:12px">Composez votre <em>soirée</em>, AMS vous rappelle</h2>
-    <p class="sec-lead rv">Choisissez le type d’événement, les moments à couvrir et les effets qui vous font envie : l’aperçu se construit en direct, et votre demande part déjà complète.</p>
+    <p class="sec-lead rv">Choisissez le type d’événement, les moments à couvrir et les effets qui vous font envie&nbsp;: l’aperçu se construit en direct, et votre demande part déjà complète.</p>
 
     <div class="cfg">
       <form class="panel" id="cfgForm" onsubmit="return false">
@@ -464,7 +508,7 @@ footer strong{color:#cfd4d7}
           <li data-m="bal"><b>Ouverture du bal</b>Musique pour tous, dans le respect de vos consignes.</li>
         </ol>
         <div class="recap" id="recap"></div>
-        <div class="note" id="note">Une seule animation mariage par week-end : la vôtre ! Pensez à réserver votre date tôt.</div>
+        <div class="note" id="note">Une seule animation mariage par week-end&nbsp;: la vôtre&nbsp;! Pensez à réserver votre date tôt.</div>
         <div class="actions">
           <a class="btn btn-red" id="sendMail" href="#">Envoyer ma demande</a>
           <a class="btn btn-ghost" href="tel:+33672860111">Appeler Vincent</a>
@@ -479,7 +523,7 @@ footer strong{color:#cfd4d7}
   <div class="wrap">
     <span class="kicker" style="color:var(--teal)">Mariage Prestige</span>
     <h2 class="sec-title rv" style="margin-top:12px">Créer <em>l’ambiance de vos rêves</em></h2>
-    <p class="sec-lead rv">Nous ne réalisons qu’une seule animation mariage par week-end : la vôtre. Nos rendez-vous au préalable permettent de déterminer vos envies, puis nous vous guidons tout au long de la préparation.</p>
+    <p class="sec-lead rv">Nous ne réalisons qu’une seule animation mariage par week-end&nbsp;: la vôtre. Nos rendez-vous au préalable permettent de déterminer vos envies, puis nous vous guidons tout au long de la préparation.</p>
     <div class="steps-grid">
       <div class="st rv"><h3>Personnalisation</h3><p>Des rendez-vous en amont pour cerner vos envies, vos souhaits et le programme musical.</p></div>
       <div class="st rv"><h3>Sonorisation, éclairage</h3><p>Un rendu maximum pour un minimum de place au sol, adapté à votre lieu de réception.</p></div>
@@ -516,7 +560,7 @@ footer strong{color:#cfd4d7}
       <div class="db"><span id="dbVal">92</span><small>dB(A)</small></div>
       <div class="bargraph" id="bars"></div>
       <div class="field"><label for="push">Montez le son de la soirée</label><input type="range" id="push" min="70" max="120" value="92" style="width:100%;accent-color:var(--red)"></div>
-      <p class="state ok" id="dbState">Sous le seuil : le son passe tel quel.</p>
+      <p class="state ok" id="dbState">Sous le seuil&nbsp;: le son passe tel quel.</p>
     </div>
   </div>
 </section>
@@ -572,7 +616,7 @@ footer strong{color:#cfd4d7}
       <span class="kicker">Contact</span>
       <h2 class="sec-title" style="margin-top:12px">Parlons de votre <em>événement</em></h2>
       <dl>
-        <dt>Téléphone</dt><dd><a href="tel:+33672860111">06 72 86 01 11</a></dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33672860111">06&nbsp;72&nbsp;86&nbsp;01&nbsp;11</a></dd>
         <dt>Email</dt><dd><a href="mailto:amsevenement@orange.fr">amsevenement@orange.fr</a></dd>
         <dt>Adresse</dt><dd>La fleur de lierre<br>42720 Pouilly-sous-Charlieu</dd>
         <dt>Réseaux</dt><dd><a href="https://www.facebook.com/amsevenement/" target="_blank" rel="noopener">Facebook AMS Évènement</a></dd>
@@ -589,7 +633,7 @@ footer strong{color:#cfd4d7}
 <footer>
   <div class="wrap">
     <strong>AMS Évènement — Animation, musique, sonorisation · Pouilly-sous-Charlieu (42)</strong>
-    <span>Maquette de démonstration non contractuelle. Textes, chiffres, photos et partenaires repris du site actuel amsevenement.com ; les chiffres datent de ce site et sont à actualiser. Couleurs et police reprises de la feuille de style actuelle, ajustables en tête de fichier. L’aperçu du configurateur est une illustration d’ambiance, pas une simulation technique. Aucun tarif n’est affiché : chaque demande reste sur devis.</span>
+    <span>Maquette de démonstration non contractuelle. Textes, chiffres, photos et partenaires repris du site actuel amsevenement.com&nbsp;; les chiffres datent de ce site et sont à actualiser. Couleurs et police reprises de la feuille de style actuelle, ajustables en tête de fichier. L’aperçu du configurateur est une illustration d’ambiance, pas une simulation technique. Aucun tarif n’est affiché&nbsp;: chaque demande reste sur devis.</span>
   </div>
 </footer>
 
@@ -656,7 +700,7 @@ footer strong{color:#cfd4d7}
     lbl.textContent=type+' · '+guests.value+' invités';
     const d=document.getElementById('date').value,lieu=document.getElementById('lieu').value.trim();
     let dateTxt='';if(d){const dt=new Date(d+'T12:00');dateTxt=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-    note.classList.toggle('show',isWedding);
+    note.classList.toggle('visible',isWedding);
     const momLabels={vin:'vin d’honneur',lancement:'lancement de la soirée',diner:'dîner',bal:'bal et soirée'};
     recap.innerHTML='<strong>'+type+'</strong> pour <strong>'+guests.value+' invités</strong>'+(dateTxt?' le <strong>'+dateTxt+'</strong>':'')+(lieu?' à <strong>'+lieu.replace(/</g,'&lt;')+'</strong>':'')+'.<br>'+
       (type!=='Journée commerciale agricole'&&moms.length?'Moments : '+moms.map(m=>momLabels[m]).join(', ')+'.<br>':'')+

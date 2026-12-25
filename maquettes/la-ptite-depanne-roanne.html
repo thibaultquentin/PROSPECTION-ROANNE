@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>La P'tite Dépanne — Réparation de petit électroménager à Roanne</title>
 <meta name="description" content="Réparation de petit électroménager toutes marques à Roanne, sans rendez-vous, hors et sous garantie. Pièces détachées petit et gros ménager, 150 rue Mulsant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,6 +222,13 @@ footer b{color:#fff}
 @media (max-width:700px){.mobile-bar{display:flex}.actions .btn-vert{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}h1 .mot{opacity:1;transform:none}}
+@media(max-width:400px){.onglets button{padding:10px 11px}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#infos,#marques,#outil,#pieces,#reparations{scroll-margin-top:72px}
+/* le menu reste sur une ligne entre la tablette et le petit ordinateur */
+@media(min-width:901px) and (max-width:1199px){nav.menu{gap:14px;font-size:13px}nav.menu a,.logo,header.top .btn{white-space:nowrap}.tel-top{display:none}}
+@media(min-width:901px) and (max-width:970px){nav.menu{display:none}}
+@media(max-width:480px){.mobile-bar .btn{padding-left:.7rem;padding-right:.7rem;font-size:.88rem;white-space:nowrap}}
 </style>
 <script type="application/ld+json">
 {
@@ -241,6 +249,42 @@ footer b{color:#fff}
   ],
   "sameAs":["https://www.facebook.com/laptitedepanne"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -263,7 +307,7 @@ footer b{color:#fff}
       <a href="#infos">Horaires &amp; accès</a>
     </nav>
     <div class="actions">
-      <a class="tel-top" href="tel:+33988333725">09 88 33 37 25</a>
+      <a class="tel-top" href="tel:+33988333725">09&nbsp;88&nbsp;33&nbsp;37&nbsp;25</a>
       <a class="btn btn-vert" href="#outil">Préparer mon passage</a>
     </div>
   </div>
@@ -330,7 +374,7 @@ footer b{color:#fff}
   <div class="wrap">
     <p class="sur reveal">Préparer mon passage</p>
     <h2 class="reveal">Deux minutes ici,<br>moins d'attente au comptoir.</h2>
-    <p class="intro reveal">Indiquez l'appareil, la marque et ce qui ne va pas — ou la pièce que vous cherchez. Une fiche se remplit à droite : envoyez-la par mail à la boutique, ou gardez-la pour votre passage.</p>
+    <p class="intro reveal">Indiquez l'appareil, la marque et ce qui ne va pas — ou la pièce que vous cherchez. Une fiche se remplit au fur et à mesure&nbsp;: envoyez-la par mail à la boutique, ou gardez-la pour votre passage.</p>
 
     <div class="outil">
       <div class="carte reveal">
@@ -341,24 +385,24 @@ footer b{color:#fff}
         <div class="etapes" aria-hidden="true"><span></span><span></span><span></span></div>
 
         <div class="etape on" data-e="0">
-          <p class="q">Quel appareil ?</p>
+          <p class="q">Quel appareil&nbsp;?</p>
           <p class="qs" id="q0s">Choisissez dans la liste, ou précisez ci-dessous.</p>
           <div class="choix" id="choixApp"></div>
           <label class="champ"><span>Autre appareil</span><input id="autreApp" placeholder="Ex. : épilateur, yaourtière…"></label>
         </div>
 
         <div class="etape" data-e="1">
-          <p class="q">Quelle marque ?</p>
+          <p class="q">Quelle marque&nbsp;?</p>
           <p class="qs">Tapez la marque inscrite sur l'appareil.</p>
           <label class="champ"><span>Marque</span><input id="marque" list="listeMarques" placeholder="Ex. : Seb, Krups, Delonghi…" autocomplete="off"></label>
           <datalist id="listeMarques"></datalist>
           <p class="marque-info" id="marqueInfo" aria-live="polite"></p>
           <label class="champ"><span>Référence / modèle <small style="font-weight:400;color:var(--gris)">(facultatif)</small></span><input id="ref" placeholder="Ex. : type, n° de série, réf. de la pièce"></label>
-          <div class="astuce"><span aria-hidden="true">💡</span><div><b>Où trouver la référence ?</b>Sur la plaque signalétique, une étiquette souvent collée sous l'appareil ou au dos. Une photo de cette plaque suffit.</div></div>
+          <div class="astuce"><span aria-hidden="true">💡</span><div><b>Où trouver la référence&nbsp;?</b>Sur la plaque signalétique, une étiquette souvent collée sous l'appareil ou au dos. Une photo de cette plaque suffit.</div></div>
         </div>
 
         <div class="etape" data-e="2">
-          <p class="q" id="q2">Que se passe-t-il ?</p>
+          <p class="q" id="q2">Que se passe-t-il&nbsp;?</p>
           <p class="qs" id="q2s">Une réponse approximative suffit, le diagnostic se fait en boutique.</p>
           <div class="choix" id="choixPanne"></div>
           <label class="champ"><span>En quelques mots</span><textarea id="detail" rows="3" placeholder="Ex. : la machine coule mais l'eau reste froide"></textarea></label>
@@ -384,7 +428,7 @@ footer b{color:#fff}
         <div class="apporter" id="apporter"></div>
         <div class="btns">
           <a class="btn btn-vert" id="envoyer" href="mailto:laptitedepanne@gmail.com">Envoyer la fiche par mail</a>
-          <a class="btn btn-ligne" href="tel:+33988333725">Appeler le 09 88 33 37 25</a>
+          <a class="btn btn-ligne" href="tel:+33988333725">Appeler le 09&nbsp;88&nbsp;33&nbsp;37&nbsp;25</a>
         </div>
       </aside>
     </div>
@@ -395,7 +439,7 @@ footer b{color:#fff}
   <div class="wrap">
     <p class="sur reveal">Pièces détachées</p>
     <h2 class="reveal">La bonne pièce, toutes marques.</h2>
-    <p class="intro reveal">Un bol de robot fendu, un joint qui fuit, un filtre d'aspirateur introuvable : la boutique vend des pièces détachées pour le petit et le gros ménager, à retirer sur place.</p>
+    <p class="intro reveal">Un bol de robot fendu, un joint qui fuit, un filtre d'aspirateur introuvable&nbsp;: la boutique vend des pièces détachées pour le petit et le gros ménager, à retirer sur place.</p>
     <div class="pieces">
       <div class="bloc v reveal">
         <h3>Petit électroménager</h3>
@@ -416,7 +460,7 @@ footer b{color:#fff}
   <div class="wrap">
     <p class="sur reveal">Marques</p>
     <h2 class="reveal">Réparateur toutes marques.</h2>
-    <p class="intro reveal" style="margin-bottom:24px">Agrément auprès de nombreux constructeurs, plus de 50 marques. Quelques-unes d'entre elles :</p>
+    <p class="intro reveal" style="margin-bottom:24px">Agrément auprès de nombreux constructeurs, plus de 50 marques. Quelques-unes d'entre elles&nbsp;:</p>
   </div>
   <div class="marques"><div class="defile" id="defile"></div></div>
 </section>
@@ -437,7 +481,7 @@ footer b{color:#fff}
         </a>
         <a class="ligne" href="tel:+33988333725">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-          <span><small>Téléphone</small><b>09 88 33 37 25</b></span>
+          <span><small>Téléphone</small><b>09&nbsp;88&nbsp;33&nbsp;37&nbsp;25</b></span>
         </a>
         <a class="ligne" href="mailto:laptitedepanne@gmail.com">
           <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
@@ -453,9 +497,9 @@ footer b{color:#fff}
 <footer>
   <div class="wrap">
     <a href="#" class="logo"><span class="pastille" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>La P'tite Dépanne</a>
-    <p>150 rue Mulsant, 42300 Roanne · 09 88 33 37 25 · laptitedepanne@gmail.com</p>
+    <p>150 rue Mulsant, 42300 Roanne · 09&nbsp;88&nbsp;33&nbsp;37&nbsp;25 · laptitedepanne@gmail.com</p>
     <p><b>Maquette de démonstration</b> réalisée sans engagement, non officielle. Les informations (prestations, marques, horaires, coordonnées) proviennent des fiches publiques de l'entreprise et sont à confirmer. Aucun tarif n'est affiché.</p>
-    <p><b>Photos :</b> les vues de la boutique sont celles de sa visite virtuelle 360° déjà publiée en ligne. <b>Couleurs :</b> pas de site ni de logo récupérables ; le vert reprend celui de la devanture et reste ajustable. Logo à fournir par le client.</p>
+    <p><b>Photos&nbsp;:</b> les vues de la boutique sont celles de sa visite virtuelle 360° déjà publiée en ligne. <b>Couleurs&nbsp;:</b> pas de site ni de logo récupérables&nbsp;; le vert reprend celui de la devanture et reste ajustable. Logo à fournir par le client.</p>
   </div>
 </footer>
 
@@ -482,7 +526,7 @@ footer b{color:#fff}
   var d = now.getDay(), min = now.getHours()*60 + now.getMinutes();
   var tab = document.getElementById('tabHoraires'), html = '';
   [1,2,3,4,5,6,0].forEach(function(i){
-    var p = H[i].map(function(s){ return hh(s[0],s[1]) + ' – ' + hh(s[2],s[3]); }).join(' · ');
+    var p = H[i].map(function(s){ return hh(s[0],s[1]) + '\u00a0–\u2060\u00a0' + hh(s[2],s[3]); }).join(' · ');
     html += '<tr' + (i === d ? ' class="auj"' : '') + '><td>' + J[i] + '</td><td' + (p ? '' : ' class="ferme"') + '>' + (p || 'Fermé') + '</td></tr>';
   });
   tab.innerHTML = html;

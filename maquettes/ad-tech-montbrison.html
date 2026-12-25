@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>AD TECH — Portails automatiques à Montbrison et dans la Loire | Automatismes CAME</title>
 <meta name="description" content="AD TECH, à Montbrison (Loire) : pose de portails aluminium sur-mesure, portes de garage, volets roulants, automatismes CAME, dépannage et contrat d'entretien.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,7 +155,7 @@ h2{font-family:var(--f-titre);font-weight:400;font-size:clamp(1.8rem,1.2rem + 2.
 .fact{padding:2rem 1.2rem 2rem 0;border-bottom:1px solid #333}
 .fact strong{display:block;font-family:var(--f-titre);font-weight:400;font-size:clamp(2.2rem,1.6rem + 2vw,3.4rem);color:#fff;line-height:1}
 .fact strong em{font-style:normal;color:var(--rouge-vif)}
-.fact span{display:block;color:#b9bbc0;font-size:.9rem;margin-top:.6rem;max-width:24ch}
+.fact>span{display:block;color:#b9bbc0;font-size:.9rem;margin-top:.6rem;max-width:24ch}
 .diff{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;margin-top:3.5rem;align-items:center}
 @media(max-width:860px){.diff{grid-template-columns:1fr}}
 .diff p{color:#d0d1d4;margin-bottom:1rem}
@@ -255,7 +256,57 @@ footer b{color:#fff}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  .menu{display:none;position:absolute;top:100%;left:0px;right:0px;background:rgb(255, 255, 255);flex-direction:column;padding:1rem 1.25rem;border-bottom:1px solid rgb(238, 238, 238)}
+  .menu.open{display:flex}
+  .burger{display:block}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .gal figure figcaption{opacity:1;transform:none}
+}
+/* lisibilité : petit titre détaché de la photo */
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* questions : la croix tourne sur place, sans se décaler */
+summary::after{align-self:flex-start;flex:none}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -272,7 +323,7 @@ footer b{color:#fff}
       <li><a href="#entretien">Contrat d’entretien</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="tel" href="tel:+33477976871">04 77 97 68 71</a>
+    <a class="tel" href="tel:+33477976871">04&nbsp;77&nbsp;97&nbsp;68&nbsp;71</a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" id="burger">☰</button>
   </nav>
 </header>
@@ -287,7 +338,7 @@ footer b{color:#fff}
   <div class="hero-in">
     <span class="kicker">Portails automatiques Montbrison</span>
     <h1>La technologie <span class="r">à votre service</span></h1>
-    <p class="lead">Situé à Montbrison dans la Loire, AD TECH s’impose avec ses 20 ans d’expérience comme l’interlocuteur privilégié de nombreux particuliers, professionnels &amp; collectivités en matière de portails automatiques.</p>
+    <p class="lead">Situé à Montbrison dans la Loire, AD TECH s’impose avec ses 20&nbsp;ans d’expérience comme l’interlocuteur privilégié de nombreux particuliers, professionnels &amp; collectivités en matière de portails automatiques.</p>
     <div class="ctas">
       <a href="#outil" class="btn btn-r">Préparer ma demande →</a>
       <a href="#outil" class="btn btn-o" data-open="panne">Mon portail est en panne</a>
@@ -317,7 +368,7 @@ footer b{color:#fff}
       <a href="#outil" class="svc rv" data-pick="portail">
         <img src="https://www.adtech-42.fr/wp-content/uploads/2025/04/contemporain-2-Copier.webp" alt="" loading="lazy">
         <span class="tag">Europortail</span>
-        <div class="in"><h3>Portails Aluminium</h3><p>Résidentiels et industriels, contemporains ou « tradition ». Cadre soudé, garantie 10 ans.</p></div>
+        <div class="in"><h3>Portails Aluminium</h3><p>Résidentiels et industriels, contemporains ou «&nbsp;tradition&nbsp;». Cadre soudé, garantie 10&nbsp;ans.</p></div>
       </a>
       <a href="#outil" class="svc rv" data-pick="garage">
         <img src="https://www.adtech-42.fr/wp-content/uploads/2025/04/porte-de-garage-Copier-scaled.webp" alt="" loading="lazy">
@@ -335,12 +386,12 @@ footer b{color:#fff}
       </a>
       <a href="#outil" class="svc rv" data-pick="acces">
         <img src="https://www.adtech-42.fr/wp-content/uploads/2025/04/page-daccueil-Copier-scaled.webp" alt="" loading="lazy">
-        <div class="in"><h3>Contrôle d’accès</h3><p>Interphones et vidéophones avec ouverture à distance du portail. Garantie 3 ans.</p></div>
+        <div class="in"><h3>Contrôle d’accès</h3><p>Interphones et vidéophones avec ouverture à distance du portail. Garantie 3&nbsp;ans.</p></div>
       </a>
       <a href="#outil" class="svc txt rv" data-open="panne">
         <div class="in">
           <span class="big">CAME</span>
-          <div><h3>Télécommande Came</h3><p>Vos télécommandes ne fonctionnent plus ou vous en voulez une de plus ? Fourniture et programmation à Montbrison.</p></div>
+          <div><h3>Télécommande Came</h3><p>Vos télécommandes ne fonctionnent plus ou vous en voulez une de plus&nbsp;? Fourniture et programmation à Montbrison.</p></div>
         </div>
       </a>
     </div>
@@ -350,14 +401,14 @@ footer b{color:#fff}
 <section class="atouts">
   <div class="wrap">
     <div class="sec-head rv"><span class="num">02</span>
-      <div><h2>Pourquoi sommes-nous différents des autres ?</h2>
-      <p class="sub">La société AD TECH se distingue par sa réactivité et son savoir-faire : dynamisme, efficacité et rapidité.</p></div>
+      <div><h2>Pourquoi sommes-nous différents des autres&nbsp;?</h2>
+      <p class="sub">La société AD TECH se distingue par sa réactivité et son savoir-faire&nbsp;: dynamisme, efficacité et rapidité.</p></div>
     </div>
     <div class="facts">
       <div class="fact rv"><strong><span data-count="20">20</span> <em>ans</em></strong><span>d’expérience au service de professionnels et de particuliers</span></div>
       <div class="fact rv"><strong><span data-count="10">10</span> <em>ans</em></strong><span>de garantie sur les portails aluminium à cadre soudé</span></div>
       <div class="fact rv"><strong><em>Gratuit</em></strong><span>Devis gratuits et conseils personnalisés</span></div>
-      <div class="fact rv"><strong><span data-count="100">100</span> <em>€</em></strong><span>HT : la visite annuelle du contrat d’entretien</span></div>
+      <div class="fact rv"><strong><span data-count="100">100</span> <em>€</em></strong><span>HT&nbsp;: la visite annuelle du contrat d’entretien</span></div>
     </div>
     <div class="diff">
       <div class="rv">
@@ -375,7 +426,7 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="sec-head rv"><span class="num">03</span>
       <div><h2>Votre demande en quelques clics</h2>
-      <p class="sub">Un nouveau projet, ou un équipement qui ne fonctionne plus ? Choisissez votre cas : la demande arrive chez AD TECH déjà complète.</p></div>
+      <p class="sub">Un nouveau projet, ou un équipement qui ne fonctionne plus&nbsp;? Choisissez votre cas&nbsp;: la demande arrive chez AD TECH déjà complète.</p></div>
     </div>
 
     <div class="switch" role="tablist" aria-label="Type de demande">
@@ -441,9 +492,9 @@ footer b{color:#fff}
         </div>
         <div class="step"><h4><b>7</b> Budget prévu</h4>
           <div class="chips" data-key="budget">
-            <button class="chip" data-v="Moins de 3000€">Moins de 3 000 €</button>
-            <button class="chip" data-v="3000 à 5000€">3 000 à 5 000 €</button>
-            <button class="chip" data-v="Plus de 5000€">Plus de 5 000 €</button>
+            <button class="chip" data-v="Moins de 3000€">Moins de 3&nbsp;000&nbsp;€</button>
+            <button class="chip" data-v="3000 à 5000€">3 000 à 5&nbsp;000&nbsp;€</button>
+            <button class="chip" data-v="Plus de 5000€">Plus de 5&nbsp;000&nbsp;€</button>
             <button class="chip" data-v="Je ne sais pas">Je ne sais pas</button>
           </div>
         </div>
@@ -496,12 +547,12 @@ footer b{color:#fff}
       </div>
       <aside class="card diag" aria-live="polite">
         <h3 style="font-family:var(--f-titre);font-weight:400;font-size:1.3rem;margin-bottom:.6rem">Premières vérifications</h3>
-        <div id="diagOut"><p style="color:var(--gris)">Indiquez ce qui se passe : quelques vérifications simples s’affichent ici avant d’appeler.</p></div>
-        <a class="btn btn-r" href="tel:+33477976871" style="width:100%;justify-content:center;margin-top:.4rem">Appeler AD TECH · 04 77 97 68 71</a>
+        <div id="diagOut"><p style="color:var(--gris)">Indiquez ce qui se passe&nbsp;: quelques vérifications simples s’affichent ici avant d’appeler.</p></div>
+        <a class="btn btn-r" href="tel:+33477976871" style="width:100%;justify-content:center;margin-top:.4rem">Appeler AD TECH · 04&nbsp;77&nbsp;97&nbsp;68&nbsp;71</a>
         <a class="btn" id="sendPanne" href="#" style="width:100%;justify-content:center;margin-top:.6rem;border-color:var(--rouge);color:var(--rouge)">Envoyer le descriptif par mail</a>
         <div class="contract" id="entretien">
           <small style="letter-spacing:.12em;text-transform:uppercase;color:#aaa">Contrat d’entretien portail</small>
-          <p style="margin:.4rem 0"><strong>100 € HT</strong> / an</p>
+          <p style="margin:.4rem 0"><strong>100&nbsp;€ HT</strong> / an</p>
           <p style="font-size:.88rem;color:#ccc">Une visite annuelle et une intervention dans les meilleurs délais en cas de panne. Un entretien proactif réduit considérablement le risque de panne et de réparations coûteuses.</p>
         </div>
       </aside>
@@ -539,11 +590,11 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="sec-head rv"><span class="num">05</span><div><h2>FAQ – AD TECH</h2></div></div>
     <div class="faq">
-      <details class="rv"><summary>Qui est AD TECH ?</summary><p>AD TECH est une entreprise spécialisée dans l’installation de portails automatiques, volets roulants, automatismes et systèmes de contrôle d'accès à Montbrison dans la Loire (42), pour particuliers et professionnels.</p></details>
-      <details class="rv"><summary>Quels services propose AD TECH ?</summary><p>Pose, installation et dépannage de portails automatiques sur-mesure, fourniture de télécommandes et automatismes, devis gratuits et conseils personnalisés.</p></details>
-      <details class="rv"><summary>Quels sont les partenaires de AD TECH ?</summary><p>AD TECH 42 collabore avec Bubendorff, CAME et Europortail pour assurer des installations de qualité.</p></details>
-      <details class="rv"><summary>Quelle zone d’intervention couvre AD TECH ?</summary><p>Intervention principalement à Montbrison et dans la Loire (42), pour tous types d’installations de portails et automatismes.</p></details>
-      <details class="rv"><summary>Que comprend le contrat d’entretien ?</summary><p>Une visite annuelle à 100 € HT et une intervention dans les meilleurs délais en cas de panne.</p></details>
+      <details class="rv"><summary>Qui est AD TECH&nbsp;?</summary><p>AD TECH est une entreprise spécialisée dans l’installation de portails automatiques, volets roulants, automatismes et systèmes de contrôle d'accès à Montbrison dans la Loire (42), pour particuliers et professionnels.</p></details>
+      <details class="rv"><summary>Quels services propose AD TECH&nbsp;?</summary><p>Pose, installation et dépannage de portails automatiques sur-mesure, fourniture de télécommandes et automatismes, devis gratuits et conseils personnalisés.</p></details>
+      <details class="rv"><summary>Quels sont les partenaires de AD TECH&nbsp;?</summary><p>AD TECH 42 collabore avec Bubendorff, CAME et Europortail pour assurer des installations de qualité.</p></details>
+      <details class="rv"><summary>Quelle zone d’intervention couvre AD TECH&nbsp;?</summary><p>Intervention principalement à Montbrison et dans la Loire (42), pour tous types d’installations de portails et automatismes.</p></details>
+      <details class="rv"><summary>Que comprend le contrat d’entretien&nbsp;?</summary><p>Une visite annuelle à 100&nbsp;€ HT et une intervention dans les meilleurs délais en cas de panne.</p></details>
     </div>
   </div>
 </section>
@@ -552,9 +603,9 @@ footer b{color:#fff}
   <div class="wrap cgrid">
     <div class="rv">
       <span class="kicker">Nous contacter</span>
-      <h2 style="margin-top:1rem">Un projet, une panne ? Parlons-en.</h2>
+      <h2 style="margin-top:1rem">Un projet, une panne&nbsp;? Parlons-en.</h2>
       <div class="coords">
-        <a href="tel:+33477976871"><span>☎</span><span><small>Téléphone</small><b>04 77 97 68 71</b></span></a>
+        <a href="tel:+33477976871"><span>☎</span><span><small>Téléphone</small><b>04&nbsp;77&nbsp;97&nbsp;68&nbsp;71</b></span></a>
         <a href="mailto:adtech@orange.fr"><span>✉</span><span><small>Email</small><b>adtech@orange.fr</b></span></a>
         <div><span>⌖</span><span><small>Adresse</small><b>14 avenue de St Etienne, 42600 Montbrison</b></span></div>
       </div>
@@ -568,7 +619,7 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><b>AD TECH</b> · 14 avenue de St Etienne, 42600 Montbrison · 04 77 97 68 71 · adtech@orange.fr</div>
+    <div><b>AD TECH</b> · 14 avenue de St Etienne, 42600 Montbrison · 04&nbsp;77&nbsp;97&nbsp;68&nbsp;71 · adtech@orange.fr</div>
     <div>Maquette de démonstration réalisée à titre de proposition, non contractuelle. Textes, logos partenaires et photographies repris du site actuel adtech-42.fr (réalisations réelles d’AD TECH). Les conseils de premières vérifications sont génériques et à valider par AD TECH. Couleurs et polices reprises du site actuel, ajustables.</div>
   </div>
 </footer>

@@ -263,15 +263,15 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
 
 @media (max-width:980px){
-  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--nuit);padding:100px 30px 30px;gap:22px;transform:translateY(-110%);transition:transform .4s}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--nuit);padding:100px 30px 30px;gap:22px;transform:translateY(-110%);visibility:hidden;transition:transform .4s,visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block;z-index:60}
   .nav .btn{display:none}
   .hero .wrap,.split,.cmd,.traiteur .split,.horaires{grid-template-columns:1fr}
   .engag{grid-template-columns:1fr 1fr}
   .rayons{grid-template-columns:repeat(2,1fr)}
   .route,.contact{grid-template-columns:1fr}
-  .recap{position:static}
+  .recap{position:relative;top:auto}
 }
 @media (max-width:600px){
   body{font-size:16px}
@@ -286,6 +286,20 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
   .panel{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* l’adresse mail tient sur une ligne au téléphone */
+@media(max-width:520px){.contact a[href^="mailto"] b{font-size:min(18px,4.7vw)}}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .rayon p{max-height:none}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(24,28,24,.42) 38%,rgba(24,28,24,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(24,28,24,.4)}}
+.hero .kicker{color:#d8c895;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(44px, 7vw, 92px),10.1vh)}}
 </style>
 <script type="application/ld+json">
 {
@@ -307,6 +321,42 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
   ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -314,9 +364,9 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
 
 <header id="top">
   <div class="wrap topbar">
-    <a href="tel:+33477548800">04 77 54 88 00</a>
+    <a href="tel:+33477548800">04&nbsp;77&nbsp;54&nbsp;88&nbsp;00</a>
     <span>285 avenue du Pont, 42210 Montrond-les-Bains</span>
-    <a href="mailto:boucheriedupont42@gmail.com">boucheriedupont42@gmail.com</a>
+    <a href="mailto:boucheriedupont42@gmail.com">boucheriedupont42<wbr>@gmail.com</a>
   </div>
   <div class="wrap nav">
     <a class="brand" href="#top">
@@ -338,9 +388,9 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
   <div class="bg" role="img" aria-label="Façade de la Boucherie du Pont"></div>
   <div class="wrap">
     <div>
-      <span class="kicker">Artisan boucher depuis plus de 20 ans</span>
+      <span class="kicker">Artisan boucher depuis plus de 20&nbsp;ans</span>
       <h1>Boucherie du Pont <em>à Montrond</em></h1>
-      <p class="lead">La Boucherie du Pont est située à Montrond-les-Bains, proche de la place de la République. Nous vous accueillons depuis plus de 20 ans pour vous accompagner durant vos repas !</p>
+      <p class="lead">La Boucherie du Pont est située à Montrond-les-Bains, proche de la place de la République. Nous vous accueillons depuis plus de 20&nbsp;ans pour vous accompagner durant vos repas&nbsp;!</p>
       <div class="ctas">
         <a class="btn" href="#commande">Réservez votre commande →</a>
         <a class="btn ghost" href="#traiteur">Le rayon traiteur</a>
@@ -349,9 +399,9 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
     <aside class="status rv d2">
       <div><span class="dot" id="dot"></span><b id="openTxt">Ouvert</b></div>
       <h3 id="openWhen">—</h3>
-      <div class="when">Appelez, commandez, nous nous occupons du reste !</div>
+      <div class="when">Appelez, commandez, nous nous occupons du reste&nbsp;!</div>
       <hr>
-      <div class="addr">285 avenue du Pont<br>42210 Montrond-les-Bains<br><a href="tel:+33477548800"><b>04 77 54 88 00</b></a></div>
+      <div class="addr">285 avenue du Pont<br>42210 Montrond-les-Bains<br><a href="tel:+33477548800"><b>04&nbsp;77&nbsp;54&nbsp;88&nbsp;00</b></a></div>
     </aside>
   </div>
   <div class="scrollhint" aria-hidden="true"></div>
@@ -399,7 +449,7 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Bœuf, veau, agneau, porc et volaille</span>
-      <h2>Un seul objectif : vous faire plaisir !</h2>
+      <h2>Un seul objectif&nbsp;: vous faire plaisir&nbsp;!</h2>
       <p>Une large gamme de viandes et de charcuteries artisanales de qualité supérieure, et des variétés emblématiques comme le Salers ou l'Angus, pour redécouvrir le goût souvent oublié des produits locaux.</p>
     </div>
     <div class="rayons">
@@ -418,7 +468,7 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
     <div class="head rv">
       <span class="kicker">Boucherie en ligne</span>
       <h2>Réservez votre commande, récupérez-la en boutique</h2>
-      <p>Indiquez votre repas et le nombre de convives : les quantités se calculent pour vous. Choisissez ensuite le jour et l'heure de retrait — seuls les créneaux d'ouverture sont proposés.</p>
+      <p>Indiquez votre repas et le nombre de convives&nbsp;: les quantités se calculent pour vous. Choisissez ensuite le jour et l'heure de retrait — seuls les créneaux d'ouverture sont proposés.</p>
     </div>
     <div class="cmd">
       <div class="panel rv">
@@ -429,13 +479,13 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
         </div>
 
         <div class="step on" data-step="1">
-          <h3>Pour quelle occasion ?</h3>
+          <h3>Pour quelle occasion&nbsp;?</h3>
           <p class="sub">Une base de quantité par personne, à ajuster avec votre boucher.</p>
           <div class="occ" id="occ"></div>
           <div class="convives">
             <label for="nb">Convives</label>
             <input type="range" id="nb" min="1" max="20" value="6">
-            <output id="nbOut">6 pers.</output>
+            <output id="nbOut">6&nbsp;pers.</output>
           </div>
           <div class="reco">
             <div><small id="recoLabel">Quantité conseillée</small><div class="big" id="recoQty">—</div><small id="recoDetail"></small></div>
@@ -451,7 +501,7 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
         </div>
 
         <div class="step" data-step="3">
-          <h3>Quand passez-vous ?</h3>
+          <h3>Quand passez-vous&nbsp;?</h3>
           <p class="sub">Les jours de fermeture sont grisés.</p>
           <div class="days" id="days"></div>
           <div class="slots" id="slots"></div>
@@ -479,9 +529,9 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
         <div class="actions">
           <button class="btn" id="send">Envoyer ma commande</button>
           <button class="btn ghost" id="ics">Ajouter le retrait à mon agenda</button>
-          <a class="btn ghost" href="tel:+33477548800">Ou appeler le 04 77 54 88 00</a>
+          <a class="btn ghost" href="tel:+33477548800">Ou appeler le 04&nbsp;77&nbsp;54&nbsp;88&nbsp;00</a>
         </div>
-        <p class="note">Démonstration : la commande s'ouvre dans votre messagerie, adressée à la boucherie. Les quantités par personne sont indicatives.</p>
+        <p class="note">Démonstration&nbsp;: la commande s'ouvre dans votre messagerie, adressée à la boucherie. Les quantités par personne sont indicatives.</p>
       </aside>
     </div>
   </div>
@@ -496,14 +546,14 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
         <p>En plus de vous servir en viande au rayon boucherie, nous vous proposons des plats préparés par nos soins afin de simplifier vos repas.</p>
       </div>
       <div class="formules">
-        <div class="formule rv"><div class="p"><small>à partir de</small> 6,90 €</div><h4>Plat chaud + accompagnement</h4></div>
-        <div class="formule rv d1"><div class="p"><small>à partir de</small> 10 €</div><h4>Entrée + plat + accompagnement</h4></div>
+        <div class="formule rv"><div class="p"><small>à partir de</small> 6,90&nbsp;€</div><h4>Plat chaud + accompagnement</h4></div>
+        <div class="formule rv d1"><div class="p"><small>à partir de</small> 10&nbsp;€</div><h4>Entrée + plat + accompagnement</h4></div>
       </div>
       <div class="plats rv">
         <span>Salade</span><span>Pizza</span><span>Quiche</span><span>Bœuf bourguignon</span><span>Lasagnes</span><span>Couscous</span><span>Paëlla</span><span>Rougail saucisse</span><span>Tartiflette</span>
       </div>
       <div class="semaine rv" id="semaine"></div>
-      <div class="livraison rv"><span style="font-size:28px">🚚</span><div>Plus de 10 personnes ? <b>Si vous commandez avant 10h, nous pouvons vous livrer</b> sur votre lieu de travail ou à domicile.</div></div>
+      <div class="livraison rv"><span style="font-size:28px">🚚</span><div>Plus de 10 personnes&nbsp;? <b>Si vous commandez avant 10h, nous pouvons vous livrer</b> sur votre lieu de travail ou à domicile.</div></div>
     </div>
     <div class="photo rv d2" style="aspect-ratio:4/5"><img src="https://boucherie-montrond.fr/wp-content/uploads/2022/10/about-video-cover.webp" alt="Préparation des plats traiteur" loading="lazy"></div>
   </div>
@@ -529,7 +579,7 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
       <p>Nous disposons de quelques places en face de la boutique pour que vous puissiez vous garer. Mais le plus simple reste de se garer sur la place de la République.</p>
     </div>
     <div class="route">
-      <div class="rv"><h3>Depuis l'autoroute</h3><p>Ou en arrivant de Montbrison : vous nous trouverez sur votre droite après le pont de la Loire, en entrant à Montrond-les-Bains.</p></div>
+      <div class="rv"><h3>Depuis l'autoroute</h3><p>Ou en arrivant de Montbrison&nbsp;: vous nous trouverez sur votre droite après le pont de la Loire, en entrant à Montrond-les-Bains.</p></div>
       <div class="rv d1"><h3>Depuis le centre</h3><p>Vous nous trouverez sur votre gauche, 30 mètres après la place de la République.</p></div>
       <div class="rv d2"><h3>Pour se garer</h3><p>Quelques places en face de la boutique, et la place de la République juste à côté.</p></div>
     </div>
@@ -547,12 +597,12 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Contact</span>
-      <h2>Une question ? Besoin d'un devis ?</h2>
-      <p>Nous vous répondons rapidement !</p>
+      <h2>Une question&nbsp;? Besoin d'un devis&nbsp;?</h2>
+      <p>Nous vous répondons rapidement&nbsp;!</p>
     </div>
     <div class="contact">
-      <a class="rv" href="tel:+33477548800"><small>Téléphone</small><b>04 77 54 88 00</b></a>
-      <a class="rv d1" href="mailto:boucheriedupont42@gmail.com"><small>Email</small><b>boucheriedupont42@gmail.com</b></a>
+      <a class="rv" href="tel:+33477548800"><small>Téléphone</small><b>04&nbsp;77&nbsp;54&nbsp;88&nbsp;00</b></a>
+      <a class="rv d1" href="mailto:boucheriedupont42@gmail.com"><small>Email</small><b>boucheriedupont42<wbr>@gmail.com</b></a>
       <a class="rv d2" href="https://www.google.com/maps/search/?api=1&amp;query=285+avenue+du+Pont+42210+Montrond-les-Bains" target="_blank" rel="noopener"><small>Adresse</small><b>285 avenue du Pont, 42210 Montrond-les-Bains</b></a>
     </div>
   </div>
@@ -562,10 +612,10 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
   <div class="wrap">
     <div class="cols">
       <div style="display:flex;gap:16px;align-items:center"><img src="https://boucherie-montrond.fr/wp-content/uploads/2022/10/Logo-pour-web-03.png" alt=""><div><b style="color:#fff;font-family:var(--titre);font-size:20px">Boucherie du Pont</b><br>Boucherie · Charcuterie · Traiteur</div></div>
-      <div>285 avenue du Pont, 42210 Montrond-les-Bains<br><a href="tel:+33477548800">04 77 54 88 00</a> · <a href="mailto:boucheriedupont42@gmail.com">boucheriedupont42@gmail.com</a></div>
+      <div>285 avenue du Pont, 42210 Montrond-les-Bains<br><a href="tel:+33477548800">04&nbsp;77&nbsp;54&nbsp;88&nbsp;00</a> · <a href="mailto:boucheriedupont42@gmail.com">boucheriedupont42<wbr>@gmail.com</a></div>
     </div>
     <div class="legal">
-      Maquette de démonstration réalisée à partir des informations publiques du site boucherie-montrond.fr — non publiée par l'établissement. Textes, horaires, tarifs traiteur, logos et photos proviennent du site actuel de la boucherie (aucune photo d'illustration extérieure). Les quantités par personne de l'outil de commande et la liste des découpes sont indicatives et à valider avec la boucherie ; aucun prix de viande n'est affiché. Couleurs et typographies reprises du site actuel, ajustables.
+      Maquette de démonstration réalisée à partir des informations publiques du site boucherie-montrond.fr — non publiée par l'établissement. Textes, horaires, tarifs traiteur, logos et photos proviennent du site actuel de la boucherie (aucune photo d'illustration extérieure). Les quantités par personne de l'outil de commande et la liste des découpes sont indicatives et à valider avec la boucherie&nbsp;; aucun prix de viande n'est affiché. Couleurs et typographies reprises du site actuel, ajustables.
     </div>
   </div>
 </footer>
@@ -577,7 +627,7 @@ footer .legal{margin-top:26px;border-top:1px solid rgba(255,255,255,.08);padding
 const H={0:[[8,0,12,30]],1:[],2:[[8,0,19,0]],3:[[8,0,19,0]],4:[[8,0,19,0]],5:[[8,0,19,0]],6:[[8,0,12,30],[15,30,19,0]]};
 const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 const fmt=(h,m)=>String(h).padStart(2,'0')+'h'+(m?String(m).padStart(2,'0'):'00');
-function plages(d){return H[d].length?H[d].map(p=>fmt(p[0],p[1])+' – '+fmt(p[2],p[3])).join(' / '):'Fermé';}
+function plages(d){return H[d].length?H[d].map(p=>fmt(p[0],p[1])+'\u00a0–\u2060\u00a0'+fmt(p[2],p[3])).join(' / '):'Fermé';}
 (function(){
   const now=new Date(),d=now.getDay(),mn=now.getHours()*60+now.getMinutes();
   let open=H[d].find(p=>mn>=p[0]*60+p[1]&&mn<p[2]*60+p[3]);
@@ -630,15 +680,15 @@ const cart=new Map(); // nom -> {q, unit}
 const $=id=>document.getElementById(id);
 const nb=$('nb');
 
-function kg(g){return g>=1000?(g/1000).toFixed(g%1000?2:0).replace('.',',')+' kg':g+' g';}
+function kg(g){return g>=1000?(g/1000).toFixed(g%1000?2:0).replace('.',',')+' kg':g+' g';}
 function renderOcc(){
   $('occ').innerHTML='';
   OCC.forEach(o=>{const b=document.createElement('button');b.className=o===occ?'on':'';b.innerHTML='<b>'+o.t+'</b><small>'+o.s+'</small>';b.onclick=()=>{occ=o;renderOcc();reco();};$('occ').appendChild(b);});
 }
 function reco(){
-  const n=+nb.value;$('nbOut').textContent=n+' pers.';
+  const n=+nb.value;$('nbOut').textContent=n+' pers.';
   const tot=Math.round(occ.g*n/50)*50;
-  $('recoLabel').textContent=occ.t+' · '+n+' pers.';
+  $('recoLabel').textContent=occ.t+' · '+n+' pers.';
   $('recoQty').textContent=kg(tot);
   $('recoDetail').textContent='soit environ '+occ.g+' g par personne';
 }

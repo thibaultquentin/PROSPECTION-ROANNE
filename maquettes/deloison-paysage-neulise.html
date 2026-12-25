@@ -239,6 +239,23 @@ footer a{text-decoration:none}
   .reveal{opacity:1;transform:none}
   .line>span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#galerie,#outil,#saisons,#services{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:1051px) and (max-width:1179px){
+  .nav ul{display:none}
+  .nav ul.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0px;right:0px;background:rgb(255, 255, 255);padding:18px 24px;gap:14px;border-bottom:1px solid rgb(238, 238, 238)}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .in::before{content:"";position:absolute;z-index:-1;top:0;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(20,30,22,.2) 38%,rgba(20,30,22,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .in::before{background:rgba(20,30,22,.38)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* lisibilité : titre des prestations sur les photos claires */
+@media (max-width:800px){.svc::before{background:linear-gradient(180deg,rgba(15,30,18,.12),rgba(15,30,18,.56) 38%,rgba(15,30,18,.92))}}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -257,6 +274,42 @@ footer a{text-decoration:none}
   ],
   "paymentAccepted":"CESU"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -287,10 +340,10 @@ footer a{text-decoration:none}
   <div class="wrap in">
     <span class="kicker">Votre jardin, notre passion</span>
     <h1><span class="line"><span>Transformons vos</span></span><span class="line"><span>idées en <em>réalité</em></span></span></h1>
-    <p class="lead">Entreprise de paysagistes à Neulise et ses alentours pour vos projets extérieurs : élagage, entretien, conception paysagère et terrassement, dans un rayon de 50 km.</p>
+    <p class="lead">Entreprise de paysagistes à Neulise et ses alentours pour vos projets extérieurs&nbsp;: élagage, entretien, conception paysagère et terrassement, dans un rayon de 50&nbsp;km.</p>
     <div class="ctas">
       <a class="btn sun" href="#outil">Estimer mon reste à charge</a>
-      <a class="btn ghost" href="tel:+33778958482">07 78 95 84 82</a>
+      <a class="btn ghost" href="tel:+33778958482">07&nbsp;78&nbsp;95&nbsp;84&nbsp;82</a>
     </div>
     <div class="chips"><span class="chip">Neulise</span><span class="chip">Roanne</span><span class="chip">Feurs</span><span class="chip">Tarare</span><span class="chip">Chèques CESU acceptés</span></div>
   </div>
@@ -314,7 +367,7 @@ footer a{text-decoration:none}
         <img src="https://le-de.cdn-website.com/0ca61d359f494b93bb4949c310dfae15/dms3rep/multi/opt/AdobeStock_1104320152-1920w.jpeg" alt="Entretien de jardin" loading="lazy">
         <span class="n">02</span>
         <h3>Entretiens</h3>
-        <p>Tonte régulière, débroussaillage, taille de haies : un programme d'entretien saisonnier pour un jardin impeccable toute l'année.</p>
+        <p>Tonte régulière, débroussaillage, taille de haies&nbsp;: un programme d'entretien saisonnier pour un jardin impeccable toute l'année.</p>
         <span class="more">Demander un devis →</span>
       </a>
       <a class="svc reveal" href="#contact" data-presta="Conception paysagère">
@@ -328,7 +381,7 @@ footer a{text-decoration:none}
         <img src="https://le-de.cdn-website.com/0ca61d359f494b93bb4949c310dfae15/dms3rep/multi/opt/AdobeStock_142720628-1920w.jpeg" alt="Terrassement" loading="lazy">
         <span class="n">04</span>
         <h3>Terrassement</h3>
-        <p>Analyse du sol, nivellement et compactage, gestion des eaux et drainage naturel : une base solide pour une piscine, une extension ou un jardin.</p>
+        <p>Analyse du sol, nivellement et compactage, gestion des eaux et drainage naturel&nbsp;: une base solide pour une piscine, une extension ou un jardin.</p>
         <span class="more">Demander un devis →</span>
       </a>
     </div>
@@ -338,8 +391,8 @@ footer a{text-decoration:none}
 <section class="tool-sec" id="outil">
   <div class="wrap">
     <span class="kicker k2">Avance immédiate du crédit d'impôt</span>
-    <h2 class="h2 reveal">Ne payez que la moitié de la facture : vérifiez en 30 secondes</h2>
-    <p class="sub reveal">Deloison Paysage est adhérent à la coopérative Unipros, qui permet de bénéficier de l'avance immédiate. Cochez vos travaux, indiquez le montant de votre devis : la part prise en charge s'affiche tout de suite.</p>
+    <h2 class="h2 reveal">Ne payez que la moitié de la facture&nbsp;: vérifiez en 30 secondes</h2>
+    <p class="sub reveal">Deloison Paysage est adhérent à la coopérative Unipros, qui permet de bénéficier de l'avance immédiate. Cochez vos travaux, indiquez le montant de votre devis&nbsp;: la part prise en charge s'affiche tout de suite.</p>
 
     <div class="tool">
       <div class="card reveal">
@@ -351,7 +404,7 @@ footer a{text-decoration:none}
           <div class="opt"><input type="checkbox" id="o4" value="ok" data-n="Ramassage des feuilles"><label for="o4"><span class="dot"></span><span>Ramassage des feuilles<small class="tag ok">Petits travaux de jardinage</small></span></label></div>
           <div class="opt"><input type="checkbox" id="o5" value="mid" data-n="Élagage"><label for="o5"><span class="dot"></span><span>Élagage<small class="tag mid">Selon la nature des travaux</small></span></label></div>
           <div class="opt"><input type="checkbox" id="o6" value="no" data-n="Abattage"><label for="o6"><span class="dot"></span><span>Abattage<small class="tag no">À confirmer au devis</small></span></label></div>
-          <div class="opt"><input type="checkbox" id="o7" value="no" data-n="Conception paysagère"><label for="o7"><span class="dot"></span><span>Conception paysagère<small class="tag no">Aménagement : non éligible</small></span></label></div>
+          <div class="opt"><input type="checkbox" id="o7" value="no" data-n="Conception paysagère"><label for="o7"><span class="dot"></span><span>Conception paysagère<small class="tag no">Aménagement&nbsp;: non éligible</small></span></label></div>
           <div class="opt"><input type="checkbox" id="o8" value="no" data-n="Terrassement"><label for="o8"><span class="dot"></span><span>Terrassement<small class="tag no">Non éligible</small></span></label></div>
         </div>
 
@@ -373,17 +426,17 @@ footer a{text-decoration:none}
 
       <aside class="result reveal" aria-live="polite">
         <div class="lab">Vous réglez réellement</div>
-        <div class="big" id="rac">600 €</div>
-        <div id="sur">au lieu de 1 200 € facturés</div>
+        <div class="big" id="rac">600&nbsp;€</div>
+        <div id="sur">au lieu de 1&nbsp;200&nbsp;€ facturés</div>
         <div class="bar"><i class="p" id="bp" style="width:50%"></i><i class="e" id="be" style="width:50%"></i></div>
         <div class="legend"><span style="--c:var(--soleil)">Votre part</span><span style="--c:var(--vert-feuille)">Avance immédiate</span></div>
         <div class="lines">
-          <div><span>Petits travaux de jardinage</span><b id="l1">1 200 €</b></div>
-          <div><span>Avance immédiate (50 %)</span><b id="l2">− 600 €</b></div>
-          <div><span>Autres travaux</span><b id="l3">0 €</b></div>
-          <div><span>Plafond annuel restant</span><b id="l4">5 000 €</b></div>
+          <div><span>Petits travaux de jardinage</span><b id="l1">1&nbsp;200&nbsp;€</b></div>
+          <div><span>Avance immédiate (50&nbsp;%)</span><b id="l2">− 600&nbsp;€</b></div>
+          <div><span>Autres travaux</span><b id="l3">0&nbsp;€</b></div>
+          <div><span>Plafond annuel restant</span><b id="l4">5&nbsp;000&nbsp;€</b></div>
         </div>
-        <p class="note" id="warn">Crédit d'impôt de 50 % sur les petits travaux de jardinage, dans la limite de 5 000 € de dépenses par an et par foyer. L'élagage n'est concerné que pour l'entretien courant : la répartition exacte est confirmée sur votre devis.</p>
+        <p class="note" id="warn">Crédit d'impôt de 50&nbsp;% sur les petits travaux de jardinage, dans la limite de 5&nbsp;000&nbsp;€ de dépenses par an et par foyer. L'élagage n'est concerné que pour l'entretien courant&nbsp;: la répartition exacte est confirmée sur votre devis.</p>
         <a class="btn sun" href="#contact" id="toDevis">Demander ce devis</a>
       </aside>
     </div>
@@ -438,9 +491,9 @@ footer a{text-decoration:none}
     </div>
     <div>
       <span class="kicker k2">Passion et savoir-faire</span>
-      <h2 class="h2 reveal">Deloison Paysage : une histoire de passion à Neulise</h2>
+      <h2 class="h2 reveal">Deloison Paysage&nbsp;: une histoire de passion à Neulise</h2>
       <p class="reveal">Depuis nos débuts à Neulise, nous avons toujours été animés par la passion du travail en extérieur. Florian Deloison, notre fondateur, a transformé son amour pour la nature en une entreprise florissante.</p>
-      <p class="reveal">Avec une expérience de 6 ans en chaudronnerie, il a su allier savoir-faire technique et créativité pour fournir des services de qualité.</p>
+      <p class="reveal">Avec une expérience de 6&nbsp;ans en chaudronnerie, il a su allier savoir-faire technique et créativité pour fournir des services de qualité.</p>
       <div class="map reveal" aria-label="Zone d'intervention : 50 km autour de Neulise">
         <svg viewBox="0 0 400 260" role="img" aria-labelledby="mapt">
           <title id="mapt">Nos zones d'intervention : Neulise, Roanne, Feurs, Tarare, Balbigny, dans un rayon de 50 km</title>
@@ -454,7 +507,7 @@ footer a{text-decoration:none}
             <circle cx="292" cy="112" r="5" fill="#f3a41b"/><text x="300" y="116">Tarare</text>
             <circle cx="205" cy="160" r="4" fill="#f3a41b"/><text x="122" y="168">Balbigny</text>
           </g>
-          <text x="200" y="252" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#646464">Rayon de 50 km autour de Neulise</text>
+          <text x="200" y="252" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#646464">Rayon de 50&nbsp;km autour de Neulise</text>
         </svg>
       </div>
     </div>
@@ -486,10 +539,10 @@ footer a{text-decoration:none}
       <div class="coords reveal">
         <h3>Coordonnées</h3>
         <div class="it"><span>📍</span><div><b>Adresse</b>Impasse St Charles<br>42590 Neulise</div></div>
-        <div class="it"><span>📞</span><div><b>Téléphone</b><a href="tel:+33778958482">07 78 95 84 82</a></div></div>
+        <div class="it"><span>📞</span><div><b>Téléphone</b><a href="tel:+33778958482">07&nbsp;78&nbsp;95&nbsp;84&nbsp;82</a></div></div>
         <div class="it"><span>✉️</span><div><b>E-mail</b><a href="mailto:contact@deloison-paysage.fr">contact@deloison-paysage.fr</a></div></div>
         <div class="it"><span>🕒</span><div><b>Nos horaires</b>Lun – Dim · 06:00 – 22:00</div></div>
-        <div class="it"><span>🌳</span><div><b>Zone</b>Rayon de 50 km : Roanne, Feurs, Tarare…</div></div>
+        <div class="it"><span>🌳</span><div><b>Zone</b>Rayon de 50&nbsp;km&nbsp;: Roanne, Feurs, Tarare…</div></div>
       </div>
       <form class="card reveal" id="form">
         <div class="g2">
@@ -519,10 +572,10 @@ footer a{text-decoration:none}
         <p>Entreprise passionnée et polyvalente, Deloison Paysage transforme, entretient et sécurise vos extérieurs avec sérieux, réactivité et savoir-faire.</p>
       </div>
       <div><h4>Plan du site</h4><ul><li><a href="#top">Accueil</a></li><li><a href="#apropos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#galerie">Galerie photo</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Coordonnées</h4><ul><li>Impasse St Charles, 42590 Neulise</li><li><a href="tel:+33778958482">07 78 95 84 82</a></li><li><a href="mailto:contact@deloison-paysage.fr">contact@deloison-paysage.fr</a></li></ul></div>
+      <div><h4>Coordonnées</h4><ul><li>Impasse St Charles, 42590 Neulise</li><li><a href="tel:+33778958482">07&nbsp;78&nbsp;95&nbsp;84&nbsp;82</a></li><li><a href="mailto:contact@deloison-paysage.fr">contact@deloison-paysage.fr</a></li></ul></div>
     </div>
     <div class="disc">
-      Maquette de démonstration non officielle, réalisée à partir des contenus publics du site deloison-paysage.fr. Textes, services, coordonnées et horaires repris du site actuel. Les photos sont celles déjà publiées sur le site actuel (visuels de banque d'images) ; les emplacements « à fournir » attendent les photos de chantiers réels. Couleurs relevées sur le logo, ajustables. Le simulateur d'avance immédiate est indicatif : il applique le crédit d'impôt de 50 % sur les petits travaux de jardinage, dans la limite de 5 000 € de dépenses par an et par foyer ; l'éligibilité exacte de chaque prestation est confirmée sur le devis.
+      Maquette de démonstration non officielle, réalisée à partir des contenus publics du site deloison-paysage.fr. Textes, services, coordonnées et horaires repris du site actuel. Les photos sont celles déjà publiées sur le site actuel (visuels de banque d'images)&nbsp;; les emplacements «&nbsp;à fournir&nbsp;» attendent les photos de chantiers réels. Couleurs relevées sur le logo, ajustables. Le simulateur d'avance immédiate est indicatif&nbsp;: il applique le crédit d'impôt de 50&nbsp;% sur les petits travaux de jardinage, dans la limite de 5&nbsp;000&nbsp;€ de dépenses par an et par foyer&nbsp;; l'éligibilité exacte de chaque prestation est confirmée sur le devis.
     </div>
   </div>
 </footer>
@@ -562,7 +615,7 @@ footer a{text-decoration:none}
   // Simulateur d'avance immédiate
   var PLAF = 5000;
   var mt = document.getElementById('mt'), mtr = document.getElementById('mtr'), mo = document.getElementById('mo'), deja = document.getElementById('deja');
-  var fmt = function(n){ return Math.round(n).toLocaleString('fr-FR') + ' €'; };
+  var fmt = function(n){ return Math.round(n).toLocaleString('fr-FR') + ' €'; };
   function calc(){
     var a = Math.max(0, +mt.value || 0), b = Math.max(0, +mo.value || 0), d = Math.max(0, +deja.value || 0);
     var restePlaf = Math.max(0, PLAF - d);

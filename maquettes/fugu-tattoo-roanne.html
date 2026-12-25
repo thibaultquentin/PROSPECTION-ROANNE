@@ -313,6 +313,18 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
   .reveal{opacity:1;transform:none}
   .hero h1 .l span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#portfolio,#projet,#styles{scroll-margin-top:78px}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.08em -.05em -.11em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .tile figcaption{opacity:1;transform:none}
+}
+/* lisibilité : titres des styles sur les photos claires */
+.style::after{background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.62) 74%,rgba(0,0,0,.84))}
+/* questions : la croix tourne sur place, sans se décaler */
+summary::after{align-self:flex-start;flex:none}
 </style>
 <script type="application/ld+json">
 {
@@ -333,6 +345,42 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
   "foundingDate":"2017-04",
   "sameAs":["https://www.instagram.com/fugu.tattoo/","https://www.facebook.com/fugutattooroanne/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -415,7 +463,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
     </div>
     <div class="filters" role="group" aria-label="Filtrer le portfolio"></div>
     <div class="grid" id="grid"></div>
-    <p class="portfolio-note">Les réalisations de la page Portfolio actuelle, classées par style : une nouvelle photo s’ajoute en une ligne, avec son style.</p>
+    <p class="portfolio-note">Les réalisations de la page Portfolio actuelle, classées par style&nbsp;: une nouvelle photo s’ajoute en une ligne, avec son style.</p>
   </div>
 </section>
 
@@ -423,8 +471,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <section id="projet" aria-labelledby="h-projet">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 id="h-projet">Un projet en tête ?<br>Préparez-le en quatre étapes.</h2>
-      <p>Style, emplacement, taille, idée : votre demande arrive complète, avec les conseils du salon sur la zone choisie. Prise de rendez-vous ou devis.</p>
+      <h2 id="h-projet">Un projet en tête&nbsp;?<br>Préparez-le en quatre étapes.</h2>
+      <p>Style, emplacement, taille, idée&nbsp;: votre demande arrive complète, avec les conseils du salon sur la zone choisie. Prise de rendez-vous ou devis.</p>
     </div>
     <div class="board">
       <div class="panel">
@@ -436,7 +484,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
         </div>
 
         <div class="step on" data-step="0">
-          <h3>Quel style vous attire ?</h3>
+          <h3>Quel style vous attire&nbsp;?</h3>
           <p class="hint">Les photos sont des réalisations du salon.</p>
           <div class="choices" id="c-style">
             <button class="choice" data-v="Tatouage Floral"><img src="assets/fugu-tattoo-roanne/2025-10-1-1.jpg" alt="" loading="lazy"><span>Floral</span></button>
@@ -449,7 +497,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
         </div>
 
         <div class="step" data-step="1">
-          <h3>Où souhaitez-vous le placer ?</h3>
+          <h3>Où souhaitez-vous le placer&nbsp;?</h3>
           <p class="hint">Touchez une zone sur la silhouette ou dans la liste.</p>
           <div class="body-wrap">
             <div class="body-svg">
@@ -475,7 +523,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
         </div>
 
         <div class="step" data-step="2">
-          <h3>Quelle taille approximative ?</h3>
+          <h3>Quelle taille approximative&nbsp;?</h3>
           <p class="hint">Glissez le curseur. Le cadre en pointillé représente une carte bancaire, pour se repérer.</p>
           <div class="size-box">
             <div>
@@ -484,12 +532,12 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
               <input type="range" id="size" min="1" max="40" value="8" aria-label="Taille en centimètres">
               <p class="hint" style="margin-top:.6rem">La taille exacte s’ajuste avec l’artiste lors du rendez-vous, selon le dessin et la zone.</p>
             </div>
-            <div class="ruler" aria-hidden="true"><div class="card">carte · 8,5 cm</div><div class="sq" id="sq"></div><span class="lg">échelle approximative</span></div>
+            <div class="ruler" aria-hidden="true"><div class="card">carte · 8,5&nbsp;cm</div><div class="sq" id="sq"></div><span class="lg">échelle approximative</span></div>
           </div>
         </div>
 
         <div class="step" data-step="3">
-          <h3>Avez-vous une idée visuelle ?</h3>
+          <h3>Avez-vous une idée visuelle&nbsp;?</h3>
           <div class="choices" id="c-idee" style="grid-template-columns:1fr;margin-bottom:1.2rem">
             <button class="choice txt" data-v="Oui, j’ai des images"><span>Oui, j’ai des images</span></button>
             <button class="choice txt" data-v="J’ai une idée mais pas d’images"><span>J’ai une idée mais pas d’images</span></button>
@@ -500,8 +548,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
             <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" autocomplete="tel"></div>
           </div>
           <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Votre idée, sa signification, vos disponibilités…"></textarea></div>
-          <label class="check"><input type="checkbox" id="f-mineur"> J’ai entre 16 et 18 ans</label>
-          <div class="mineur" id="mineur">Le tatouage est réservé aux personnes majeures. Les mineurs de plus de 16 ans peuvent être tatoués uniquement avec l’autorisation écrite et la présence d’un parent ou tuteur légal.</div>
+          <label class="check"><input type="checkbox" id="f-mineur"> J’ai entre 16 et 18&nbsp;ans</label>
+          <div class="mineur" id="mineur">Le tatouage est réservé aux personnes majeures. Les mineurs de plus de 16&nbsp;ans peuvent être tatoués uniquement avec l’autorisation écrite et la présence d’un parent ou tuteur légal.</div>
         </div>
 
         <div class="nav-steps">
@@ -515,14 +563,14 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
         <dl>
           <dt>Style</dt><dd id="r-style" class="empty">à choisir</dd>
           <dt>Emplacement</dt><dd id="r-zone" class="empty">à choisir</dd>
-          <dt>Taille</dt><dd id="r-taille">≈ 8 cm</dd>
+          <dt>Taille</dt><dd id="r-taille">≈ 8&nbsp;cm</dd>
           <dt>Idée visuelle</dt><dd id="r-idee" class="empty">à préciser</dd>
         </dl>
         <div class="preview" id="preview"></div>
         <div class="actions">
           <a class="btn" id="send-mail" href="#">Envoyer par mail</a>
           <button class="btn ghost" id="copy">Copier pour Instagram</button>
-          <a class="btn ghost" href="tel:0619694188">Appeler le 06 19 69 41 88</a>
+          <a class="btn ghost" href="tel:0619694188">Appeler le 06&nbsp;19&nbsp;69&nbsp;41&nbsp;88</a>
         </div>
         <small>Vos images de référence peuvent être jointes au mail ou envoyées en message sur Instagram (@fugu.tattoo).</small>
       </aside>
@@ -535,7 +583,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
   <div class="wrap about">
     <figure class="reveal" id="fanny-fig"><img src="assets/fugu-tattoo-roanne/2025-12-dd12f63d-cf3b-45f4-b0fd-7f9c30e34120-576x1024.jpg" alt="Fanny, tatoueuse et fondatrice de Fügu Tattoo, dans son salon" loading="lazy"></figure>
     <div class="reveal">
-      <span class="eyebrow">Qui suis-je ?</span>
+      <span class="eyebrow">Qui suis-je&nbsp;?</span>
       <h2 id="h-about" style="margin-top:1rem">Fanny, tatoueuse et fondatrice du salon.</h2>
       <p>Je suis Fanny, tatoueuse et fondatrice du salon Fügu Tattoo, ouvert depuis <strong>avril 2017</strong> au <strong>11 avenue de Paris, à Roanne</strong>.</p>
       <p>Je me spécialise dans les tatouages floraux, les lignes fines, les motifs ornementaux, les projets minimalistes ainsi que les tatouages polynésiens. Je vous accueille également pour vos projets piercings.</p>
@@ -555,7 +603,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
     <div class="sec-head reveal"><h2 id="h-hyg">Hygiène et consentement</h2><p>Le salon est situé à Roanne, à proximité de Riorges, Mably, Le Coteau et Charlieu.</p></div>
     <div class="duo">
       <article class="reveal"><svg viewBox="0 0 40 40"><path d="M20 4l13 5v10c0 9-6 15-13 18C13 34 7 28 7 19V9z"/><path d="M14 20l4 4 8-9"/></svg><h3>Hygiène &amp; stérilisation</h3><p>Dans mon salon, la propreté est une priorité absolue. Tout le matériel est stérile et à usage unique. Je veille à un environnement sain et sécurisé pour garantir une expérience de tatouage irréprochable.</p></article>
-      <article class="reveal"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="6"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11"/></svg><h3>Âge &amp; consentement</h3><p>Le tatouage est réservé aux personnes majeures. Les mineurs de plus de 16 ans peuvent être tatoués uniquement avec l’autorisation écrite et la présence d’un parent ou tuteur légal.</p></article>
+      <article class="reveal"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="6"/><path d="M8 34c1-7 6-11 12-11s11 4 12 11"/></svg><h3>Âge &amp; consentement</h3><p>Le tatouage est réservé aux personnes majeures. Les mineurs de plus de 16&nbsp;ans peuvent être tatoués uniquement avec l’autorisation écrite et la présence d’un parent ou tuteur légal.</p></article>
     </div>
   </div>
 </section>
@@ -565,10 +613,10 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
   <div class="wrap">
     <div class="sec-head reveal"><h2 id="h-avis">Avis clients</h2><p>Avis Google déjà affichés sur le site actuel.</p></div>
     <div class="reviews">
-      <article class="review reveal"><span class="s">★★★★★</span><p>« Fanny est une tatoueuse douce, professionnelle et à l’écoute. Elle met ses clients en confiance, avec une hygiène impeccable et un travail de grande qualité. Je recommande sans hésiter ! »</p><footer>Manon R. · Google</footer></article>
-      <article class="review reveal"><span class="s">★★★★★</span><p>« Fanny a très bien su convertir mon projet en tatoo. Très pro, a l’ecoute, super hygiène »</p><footer>Cathy M. · Google</footer></article>
-      <article class="review reveal"><span class="s">★★★★★</span><p>« J’ai fais mes deux premiers piercings hier et je peut que recommander, elle est super accueillante, explique bien tout et est très douce ! Foncez »</p><footer>Angélina V. · Google</footer></article>
-      <article class="review reveal"><span class="s">★★★★★</span><p>« Je recommande. Elle est très professionnelle et super agréable. »</p><footer>Dephine M. · Google</footer></article>
+      <article class="review reveal"><span class="s">★★★★★</span><p>«&nbsp;Fanny est une tatoueuse douce, professionnelle et à l’écoute. Elle met ses clients en confiance, avec une hygiène impeccable et un travail de grande qualité. Je recommande sans hésiter&nbsp;!&nbsp;»</p><footer>Manon R. · Google</footer></article>
+      <article class="review reveal"><span class="s">★★★★★</span><p>«&nbsp;Fanny a très bien su convertir mon projet en tatoo. Très pro, a l’ecoute, super hygiène&nbsp;»</p><footer>Cathy M. · Google</footer></article>
+      <article class="review reveal"><span class="s">★★★★★</span><p>«&nbsp;J’ai fais mes deux premiers piercings hier et je peut que recommander, elle est super accueillante, explique bien tout et est très douce&nbsp;! Foncez&nbsp;»</p><footer>Angélina V. · Google</footer></article>
+      <article class="review reveal"><span class="s">★★★★★</span><p>«&nbsp;Je recommande. Elle est très professionnelle et super agréable.&nbsp;»</p><footer>Dephine M. · Google</footer></article>
     </div>
   </div>
 </section>
@@ -578,10 +626,10 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
   <div class="wrap">
     <div class="sec-head reveal"><h2 id="h-faq">Questions fréquentes</h2></div>
     <div class="faq reveal">
-      <details><summary>Le tatouage fait-il mal ?</summary><p>La douleur dépend de chaque personne et de la zone tatouée. Beaucoup comparent la sensation à une égratignure ; pour d’autres, c’est plus intense. Les zones charnues comme les bras ou les cuisses sont souvent plus faciles à supporter que les zones proches des os. Je m’adapte à votre seuil de tolérance : on peut faire des pauses si besoin.</p></details>
-      <details><summary>Quelles sont les zones à éviter pour se faire tatouer ?</summary><p>Certaines zones sont plus sensibles ou sujettes aux déformations. Les coudes, les genoux ou les poignets bougent beaucoup : le tatouage peut s’y altérer avec le temps. Les côtes et la colonne vertébrale sont réputées plus douloureuses à cause de la proximité des os. Pour les femmes souhaitant une grossesse, le ventre est souvent déconseillé. Du mardi au samedi, je vous accompagne pour choisir l’emplacement le plus adapté à votre projet.</p></details>
-      <details><summary>Quelle est la durée de cicatrisation d’un tatouage ?</summary><p>La cicatrisation superficielle prend environ 3 à 5 semaines. Au début, la peau rougit et suinte légèrement : cela fait partie du processus naturel. Une fine croûte se forme ensuite pendant deux semaines. Nettoyez doucement avec un savon adapté et appliquez une crème cicatrisante. Même si le tatouage semble guéri après un mois, la peau continue de cicatriser en profondeur pendant plusieurs mois. Pendant ce temps, évitez le soleil et les baignades prolongées.</p></details>
-      <details><summary>Est-ce que vous proposez des retouches de tatouage ?</summary><p>Oui, je propose des retouches. Pour les tatouages plus anciens, un devis est établi en fonction de la surface à retravailler et du niveau de détail nécessaire.</p></details>
+      <details><summary>Le tatouage fait-il mal&nbsp;?</summary><p>La douleur dépend de chaque personne et de la zone tatouée. Beaucoup comparent la sensation à une égratignure&nbsp;; pour d’autres, c’est plus intense. Les zones charnues comme les bras ou les cuisses sont souvent plus faciles à supporter que les zones proches des os. Je m’adapte à votre seuil de tolérance&nbsp;: on peut faire des pauses si besoin.</p></details>
+      <details><summary>Quelles sont les zones à éviter pour se faire tatouer&nbsp;?</summary><p>Certaines zones sont plus sensibles ou sujettes aux déformations. Les coudes, les genoux ou les poignets bougent beaucoup&nbsp;: le tatouage peut s’y altérer avec le temps. Les côtes et la colonne vertébrale sont réputées plus douloureuses à cause de la proximité des os. Pour les femmes souhaitant une grossesse, le ventre est souvent déconseillé. Du mardi au samedi, je vous accompagne pour choisir l’emplacement le plus adapté à votre projet.</p></details>
+      <details><summary>Quelle est la durée de cicatrisation d’un tatouage&nbsp;?</summary><p>La cicatrisation superficielle prend environ 3 à 5 semaines. Au début, la peau rougit et suinte légèrement&nbsp;: cela fait partie du processus naturel. Une fine croûte se forme ensuite pendant deux semaines. Nettoyez doucement avec un savon adapté et appliquez une crème cicatrisante. Même si le tatouage semble guéri après un mois, la peau continue de cicatriser en profondeur pendant plusieurs mois. Pendant ce temps, évitez le soleil et les baignades prolongées.</p></details>
+      <details><summary>Est-ce que vous proposez des retouches de tatouage&nbsp;?</summary><p>Oui, je propose des retouches. Pour les tatouages plus anciens, un devis est établi en fonction de la surface à retravailler et du niveau de détail nécessaire.</p></details>
     </div>
   </div>
 </section>
@@ -590,13 +638,13 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 <section id="contact" aria-labelledby="h-contact">
   <div class="wrap contact">
     <div>
-      <h2 id="h-contact" class="reveal">Un projet en tête ?<br>Contactez-moi !</h2>
+      <h2 id="h-contact" class="reveal">Un projet en tête&nbsp;?<br>Contactez-moi&nbsp;!</h2>
       <p class="reveal">Contactez-moi pour une prise de rendez-vous ou devis.</p>
       <div class="infos reveal">
         <div><span class="k">Adresse</span><span>11 avenue de Paris<br>42300 Roanne</span></div>
-        <div><span class="k">Téléphone</span><a href="tel:0619694188">06 19 69 41 88</a></div>
+        <div><span class="k">Téléphone</span><a href="tel:0619694188">06&nbsp;19&nbsp;69&nbsp;41&nbsp;88</a></div>
         <div><span class="k">Mail</span><a href="mailto:vialfanny@hotmail.fr">vialfanny@hotmail.fr</a></div>
-        <div><span class="k">Horaires</span><span>Mardi – Samedi : 9h – 18h<br>Mercredi : 9h – 14h<br><span class="open-now" id="open-now">Horaires</span></span></div>
+        <div><span class="k">Horaires</span><span>Mardi – Samedi&nbsp;: 9h&nbsp;–&#8288;&nbsp;18h<br>Mercredi&nbsp;: 9h&nbsp;–&#8288;&nbsp;14h<br><span class="open-now" id="open-now">Horaires</span></span></div>
         <div><span class="k">Réseaux</span><span><a href="https://www.instagram.com/fugu.tattoo/" target="_blank" rel="noopener">Instagram @fugu.tattoo</a> · <a href="https://www.facebook.com/fugutattooroanne/" target="_blank" rel="noopener">Facebook</a></span></div>
       </div>
       <div class="reveal" style="display:flex;gap:.7rem;flex-wrap:wrap">
@@ -613,8 +661,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wra
 
 <footer class="site">
   <div class="wrap">
-    <span>Fügu Tattoo · 11 avenue de Paris, 42300 Roanne · 06 19 69 41 88</span>
-    <p class="mention">Maquette de démonstration réalisée à partir des contenus publics du site fugu-tatoo.fr, non contractuelle et non officielle. Toutes les photos sont celles publiées sur le site actuel du salon ; aucune photo d’illustration n’a été ajoutée. Couleurs, logo et typographie repris du site actuel, ajustables. Les conseils par zone reprennent la FAQ du site. Les avis sont ceux déjà affichés sur le site (source Google). Aucun avis, chiffre ou certification n’a été ajouté.</p>
+    <span>Fügu Tattoo · 11 avenue de Paris, 42300 Roanne · 06&nbsp;19&nbsp;69&nbsp;41&nbsp;88</span>
+    <p class="mention">Maquette de démonstration réalisée à partir des contenus publics du site fugu-tatoo.fr, non contractuelle et non officielle. Toutes les photos sont celles publiées sur le site actuel du salon&nbsp;; aucune photo d’illustration n’a été ajoutée. Couleurs, logo et typographie repris du site actuel, ajustables. Les conseils par zone reprennent la FAQ du site. Les avis sont ceux déjà affichés sur le site (source Google). Aucun avis, chiffre ou certification n’a été ajouté.</p>
   </div>
 </footer>
 
@@ -718,7 +766,7 @@ function go(n){cur=Math.max(0,Math.min(3,n));steps.forEach((s,i)=>s.classList.to
 tabs.forEach(t=>t.addEventListener('click',()=>go(+t.dataset.s)));
 $('#prev').onclick=()=>go(cur-1);
 $('#next').onclick=()=>{if(cur<3)go(cur+1);else{const r=$('.recap');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});$('#send-mail').animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:500})}};
-function pick(group,key,auto){$$(group+' .choice').forEach(b=>b.addEventListener('click',()=>{$$(group+' .choice').forEach(x=>x.setAttribute('aria-pressed',x===b));state[key]=b.dataset.v;upd(key);if(auto)setTimeout(()=>go(cur+1),380)}))}
+function pick(group,key,auto){$$(group+' .choice').forEach(b=>b.addEventListener('click',()=>{$$(group+' .choice').forEach(x=>x.setAttribute('aria-pressed',x===b));state[key]=b.dataset.v;upd(key);if(auto){const ici=cur;setTimeout(()=>{if(cur===ici)go(cur+1)},380)}}))}
 pick('#c-style','style',true);pick('#c-idee','idee',false);
 
 /* zones — conseils repris de la FAQ du site actuel */
@@ -783,13 +831,13 @@ $('#f-mineur').addEventListener('change',e=>{$('#mineur').classList.toggle('on',
 ['#f-nom','#f-tel','#f-msg'].forEach(s=>$(s).addEventListener('input',()=>upd()));
 
 function text(){const L=['Bonjour Fanny,','','Je souhaite prendre rendez-vous / demander un devis :',
- '— Style : '+(state.style||'à définir'),'— Emplacement : '+(state.zone||'à définir'),'— Taille approximative : '+state.taille+' cm','— Idée visuelle : '+(state.idee||'à préciser')];
+ '— Style : '+(state.style||'à définir'),'— Emplacement : '+(state.zone||'à définir'),'— Taille approximative : '+state.taille+' cm','— Idée visuelle : '+(state.idee||'à préciser')];
  if($('#f-mineur').checked)L.push('— J’ai entre 16 et 18 ans (je viendrai avec un parent et l’autorisation écrite)');
  const m=$('#f-msg').value.trim();if(m)L.push('',m);
  L.push('',($('#f-nom').value.trim()||'[Votre nom]')+($('#f-tel').value.trim()?' · '+$('#f-tel').value.trim():''));return L.join('\n')}
 function upd(k){
  const set=(id,v,empty)=>{const el=$(id);const was=el.textContent;el.textContent=v||empty;el.classList.toggle('empty',!v);if(k&&was!==el.textContent){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}};
- set('#r-style',state.style,'à choisir');set('#r-zone',state.zone,'à choisir');set('#r-taille','≈ '+state.taille+' cm');set('#r-idee',state.idee,'à préciser');
+ set('#r-style',state.style,'à choisir');set('#r-zone',state.zone,'à choisir');set('#r-taille','≈ '+state.taille+' cm');set('#r-idee',state.idee,'à préciser');
  const t=text();$('#preview').textContent=t;
  $('#send-mail').href='mailto:vialfanny@hotmail.fr?subject='+encodeURIComponent('Projet tatouage — '+(state.style||'demande de rendez-vous'))+'&body='+encodeURIComponent(t)}
 size();upd();

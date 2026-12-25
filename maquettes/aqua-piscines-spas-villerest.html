@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Aqua Piscines &amp; Spas Roanne — Pisciniste dans le Roannais | Villerest</title>
 <meta name="description" content="Construction, rénovation de piscines, abris, volets et spas à Roanne et ses alentours. Magasin à Villerest, entreprise roannaise dirigée par Nicolas Roche.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +37,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;font-size:17px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
@@ -311,6 +312,24 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
   .reveal{opacity:1;transform:none}
   .hero h1 .word{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:1001px) and (max-width:1179px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0px;right:0px;background:rgb(255, 255, 255);padding:1rem 16px 1.4rem;gap:0.9rem;border-bottom:1px solid var(--line)}
+  .nav-cta .btn-line{display:none}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-inner{position:relative;z-index:1}
+.hero-inner::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(15,38,51,.36) 38%,rgba(15,38,51,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-inner::before{background:rgba(15,38,51,.4)}}
+.hero .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.svc .svc-body{flex:1;padding-top:72px;background:linear-gradient(transparent,rgba(15,38,51,.5) 66px,rgba(15,38,51,.6))}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
+/* questions : la croix tourne sur place, sans se décaler */
+summary::after{align-self:flex-start;flex:none}
 </style>
 <script type="application/ld+json">
 {
@@ -329,6 +348,42 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
   "sameAs":["https://www.facebook.com/AquaPIscinesSpasRoanne","https://www.instagram.com/aqua_piscines_spas_roanne/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -346,7 +401,7 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="btn btn-line" href="tel:+33477711575">04 77 71 15 75</a>
+      <a class="btn btn-line" href="tel:+33477711575">04&nbsp;77&nbsp;71&nbsp;15&nbsp;75</a>
       <a class="btn btn-orange" href="#projet">Demander un devis</a>
       <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
@@ -391,7 +446,7 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
     <div class="services">
       <a class="svc big reveal" href="#projet" data-pick="construction">
         <img src="https://aqua-piscines-roanne.fr/wp-content/uploads/2024/06/20180202_083107.jpg" alt="Piscine enterrée avec margelles claires" loading="lazy">
-        <div class="svc-body"><h3>Construction</h3><p>Piscines sur mesure : structure, profil de fond, liner ou PVC armé, couverture de sécurité. En collaboration avec Unibéo Piscines.</p><span class="more">Préparer mon projet <i>→</i></span></div>
+        <div class="svc-body"><h3>Construction</h3><p>Piscines sur mesure&nbsp;: structure, profil de fond, liner ou PVC armé, couverture de sécurité. En collaboration avec Unibéo Piscines.</p><span class="more">Préparer mon projet <i>→</i></span></div>
       </a>
       <a class="svc big reveal d1" href="#renovation">
         <img src="https://aqua-piscines-roanne.fr/wp-content/uploads/elementor/thumbs/5-2-min-qpb7e9cfmfljrqwa19qo7ll5yg2sjzz3p70ajf44ko.png" alt="Bassin après remplacement du liner" loading="lazy">
@@ -411,7 +466,7 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
         <div class="svc-body"><h3>Service après-vente</h3><p>Mise en route, fermeture et hivernage, intervention technique sur votre piscine ou votre spa.</p><span class="more">Demander une intervention <i>→</i></span></div>
       </a>
     </div>
-    <div class="partners reveal">Nos partenaires : <a href="https://www.unibeo-piscines-42.fr/" target="_blank" rel="noopener">Construction Unibéo</a><a href="https://www.coverseal.fr/partenaire-aqua-piscines-spas/" target="_blank" rel="noopener">Coverseal</a></div>
+    <div class="partners reveal">Nos partenaires&nbsp;: <a href="https://www.unibeo-piscines-42.fr/" target="_blank" rel="noopener">Construction Unibéo</a><a href="https://www.coverseal.fr/partenaire-aqua-piscines-spas/" target="_blank" rel="noopener">Coverseal</a></div>
   </div>
 </section>
 
@@ -419,14 +474,14 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
   <div class="wrap">
     <div class="head">
       <div class="reveal"><span class="eyebrow">Votre projet en 3 étapes</span><h2>Préparez votre demande, on vous rappelle</h2></div>
-      <p class="lead reveal d1">Indiquez le type de projet et les dimensions de votre bassin : la surface de revêtement et le volume d’eau se calculent en direct, et votre demande arrive au magasin déjà complète.</p>
+      <p class="lead reveal d1">Indiquez le type de projet et les dimensions de votre bassin&nbsp;: la surface de revêtement et le volume d’eau se calculent en direct, et votre demande arrive au magasin déjà complète.</p>
     </div>
     <div class="tool">
       <form class="panel reveal" id="wizard" onsubmit="return false" aria-label="Préparer mon projet">
         <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
         <div class="stage active" data-stage="1">
-          <p class="q">Quel est votre projet ?</p>
+          <p class="q">Quel est votre projet&nbsp;?</p>
           <div class="choices" role="radiogroup">
             <div class="choice"><input type="radio" name="type" id="t1" value="construction" checked><label for="t1"><b>Construction</b><small>Une piscine neuve sur mesure</small></label></div>
             <div class="choice"><input type="radio" name="type" id="t2" value="renovation"><label for="t2"><b>Rénovation</b><small>Liner, PVC armé, revêtement</small></label></div>
@@ -452,14 +507,14 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
             </div>
           </div>
           <div id="s2-spa" hidden>
-            <p class="q">Où installer votre spa ?</p>
+            <p class="q">Où installer votre spa&nbsp;?</p>
             <div class="choices">
               <div class="choice"><input type="radio" name="spaplace" id="sp1" value="Spa extérieur (terrasse)" checked><label for="sp1"><b>Extérieur</b><small>Sur la terrasse, conçu pour résister aux éléments</small></label></div>
               <div class="choice"><input type="radio" name="spaplace" id="sp2" value="Spa intérieur"><label for="sp2"><b>Intérieur</b><small>Un espace de tranquillité dans la maison</small></label></div>
             </div>
           </div>
           <div id="s2-sav" hidden>
-            <p class="q">De quoi avez-vous besoin ?</p>
+            <p class="q">De quoi avez-vous besoin&nbsp;?</p>
             <div class="choices">
               <div class="choice"><input type="radio" name="savtype" id="sv1" value="Fermeture et hivernage" checked><label for="sv1"><b>Fermeture et hivernage</b><small>Protéger bassin et équipements</small></label></div>
               <div class="choice"><input type="radio" name="savtype" id="sv2" value="Mise en route"><label for="sv2"><b>Mise en route</b><small>Après l’hiver</small></label></div>
@@ -522,10 +577,10 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
           <div class="metric"><small>Volume d’eau</small><b id="m-vol">—</b></div>
         </div>
         <ul class="recap" id="recap"></ul>
-        <p class="viz-note" id="viz-note">Calcul approximatif pour un bassin rectangulaire, à confirmer lors de la visite. Aucun prix n’est affiché : chaque projet fait l’objet d’un devis.</p>
+        <p class="viz-note" id="viz-note">Calcul approximatif pour un bassin rectangulaire, à confirmer lors de la visite. Aucun prix n’est affiché&nbsp;: chaque projet fait l’objet d’un devis.</p>
         <div class="viz-actions">
           <a class="btn btn-orange" id="send" href="#">Envoyer ma demande au magasin</a>
-          <a class="btn btn-ghost" href="tel:+33477711575">Ou appeler le 04 77 71 15 75</a>
+          <a class="btn btn-ghost" href="tel:+33477711575">Ou appeler le 04&nbsp;77&nbsp;71&nbsp;15&nbsp;75</a>
         </div>
       </aside>
     </div>
@@ -544,7 +599,7 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
     <div>
       <span class="eyebrow reveal">Rénovation piscine</span>
       <h2 class="reveal d1" style="margin:.6rem 0 1rem">Redonnez vie à votre piscine</h2>
-      <p class="lead reveal d2">Faites glisser le curseur : même bassin, nouveau revêtement. Nous évaluons l’état actuel, préparons la surface et posons le nouveau revêtement avec précision.</p>
+      <p class="lead reveal d2">Faites glisser le curseur&nbsp;: même bassin, nouveau revêtement. Nous évaluons l’état actuel, préparons la surface et posons le nouveau revêtement avec précision.</p>
       <ul class="checks reveal d3">
         <li>Tests des canalisations, contrôles et diagnostics de la structure, sur rendez-vous avant le devis</li>
         <li>PVC armé 150/100ème classique uni ou effet 3D, liners 75/100ème ou 90/100ème unis</li>
@@ -587,7 +642,7 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
     <div class="news-txt reveal d2">
       <span class="eyebrow" style="color:#9fe3dd">Nos actualités</span>
       <h3>Restez informé des dernières nouveautés et événements</h3>
-      <p>Offres du moment, nouveaux modèles de spas, chantiers en cours : tout passe aussi par la page Facebook et le compte Instagram du magasin.</p>
+      <p>Offres du moment, nouveaux modèles de spas, chantiers en cours&nbsp;: tout passe aussi par la page Facebook et le compte Instagram du magasin.</p>
       <div class="socials"><a class="btn btn-teal" href="https://www.facebook.com/AquaPIscinesSpasRoanne" target="_blank" rel="noopener">Facebook</a><a class="btn btn-ghost" href="https://www.instagram.com/aqua_piscines_spas_roanne/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
   </div>
@@ -600,10 +655,10 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
       <div class="testi-nav"><button type="button" id="tp" aria-label="Témoignage précédent">←</button><button type="button" id="tn" aria-label="Témoignage suivant">→</button></div>
     </div>
     <div class="track" id="track">
-      <blockquote class="quote"><p>« J'ai confié la construction de ma piscine, les travaux se sont bien passés grâce à une équipe de professionnels très sérieux, délais respectés, je ne peux que conseiller cette entreprise. »</p><b>Mr. Couhert</b></blockquote>
-      <blockquote class="quote"><p>« Société très sérieuse qui respecte ses engagements. Mr Roche tient sa société d'une main de fer et avec sérieux. Bravo et bonne continuation dans cette voie. Entreprise à conseiller sans modération. »</p><b>Mr. Gibert</b></blockquote>
-      <blockquote class="quote"><p>« Ce professionnel a su nous accompagner dans notre projet d’autoconstruction. Une équipe agréable et professionnelle. Vous pouvez leur faire confiance pour votre projet ! Je recommande. »</p><b>Mr. Chargros</b></blockquote>
-      <blockquote class="quote"><p>« Merci à toute l’équipe de Roanne pour leur professionnalisme et leur écoute. De la rapidité, efficacité et disponibilité. Le responsable de l’agence est vraiment très pro et disponible. Merci »</p><b>Mme. De Gregorio</b></blockquote>
+      <blockquote class="quote"><p>«&nbsp;J'ai confié la construction de ma piscine, les travaux se sont bien passés grâce à une équipe de professionnels très sérieux, délais respectés, je ne peux que conseiller cette entreprise.&nbsp;»</p><b>Mr. Couhert</b></blockquote>
+      <blockquote class="quote"><p>«&nbsp;Société très sérieuse qui respecte ses engagements. Mr Roche tient sa société d'une main de fer et avec sérieux. Bravo et bonne continuation dans cette voie. Entreprise à conseiller sans modération.&nbsp;»</p><b>Mr. Gibert</b></blockquote>
+      <blockquote class="quote"><p>«&nbsp;Ce professionnel a su nous accompagner dans notre projet d’autoconstruction. Une équipe agréable et professionnelle. Vous pouvez leur faire confiance pour votre projet&nbsp;! Je recommande.&nbsp;»</p><b>Mr. Chargros</b></blockquote>
+      <blockquote class="quote"><p>«&nbsp;Merci à toute l’équipe de Roanne pour leur professionnalisme et leur écoute. De la rapidité, efficacité et disponibilité. Le responsable de l’agence est vraiment très pro et disponible. Merci&nbsp;»</p><b>Mme. De Gregorio</b></blockquote>
     </div>
     <p class="src">Témoignages repris tels que publiés sur le site actuel d’Aqua Piscines &amp; Spas Roanne.</p>
   </div>
@@ -613,15 +668,15 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
   <div class="wrap faq-grid">
     <div>
       <span class="eyebrow reveal">Questions fréquentes</span>
-      <h2 class="reveal d1" style="margin:.6rem 0 1rem">Vous avez des questions ? Nous avons les réponses.</h2>
-      <p class="lead reveal d2">Processus de construction, délais, entretien : l’essentiel avant de lancer votre projet.</p>
+      <h2 class="reveal d1" style="margin:.6rem 0 1rem">Vous avez des questions&nbsp;? Nous avons les réponses.</h2>
+      <p class="lead reveal d2">Processus de construction, délais, entretien&nbsp;: l’essentiel avant de lancer votre projet.</p>
     </div>
     <div class="reveal d1">
-      <details open><summary>Combien de temps faut-il pour construire une piscine ?</summary><p>La durée varie en fonction de la complexité du projet et des conditions météorologiques. En général, la construction d’une piscine peut prendre entre 6 et 12 semaines.</p></details>
-      <details><summary>Offrez-vous des garanties sur vos piscines ?</summary><p>Oui, toutes nos piscines sont couvertes par des garanties. Les détails peuvent varier selon le type de piscine et les matériaux utilisés. Les travaux de revêtement sont couverts par une garantie décennale.</p></details>
-      <details><summary>Combien de temps faut-il pour installer un spa ?</summary><p>En général, l’installation d’un spa est rapide et facile, de quelques heures à quelques jours.</p></details>
-      <details><summary>Comment entretenir un spa ?</summary><p>L’entretien comprend la vérification et l’ajustement des niveaux de produits, ainsi que le nettoyage des filtres. Aqua Piscines &amp; Spas Roanne propose un service de maintenance et d’entretien de votre spa.</p></details>
-      <details><summary>Proposez-vous un contrat d’entretien ?</summary><p>Nous ne proposons pas de contrat d’entretien, mais notre service après-vente assure la mise en route, la fermeture et l’hivernage, et les interventions techniques.</p></details>
+      <details open><summary>Combien de temps faut-il pour construire une piscine&nbsp;?</summary><p>La durée varie en fonction de la complexité du projet et des conditions météorologiques. En général, la construction d’une piscine peut prendre entre 6 et 12 semaines.</p></details>
+      <details><summary>Offrez-vous des garanties sur vos piscines&nbsp;?</summary><p>Oui, toutes nos piscines sont couvertes par des garanties. Les détails peuvent varier selon le type de piscine et les matériaux utilisés. Les travaux de revêtement sont couverts par une garantie décennale.</p></details>
+      <details><summary>Combien de temps faut-il pour installer un spa&nbsp;?</summary><p>En général, l’installation d’un spa est rapide et facile, de quelques heures à quelques jours.</p></details>
+      <details><summary>Comment entretenir un spa&nbsp;?</summary><p>L’entretien comprend la vérification et l’ajustement des niveaux de produits, ainsi que le nettoyage des filtres. Aqua Piscines &amp; Spas Roanne propose un service de maintenance et d’entretien de votre spa.</p></details>
+      <details><summary>Proposez-vous un contrat d’entretien&nbsp;?</summary><p>Nous ne proposons pas de contrat d’entretien, mais notre service après-vente assure la mise en route, la fermeture et l’hivernage, et les interventions techniques.</p></details>
     </div>
   </div>
 </section>
@@ -630,13 +685,13 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
   <div class="wrap contact-grid">
     <div class="card reveal">
       <span class="eyebrow">Contact</span>
-      <h2 style="margin:.6rem 0 .4rem">Vous avez une question ?</h2>
-      <p>N’hésitez pas à nous contacter pour donner vie à votre projet !</p>
+      <h2 style="margin:.6rem 0 .4rem">Vous avez une question&nbsp;?</h2>
+      <p>N’hésitez pas à nous contacter pour donner vie à votre projet&nbsp;!</p>
       <div class="info">
-        <div><span class="ic" aria-hidden="true">☎</span><span><b>Téléphone</b><a href="tel:+33477711575">04 77 71 15 75</a> — <a href="tel:+33764274054">07 64 27 40 54</a></span></div>
-        <div><span class="ic" aria-hidden="true">✉</span><span><b>E-mail</b><a href="mailto:contact.aquapiscines@gmail.com">contact.aquapiscines@gmail.com</a></span></div>
+        <div><span class="ic" aria-hidden="true">☎</span><span><b>Téléphone</b><a href="tel:+33477711575">04&nbsp;77&nbsp;71&nbsp;15&nbsp;75</a> — <a href="tel:+33764274054">07&nbsp;64&nbsp;27&nbsp;40&nbsp;54</a></span></div>
+        <div><span class="ic" aria-hidden="true">✉</span><span><b>E-mail</b><a href="mailto:contact.aquapiscines@gmail.com">contact.aquapiscines@<wbr>gmail.com</a></span></div>
         <div><span class="ic" aria-hidden="true">⌂</span><span><b>Notre magasin</b>2 Allée Bernard Palissy, 42300 Villerest</span></div>
-        <div><span class="ic" aria-hidden="true">◷</span><span><b>Horaires</b>Du mardi au vendredi : 9h – 12h, 14h – 18h</span></div>
+        <div><span class="ic" aria-hidden="true">◷</span><span><b>Horaires</b>Du mardi au vendredi&nbsp;: 9h&nbsp;–&#8288;&nbsp;12h, 14h&nbsp;–&#8288;&nbsp;18h</span></div>
       </div>
       <div class="socials"><a class="btn btn-orange" href="#projet">Préparer mon projet</a><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=2+All%C3%A9e+Bernard+Palissy+42300+Villerest" target="_blank" rel="noopener">Itinéraire</a></div>
     </div>
@@ -652,9 +707,9 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
     <div class="foot">
       <div><img src="https://aqua-piscines-roanne.fr/wp-content/uploads/2024/05/Logo-300x300.png" alt="Aqua Piscines &amp; Spas Roanne"><p style="margin-top:1rem;max-width:32ch">Constructeur de piscines et Installateur de Spas — Roanne et ses alentours.</p></div>
       <nav aria-label="Pied de page"><b style="color:#fff">Notre entreprise</b><a href="#services">Construction</a><a href="#renovation">Rénovation</a><a href="#services">Abris et Sécurité</a><a href="#services">Spas</a><a href="#projet">Service après-vente</a></nav>
-      <nav aria-label="Contact"><b style="color:#fff">Contact</b><a href="tel:+33477711575">04 77 71 15 75</a><a href="tel:+33764274054">07 64 27 40 54</a><a href="mailto:contact.aquapiscines@gmail.com">contact.aquapiscines@gmail.com</a><span>2 Allée Bernard Palissy, 42300 Villerest</span></nav>
+      <nav aria-label="Contact"><b style="color:#fff">Contact</b><a href="tel:+33477711575">04&nbsp;77&nbsp;71&nbsp;15&nbsp;75</a><a href="tel:+33764274054">07&nbsp;64&nbsp;27&nbsp;40&nbsp;54</a><a href="mailto:contact.aquapiscines@gmail.com">contact.aquapiscines@gmail.com</a><span>2 Allée Bernard Palissy, 42300 Villerest</span></nav>
     </div>
-    <p class="disclaimer">Maquette de démonstration réalisée pour Aqua Piscines &amp; Spas Roanne — non contractuelle. Textes, témoignages, coordonnées, logo et photos sont repris du site actuel aqua-piscines-roanne.fr (toutes les photos sont celles de l’entreprise, aucune image d’illustration). Couleurs et police reprises des réglages du site actuel (#2DA59C, #E95724, #183647, Barlow). Les calculs de surface et de volume sont indicatifs ; aucun prix n’est affiché, chaque projet fait l’objet d’un devis.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée pour Aqua Piscines &amp; Spas Roanne — non contractuelle. Textes, témoignages, coordonnées, logo et photos sont repris du site actuel aqua-piscines-roanne.fr (toutes les photos sont celles de l’entreprise, aucune image d’illustration). Couleurs et police reprises des réglages du site actuel (#2DA59C, #E95724, #183647, Barlow). Les calculs de surface et de volume sont indicatifs&nbsp;; aucun prix n’est affiché, chaque projet fait l’objet d’un devis.</p>
   </div>
 </footer>
 
@@ -745,8 +800,8 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
     const showSec = ['construction','securite'].includes(t);
     basin.classList.toggle('covered', showSec && viz === 'cover');
     basin.classList.toggle('sheltered', showSec && viz === 'shelter');
-    $('#m-surf').textContent = '≈ ' + fmt(g.surf, 0) + ' m²';
-    $('#m-vol').textContent = '≈ ' + fmt(g.vol, 0) + ' m³';
+    $('#m-surf').textContent = '≈ ' + fmt(g.surf, 0) + ' m²';
+    $('#m-vol').textContent = '≈ ' + fmt(g.vol, 0) + ' m³';
     $('#viz-type').textContent = labels[t];
 
     const rows = [['Projet', labels[t]]];
@@ -773,7 +828,7 @@ footer{background:var(--navy-2);color:#9fb8c2;padding:3rem 0 2rem;font-size:.92r
 
     // mail pré-rempli
     const body = 'Bonjour,\n\nJe souhaite être recontacté pour le projet suivant :\n' + rows.map(r => '- ' + r[0] + ' : ' + r[1]).join('\n') +
-      (['construction','renovation','securite'].includes(t) ? '\n- Surface de revêtement estimée : ' + fmt(g.surf,0) + ' m²\n- Volume estimé : ' + fmt(g.vol,0) + ' m³' : '') +
+      (['construction','renovation','securite'].includes(t) ? '\n- Surface de revêtement estimée : ' + fmt(g.surf,0) + ' m²\n- Volume estimé : ' + fmt(g.vol,0) + ' m³' : '') +
       '\n\nNom :\nTéléphone :\nCommune :\n\nMerci.';
     $('#send').href = 'mailto:contact.aquapiscines@gmail.com?subject=' + encodeURIComponent('Demande de devis — ' + labels[t]) + '&body=' + encodeURIComponent(body);
   }

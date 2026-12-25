@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Les Jardins des Soussilanges — Chambres d'hôtes et jardin remarquable en Brionnais | Céron</title>
 <meta name="description" content="Deux suites de charme dans une demeure bourbonnaise du XVIIIe siècle à Céron, au cœur d'un jardin labellisé « Jardin remarquable ». Séjours, visites, expositions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,8 +35,8 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--sans);font-weight:300;color:var(--brun-900);background:var(--papier);line-height:1.7;font-size:17px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);font-weight:300;color:var(--brun-900);background:var(--papier);line-height:1.7;font-size:17px;overflow-x:hidden;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px}
@@ -69,9 +70,9 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(39,43,39,.08)}
 .nav .btn{padding:11px 20px;font-size:.75rem}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:1.5px;background:var(--sauge-900);margin:6px auto;transition:.3s}
-@media(max-width:1020px){
-  .nav ul{position:fixed;inset:78px 0 auto 0;flex-direction:column;gap:0;background:var(--papier);padding:10px 24px 24px;border-bottom:1px solid var(--sable-400);transform:translateY(-120%);transition:transform .5s var(--ease);z-index:-1}
-  .nav ul.open{transform:none}
+@media(max-width:1239px){
+  .nav ul{position:fixed;inset:78px 0 auto 0;flex-direction:column;gap:0;background:var(--papier);padding:10px 24px 24px;border-bottom:1px solid var(--sable-400);transform:translateY(-120%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;z-index:-1}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .nav ul a{display:block;padding:14px 0;border-bottom:1px solid rgba(79,87,78,.1)}
   .burger{display:block}
   .nav .btn{display:none}
@@ -270,6 +271,22 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+@media(min-width:1240px){.nav ul{gap:20px}.nav ul a{white-space:nowrap;font-size:.8rem;letter-spacing:.03em}.brand{flex:none}.brand small{display:none}}
+@media(min-width:1500px){header.top .wrap{width:min(1420px,100% - 40px)}.brand small{display:block}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#contact,#expositions,#jardin,#sejour{scroll-margin-top:80px}
+/* téléphone : le nom et la devise tiennent dans l'en-tête */
+@media(max-width:560px){.brand b{font-size:1.12rem}.brand small{display:block;margin-top:4px;font-size:.54rem;letter-spacing:.1em;line-height:1.35}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero__in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(39,43,39,.38) 38%,rgba(39,43,39,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero__in::before{background:rgba(39,43,39,.45)}}
+.hero .eyebrow{font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+.hero p{font-weight:400}
+.carte::after{background:linear-gradient(180deg,rgba(39,43,39,.1),rgba(39,43,39,.66) 42%,rgba(39,43,39,.9))}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.08em -.05em -.10em)}
+/* cartes : marge doublée sur le petit titre et les étiquettes */
+.carte div div{padding:0}
 </style>
 <script type="application/ld+json">
 {
@@ -286,6 +303,42 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
   "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscine (mai à septembre)","value":true},{"@type":"LocationFeatureSpecification","name":"Table d'hôte","value":true}],
   "paymentAccepted":"Carte bancaire, chèques, chèques vacances, espèces, PayPal, virement"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -318,7 +371,7 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
   <div class="wrap hero__in">
     <div class="eyebrow">En Bourgogne du Sud — Pays Charolais &amp; Brionnais</div>
     <h1><span class="l"><span>Un jardin remarquable,</span></span><span class="l"><span><em>des suites de charme,</em></span></span><span class="l"><span>et un lieu d'exposition.</span></span></h1>
-    <p>Une demeure bourbonnaise du XVIII<sup>e</sup> siècle à Céron, où Isabelle et Thierry vous accueillent pour un « ressourcement intense » au milieu d'une nature authentique.</p>
+    <p>Une demeure bourbonnaise du XVIII<sup>e</sup> siècle à Céron, où Isabelle et Thierry vous accueillent pour un «&nbsp;ressourcement intense&nbsp;» au milieu d'une nature authentique.</p>
     <div class="hero__cta">
       <a class="btn btn--or" href="#sejour">Composer mon séjour</a>
       <a class="btn btn--ligne" href="#jardin">Découvrir le jardin</a>
@@ -329,8 +382,8 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
 
 <div class="ruban" aria-hidden="true">
   <div class="ruban__track">
-    <span>Jardin labellisé « Jardin remarquable » en 2021</span><span>Demeure bourbonnaise du XVIIIᵉ siècle</span><span>Piscine de mai à septembre</span><span>Expositions d'artistes du Sud de la Bourgogne</span><span>Ouvert sur réservation</span>
-    <span>Jardin labellisé « Jardin remarquable » en 2021</span><span>Demeure bourbonnaise du XVIIIᵉ siècle</span><span>Piscine de mai à septembre</span><span>Expositions d'artistes du Sud de la Bourgogne</span><span>Ouvert sur réservation</span>
+    <span>Jardin labellisé «&nbsp;Jardin remarquable&nbsp;» en 2021</span><span>Demeure bourbonnaise du XVIIIᵉ siècle</span><span>Piscine de mai à septembre</span><span>Expositions d'artistes du Sud de la Bourgogne</span><span>Ouvert sur réservation</span>
+    <span>Jardin labellisé «&nbsp;Jardin remarquable&nbsp;» en 2021</span><span>Demeure bourbonnaise du XVIIIᵉ siècle</span><span>Piscine de mai à septembre</span><span>Expositions d'artistes du Sud de la Bourgogne</span><span>Ouvert sur réservation</span>
   </div>
 </div>
 
@@ -358,7 +411,7 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
   <div class="wrap">
     <div class="eyebrow reveal">Nos suites</div>
     <h2 class="reveal d1">Composez votre séjour</h2>
-    <p class="sejour__lead reveal d2">Indiquez le nombre de voyageurs et vos dates : la suite adaptée s'affiche avec une estimation du tarif, et votre demande nous parvient prête à confirmer.</p>
+    <p class="sejour__lead reveal d2">Indiquez le nombre de voyageurs et vos dates&nbsp;: la suite adaptée s'affiche avec une estimation du tarif, et votre demande nous parvient prête à confirmer.</p>
 
     <div class="sim reveal d2">
       <div class="panel">
@@ -374,11 +427,11 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
           <div class="suites">
             <button type="button" class="suite" data-suite="be" aria-pressed="true">
               <img loading="lazy" src="https://static.wixstatic.com/media/331f34_10db0ef814c44e3998037a2049310a2f~mv2.jpeg/v1/fill/w_640,h_400,al_c,q_80/belle-epoque.jpg" alt="Porte ancienne de la demeure">
-              <div><b>Suite Belle Époque</b><small>Rez-de-chaussée · chambre romantique, chambre en mezzanine, chambre « voyages et aventures », salle d'eau et toilettes.</small></div>
+              <div><b>Suite Belle Époque</b><small>Rez-de-chaussée · chambre romantique, chambre en mezzanine, chambre «&nbsp;voyages et aventures&nbsp;», salle d'eau et toilettes.</small></div>
             </button>
             <button type="button" class="suite" data-suite="hs" aria-pressed="false">
               <img loading="lazy" src="https://static.wixstatic.com/media/331f34_0aa001ea24ce4a1c83913257cd501b89~mv2.jpeg/v1/fill/w_640,h_400,al_c,q_80/hauts.jpg" alt="Escalier menant à l’étage">
-              <div><b>Les Hauts des Soussilanges</b><small>Premier étage · salon privé de 25 m², deux chambres mansardées de 18 m², douche et toilettes séparées.</small></div>
+              <div><b>Les Hauts des Soussilanges</b><small>Premier étage · salon privé de 25&nbsp;m², deux chambres mansardées de 18&nbsp;m², douche et toilettes séparées.</small></div>
             </button>
           </div>
           <p class="note-suite" id="noteSuite" aria-live="polite"></p>
@@ -401,7 +454,7 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
           <li><span>Petit déjeuner</span><span>En salle ou au jardin</span></li>
         </ul>
         <div class="badge" id="rPiscine">☀ Piscine ouverte pendant votre séjour</div>
-        <div class="prix" id="rPrix">100 – 143 €<small>par nuit, à titre indicatif</small></div>
+        <div class="prix" id="rPrix">100 – 143&nbsp;€<small>par nuit, à titre indicatif</small></div>
         <a class="btn btn--plein" id="rBtn" href="#">Envoyer ma demande</a>
         <p class="mention">Fourchettes reprises des tarifs publiés par l'Office de tourisme Marcigny-Semur, à confirmer par les propriétaires. Ouvert sur réservation.</p>
       </aside>
@@ -459,9 +512,9 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
     <div>
       <div class="eyebrow reveal">Qui sommes nous</div>
       <h2 class="reveal d1">En 2020, une nouvelle orientation, plus au calme.</h2>
-      <p class="reveal d2">Après des vies professionnelles trépidantes, Isabelle et Thierry ont ouvert « Les Jardins des Soussilanges ». Depuis, ils prennent beaucoup de plaisir à vous faire découvrir ce lieu et à vous en présenter les secrets.</p>
-      <blockquote class="citation reveal d2">« J'ai toujours aimé recevoir, ouvrir la maison, accueillir du monde, cuisiner. »<cite>Isabelle</cite></blockquote>
-      <blockquote class="citation reveal d3">« Plus qu'un espace nourricier et de bien-être, le Jardin est devenu peu à peu une partie de moi-même. »<cite>Thierry</cite></blockquote>
+      <p class="reveal d2">Après des vies professionnelles trépidantes, Isabelle et Thierry ont ouvert «&nbsp;Les Jardins des Soussilanges&nbsp;». Depuis, ils prennent beaucoup de plaisir à vous faire découvrir ce lieu et à vous en présenter les secrets.</p>
+      <blockquote class="citation reveal d2">«&nbsp;J'ai toujours aimé recevoir, ouvrir la maison, accueillir du monde, cuisiner.&nbsp;»<cite>Isabelle</cite></blockquote>
+      <blockquote class="citation reveal d3">«&nbsp;Plus qu'un espace nourricier et de bien-être, le Jardin est devenu peu à peu une partie de moi-même.&nbsp;»<cite>Thierry</cite></blockquote>
     </div>
   </div>
 </section>
@@ -495,8 +548,8 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
       <img loading="lazy" src="https://static.wixstatic.com/media/331f34_4cb365598450458fb6f950a8153fba63~mv2.jpg/v1/fill/w_1000,h_1000,al_c,q_80/cadeau.jpg" alt="La piscine et le jardin en été">
       <div>
         <div class="eyebrow">Cartes cadeau</div>
-        <h3>Une envie de faire plaisir ?</h3>
-        <p>Un séjour dans l'une de nos chambres ou une visite guidée de notre jardin classé remarquable : nos cartes cadeau répondent à tous les moments importants de la vie et à tous les budgets, à partir de 6 €.</p>
+        <h3>Une envie de faire plaisir&nbsp;?</h3>
+        <p>Un séjour dans l'une de nos chambres ou une visite guidée de notre jardin classé remarquable&nbsp;: nos cartes cadeau répondent à tous les moments importants de la vie et à tous les budgets, à partir de 6&nbsp;€.</p>
         <a class="btn btn--ligne" href="tel:+33763671159">Commander par téléphone</a>
       </div>
     </article>
@@ -510,9 +563,9 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
       <h2 class="reveal d1">Venez mettre entre parenthèses votre vie tumultueuse.</h2>
       <ul class="coord reveal d2">
         <li><b>Adresse</b><span>Lieu dit le Bourg<br>71110 Céron</span></li>
-        <li><b>Portable</b><a href="tel:+33763671159">07 63 67 11 59</a></li>
-        <li><b>Fixe</b><a href="tel:+33385254450">03 85 25 44 50</a></li>
-        <li><b>E-mail</b><a href="mailto:lesjardinsdessoussilanges@gmail.com">lesjardinsdessoussilanges@gmail.com</a></li>
+        <li><b>Portable</b><a href="tel:+33763671159">07&nbsp;63&nbsp;67&nbsp;11&nbsp;59</a></li>
+        <li><b>Fixe</b><a href="tel:+33385254450">03&nbsp;85&nbsp;25&nbsp;44&nbsp;50</a></li>
+        <li><b>E-mail</b><a href="mailto:lesjardinsdessoussilanges@gmail.com">lesjardinsdessoussilanges@<wbr>gmail.com</a></li>
         <li><b>Ouverture</b><span>Sur réservation · piscine de mai à septembre</span></li>
       </ul>
       <div class="carto reveal d3"><iframe title="Céron sur la carte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=3.92%2C46.26%2C3.99%2C46.30&amp;layer=mapnik"></iframe></div>
@@ -523,7 +576,7 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
       <label>Téléphone<input name="tel" autocomplete="tel"></label>
       <label>Votre message<textarea name="msg" placeholder="Séjour, visite du jardin, carte cadeau, événement privé…"></textarea></label>
       <button class="btn btn--or" type="submit">Envoyer</button>
-      <p class="ok" id="ok">Merci pour votre envoi ! (démonstration : aucun message n'est réellement envoyé)</p>
+      <p class="ok" id="ok">Merci pour votre envoi&nbsp;! (démonstration&nbsp;: aucun message n'est réellement envoyé)</p>
     </form>
   </div>
 </section>
@@ -533,7 +586,7 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
   <div class="wrap">
     <div class="f">
       <div><b>Les Jardins des Soussilanges</b><br>Jardin remarquable &amp; suites de charme<br>Lieu dit le Bourg · 71110 Céron</div>
-      <div>07 63 67 11 59 · 03 85 25 44 50<br>lesjardinsdessoussilanges@gmail.com</div>
+      <div>07&nbsp;63&nbsp;67&nbsp;11&nbsp;59 · 03&nbsp;85&nbsp;25&nbsp;44&nbsp;50<br>lesjardinsdessoussilanges@gmail.com</div>
     </div>
     <p class="demo-note">Maquette de démonstration réalisée à partir des informations publiques du site lesjardinsdessoussilanges.com et de la fiche de l'Office de tourisme Marcigny-Semur. Toutes les photos sont celles publiées sur le site actuel des Jardins des Soussilanges. Les textes du jardin et des hôtes sont repris de leur site. Tarifs indicatifs, non contractuels, issus de la fiche de l'Office de tourisme. Couleurs et typographies reprises du site actuel, ajustables. Le formulaire et la demande de séjour ne transmettent rien dans cette démonstration.</p>
   </div>
@@ -615,14 +668,14 @@ footer .demo-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(157
     $('rDates').textContent=nuits?('Du '+fr(arr.value)+' au '+fr(dep.value)+' · '+nuits+' nuit'+(nuits>1?'s':'')):'Choisissez vos dates';
     var prix=$('rPrix');
     var extra=tot===5?' (5e personne : tarif à confirmer)':tot===3?' (tarif famille)':'';
-    if(nuits){prix.innerHTML=(f[0]*nuits)+' – '+(f[1]*nuits)+' €<small>pour '+nuits+' nuit'+(nuits>1?'s':'')+', à titre indicatif'+extra+'</small>'}
-    else{prix.innerHTML=f[0]+' – '+f[1]+' €<small>par nuit, à titre indicatif'+extra+'</small>'}
+    if(nuits){prix.innerHTML=(f[0]*nuits)+' – '+(f[1]*nuits)+' €<small>pour '+nuits+' nuit'+(nuits>1?'s':'')+', à titre indicatif'+extra+'</small>'}
+    else{prix.innerHTML=f[0]+' – '+f[1]+' €<small>par nuit, à titre indicatif'+extra+'</small>'}
     /* Piscine ouverte de mai à septembre */
     var pisc=$('rPiscine'),m=arr.value?new Date(arr.value+'T12:00').getMonth():null;
     if(m!==null&&m>=4&&m<=8){pisc.style.display='inline-flex';pisc.textContent='☀ Piscine ouverte pendant votre séjour'}
     else if(m!==null){pisc.style.display='inline-flex';pisc.textContent='❄ Hors saison : le jardin en habit d’hiver'}
     else pisc.style.display='none';
-    var corps='Bonjour Isabelle,\n\nJe souhaiterais réserver la '+S.nom+' pour '+$('rVoy').textContent+(nuits?(', du '+fr(arr.value)+' au '+fr(dep.value)+' ('+nuits+' nuit'+(nuits>1?'s':'')+')'):'')+'.\n\nPourriez-vous me confirmer la disponibilité et le tarif ?\n\nMerci,\n';
+    var corps='Bonjour Isabelle,\n\nJe souhaiterais réserver '+(/^Les /.test(S.nom)?'':'la ')+S.nom+' pour '+$('rVoy').textContent+(nuits?(', du '+fr(arr.value)+' au '+fr(dep.value)+' ('+nuits+' nuit'+(nuits>1?'s':'')+')'):'')+'.\n\nPourriez-vous me confirmer la disponibilité et le tarif ?\n\nMerci,\n';
     $('rBtn').href='mailto:lesjardinsdessoussilanges@gmail.com?subject='+encodeURIComponent('Demande de séjour – '+S.nom)+'&body='+encodeURIComponent(corps);
   }
   maj();

@@ -85,8 +85,8 @@ header.scrolled{border-color:var(--trait);box-shadow:0 6px 24px rgba(8,5,104,.06
 .burger span{display:block;height:2px;background:var(--bleu-nuit);margin:6px 8px;transition:.3s}
 @media(max-width:920px){
   .burger{display:block}
-  .menu{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--trait);transform:translateY(-130%);transition:transform .4s}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--trait);transform:translateY(-130%);visibility:hidden;transition:transform .4s,visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
 }
 
 /* Hero */
@@ -295,7 +295,47 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* outil : la colonne ne dépasse plus la largeur du téléphone */
+.outil-box>*{min-width:0}
+/* l'étiquette passe sous l'adresse quand la carte est étroite */
+@media(max-width:560px){.depot{flex-wrap:wrap}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -323,8 +363,8 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
       <h1 class="rv d1">Le Savoir-Faire<br>au Service de <em>Vos Textiles</em></h1>
       <p class="lead rv d2">Une blanchisserie industrielle qui se démarque par son approche artisanale. Que vous soyez une entreprise, un hôtel ou un particulier, la Blanchisserie du Brionnais vous propose un service personnalisé adapté aux besoins de chacun.</p>
       <div class="ctas rv d3">
-        <a class="btn btn-plein" href="#commune">Ma commune est-elle desservie ?</a>
-        <a class="btn btn-ligne" href="tel:+33662265852">06 62 26 58 52</a>
+        <a class="btn btn-plein" href="#commune">Ma commune est-elle desservie&nbsp;?</a>
+        <a class="btn btn-ligne" href="tel:+33662265852">06&nbsp;62&nbsp;26&nbsp;58&nbsp;52</a>
       </div>
       <div class="hero-chips rv d3"><span>Lavage</span><span>Repassage</span><span>Ramassage</span><span>Livraison</span><span>Location de linge</span></div>
     </div>
@@ -352,7 +392,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
     <div>
       <p class="eyebrow rv">Notre approche</p>
       <h2 class="rv d1">Industrielle par l'outil, artisanale par le soin</h2>
-      <blockquote class="rv d2">« Dans un monde dans lequel la rapidité et l'efficacité priment, notre blanchisserie industrielle se démarque par son approche artisanale. »</blockquote>
+      <blockquote class="rv d2">«&nbsp;Dans un monde dans lequel la rapidité et l'efficacité priment, notre blanchisserie industrielle se démarque par son approche artisanale.&nbsp;»</blockquote>
       <p class="rv d2">Nos équipements modernes complètent notre savoir-faire, permettant ainsi une efficacité sans compromis sur la qualité et un nettoyage préservant vos textiles.</p>
       <p class="rv d3">Chaque article peut être livré plié ou sur cintre, avec repassage manuel pour une présentation impeccable.</p>
       <a class="btn btn-bleu rv d3" href="#services" style="margin-top:.6rem">Découvrir nos services</a>
@@ -365,7 +405,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
     <div class="head">
       <p class="eyebrow rv">Nos services</p>
       <h2 class="rv d1">Un service adapté à vos besoins</h2>
-      <p class="rv d2">Entretien, location ou dépôt : trois façons de confier votre linge, pour les professionnels comme pour les particuliers.</p>
+      <p class="rv d2">Entretien, location ou dépôt&nbsp;: trois façons de confier votre linge, pour les professionnels comme pour les particuliers.</p>
     </div>
     <div class="cards">
       <article class="card rv">
@@ -380,7 +420,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
         <div class="img"><img src="assets/blanchisserie-du-brionnais-la-clayette/draps.jpg" alt="Draps blancs"><span class="num">02</span></div>
         <div class="body">
           <h3>Location de linge</h3>
-          <p>Une solution pratique et flexible pour le tourisme : draps, serviettes et articles spécifiques, conçus pour durer face aux lavages fréquents.</p>
+          <p>Une solution pratique et flexible pour le tourisme&nbsp;: draps, serviettes et articles spécifiques, conçus pour durer face aux lavages fréquents.</p>
           <ul><li>Draps, housses, taies</li><li>Draps de bain</li><li>Kits campings</li><li>Sur demande</li></ul>
         </div>
       </article>
@@ -415,7 +455,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
 <section id="secteurs">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow rv">Pour qui ?</p>
+      <p class="eyebrow rv">Pour qui&nbsp;?</p>
       <h2 class="rv d1">Chaque secteur a ses propres exigences</h2>
     </div>
     <div class="secteurs-grid rv d1">
@@ -430,7 +470,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
     <div class="head">
       <p class="eyebrow rv">Collecte / Livraison</p>
       <h2 class="rv d1">Votre commune est-elle desservie&nbsp;?</h2>
-      <p class="rv d2">Tapez le nom de votre commune : vous saurez tout de suite si nous passons chez vous, et quels dépôts partenaires sont dans votre département.</p>
+      <p class="rv d2">Tapez le nom de votre commune&nbsp;: vous saurez tout de suite si nous passons chez vous, et quels dépôts partenaires sont dans votre département.</p>
     </div>
     <div class="outil-box rv d2">
       <div>
@@ -455,7 +495,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
     <div class="head">
       <p class="eyebrow rv">Professionnels</p>
       <h2 class="rv d1">Préparez votre demande en quelques clics</h2>
-      <p class="rv d2">Sélectionnez votre activité, le linge à confier et le rythme souhaité : votre demande se compose à droite, prête à être envoyée.</p>
+      <p class="rv d2">Sélectionnez votre activité, le linge à confier et le rythme souhaité&nbsp;: votre demande se compose au fur et à mesure, prête à être envoyée.</p>
     </div>
     <div class="compose-grid">
       <form id="form" class="rv" onsubmit="return false">
@@ -502,7 +542,7 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
     <div class="head">
       <p class="eyebrow rv">Dépôt Pressing Blanchisserie</p>
       <h2 class="rv d1">Nos partenaires</h2>
-      <p class="rv d2">Fini les déplacements inutiles : nous nous déplaçons au dépôt de votre commune pour récupérer vos vêtements. Chaque commande est suivie individuellement grâce à notre système de traçabilité.</p>
+      <p class="rv d2">Fini les déplacements inutiles&nbsp;: nous nous déplaçons au dépôt de votre commune pour récupérer vos vêtements. Chaque commande est suivie individuellement grâce à notre système de traçabilité.</p>
     </div>
     <div class="p-list" id="plist"></div>
   </div>
@@ -515,8 +555,8 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
       <p class="eyebrow rv" style="color:#bfe4ff">Nous sommes à votre écoute</p>
       <h2 class="rv d1">Discutons des solutions qui conviennent à votre entreprise</h2>
       <div class="coord">
-        <a class="rv d1" href="tel:+33662265852"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>06 62 26 58 52</a>
-        <a class="rv d2" href="mailto:blanchisseriedubrionnais@gmail.com"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>blanchisseriedubrionnais@gmail.com</a>
+        <a class="rv d1" href="tel:+33662265852"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>06&nbsp;62&nbsp;26&nbsp;58&nbsp;52</a>
+        <a class="rv d2" href="mailto:blanchisseriedubrionnais@gmail.com"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>blanchisseriedubrionnais<wbr>@gmail.com</a>
         <div class="rv d3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>5, rue de la Genette · 71800 La Clayette</div>
       </div>
     </div>
@@ -526,9 +566,9 @@ footer .legal{font-size:.76rem;color:#8085bf;max-width:60rem}
 
 <footer>
   <div class="wrap">
-    <div><b style="color:#fff">Blanchisserie du Brionnais</b> · 5, rue de la Genette 71800 La Clayette · 06 62 26 58 52</div>
-    <div>Siret : 798 190 922 000 12 — TVA Intracommunautaire : FR29 798 190 922</div>
-    <p class="legal">Maquette de démonstration, non contractuelle. Textes, listes de communes et de partenaires repris du site actuel de la Blanchisserie du Brionnais. Les visuels sont ceux déjà publiés sur ce site ; aucune photo de l'atelier ou de l'équipe n'y figurant, elles restent à fournir par le client. Couleurs et polices relevées sur le site actuel, ajustables. Le site actuel indique à la fois le 3 et le 5, rue de la Genette : adresse à confirmer.</p>
+    <div><b style="color:#fff">Blanchisserie du Brionnais</b> · 5, rue de la Genette 71800 La Clayette · 06&nbsp;62&nbsp;26&nbsp;58&nbsp;52</div>
+    <div>Siret&nbsp;: 798 190 922 000 12 — TVA Intracommunautaire&nbsp;: FR29 798 190 922</div>
+    <p class="legal">Maquette de démonstration, non contractuelle. Textes, listes de communes et de partenaires repris du site actuel de la Blanchisserie du Brionnais. Les visuels sont ceux déjà publiés sur ce site&nbsp;; aucune photo de l'atelier ou de l'équipe n'y figurant, elles restent à fournir par le client. Couleurs et polices relevées sur le site actuel, ajustables. Le site actuel indique à la fois le 3 et le 5, rue de la Genette&nbsp;: adresse à confirmer.</p>
   </div>
 </footer>
 

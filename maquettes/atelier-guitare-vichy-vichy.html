@@ -62,8 +62,8 @@ header.scrolled{border-color:var(--gris-clair);box-shadow:0 6px 24px rgba(7,52,7
 .menu a.on{background:var(--bleu-ciel);color:var(--blanc)}
 .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--bleu)}
 @media (max-width:900px){
-  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:var(--fond);padding:12px 20px 24px;transform:translateY(-120%);transition:transform .35s;box-shadow:0 20px 40px rgba(0,0,0,.08)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:var(--fond);padding:12px 20px 24px;transform:translateY(-120%);visibility:hidden;transition:transform .35s,visibility 0s .35s;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .logo{font-size:1.6rem}
 }
@@ -224,6 +224,13 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
 .rv.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.piste{animation:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil{scroll-margin-top:80px}
+/* cartes : marge doublée autour du réglage de puissance */
+.presta div div{padding:0}
+.presta .watts .btn{margin-top:14px}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.manche .tete{gap:4px 16px}.manche .tete>:last-child{text-align:right}
 </style>
 <script type="application/ld+json">
 {
@@ -239,6 +246,42 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
   "sameAs":["https://www.facebook.com/Atelierguitarevichy"],
   "founder":{"@type":"Person","name":"Eric Buannic","jobTitle":"Président"}
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -265,16 +308,16 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
     <div class="rv">
       <p class="kicker">14, rue Couturier · Vichy · près de la poste</p>
       <h1>Bienvenue<span>Cours de guitare et lutherie à Vichy</span></h1>
-      <p class="lead">Un local de 150 m², un professeur de guitare, basse, banjo et ukulélé, et un luthier qui répare, règle et fabrique vos instruments.</p>
+      <p class="lead">Un local de 150&nbsp;m², un professeur de guitare, basse, banjo et ukulélé, et un luthier qui répare, règle et fabrique vos instruments.</p>
       <div class="btns">
         <a href="#essai" class="btn plein">Préparer mon cours d'essai gratuit →</a>
-        <a href="tel:+33663560733" class="btn vide">06 63 56 07 33</a>
+        <a href="tel:+33663560733" class="btn vide">06&nbsp;63&nbsp;56&nbsp;07&nbsp;33</a>
       </div>
     </div>
     <div class="manche rv" aria-label="Manche de guitare interactif">
       <div class="tete"><span>Accordage standard</span><span>Touchez les cordes</span></div>
       <div class="cordes" id="cordes"></div>
-      <div class="aide"><span>Survolez ou touchez une corde pour l'entendre</span><span>Accord : <span class="accord" id="accord">—</span></span></div>
+      <div class="aide"><span>Survolez ou touchez une corde pour l'entendre</span><span>Accord&nbsp;: <span class="accord" id="accord">—</span></span></div>
     </div>
   </div>
 
@@ -301,7 +344,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
     <div class="rv">
       <p class="kicker">Cours</p>
       <h2>Des cours qui partent de vous</h2>
-      <p style="margin-top:1rem">Débutant ou confirmé, chaque cours est personnalisé : les techniques, les morceaux et la méthode (tablature, solfège ou oreille) se choisissent ensemble, comme les horaires et le rythme des séances.</p>
+      <p style="margin-top:1rem">Débutant ou confirmé, chaque cours est personnalisé&nbsp;: les techniques, les morceaux et la méthode (tablature, solfège ou oreille) se choisissent ensemble, comme les horaires et le rythme des séances.</p>
       <div class="instruments">
         <div class="inst"><b>Guitare électrique</b><small>médiator, sweeping, tapping</small></div>
         <div class="inst"><b>Guitare acoustique</b><small>picking, classique, flamenco, bossa</small></div>
@@ -309,7 +352,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         <div class="inst"><b>Banjo</b><small>tous niveaux</small></div>
         <div class="inst"><b>Ukulélé</b><small>tous niveaux</small></div>
       </div>
-      <div class="tarif"><b>18 €</b><span>l'heure de cours,<br>premier cours d'essai gratuit</span></div>
+      <div class="tarif"><b>18&nbsp;€</b><span>l'heure de cours,<br>premier cours d'essai gratuit</span></div>
       <p class="note-petite">Tarif tel qu'affiché sur le site actuel, à confirmer.</p>
       <div class="chips">
         <span class="chip">Médiator alterné et manouche</span><span class="chip">Sweeping</span><span class="chip">Tapping</span><span class="chip">Legato</span><span class="chip">Médiator + doigts</span><span class="chip">Picking</span><span class="chip">Harmonies</span><span class="chip">Arrangement</span><span class="chip">Aide aux groupes</span>
@@ -338,7 +381,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         <div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i></div>
 
         <div class="etape active" data-e="0">
-          <h3>Quel instrument ?</h3>
+          <h3>Quel instrument&nbsp;?</h3>
           <p class="q">Un seul choix pour commencer, on pourra en ajouter plus tard.</p>
           <div class="choix" data-champ="instrument" data-mode="un">
             <button>Guitare électrique</button><button>Guitare acoustique</button><button>Basse</button><button>Banjo</button><button>Ukulélé</button>
@@ -346,7 +389,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         </div>
 
         <div class="etape" data-e="1">
-          <h3>Où en êtes-vous ?</h3>
+          <h3>Où en êtes-vous&nbsp;?</h3>
           <p class="q">Les cours sont ouverts aux débutants comme aux confirmés.</p>
           <div class="choix" data-champ="niveau" data-mode="un">
             <button>Jamais joué<small>on part de zéro</small></button>
@@ -357,7 +400,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         </div>
 
         <div class="etape" data-e="2">
-          <h3>Qu'aimeriez-vous travailler ?</h3>
+          <h3>Qu'aimeriez-vous travailler&nbsp;?</h3>
           <p class="q">Plusieurs choix possibles.</p>
           <div class="choix" data-champ="envies" data-mode="plusieurs">
             <button>Accompagner des chansons</button><button>Picking</button><button>Médiator manouche</button><button>Sweeping / tapping</button><button>Legato</button><button>Classique / flamenco / bossa</button><button>Harmonies, arrangement</button><button>Jouer en groupe</button>
@@ -365,7 +408,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         </div>
 
         <div class="etape" data-e="3">
-          <h3>Comment apprendre ?</h3>
+          <h3>Comment apprendre&nbsp;?</h3>
           <p class="q">La méthode se choisit ensemble, selon ce qui vous parle.</p>
           <div class="choix" data-champ="methode" data-mode="un">
             <button>Tablature</button><button>Solfège</button><button>À l'oreille</button><button>Je ne sais pas encore</button>
@@ -373,7 +416,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         </div>
 
         <div class="etape" data-e="4">
-          <h3>Quand êtes-vous disponible ?</h3>
+          <h3>Quand êtes-vous disponible&nbsp;?</h3>
           <p class="q">Les horaires et la fréquence se fixent avec Éric.</p>
           <div class="choix" data-champ="jours" data-mode="plusieurs">
             <button>Lundi</button><button>Mardi</button><button>Mercredi</button><button>Jeudi</button><button>Vendredi</button><button>Samedi</button>
@@ -381,8 +424,8 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
           <div class="choix" data-champ="moment" data-mode="un" style="margin-top:10px">
             <button>Matin</button><button>Après-midi</button><button>Soir</button>
           </div>
-          <p class="q" style="margin:20px 0 0">Combien d'heures de cours par mois ?</p>
-          <div class="slider-row"><input type="range" min="1" max="8" value="4" id="heures"><output id="heuresOut">4 h</output></div>
+          <p class="q" style="margin:20px 0 0">Combien d'heures de cours par mois&nbsp;?</p>
+          <div class="slider-row"><input type="range" min="1" max="8" value="4" id="heures"><output id="heuresOut">4&nbsp;h</output></div>
         </div>
 
         <div class="nav-etapes">
@@ -403,11 +446,11 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
         </dl>
         <div class="budget">
           <span class="note-petite" style="color:var(--bleu-pale)">Budget mensuel indicatif ensuite</span><br>
-          <b id="budget">72 €</b> <span>/ mois</span>
-          <p class="note-petite" style="color:var(--bleu-pale);opacity:.7">Sur la base de 1 h = 18 € (tarif du site actuel, à confirmer). Le cours d'essai est gratuit.</p>
+          <b id="budget">72&nbsp;€</b> <span>/ mois</span>
+          <p class="note-petite" style="color:var(--bleu-pale);opacity:.7">Sur la base de 1&nbsp;h = 18&nbsp;€ (tarif du site actuel, à confirmer). Le cours d'essai est gratuit.</p>
         </div>
         <a class="btn plein" id="envoyer" href="#">Envoyer ma demande à Éric</a>
-        <a class="btn vide" style="color:var(--blanc)" href="tel:+33663560733">Ou appeler le 06 63 56 07 33</a>
+        <a class="btn vide" style="color:var(--blanc)" href="tel:+33663560733">Ou appeler le 06&nbsp;63&nbsp;56&nbsp;07&nbsp;33</a>
       </aside>
     </div>
   </div>
@@ -443,14 +486,14 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
       </article>
       <article class="presta rv">
         <img src="https://static.wixstatic.com/media/c04f45_c194b5856b0795fe01c9718da9456d60.jpg/v1/fit/w_900,h_900,q_85/c04f45_c194b5856b0795fe01c9718da9456d60.jpg" alt="Amplificateurs de l'atelier" loading="lazy">
-        <div><span class="tag">Arrangements et enregistrements</span><h3>Une idée, une mélodie ?</h3><p>Un arrangement complet dans le style choisi, et l'enregistrement du morceau dont vous avez envie.</p></div>
+        <div><span class="tag">Arrangements et enregistrements</span><h3>Une idée, une mélodie&nbsp;?</h3><p>Un arrangement complet dans le style choisi, et l'enregistrement du morceau dont vous avez envie.</p></div>
       </article>
       <article class="presta rv">
         <img src="https://static.wixstatic.com/media/c04f45_42b9b57cae8747c3a8ddd5937ebff5f1.jpg/v1/fit/w_900,h_900,q_85/c04f45_42b9b57cae8747c3a8ddd5937ebff5f1.jpg" alt="Concert de l'atelier" loading="lazy">
-        <div><span class="tag">Éveil musical · en projet</span><h3>Pour les enfants</h3><p>L'atelier prépare des cours d'éveil musical. Parents intéressés : indiquez l'âge de l'enfant et les jours qui vous conviendraient, pour aider à monter le projet.</p></div>
+        <div><span class="tag">Éveil musical · en projet</span><h3>Pour les enfants</h3><p>L'atelier prépare des cours d'éveil musical. Parents intéressés&nbsp;: indiquez l'âge de l'enfant et les jours qui vous conviendraient, pour aider à monter le projet.</p></div>
       </article>
     </div>
-    <p class="aussi rv">Et aussi : Guitare bar, Fool Puppets, GRS, Ki.S ?, agenda et projets (rubriques à reprendre du site actuel).</p>
+    <p class="aussi rv">Et aussi&nbsp;: Guitare bar, Fool Puppets, GRS, Ki.S&nbsp;?, agenda et projets (rubriques à reprendre du site actuel).</p>
   </div>
 </section>
 
@@ -460,7 +503,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
       <p class="kicker">Lutherie</p>
       <h2>Jean-Christophe Rabeau, luthier</h2>
       <p style="margin-top:1rem">Il règle, répare, adapte et personnalise vos instruments existants, fabrique des guitares acoustiques et électriques sur mesure, et anime des ateliers d'initiation ou de perfectionnement à la lutherie.</p>
-      <p style="margin-top:1.4rem;color:var(--blanc)">Qu'est-ce qui ne va pas avec votre instrument ?</p>
+      <p style="margin-top:1.4rem;color:var(--blanc)">Qu'est-ce qui ne va pas avec votre instrument&nbsp;?</p>
       <div class="symptomes" id="symptomes">
         <button data-r="Un réglage (manche, action, octaves) règle souvent ce problème. Apportez l'instrument à l'atelier pour que Jean-Christophe le regarde.">Ça frise</button>
         <button data-r="Mécaniques, sillet, cordes : un réglage ou une petite réparation suffit souvent. À faire voir à l'atelier.">Ne tient pas l'accord</button>
@@ -471,7 +514,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
       </div>
       <div class="reponse" id="reponse">Choisissez une situation pour savoir quoi faire.</div>
       <div class="btns" style="margin-top:18px">
-        <a class="btn vide" href="tel:+33683899593">Lutherie : 06 83 89 95 93</a>
+        <a class="btn vide" href="tel:+33683899593">Lutherie&nbsp;: 06&nbsp;83&nbsp;89&nbsp;95&nbsp;93</a>
         <a class="btn vide" href="mailto:jcrabeau@orange.fr?subject=Lutherie%20-%20mon%20instrument" id="lutMail">Écrire au luthier</a>
       </div>
     </div>
@@ -498,8 +541,8 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
     <div class="contact-grid">
       <div class="rv">
         <div class="carte-contact"><h3>Adresse</h3><p>M et N l'Atelier guitare Vichy<br>14, rue Couturier, 03200 Vichy<br>près de la poste, facilement accessible</p></div>
-        <div class="carte-contact"><h3>Cours et prestations — Éric Buannic</h3><p><a href="tel:+33663560733">06 63 56 07 33</a><br><a href="mailto:eric.buannic@bbox.fr">eric.buannic@bbox.fr</a></p></div>
-        <div class="carte-contact"><h3>Lutherie — Jean-Christophe Rabeau</h3><p><a href="tel:+33683899593">06 83 89 95 93</a><br><a href="mailto:jcrabeau@orange.fr">jcrabeau@orange.fr</a></p></div>
+        <div class="carte-contact"><h3>Cours et prestations — Éric Buannic</h3><p><a href="tel:+33663560733">06&nbsp;63&nbsp;56&nbsp;07&nbsp;33</a><br><a href="mailto:eric.buannic@bbox.fr">eric.buannic@bbox.fr</a></p></div>
+        <div class="carte-contact"><h3>Lutherie — Jean-Christophe Rabeau</h3><p><a href="tel:+33683899593">06&nbsp;83&nbsp;89&nbsp;95&nbsp;93</a><br><a href="mailto:jcrabeau@orange.fr">jcrabeau@orange.fr</a></p></div>
         <div class="carte-contact"><h3>Suivre l'atelier</h3><p><a href="https://www.facebook.com/Atelierguitarevichy" target="_blank" rel="noopener">Facebook — Atelier guitare Vichy</a></p></div>
       </div>
       <div class="rv"><iframe title="Plan d'accès" loading="lazy" src="https://maps.google.com/maps?q=14%20rue%20Couturier%2003200%20Vichy&z=16&output=embed"></iframe></div>
@@ -512,7 +555,7 @@ footer p{margin-top:12px;max-width:90ch;opacity:.85}
   <div class="wrap">
     <span class="logo">Atelier Guitare&nbsp; Vichy</span>
     <p>Association · 14, rue Couturier, 03200 Vichy · SIRET 794 090 662 00014</p>
-    <p>Maquette de démonstration, non contractuelle. Textes et informations repris du site actuel de l'atelier. Toutes les photos sont celles publiées sur le site actuel. Couleurs reprises du thème du site ; les polices d'origine (Soho Thin Condensed, Nimbus Sans Condensed) sont approchées par des polices libres et ajustables. Le tarif de 18 €/h est celui affiché sur le site actuel et reste à confirmer.</p>
+    <p>Maquette de démonstration, non contractuelle. Textes et informations repris du site actuel de l'atelier. Toutes les photos sont celles publiées sur le site actuel. Couleurs reprises du thème du site&nbsp;; les polices d'origine (Soho Thin Condensed, Nimbus Sans Condensed) sont approchées par des polices libres et ajustables. Le tarif de 18&nbsp;€/h est celui affiché sur le site actuel et reste à confirmer.</p>
   </div>
 </footer>
 
@@ -583,7 +626,7 @@ document.querySelectorAll('.choix').forEach(g=>{
     if(un){g.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');etat[champ]=[v];}
     else{b.classList.toggle('sel');etat[champ]=b.classList.contains('sel')?[...etat[champ],v]:etat[champ].filter(x=>x!==v);}
     maj();
-    if(un&&champ!=='moment'&&etape<4)setTimeout(()=>{if(valide())aller(etape+1);},260);
+    if(un&&champ!=='moment'&&etape<4){const ici=etape;setTimeout(()=>{if(etape===ici&&valide())aller(etape+1);},260);}
   }));
 });
 function valide(){return requis[etape].every(c=>etat[c].length);}
@@ -595,8 +638,8 @@ function maj(){
   suiv.disabled=!valide();suiv.textContent=etape===4?'Terminer ✓':'Suivant →';prec.style.visibility=etape?'visible':'hidden';
   setF('f-instrument',etat.instrument.join(''));setF('f-niveau',etat.niveau.join(''));setF('f-envies',etat.envies.join(', '));setF('f-methode',etat.methode.join(''));
   const dispo=[etat.jours.join(', '),etat.moment.join('')].filter(Boolean).join(' · ');setF('f-dispos',dispo);
-  const h=+heures.value;document.getElementById('heuresOut').textContent=h+' h';document.getElementById('budget').textContent=(h*18)+' €';
-  const corps=`Bonjour Éric,\n\nJe souhaite réserver un cours d'essai gratuit.\n\nInstrument : ${etat.instrument.join('')||'-'}\nNiveau : ${etat.niveau.join('')||'-'}\nCe que j'aimerais travailler : ${etat.envies.join(', ')||'-'}\nMéthode : ${etat.methode.join('')||'-'}\nDisponibilités : ${dispo||'-'}\nRythme envisagé : ${h} h par mois\n\nMerci,\n`;
+  const h=+heures.value;document.getElementById('heuresOut').textContent=h+' h';document.getElementById('budget').textContent=(h*18)+' €';
+  const corps=`Bonjour Éric,\n\nJe souhaite réserver un cours d'essai gratuit.\n\nInstrument : ${etat.instrument.join('')||'-'}\nNiveau : ${etat.niveau.join('')||'-'}\nCe que j'aimerais travailler : ${etat.envies.join(', ')||'-'}\nMéthode : ${etat.methode.join('')||'-'}\nDisponibilités : ${dispo||'-'}\nRythme envisagé : ${h} h par mois\n\nMerci,\n`;
   document.getElementById('envoyer').href='mailto:eric.buannic@bbox.fr?subject='+encodeURIComponent("Cours d'essai - "+(etat.instrument.join('')||'guitare'))+'&body='+encodeURIComponent(corps);
 }
 suiv.addEventListener('click',()=>{if(etape<4)aller(etape+1);else document.getElementById('envoyer').focus();});

@@ -250,6 +250,18 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .float-cta{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(120px);transition:transform .4s}
 .float-cta.show{transform:none}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#decouvertes,#etape,#gite,#venir{scroll-margin-top:78px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:921px) and (max-width:1099px){
+  .menu{display:none}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0px;right:0px;background:rgb(255, 255, 255);padding:1rem 16px 1.4rem;border-bottom:1px solid rgb(238, 238, 238)}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-100px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.15) 38%,rgba(0,0,0,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 100px);mask-image:linear-gradient(180deg,transparent,#000 100px)}
+@media (max-width:800px){.hero-in::before{background:rgba(0,0,0,.28)}}
 </style>
 <script type="application/ld+json">
 {
@@ -269,6 +281,42 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
   ],
   "sameAs":["https://www.facebook.com/p/Lou-Graou-Ch%C3%A8pre-G%C3%AEte-d%C3%A9tape-GR765-Chandon-42190-100077434476096/","https://www.instagram.com/lou.graou.chepre_42/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -300,7 +348,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
     <p class="lead">Une halte reposante en pleine nature, jusqu'à 12 personnes, avec nuitées simples, petit-déjeuner et/ou repas du soir.</p>
     <div class="who"><span>Marcheurs</span><span>Pèlerins</span><span>Cyclistes</span><span>Motards</span></div>
     <a class="btn" href="#etape">Préparer mon étape →</a>
-    <a class="btn ghost" href="tel:+33608757536" style="margin-left:.5rem">06 08 75 75 36</a>
+    <a class="btn ghost" href="tel:+33608757536" style="margin-left:.5rem">06&nbsp;08&nbsp;75&nbsp;75&nbsp;36</a>
   </div>
   <span class="scroll-hint">Faire défiler</span>
 </section>
@@ -314,7 +362,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
   <div class="wrap intro rv">
     <span class="eyebrow">À propos de notre gîte</span>
     <h2 class="h-sec">Bienvenue à Lou Graou Chèpre</h2>
-    <p>Votre gîte d'étape parfait pour une escapade en pleine nature ! Nous pouvons accueillir jusqu'à <b>12 personnes</b>, offrant des nuitées simples avec petit-déjeuner et/ou repas du soir. Que vous soyez <b>marcheur, cycliste, motard</b>, notre cadre chaleureux et convivial est idéal pour une halte reposante lors de votre périple.</p>
+    <p>Votre gîte d'étape parfait pour une escapade en pleine nature&nbsp;! Nous pouvons accueillir jusqu'à <b>12 personnes</b>, offrant des nuitées simples avec petit-déjeuner et/ou repas du soir. Que vous soyez <b>marcheur, cycliste, motard</b>, notre cadre chaleureux et convivial est idéal pour une halte reposante lors de votre périple.</p>
   </div>
 
   <div class="wrap" style="margin-top:5rem">
@@ -346,7 +394,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
         <div class="cap"><span class="pl">6 personnes</span><h3>Roncevalles</h3><p class="small">Spacieuse et accueillante pour six convives.</p><div class="beds"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </article>
     </div>
-    <p class="small" style="margin-top:.8rem">Photos du site actuel (chambre et salles d'eau) : leur répartition par chambre reste à ajuster avec le gîte.</p>
+    <p class="small" style="margin-top:.8rem">Photos du site actuel (chambre et salles d'eau)&nbsp;: leur répartition par chambre reste à ajuster avec le gîte.</p>
   </div>
 
   <div class="wrap" style="margin-top:6rem">
@@ -381,7 +429,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
     </div>
     <div class="panel on" id="p1">
       <img src="https://static.wixstatic.com/media/829ac6_093a0b87450a4121bda174bf01eecaa6~mv2.jpg/v1/fill/w_900,h_675,al_c,q_80/829ac6_093a0b87450a4121bda174bf01eecaa6~mv2.jpg" alt="Cagettes de feuilles d'ail des ours" loading="lazy">
-      <div class="txt"><h3 class="h-sec" style="font-size:2rem">L'ail des ours fait son grand retour</h3><p>Plante sauvage emblématique du printemps, l'ail des ours séduit par son parfum délicat, entre ail et herbe fraîche. En cuisine, il sublime tout : pesto, beurre, soupe ou salade, smoothie, pâtes…</p></div>
+      <div class="txt"><h3 class="h-sec" style="font-size:2rem">L'ail des ours fait son grand retour</h3><p>Plante sauvage emblématique du printemps, l'ail des ours séduit par son parfum délicat, entre ail et herbe fraîche. En cuisine, il sublime tout&nbsp;: pesto, beurre, soupe ou salade, smoothie, pâtes…</p></div>
     </div>
     <div class="panel" id="p2">
       <img src="https://static.wixstatic.com/media/829ac6_82439476f2634f6caaf4ae1ec6b3c843~mv2.jpg/v1/fill/w_900,h_675,al_c,q_80/829ac6_82439476f2634f6caaf4ae1ec6b3c843~mv2.jpg" alt="Randonneur près d'un sureau en fleurs" loading="lazy">
@@ -389,7 +437,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
     </div>
     <div class="panel" id="p3">
       <img src="https://static.wixstatic.com/media/829ac6_f0def1fbadfd4f0caa90edfcf395f0df~mv2.jpg/v1/fill/w_900,h_675,al_c,q_80/829ac6_f0def1fbadfd4f0caa90edfcf395f0df~mv2.jpg" alt="Cèpes fraîchement cueillis" loading="lazy">
-      <div class="txt"><h3 class="h-sec" style="font-size:2rem">Les trésors des sous-bois</h3><p>Champignons cueillis avec soin, puis cuisinés pour vos repas du soir : une expérience unique au cœur de la nature.</p></div>
+      <div class="txt"><h3 class="h-sec" style="font-size:2rem">Les trésors des sous-bois</h3><p>Champignons cueillis avec soin, puis cuisinés pour vos repas du soir&nbsp;: une expérience unique au cœur de la nature.</p></div>
     </div>
     <div class="panel" id="p4">
       <img src="https://static.wixstatic.com/media/829ac6_3b3a86b30e454e0e94f22ac22f6a182c~mv2.jpg/v1/fill/w_900,h_675,al_c,q_80/829ac6_3b3a86b30e454e0e94f22ac22f6a182c~mv2.jpg" alt="Table du petit-déjeuner dressée" loading="lazy">
@@ -397,7 +445,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
     </div>
     <div class="michel rv">
       <img src="https://static.wixstatic.com/media/829ac6_3d051b47f2c8497990ad4b771441aff6~mv2.jpg/v1/fill/w_300,h_300,al_c,q_80/829ac6_3d051b47f2c8497990ad4b771441aff6~mv2.jpg" alt="Michel et sa cueillette de fleurs jaunes" loading="lazy">
-      <p style="color:var(--gris);font-weight:300"><b style="color:var(--encre)">Michel</b>, passionné des merveilles de la nature. Après 17 ans d'accueil en Ardèche méridionale et une expérience unique sur le Camino Francés, la famille s'est installée à Chandon, près du GR 765.</p>
+      <p style="color:var(--gris);font-weight:300"><b style="color:var(--encre)">Michel</b>, passionné des merveilles de la nature. Après 17&nbsp;ans d'accueil en Ardèche méridionale et une expérience unique sur le Camino Francés, la famille s'est installée à Chandon, près du GR 765.</p>
     </div>
   </div>
 </section>
@@ -407,18 +455,18 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
   <div class="wrap">
     <span class="eyebrow">Votre carnet d'étape</span>
     <h2 class="h-sec">Préparez votre nuit au gîte en une minute</h2>
-    <p class="sub">Indiquez votre date, votre groupe et ce dont vous avez besoin : le carnet propose la chambre adaptée et prépare une demande complète, prête à envoyer au gîte.</p>
+    <p class="sub">Indiquez votre date, votre groupe et ce dont vous avez besoin&nbsp;: le carnet propose la chambre adaptée et prépare une demande complète, prête à envoyer au gîte.</p>
     <div class="pgrid">
       <form class="form" id="f" onsubmit="return false">
         <div class="fstep">
-          <span class="lbl"><span class="n">1</span>Quand arrivez-vous ?</span>
+          <span class="lbl"><span class="n">1</span>Quand arrivez-vous&nbsp;?</span>
           <div class="row">
             <div><input type="date" id="arr" aria-label="Date d'arrivée"><span class="small">Date d'arrivée</span></div>
             <div><select id="nuits" aria-label="Nombre de nuits"><option value="1">1 nuit</option><option value="2">2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits ou plus</option></select><span class="small">Durée</span></div>
           </div>
         </div>
         <div class="fstep">
-          <span class="lbl"><span class="n">2</span>Vous êtes combien ?</span>
+          <span class="lbl"><span class="n">2</span>Vous êtes combien&nbsp;?</span>
           <div class="counter"><button type="button" id="moins" aria-label="Retirer une personne">−</button><output id="nb">2</output><button type="button" id="plus" aria-label="Ajouter une personne">+</button></div>
           <span class="small">Le gîte accueille jusqu'à 12 personnes.</span>
         </div>
@@ -465,7 +513,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
         <div class="room-reco" id="reco"></div>
         <div class="actions">
           <a class="btn" id="send" href="#">Envoyer ma demande au gîte</a>
-          <a class="btn ghost" href="tel:+33608757536">Appeler le 06 08 75 75 36</a>
+          <a class="btn ghost" href="tel:+33608757536">Appeler le 06&nbsp;08&nbsp;75&nbsp;75&nbsp;36</a>
         </div>
         <p class="note">La demande s'ouvre dans votre messagerie, adressée à mfayet.pro@gmail.com. Le gîte confirme la disponibilité et les tarifs en réponse.</p>
       </aside>
@@ -486,11 +534,11 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
       <div class="feat rv d2"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><h4>Grange fermée</h4><p>Pour stocker le soir vos vélos, motos… Plus de vingt ans d'expérience dans l'accueil de motards.</p></div>
       <div class="feat rv"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/></svg><h4>Internet gratuit</h4><p>Un accès internet est mis gratuitement à votre disposition.</p></div>
       <div class="feat rv d1"><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6 6 10a6 6 0 01-12 0c0-4 2-7 6-10z"/><path d="M12 21v-8"/></svg><h4>Jardin et terrasse</h4><p>Un cadre préservé au calme, pour profiter de la nature après l'étape.</p></div>
-      <div class="feat rv d2"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5h8v2"/></svg><h4>Location de vélos</h4><p>En lien avec « Bikez » et la voie verte à Pouilly-sous-Charlieu, livraison possible au départ du gîte.</p></div>
+      <div class="feat rv d2"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5h8v2"/></svg><h4>Location de vélos</h4><p>En lien avec «&nbsp;Bikez&nbsp;» et la voie verte à Pouilly-sous-Charlieu, livraison possible au départ du gîte.</p></div>
     </div>
     <div class="labels rv">
       <span>✓ Accueil Vélo</span>
-      <span>✓ Partenaire « Compagnon de route » — FFRandonnée Loire</span>
+      <span>✓ Partenaire «&nbsp;Compagnon de route&nbsp;» — FFRandonnée Loire</span>
     </div>
   </div>
 </section>
@@ -501,7 +549,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
     <div class="txt rv d1">
       <span class="eyebrow">Bien-être</span>
       <h2 class="h-sec">Détente et récupération</h2>
-      <p>Soulagez vos tensions après 25 km de marche. Les massages bien-être sont conçus pour délasser les muscles fatigués, activer la circulation et préparer vos jambes pour l'étape du lendemain.</p>
+      <p>Soulagez vos tensions après 25&nbsp;km de marche. Les massages bien-être sont conçus pour délasser les muscles fatigués, activer la circulation et préparer vos jambes pour l'étape du lendemain.</p>
       <div class="massages"><span>Suédois</span><span>Abhyanga</span><span>Pierres chaudes</span></div>
       <p class="small">Massages non thérapeutiques, sur réservation.</p>
       <a class="btn ghost" href="mailto:cfayet.pro@gmail.com?subject=Massage%20bien-%C3%AAtre%20%E2%80%94%20Lou%20Graou%20Ch%C3%A8pre">Réserver un massage</a>
@@ -514,7 +562,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
     <div class="rv">
       <span class="eyebrow">Comment venir</span>
       <h2 class="h-sec">Entre Le Cergne et Charlieu, une belle halte en pleine nature</h2>
-      <p class="txt" style="color:var(--gris);font-weight:300;max-width:700px">De Cluny (Saône-et-Loire) au Puy-en-Velay (Haute-Loire), sur les 460 km du GR 765, 234 km empruntent les sentiers de la Loire. Le gîte est situé à 600 mètres du chemin.</p>
+      <p class="txt" style="color:var(--gris);font-weight:300;max-width:700px">De Cluny (Saône-et-Loire) au Puy-en-Velay (Haute-Loire), sur les 460&nbsp;km du GR 765, 234&nbsp;km empruntent les sentiers de la Loire. Le gîte est situé à 600 mètres du chemin.</p>
     </div>
     <div class="gr rv" id="gr">
       <svg viewBox="0 0 900 170" role="img" aria-label="Schéma du GR 765 de Cluny au Puy-en-Velay, avec le gîte entre Le Cergne et Charlieu">
@@ -536,10 +584,10 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
         <button data-v="v4">En voiture</button>
       </div>
       <div>
-        <div class="vpanel on" id="v1"><h3>À pied</h3><p>Entre Le Cergne et Charlieu, Chandon constitue une belle halte en pleine nature. Le gîte d'étape est situé à 600 mètres du GR 765 : au niveau du lieu-dit La Croix Chassepot, un panneau indique la direction.</p><p>Chandon est une halte idéale pour visiter Charlieu, à un quart d'heure à pied, ville connue pour son patrimoine historique et architectural.</p></div>
-        <div class="vpanel" id="v2"><h3>En vélo</h3><p>Conseil du gîte : il est plus approprié de passer par la mairie de La Croix-Leigne, moins roulant.</p><p>À l'arrivée, abri sécurisé pour les vélos et kit de réparation pour les petites avaries.</p></div>
+        <div class="vpanel on" id="v1"><h3>À pied</h3><p>Entre Le Cergne et Charlieu, Chandon constitue une belle halte en pleine nature. Le gîte d'étape est situé à 600 mètres du GR 765&nbsp;: au niveau du lieu-dit La Croix Chassepot, un panneau indique la direction.</p><p>Chandon est une halte idéale pour visiter Charlieu, à un quart d'heure à pied, ville connue pour son patrimoine historique et architectural.</p></div>
+        <div class="vpanel" id="v2"><h3>En vélo</h3><p>Conseil du gîte&nbsp;: il est plus approprié de passer par la mairie de La Croix-Leigne, moins roulant.</p><p>À l'arrivée, abri sécurisé pour les vélos et kit de réparation pour les petites avaries.</p></div>
         <div class="vpanel" id="v3"><h3>En train</h3><p>Depuis Lyon, Clermont-Ferrand, Saint-Étienne ou Paris, plusieurs itinéraires permettent de rejoindre le gîte — par exemple en TGV jusqu'au Creusot, puis en bus jusqu'à Pouilly-sous-Charlieu, où le gîte peut venir vous chercher.</p></div>
-        <div class="vpanel" id="v4"><h3>En voiture</h3><p>Adresse : 1068 chemin de la Goutte Thessonnière, 42190 Chandon.</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=1068+chemin+de+la+Goutte+Thessonni%C3%A8re+42190+Chandon" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></div>
+        <div class="vpanel" id="v4"><h3>En voiture</h3><p>Adresse&nbsp;: 1068 chemin de la Goutte Thessonnière, 42190 Chandon.</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=1068+chemin+de+la+Goutte+Thessonni%C3%A8re+42190+Chandon" target="_blank" rel="noopener">Ouvrir l'itinéraire</a></div>
       </div>
     </div>
   </div>
@@ -556,10 +604,10 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
   <div class="wrap cgrid">
     <div class="rv">
       <span class="eyebrow" style="color:#fff;opacity:.8">Contact</span>
-      <h2 class="h-sec">Une question avant de prendre la route ?</h2>
+      <h2 class="h-sec">Une question avant de prendre la route&nbsp;?</h2>
       <div class="cards">
-        <a href="tel:+33608757536"><span><small>Portable</small><strong>06 08 75 75 36</strong></span><span>→</span></a>
-        <a href="tel:+33477235874"><span><small>Fixe</small><strong>04 77 23 58 74</strong></span><span>→</span></a>
+        <a href="tel:+33608757536"><span><small>Portable</small><strong>06&nbsp;08&nbsp;75&nbsp;75&nbsp;36</strong></span><span>→</span></a>
+        <a href="tel:+33477235874"><span><small>Fixe</small><strong>04&nbsp;77&nbsp;23&nbsp;58&nbsp;74</strong></span><span>→</span></a>
         <a href="mailto:mfayet.pro@gmail.com"><span><small>E-mail</small><strong>mfayet.pro@gmail.com</strong></span><span>→</span></a>
         <div><span><small>Adresse</small><strong>1068 chemin de la Goutte Thessonnière, 42190 Chandon</strong></span></div>
       </div>
@@ -573,10 +621,10 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:300;font-size:1.3r
   <div class="wrap">
     <div class="fgrid">
       <div><strong>Lou Graou Chèpre</strong>Gîte d'étape / chambres d'hôtes<br>1068 chemin de la Goutte Thessonnière<br>42190 Chandon</div>
-      <div>Tél. 04 77 23 58 74<br>06 08 75 75 36<br><a href="mailto:mfayet.pro@gmail.com">mfayet.pro@gmail.com</a></div>
+      <div>Tél. 04&nbsp;77&nbsp;23&nbsp;58&nbsp;74<br>06&nbsp;08&nbsp;75&nbsp;75&nbsp;36<br><a href="mailto:mfayet.pro@gmail.com">mfayet.pro@gmail.com</a></div>
       <div><a href="https://www.facebook.com/p/Lou-Graou-Ch%C3%A8pre-G%C3%AEte-d%C3%A9tape-GR765-Chandon-42190-100077434476096/" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/lou.graou.chepre_42/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <p class="mention">Maquette de démonstration, non contractuelle, préparée à partir du site actuel du gîte. Toutes les photos proviennent du site actuel de Lou Graou Chèpre ; aucune photo d'illustration n'a été ajoutée. Les couleurs reprennent le rouge du logo et les polices sont approchées : elles restent ajustables. Aucun tarif n'est affiché : disponibilités et prix sont confirmés par le gîte en réponse à chaque demande.</p>
+    <p class="mention">Maquette de démonstration, non contractuelle, préparée à partir du site actuel du gîte. Toutes les photos proviennent du site actuel de Lou Graou Chèpre&nbsp;; aucune photo d'illustration n'a été ajoutée. Les couleurs reprennent le rouge du logo et les polices sont approchées&nbsp;: elles restent ajustables. Aucun tarif n'est affiché&nbsp;: disponibilités et prix sont confirmés par le gîte en réponse à chaque demande.</p>
   </div>
 </footer>
 
@@ -614,7 +662,7 @@ function maj(){
   $('rP').textContent=p;$('rO').textContent=o.length?o.join(', '):'—';$('reco').innerHTML='Chambre conseillée : '+reco(nb);
   $('carnet').classList.toggle('ok',!!arr.value);
   const corps=`Bonjour,\n\nJe souhaite faire étape à Lou Graou Chèpre.\n\nArrivée : ${fmt(arr.value)}\nDurée : ${nuits}\nNombre de personnes : ${nb}\nJe voyage : ${p}\nChambre conseillée : ${reco(nb).replace(/<[^>]+>/g,'')}\nOptions souhaitées : ${o.length?o.join(', '):'aucune'}\n\n${$('msg').value?'Précisions : '+$('msg').value+'\n\n':''}Merci de me confirmer la disponibilité et les tarifs.\n\n${$('nom').value||''}\n${$('mail').value||''}`;
-  $('send').href='mailto:mfayet.pro@gmail.com?subject='+encodeURIComponent('Demande d\'étape — '+fmt(arr.value)+' — '+nb+' pers.')+'&body='+encodeURIComponent(corps);
+  $('send').href='mailto:mfayet.pro@gmail.com?subject='+encodeURIComponent('Demande d\'étape — '+fmt(arr.value)+' — '+nb+' pers.')+'&body='+encodeURIComponent(corps);
 }
 $('plus').onclick=()=>{if(nb<12){nb++;maj()}};$('moins').onclick=()=>{if(nb>1){nb--;maj()}};
 document.querySelectorAll('#f input,#f select,#f textarea').forEach(i=>i.addEventListener('input',maj));

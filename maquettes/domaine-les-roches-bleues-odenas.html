@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Domaine Les Roches Bleues — Vigneron en Brouilly et Côte de Brouilly | Odenas, Beaujolais</title>
 <meta name="description" content="Domaine Les Roches Bleues, artisans-vignerons à Odenas au pied du Mont Brouilly : neuf cuvées de Brouilly et Côte de Brouilly en agriculture biologique, visites, ateliers, offres groupes et gîte 18 places dans le Beaujolais.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,9 +269,9 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
 
 /* Responsive */
 @media (max-width:960px){
-  nav{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+  nav{position:fixed;inset:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--navy);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
   nav.ouvert{opacity:1;pointer-events:auto}
-  nav ul{flex-direction:column;align-items:center;gap:1.6rem}
+  nav ul{flex-direction:column;align-items:center;text-align:center;gap:1.6rem;padding:0 1.2rem}
   nav a{font-size:1.6rem}
   .burger{display:block;position:relative;z-index:60}
   .head .btn-plein{display:none}
@@ -296,7 +297,56 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
   .reveal{opacity:1;transform:none}
   .hero h1 .l{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1099px){
+  nav{position:fixed;inset:0px;height:100dvh;overflow-y:auto;background:var(--navy);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.35s}
+  nav ul{flex-direction:column;align-items:center;text-align:center;gap:1.6rem;padding:0px 1.2rem}
+  nav a{font-size:1.6rem}
+  .burger{display:block;position:relative;z-index:60}
+  .head .btn-plein{display:none}
+  nav.ouvert{opacity:1;pointer-events:auto}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(22,34,54,.34) 38%,rgba(22,34,54,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(22,34,54,.36)}}
+.hero .surtitre{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -345,7 +395,7 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
         <p>Artisans-vignerons depuis trois générations, nous cultivons nos vignes en appellations <strong>Brouilly et Côte de Brouilly</strong> dans une ambiance authentique et familiale.</p>
         <p>En 2019, <strong>Jonathan Buisson</strong> a pris le sécateur tendu par ses beaux-parents, <strong>Dominique et Christiane Lacondemine</strong>. Les mains dans le terroir, il a depuis entrepris et concrétisé la conversion des vignes en agriculture biologique.</p>
         <p>Au pied du majestueux Mont Brouilly, nous prenons beaucoup de plaisir à vous accueillir pour vous faire découvrir notre métier, notre merveilleuse région et les vins qui y prennent vie.</p>
-        <p class="citation">« Passionnés par notre métier et notre région, nous sommes heureux de vous faire découvrir ce qui nous anime. »</p>
+        <p class="citation">«&nbsp;Passionnés par notre métier et notre région, nous sommes heureux de vous faire découvrir ce qui nous anime.&nbsp;»</p>
       </div>
       <div class="intro-img reveal d2">
         <img src="https://domainelesrochesbleues.com/images/menu/savoir-faire.jpg" alt="Les foudres de chêne dans les caves voûtées du domaine" loading="lazy">
@@ -364,7 +414,7 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
 <section class="sec terroirs" id="terroirs">
   <div class="wrap">
     <h2 class="titre-sec reveal"><small>Un environnement exceptionnel</small>Deux sols,<br>deux visages du Gamay</h2>
-    <p class="chapo reveal d1">Niché sur le versant sud du Mont Brouilly, notre domaine bénéficie d'un terroir d'exception : un ensoleillement optimal et les sols de roches bleues métamorphiques si caractéristiques du Mont Brouilly.</p>
+    <p class="chapo reveal d1">Niché sur le versant sud du Mont Brouilly, notre domaine bénéficie d'un terroir d'exception&nbsp;: un ensoleillement optimal et les sols de roches bleues métamorphiques si caractéristiques du Mont Brouilly.</p>
     <div class="t-grid">
       <svg class="mont reveal" viewBox="0 0 600 360" role="img" aria-label="Schéma du Mont Brouilly : pierres bleues sur les pentes, granits roses au pied">
         <defs>
@@ -396,7 +446,7 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
 <section class="sec cave" id="cave">
   <div class="wrap">
     <h2 class="titre-sec reveal"><small>Nos vins</small>N<span class="bar-o">o</span>s v<span class="bar-o">i</span>ns</h2>
-    <p class="chapo reveal d1">Neuf cuvées, toutes issues du Gamay, toutes vendangées à la main. Choisissez un terroir ou dites-nous quand vous comptez ouvrir la bouteille : la cave vous montre les cuvées qui conviennent, avec leur fiche complète.</p>
+    <p class="chapo reveal d1">Neuf cuvées, toutes issues du Gamay, toutes vendangées à la main. Choisissez un terroir ou dites-nous quand vous comptez ouvrir la bouteille&nbsp;: la cave vous montre les cuvées qui conviennent, avec leur fiche complète.</p>
 
     <div class="filtres reveal d2">
       <div>
@@ -424,7 +474,7 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
 
     <p class="compte" id="compte" aria-live="polite"></p>
     <div class="bouteilles" id="bouteilles"></div>
-    <p class="aucun" id="aucun">Aucune cuvée ne correspond à cette combinaison. Élargissez un filtre, ou <a href="#contact">appelez-nous</a> : on vous conseillera volontiers.</p>
+    <p class="aucun" id="aucun">Aucune cuvée ne correspond à cette combinaison. Élargissez un filtre, ou <a href="#contact">appelez-nous</a>&nbsp;: on vous conseillera volontiers.</p>
   </div>
 </section>
 
@@ -458,10 +508,10 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
   <div class="wrap visites">
     <div class="reveal">
       <h2 class="titre-sec"><small>Oenotourisme</small>Venez<br>nous voir</h2>
-      <p class="chapo">Atelier découverte <strong>« De la vigne au vin, immersion au cœur d'un domaine viticole »</strong> : balade dans les vignes sur les pentes du Mont Brouilly, site incontournable du Géopark UNESCO du Beaujolais, puis le chai, les caves voûtées et leurs foudres, et une initiation à la dégustation avec les vins du domaine.</p>
+      <p class="chapo">Atelier découverte <strong>«&nbsp;De la vigne au vin, immersion au cœur d'un domaine viticole&nbsp;»</strong>&nbsp;: balade dans les vignes sur les pentes du Mont Brouilly, site incontournable du Géopark UNESCO du Beaujolais, puis le chai, les caves voûtées et leurs foudres, et une initiation à la dégustation avec les vins du domaine.</p>
       <div class="hero-cta">
         <a class="btn btn-plein" href="https://www.ruedesvignerons.com/fr/domaine/704/domaine-les-roches-bleues" target="_blank" rel="noopener">Réserver votre visite</a>
-        <a class="btn btn-sombre" href="tel:+33617381171">06 17 38 11 71</a>
+        <a class="btn btn-sombre" href="tel:+33617381171">06&nbsp;17&nbsp;38&nbsp;11&nbsp;71</a>
       </div>
       <div class="visite-img" style="margin-top:2rem"><img src="https://domainelesrochesbleues.com/images/menu/domaine.jpg" alt="Les vignes du domaine au pied du Mont Brouilly" loading="lazy"></div>
     </div>
@@ -483,7 +533,7 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
       <div class="hero-cta" style="margin-top:1rem">
         <a class="btn btn-plein" id="demande" href="mailto:contact@domainelesrochesbleues.com">Demander cette formule</a>
       </div>
-      <p class="p-note">Tarifs « à partir de », par personne, repris des offres groupes &amp; pro du domaine. Devis définitif sur demande.</p>
+      <p class="p-note">Tarifs «&nbsp;à partir de&nbsp;», par personne, repris des offres groupes &amp; pro du domaine. Devis définitif sur demande.</p>
     </div>
   </div>
 </section>
@@ -496,8 +546,8 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
     </div>
     <div class="reveal d2">
       <h2 class="titre-sec"><small>Le gîte</small>Dormir au<br>milieu des vignes</h2>
-      <p>Sur les pentes du Mont Brouilly, à 10 minutes de l'autoroute A6 et à 50 minutes de Lyon, notre gîte de 148 m², aménagé dans une maison indépendante sans aucun vis-à-vis, vous accueille tout au long de l'année : familles, amis, randonneurs, cyclistes ou séminaires d'entreprise.</p>
-      <p>Pour les pensionnaires du gîte, <strong style="color:#fff">remise de 20 %</strong> sur l'atelier découverte « De la vigne au vin ».</p>
+      <p>Sur les pentes du Mont Brouilly, à 10 minutes de l'autoroute A6 et à 50 minutes de Lyon, notre gîte de 148&nbsp;m², aménagé dans une maison indépendante sans aucun vis-à-vis, vous accueille tout au long de l'année&nbsp;: familles, amis, randonneurs, cyclistes ou séminaires d'entreprise.</p>
+      <p>Pour les pensionnaires du gîte, <strong style="color:#fff">remise de 20&nbsp;%</strong> sur l'atelier découverte «&nbsp;De la vigne au vin&nbsp;».</p>
       <ul class="equip">
         <li>Grande salle de séjour très lumineuse</li>
         <li>3 chambres de 4 lits et 1 chambre de 6 lits</li>
@@ -519,14 +569,14 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
       <h2 class="titre-sec"><small>Contactez-nous</small>Au domaine</h2>
       <p><strong>Domaine Les Roches Bleues</strong><br>Christiane et Dominique Lacondemine · Jonathan Buisson</p>
       <p>961 route du Mont Brouilly<br>69460 Odenas — France</p>
-      <p><a href="tel:+33617381171">06 17 38 11 71</a><br><a href="mailto:contact@domainelesrochesbleues.com">contact@domainelesrochesbleues.com</a></p>
+      <p><a href="tel:+33617381171">06&nbsp;17&nbsp;38&nbsp;11&nbsp;71</a><br><a href="mailto:contact@domainelesrochesbleues.com">contact@domainelesrochesbleues.com</a></p>
       <div class="horaires">
         <strong>Rencontrez-nous</strong><br>
         Du lundi au samedi de 9h00 à 19h00<br>
         Le dimanche sur rendez-vous
         <div><span class="ouvert" id="ouvert"></span></div>
       </div>
-      <p style="font-size:.9rem;color:var(--texte-doux)">Paiement : chèques, espèces et carte de crédit.</p>
+      <p style="font-size:.9rem;color:var(--texte-doux)">Paiement&nbsp;: chèques, espèces et carte de crédit.</p>
       <div class="hero-cta"><a class="btn btn-plein" href="https://goo.gl/maps/Ty3mnQeD1NB2" target="_blank" rel="noopener">Calculer l'itinéraire</a></div>
     </div>
     <div class="carte reveal d2"><div><strong>Au pied du Mont Brouilly</strong><br>Le caveau, le chai et les caves voûtées se visitent sur rendez-vous.</div></div>
@@ -538,11 +588,11 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
   <div class="wrap">
     <div class="f-grid">
       <img src="https://domainelesrochesbleues.com/images/footer/logo-roches-bleues.png" alt="Domaine Les Roches Bleues">
-      <div>Domaine Les Roches Bleues · 961 route du Mont Brouilly, 69460 Odenas · 06 17 38 11 71 · contact@domainelesrochesbleues.com<br>
+      <div>Domaine Les Roches Bleues · 961 route du Mont Brouilly, 69460 Odenas · 06&nbsp;17&nbsp;38&nbsp;11&nbsp;71 · contact@domainelesrochesbleues.com<br>
       Vin du Beaujolais · Brouilly · Côte de Brouilly</div>
     </div>
     <p class="evin">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
-    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non en ligne. Toutes les photos, le logo et les visuels de bouteilles proviennent du site actuel du domaine. Les fiches techniques des cuvées reprennent les fiches PDF publiées par le domaine. Les tarifs des offres groupes sont indicatifs (« à partir de ») et non contractuels. Couleurs et polices relevées sur le site et les étiquettes, polices approchées et ajustables. Textes, couleurs et présentation entièrement modifiables.</p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non en ligne. Toutes les photos, le logo et les visuels de bouteilles proviennent du site actuel du domaine. Les fiches techniques des cuvées reprennent les fiches PDF publiées par le domaine. Les tarifs des offres groupes sont indicatifs («&nbsp;à partir de&nbsp;») et non contractuels. Couleurs et polices relevées sur le site et les étiquettes, polices approchées et ajustables. Textes, couleurs et présentation entièrement modifiables.</p>
   </div>
 </footer>
 
@@ -626,7 +676,7 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
   var r=document.getElementById('garde');
   r.addEventListener('input',function(){
     etat.garde=+r.value;
-    document.getElementById('garde-out').textContent=r.value==0?'dès ce soir':'dans '+r.value+' an'+(r.value>1?'s':'');
+    document.getElementById('garde-out').textContent=r.value==0?'dès ce soir':'dans '+r.value+' an'+(r.value>1?'s':'');
     filtrer();
   });
   filtrer();
@@ -688,17 +738,17 @@ footer .evin{font-family:var(--f-titre);letter-spacing:.12em;text-transform:uppe
   var sel=0,nb=12,fz=document.getElementById('formules');
   F.forEach(function(f,i){
     var b=document.createElement('button');b.type='button';b.className='formule';b.setAttribute('aria-pressed',i===0?'true':'false');
-    b.innerHTML='<b>'+f.n+'</b><span>'+f.d+' · dès '+f.p+' €/pers.</span>';
+    b.innerHTML='<b>'+f.n+'</b><span>'+f.d+' · dès '+f.p+' €/pers.</span>';
     b.addEventListener('click',function(){sel=i;fz.querySelectorAll('.formule').forEach(function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')});calc()});
     fz.appendChild(b);
   });
   function calc(){
     var f=F[sel];nb=Math.max(1,Math.min(40,nb));
     document.getElementById('nb').textContent=nb;
-    document.getElementById('prix').textContent='à partir de '+(f.p*nb).toLocaleString('fr-FR')+' €';
+    document.getElementById('prix').textContent='à partir de '+(f.p*nb).toLocaleString('fr-FR')+' €';
     var m=document.getElementById('msg');
     if(nb<f.min||nb>f.max){m.innerHTML='<span class="alerte">Cette formule est prévue de '+f.min+' à '+f.max+' personnes.</span> Contactez-nous pour un projet personnalisé.'}
-    else{m.textContent=f.n+' · '+nb+' personnes · '+f.p+' € par personne'}
+    else{m.textContent=f.n+' · '+nb+' personnes · '+f.p+' € par personne'}
     document.getElementById('demande').href='mailto:contact@domainelesrochesbleues.com?subject='+encodeURIComponent('Demande groupe — '+f.n+' — '+nb+' personnes');
   }
   document.getElementById('moins').addEventListener('click',function(){nb--;calc()});

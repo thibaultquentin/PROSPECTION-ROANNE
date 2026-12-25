@@ -83,8 +83,8 @@ header.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(0,0,0,.05)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger i{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
 @media (max-width:960px){
-  .nav ul{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .45s var(--ease);z-index:-1}
-  .nav ul.open{transform:none}
+  .nav ul{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .tel b{display:none}
 }
@@ -293,7 +293,58 @@ footer b{color:#fff}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#fournisseurs,#prestations,#projet,#realisations{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  .nav ul{position:fixed;inset:78px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:1.5rem 16px 2rem;gap:1.1rem;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .tel b{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .grid figure figcaption{transform:none}
+}
+/* lisibilité : petit titre détaché de la photo */
+.hero .tag{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -311,7 +362,7 @@ footer b{color:#fff}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="tel" href="tel:+33473820806"><span aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><b>04 73 82 08 06</b></a>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><b>04&nbsp;73&nbsp;82&nbsp;08&nbsp;06</b></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -322,7 +373,7 @@ footer b{color:#fff}
   <div class="wrap hero-in">
     <div class="tag"><i></i>cuisines <i></i>fenêtres <i></i>menuiseries</div>
     <h1><span class="l"><span>Menuiserie Agencement</span></span><span class="l"><span>à Ambert</span></span></h1>
-    <p class="lead">Aménagement de cuisines, installation de fenêtres et de volets, pose de parquets, dressings et escaliers sur mesure : conception et fabrication dans notre atelier, pose par nos équipes.</p>
+    <p class="lead">Aménagement de cuisines, installation de fenêtres et de volets, pose de parquets, dressings et escaliers sur mesure&nbsp;: conception et fabrication dans notre atelier, pose par nos équipes.</p>
     <div class="ctas">
       <a class="btn btn-orange" href="#projet">Préparer mon projet de cuisine <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#realisations">Voir nos réalisations</a>
@@ -369,25 +420,25 @@ footer b{color:#fff}
         <div class="ph"><img src="https://files.sbcdnsb.com/images/WJqNIasuYfYlP6IA-vEGGA/content/1615452136/1770080/1000/cuisine_sur-mesure_chene_cintre_arrondi_granit_noir.jpeg" alt="Cuisine sur mesure en chêne cintrée, plan granit noir" loading="lazy"></div>
         <div class="bd"><span class="n">01</span><h3>Cuisine</h3>
           <ul><li>Réalisation de plan et visualisation 3D</li><li>Installation de meubles de cuisine</li><li>Mise en place de plan de travail</li><li>Installation d'électroménager</li></ul>
-          <a class="more" href="#projet">Préparer mon projet →</a></div>
+          <a class="more" href="#projet">Préparer mon projet&nbsp;→</a></div>
       </article>
       <article class="card reveal">
         <div class="ph"><img src="https://files.sbcdnsb.com/images/WJqNIasuYfYlP6IA-vEGGA/content/1615452588/1770164/1000/porte_fenetre_bois_cintre_volet_battant_bois.jpeg" alt="Porte-fenêtre bois cintrée avec volets battants bois" loading="lazy"></div>
         <div class="bd"><span class="n">02</span><h3>Fenêtres et menuiserie extérieure</h3>
           <ul><li>Fenêtres aluminium, bois, bois-alu, PVC</li><li>Portes d'entrée et portes de garage</li><li>Volets roulants, battants, coulissants</li><li>Brise-soleil orientables (BSO)</li></ul>
-          <a class="more" href="#contact">Demander un devis →</a></div>
+          <a class="more" href="#contact">Demander un devis&nbsp;→</a></div>
       </article>
       <article class="card reveal">
         <div class="ph"><img src="https://files.sbcdnsb.com/images/WJqNIasuYfYlP6IA-vEGGA/content/1615452369/1770116/1000/escalier_bois_parquet_bois.jpeg" alt="Escalier bois et parquet bois" loading="lazy"></div>
         <div class="bd"><span class="n">03</span><h3>Menuiserie intérieure</h3>
           <ul><li>Escaliers en bois sur mesure</li><li>Blocs portes et portes d'intérieur</li><li>Parquets massif, contrecollé, point de Hongrie</li><li>Balustrades, mezzanines, étagères</li></ul>
-          <a class="more" href="#contact">Demander un devis →</a></div>
+          <a class="more" href="#contact">Demander un devis&nbsp;→</a></div>
       </article>
       <article class="card reveal">
         <div class="ph"><img src="https://files.sbcdnsb.com/images/WJqNIasuYfYlP6IA-vEGGA/content/1615452019/1770018/1000/agencement_interieur_dressing_miroir_valchromat_boudoir.jpeg" alt="Dressing sur mesure avec miroir" loading="lazy"></div>
         <div class="bd"><span class="n">04</span><h3>Aménagement intérieur</h3>
           <ul><li>Conception de dressing sur mesure</li><li>Façades de placard coulissantes, battantes, pliantes</li><li>Meubles de salle de bain</li><li>Agencement de commerces</li></ul>
-          <a class="more" href="#contact">Demander un devis →</a></div>
+          <a class="more" href="#contact">Demander un devis&nbsp;→</a></div>
       </article>
     </div>
   </div>
@@ -397,7 +448,7 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="head reveal">
       <div><span class="eyebrow">Préparer mon projet</span><h2>Dessinez votre cuisine avant de venir au showroom</h2></div>
-      <p>Forme de la pièce, longueurs de murs, façades, plan de travail : le plan se dessine en direct. Vous repartez avec un récapitulatif que l'atelier reçoit avant votre rendez-vous.</p>
+      <p>Forme de la pièce, longueurs de murs, façades, plan de travail&nbsp;: le plan se dessine en direct. Vous repartez avec un récapitulatif que l'atelier reçoit avant votre rendez-vous.</p>
     </div>
     <div class="tool">
       <div class="panel reveal">
@@ -409,7 +460,7 @@ footer b{color:#fff}
         </div>
 
         <div class="step on" data-step="0">
-          <h3>Quelle implantation ?</h3>
+          <h3>Quelle implantation&nbsp;?</h3>
           <p class="hint">Choisissez la forme qui se rapproche le plus de votre pièce.</p>
           <div class="opts">
             <div class="opt"><input type="radio" name="shape" id="s-lin" value="lin"><label for="s-lin"><svg width="38" height="30" viewBox="0 0 38 30"><rect x="3" y="3" width="32" height="7" fill="#56c2e1"/><rect x="3" y="3" width="32" height="24" fill="none" stroke="#777"/></svg><span>Linéaire<small>un seul mur</small></span></label></div>
@@ -421,11 +472,11 @@ footer b{color:#fff}
 
         <div class="step" data-step="1">
           <h3>Les longueurs de murs</h3>
-          <p class="hint">Des mesures approximatives suffisent : l'atelier vient relever les cotes exactes.</p>
-          <div class="range"><label for="wA">Mur principal <output id="oA">360 cm</output></label><input type="range" id="wA" min="180" max="600" step="10" value="360"></div>
-          <div class="range" id="rB"><label for="wB">Mur en retour <output id="oB">260 cm</output></label><input type="range" id="wB" min="120" max="450" step="10" value="260"></div>
-          <div class="range" id="rC"><label for="wC">Troisième mur <output id="oC">220 cm</output></label><input type="range" id="wC" min="120" max="450" step="10" value="220"></div>
-          <div class="range" id="rI"><label for="wI">Longueur de l'îlot <output id="oI">180 cm</output></label><input type="range" id="wI" min="120" max="320" step="10" value="180"></div>
+          <p class="hint">Des mesures approximatives suffisent&nbsp;: l'atelier vient relever les cotes exactes.</p>
+          <div class="range"><label for="wA">Mur principal <output id="oA">360&nbsp;cm</output></label><input type="range" id="wA" min="180" max="600" step="10" value="360"></div>
+          <div class="range" id="rB"><label for="wB">Mur en retour <output id="oB">260&nbsp;cm</output></label><input type="range" id="wB" min="120" max="450" step="10" value="260"></div>
+          <div class="range" id="rC"><label for="wC">Troisième mur <output id="oC">220&nbsp;cm</output></label><input type="range" id="wC" min="120" max="450" step="10" value="220"></div>
+          <div class="range" id="rI"><label for="wI">Longueur de l'îlot <output id="oI">180&nbsp;cm</output></label><input type="range" id="wI" min="120" max="320" step="10" value="180"></div>
           <div class="range"><label for="col">Colonnes (four, frigo, rangement) <output id="oCol">2</output></label><input type="range" id="col" min="0" max="5" step="1" value="2"></div>
         </div>
 
@@ -467,7 +518,7 @@ footer b{color:#fff}
 
         <div class="nav-step">
           <button class="btn btn-line" id="prev" type="button">← Retour</button>
-          <button class="btn btn-orange" id="next" type="button">Étape suivante →</button>
+          <button class="btn btn-orange" id="next" type="button">Étape suivante&nbsp;→</button>
         </div>
       </div>
 
@@ -478,7 +529,7 @@ footer b{color:#fff}
           <div class="ml"><small>Linéaire de meubles</small><b id="rM">6,2 m</b></div>
           <div><small>Finitions</small><b id="rF">Chêne</b></div>
         </div>
-        <p class="note">Estimation de linéaire à titre indicatif, sans prix : chaque cuisine est chiffrée par l'atelier après relevé de cotes.</p>
+        <p class="note">Estimation de linéaire à titre indicatif, sans prix&nbsp;: chaque cuisine est chiffrée par l'atelier après relevé de cotes.</p>
       </div>
     </div>
   </div>
@@ -511,7 +562,7 @@ footer b{color:#fff}
     <div class="reveal">
       <span class="eyebrow">Qualifications</span>
       <h2 style="font-size:clamp(1.7rem,1.2rem + 1.8vw,2.5rem);margin:.8rem 0 .4rem">Une entreprise Maître Artisan, RGE ECO Artisan et RGE Qualibat</h2>
-      <p style="color:#555">Des qualifications à vérifier avant de confier ses travaux de fenêtres et de menuiseries extérieures : l'Atelier Chevarin est qualifié RGE et titulaire du titre de Maître Artisan.</p>
+      <p style="color:#555">Des qualifications à vérifier avant de confier ses travaux de fenêtres et de menuiseries extérieures&nbsp;: l'Atelier Chevarin est qualifié RGE et titulaire du titre de Maître Artisan.</p>
       <div class="labels">
         <div><b>Maître Artisan</b><span>Titre délivré par la Chambre de métiers</span></div>
         <div><b>RGE ECO Artisan</b><span>Reconnu Garant de l'Environnement</span></div>
@@ -534,7 +585,7 @@ footer b{color:#fff}
     <div class="reveal">
       <span class="eyebrow">Zone d'intervention</span>
       <h2>Ambert et le Livradois, de Job à Viverols</h2>
-      <p>Notre zone d'intervention est assez large. Survolez une commune pour la situer (carte schématique).</p>
+      <p>Notre zone d'intervention est assez large. Survolez ou touchez une commune pour la situer (carte schématique).</p>
       <div class="communes" id="communes">
         <span class="main" data-k="amb">Ambert</span><span data-k="mar">Marsac-en-Livradois</span><span data-k="arl">Arlanc</span><span data-k="ber">Bertignat</span><span data-k="sar">Saint-Amant-Roche-Savine</span><span data-k="mat">Marat</span><span data-k="ver">Vertolaye</span><span data-k="job">Job</span><span data-k="sgh">Saint-Germain-l'Herm</span><span data-k="viv">Viverols</span>
       </div>
@@ -555,23 +606,23 @@ footer b{color:#fff}
     <div class="reveal">
       <span class="eyebrow">Contact</span>
       <h2>Devis gratuit de menuiserie Agencement à Ambert</h2>
-      <p>Vous souhaitez des renseignements ou un devis ? Appelez l'atelier, écrivez-nous ou préparez votre projet de cuisine en ligne.</p>
+      <p>Vous souhaitez des renseignements ou un devis&nbsp;? Appelez l'atelier, écrivez-nous ou préparez votre projet de cuisine en ligne.</p>
       <p style="margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn btn-orange" href="tel:+33473820806">Appeler l'atelier</a><a class="btn btn-ghost" href="mailto:contact@atelier-chevarin.fr">contact@atelier-chevarin.fr</a></p>
     </div>
     <div class="reveal">
       <h3>Atelier Chevarin</h3>
       <p>Menuiserie Agencement<br>7 chemin d'Aubignat<br>63600 Ambert</p>
-      <a class="big" href="tel:+33473820806">04 73 82 08 06</a>
-      <p><a href="https://www.google.com/maps/search/?api=1&query=Atelier+Chevarin+7+chemin+d'Aubignat+63600+Ambert" target="_blank" rel="noopener">Itinéraire vers le showroom ↗</a></p>
+      <a class="big" href="tel:+33473820806">04&nbsp;73&nbsp;82&nbsp;08&nbsp;06</a>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Atelier+Chevarin+7+chemin+d'Aubignat+63600+Ambert" target="_blank" rel="noopener">Itinéraire vers le showroom&nbsp;↗</a></p>
     </div>
     <div class="reveal">
       <h3>Horaires</h3>
       <ul class="hours" id="hours">
-        <li data-d="1"><span>Lundi</span><span>8h30 – 12h, 14h – 18h</span></li>
-        <li data-d="2"><span>Mardi</span><span>8h30 – 12h, 14h – 18h</span></li>
-        <li data-d="3"><span>Mercredi</span><span>8h30 – 12h, 14h – 18h</span></li>
-        <li data-d="4"><span>Jeudi</span><span>8h30 – 12h, 14h – 18h</span></li>
-        <li data-d="5"><span>Vendredi</span><span>8h30 – 12h, 14h – 17h</span></li>
+        <li data-d="1"><span>Lundi</span><span>8h30&nbsp;–&#8288;&nbsp;12h, 14h&nbsp;–&#8288;&nbsp;18h</span></li>
+        <li data-d="2"><span>Mardi</span><span>8h30&nbsp;–&#8288;&nbsp;12h, 14h&nbsp;–&#8288;&nbsp;18h</span></li>
+        <li data-d="3"><span>Mercredi</span><span>8h30&nbsp;–&#8288;&nbsp;12h, 14h&nbsp;–&#8288;&nbsp;18h</span></li>
+        <li data-d="4"><span>Jeudi</span><span>8h30&nbsp;–&#8288;&nbsp;12h, 14h&nbsp;–&#8288;&nbsp;18h</span></li>
+        <li data-d="5"><span>Vendredi</span><span>8h30&nbsp;–&#8288;&nbsp;12h, 14h&nbsp;–&#8288;&nbsp;17h</span></li>
         <li data-d="6"><span>Samedi</span><span>Fermé</span></li>
         <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
       </ul>
@@ -583,8 +634,8 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <p><b>Maquette de démonstration</b> préparée pour l'Atelier Chevarin (SAS, 7 chemin d'Aubignat, 63600 Ambert). Non officielle : le formulaire n'envoie rien, aucune donnée n'est collectée.</p>
-    <p>Photos : toutes issues du site actuel de l'Atelier Chevarin (menuiserie-chevarin.fr) — aucune photo d'illustration. Couleurs et polices relevées sur le site actuel et le logo, ajustables. Le configurateur ne donne aucun prix : le linéaire affiché est indicatif.</p>
+    <p><b>Maquette de démonstration</b> préparée pour l'Atelier Chevarin (SAS, 7 chemin d'Aubignat, 63600 Ambert). Non officielle&nbsp;: le formulaire n'envoie rien, aucune donnée n'est collectée.</p>
+    <p>Photos&nbsp;: toutes issues du site actuel de l'Atelier Chevarin (menuiserie-chevarin.fr) — aucune photo d'illustration. Couleurs et polices relevées sur le site actuel et le logo, ajustables. Le configurateur ne donne aucun prix&nbsp;: le linéaire affiché est indicatif.</p>
   </div>
 </footer>
 
@@ -659,7 +710,7 @@ function val(){
 }
 function draw(){
   const v=val();
-  $('oA').textContent=v.A+' cm';$('oB').textContent=v.Bw+' cm';$('oC').textContent=v.C+' cm';$('oI').textContent=v.I+' cm';$('oCol').textContent=v.col;
+  $('oA').textContent=v.A+' cm';$('oB').textContent=v.Bw+' cm';$('oC').textContent=v.C+' cm';$('oI').textContent=v.I+' cm';$('oCol').textContent=v.col;
   $('rB').style.display=(v.shape==='L'||v.shape==='U')?'block':'none';
   $('rC').style.display=v.shape==='U'?'block':'none';
   $('rI').style.display=v.shape==='I'?'block':'none';
@@ -683,7 +734,7 @@ function draw(){
   if(v.shape==='I'){
     const iw=v.I*sc,ix=ox+(v.A*sc-iw)/2,iy=oy+d+110*sc;
     s+=run(ix,iy,iw,90*sc);ml+=v.I;
-    s+=`<text x="${ix+iw/2}" y="${iy+90*sc+16}" text-anchor="middle" font-size="11" fill="#7a8186" font-family="Open Sans">îlot ${v.I} cm</text>`;
+    s+=`<text x="${ix+iw/2}" y="${iy+90*sc+16}" text-anchor="middle" font-size="11" fill="#7a8186" font-family="Open Sans">îlot ${v.I} cm</text>`;
   }
   /* colonnes */
   const cw=60*sc;
@@ -691,7 +742,7 @@ function draw(){
   /* évier + plaque */
   const freeW=v.A*sc-v.col*cw;
   if(freeW>2*cw){s+=`<rect x="${ox+freeW*.25}" y="${oy+d*.22}" width="${cw*.9}" height="${d*.56}" rx="4" fill="#cfd8dc" stroke="#7a8186"/><g fill="none" stroke="#2f2f2f" stroke-width="1.2">${[0,1,2,3].map(k=>`<circle cx="${ox+freeW*.62+(k%2)*cw*.38}" cy="${oy+d*.33+Math.floor(k/2)*d*.36}" r="${cw*.12}"/>`).join('')}</g>`}
-  s+=`<text x="${ox+v.A*sc/2}" y="${oy+d+18}" text-anchor="middle" font-size="11" fill="#7a8186" font-family="Open Sans">${v.A} cm</text>`;
+  s+=`<text x="${ox+v.A*sc/2}" y="${oy+d+18}" text-anchor="middle" font-size="11" fill="#7a8186" font-family="Open Sans">${v.A} cm</text>`;
   $('svg').innerHTML=s;
   $('rS').textContent=shapeName[v.shape];
   $('rM').textContent=(ml/100).toFixed(1).replace('.',',')+' m';
@@ -720,7 +771,7 @@ const g=document.getElementById('pts');
 Object.entries(P).forEach(([k,[x,y,t]])=>{g.insertAdjacentHTML('beforeend',`<line x1="206" y1="196" x2="${x}" y2="${y}" stroke="#56c2e1" stroke-width="1" stroke-dasharray="3 4" opacity="${k==='amb'?0:.6}"/><circle class="c" data-k="${k}" cx="${x}" cy="${y}" r="${k==='amb'?9:6}" ${k==='amb'?'style="fill:#56c2e1;stroke:#2f2f2f"':''}/><text x="${x+(x>300?-10:10)}" y="${y-10}" text-anchor="${x>300?'end':'start'}">${t}</text>`)});
 document.querySelectorAll('#communes span').forEach(sp=>{
   const c=g.querySelector(`circle[data-k="${sp.dataset.k}"]`);
-  sp.addEventListener('mouseenter',()=>{c.classList.add('hl');sp.classList.add('hl')});
+  sp.addEventListener('mouseenter',()=>{c.classList.add('hl');sp.classList.add('hl')});sp.addEventListener('click',()=>{});
   sp.addEventListener('mouseleave',()=>{c.classList.remove('hl');sp.classList.remove('hl')});
 });
 

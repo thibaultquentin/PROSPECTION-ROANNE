@@ -66,8 +66,8 @@ header.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .menu a:hover::after{transform:scaleX(1)}
 .burger{display:none;background:none;border:0;font-size:1.6rem;color:var(--ardoise);width:46px;height:46px;cursor:pointer}
 @media (max-width:960px){
-  .menu{position:fixed;inset:118px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px;gap:1rem;border-bottom:1px solid var(--gris-clair);transform:translateY(-130%);transition:transform .35s;z-index:-1}
-  .menu.open{transform:none}
+  .menu{position:absolute;inset:100% 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px;gap:1rem;border-bottom:1px solid var(--gris-clair);transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility 0s .35s;z-index:-1}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -228,6 +228,15 @@ footer a{color:#fff}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.bulle{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1179px){
+  .menu{position:absolute;inset:100% 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:1.5rem 16px;gap:1rem;border-bottom:1px solid var(--gris-clair);transform:translateY(-130%);visibility:hidden;transition:transform 0.35s, visibility 0.35s;z-index:-1}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -245,6 +254,42 @@ footer a{color:#fff}
  "sameAs":["https://instagram.com/luciedelamatte","https://facebook.com/luciedelamatte","https://www.youtube.com/channel/UCmmk7YdjLUWxWxaXWR-L2Tg"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -254,13 +299,13 @@ footer a{color:#fff}
   <nav class="wrap nav" aria-label="Navigation principale">
     <a href="#accueil" class="logo"><b>Lucie de la Matte</b><span>Maison de couture</span></a>
     <ul class="menu" id="menu">
-      <li><a href="#comment">Mais comment font-elles ?</a></li>
+      <li><a href="#comment">Mais comment font-elles&nbsp;?</a></li>
       <li><a href="#collections">Collections</a></li>
       <li><a href="#composer">Cadeaux de naissance</a></li>
       <li><a href="#histoire">Une petite histoire</a></li>
       <li><a href="#trouver">Où nous trouver</a></li>
     </ul>
-    <a class="btn btn-plein" href="tel:+33609125715">06 09 12 57 15</a>
+    <a class="btn btn-plein" href="tel:+33609125715">06&nbsp;09&nbsp;12&nbsp;57&nbsp;15</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
   </nav>
 </header>
@@ -276,7 +321,7 @@ footer a{color:#fff}
         <a class="btn btn-corail" href="#composer">Composer un cadeau de naissance</a>
         <a class="btn btn-ligne" href="#collections">Voir les collections</a>
       </div>
-      <div class="statut" id="statut" role="status"><i></i><span>Boutique : mercredi, vendredi et samedi</span></div>
+      <div class="statut" id="statut" role="status"><i></i><span>Boutique&nbsp;: mercredi, vendredi et samedi</span></div>
     </div>
     <div class="collage" aria-hidden="false">
       <figure class="polaroid p1"><span class="scotch"></span><img src="https://static.wixstatic.com/media/1c67e3_29eb3dcf45944bcda34915340a475927~mv2.jpg/v1/fill/w_700,h_800,q_80/vitrine.jpg" alt="Nouvelle vitrine, nouvelle collection : poupée habillée d'un gilet et d'un bonnet, coussins fleuris"><figcaption>nouvelle vitrine</figcaption></figure>
@@ -288,8 +333,8 @@ footer a{color:#fff}
 </section>
 
 <div class="ruban" aria-hidden="true"><div>
-  <span>Lin, coton et soie</span><span>Tartan, écossais, tweed et velours</span><span>Tricots, laine bouillie et polaire</span><span>Rose poudré et violet</span><span>Couleur lavande</span><span>…des enfants heureux !</span>
-  <span>Lin, coton et soie</span><span>Tartan, écossais, tweed et velours</span><span>Tricots, laine bouillie et polaire</span><span>Rose poudré et violet</span><span>Couleur lavande</span><span>…des enfants heureux !</span>
+  <span>Lin, coton et soie</span><span>Tartan, écossais, tweed et velours</span><span>Tricots, laine bouillie et polaire</span><span>Rose poudré et violet</span><span>Couleur lavande</span><span>…des enfants heureux&nbsp;!</span>
+  <span>Lin, coton et soie</span><span>Tartan, écossais, tweed et velours</span><span>Tricots, laine bouillie et polaire</span><span>Rose poudré et violet</span><span>Couleur lavande</span><span>…des enfants heureux&nbsp;!</span>
 </div></div>
 
 <section class="dialogue" id="comment">
@@ -300,17 +345,17 @@ footer a{color:#fff}
     </div>
     <div>
       <div class="entete reveal">
-        <p class="kicker">Mais comment font-elles ?</p>
+        <p class="kicker">Mais comment font-elles&nbsp;?</p>
         <h2>Deux sœurs, une seule maison</h2>
       </div>
       <div class="bulles">
-        <p class="bulle pauline"><small>Pauline de Biot</small>Moi c'est Pauline de Biot. Je m'occupe des cadeaux de naissance, pour les bébés. Des plaids, des doudous, des bavoirs… et plein d'autres choses !</p>
+        <p class="bulle pauline"><small>Pauline de Biot</small>Moi c'est Pauline de Biot. Je m'occupe des cadeaux de naissance, pour les bébés. Des plaids, des doudous, des bavoirs… et plein d'autres choses&nbsp;!</p>
         <p class="bulle lucie"><small>Lucie de la Matte</small>Je le sais, tu es ma petite sœur.</p>
-        <p class="bulle pauline"><small>Pauline</small>Mais comment tu trouves tes idées, toi ?</p>
+        <p class="bulle pauline"><small>Pauline</small>Mais comment tu trouves tes idées, toi&nbsp;?</p>
         <p class="bulle lucie"><small>Lucie</small>J'observe, je voyage et puis surtout je visite des salons professionnels.</p>
-        <p class="bulle pauline"><small>Pauline</small>Et les tissus ?</p>
+        <p class="bulle pauline"><small>Pauline</small>Et les tissus&nbsp;?</p>
         <p class="bulle lucie"><small>Lucie</small>Je vais les chercher à Paris au pied de la Butte Montmartre pour chaque nouvelle collection. Tu sais, si un modèle te plaît, tu peux choisir le tissu et je le fais à ta taille.</p>
-        <p class="bulle pauline"><small>Pauline</small>Waouh, tu fais du sur mesure en plus !</p>
+        <p class="bulle pauline"><small>Pauline</small>Waouh, tu fais du sur mesure en plus&nbsp;!</p>
         <p class="bulle lucie"><small>Lucie</small>J'aime bien jouer avec les couleurs et puis, construire un collage, c'est comme faire une belle photo.</p>
         <p class="bulle pauline"><small>Pauline</small>Oh… moi je ne sais pas écrire…</p>
       </div>
@@ -332,7 +377,7 @@ footer a{color:#fff}
     </div>
     <div class="collec" id="collec" role="tabpanel" aria-live="polite"></div>
     <div class="surmesure reveal">
-      <p>Un modèle vous plaît ? Vous pouvez choisir le tissu, il est fait à la taille de l'enfant.</p>
+      <p>Un modèle vous plaît&nbsp;? Vous pouvez choisir le tissu, il est fait à la taille de l'enfant.</p>
       <a class="btn btn-plein" href="#trouver">Prendre rendez-vous à l'atelier</a>
     </div>
   </div>
@@ -343,7 +388,7 @@ footer a{color:#fff}
     <div class="entete reveal">
       <p class="kicker">Cadeaux de naissance</p>
       <h2>Composez votre cadeau, Pauline le prépare</h2>
-      <p>Choisissez les pièces, une ambiance, le prénom à ajouter sur le plaid : votre demande part directement à l'atelier, à retirer ensuite en boutique.</p>
+      <p>Choisissez les pièces, une ambiance, le prénom à ajouter sur le plaid&nbsp;: votre demande part directement à l'atelier, à retirer ensuite en boutique.</p>
     </div>
     <div class="atelier">
       <div>
@@ -376,7 +421,7 @@ footer a{color:#fff}
         <div class="recap-corps">
           <h3>Votre cadeau</h3>
           <ul id="liste"><li class="vide">Choisissez une ou plusieurs pièces.</li></ul>
-          <p style="margin-top:.7rem;font-size:.92rem"><b>Ambiance :</b> <span id="apAmb">au choix de l'atelier</span></p>
+          <p style="margin-top:.7rem;font-size:.92rem"><b>Ambiance&nbsp;:</b> <span id="apAmb">au choix de l'atelier</span></p>
           <div class="actions">
             <button class="btn btn-corail" id="envoyer" type="button">Envoyer ma demande à l'atelier</button>
             <button class="btn btn-ligne" id="copier" type="button">Copier le récapitulatif</button>
@@ -405,7 +450,7 @@ footer a{color:#fff}
       <h2>Eleni, artisan couturière</h2>
     </div>
     <div class="frise">
-      <div class="jalon reveal"><b>Golfe de Corinthe</b>Une enfance « entre vagues et galets », et un premier modèle : Sofia, une poupée aux cheveux verts.</div>
+      <div class="jalon reveal"><b>Golfe de Corinthe</b>Une enfance «&nbsp;entre vagues et galets&nbsp;», et un premier modèle&nbsp;: Sofia, une poupée aux cheveux verts.</div>
       <div class="jalon reveal"><b>Athènes</b>Histoire de l'Art à l'Institut français, puis la mode.</div>
       <div class="jalon reveal"><b>Paris</b>Le stylisme, puis la découverte de la mode enfantine.</div>
       <div class="jalon reveal"><b>01/07/07</b>Lucie de la Matte voit le jour en région parisienne.</div>
@@ -439,7 +484,7 @@ footer a{color:#fff}
         <h3>Atelier</h3>
         <p>2, Les Garnauds<br>71120 Charolles</p>
         <p style="margin:.8rem 0"><b>Sur rendez-vous</b></p>
-        <p><a href="tel:+33609125715">06 09 12 57 15</a><br><a href="mailto:luciedelamatte@gmail.com">luciedelamatte@gmail.com</a></p>
+        <p><a href="tel:+33609125715">06&nbsp;09&nbsp;12&nbsp;57&nbsp;15</a><br><a href="mailto:luciedelamatte@gmail.com">luciedelamatte@gmail.com</a></p>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
           <a class="btn btn-plein" href="tel:+33609125715">Appeler</a>
           <a class="btn btn-ligne" href="mailto:luciedelamatte@gmail.com?subject=Rendez-vous%20%C3%A0%20l'atelier">Écrire</a>
@@ -452,11 +497,11 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap pied">
-    <div><b class="f">Lucie de la Matte</b><span class="main-font" style="font-style:italic">&amp; Pauline de Biot — Maison de couture</span><p style="margin-top:.8rem">Vêtements et accessoires pour enfants, cadeaux de naissance.<br>…des enfants heureux !</p></div>
-    <div><b>Boutique</b><br>7, quai de la Poterne, 71120 Charolles<br>Mercredi, vendredi, samedi<br>10h00-12h00 &amp; 14h30-18h30</div>
-    <div><b>Suivre la maison</b><br><a href="https://instagram.com/luciedelamatte" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com/luciedelamatte" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/channel/UCmmk7YdjLUWxWxaXWR-L2Tg" target="_blank" rel="noopener">YouTube</a><br><a href="tel:+33609125715">06 09 12 57 15</a></div>
+    <div><b class="f">Lucie de la Matte</b><span class="main-font" style="font-style:italic">&amp; Pauline de Biot — Maison de couture</span><p style="margin-top:.8rem">Vêtements et accessoires pour enfants, cadeaux de naissance.<br>…des enfants heureux&nbsp;!</p></div>
+    <div><b>Boutique</b><br>7, quai de la Poterne, 71120 Charolles<br>Mercredi, vendredi, samedi<br>10h00-&#8288;12h00 &amp; 14h30-&#8288;18h30</div>
+    <div><b>Suivre la maison</b><br><a href="https://instagram.com/luciedelamatte" target="_blank" rel="noopener">Instagram</a> · <a href="https://facebook.com/luciedelamatte" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.youtube.com/channel/UCmmk7YdjLUWxWxaXWR-L2Tg" target="_blank" rel="noopener">YouTube</a><br><a href="tel:+33609125715">06&nbsp;09&nbsp;12&nbsp;57&nbsp;15</a></div>
   </div>
-  <p class="wrap mention">Maquette de démonstration non contractuelle. Textes et photos repris du site actuel de Lucie de la Matte (toutes les photos sont celles de la maison). Couleurs relevées sur le site actuel, bleu de la devanture approché : ajustables. Aucun tarif n'est affiché : il reste à confirmer par l'atelier.</p>
+  <p class="wrap mention">Maquette de démonstration non contractuelle. Textes et photos repris du site actuel de Lucie de la Matte (toutes les photos sont celles de la maison). Couleurs relevées sur le site actuel, bleu de la devanture approché&nbsp;: ajustables. Aucun tarif n'est affiché&nbsp;: il reste à confirmer par l'atelier.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -545,13 +590,13 @@ $('copier').addEventListener('click',()=>{navigator.clipboard?navigator.clipboar
 /* --- Galerie boutique imaginaire --- */
 const GAL=[
  ["Les plaids","Différentes applications avec tissus, rubans, dentelles, pompons… Possibilité d'ajouter prénom ou message.","990f454511f24edead90aa17635f7a71"],
- ["Les suspensions","Train (9x9,5 cm), carrousel (12x9 cm) et cœur (7x11 cm), ornés de rubans et pompons.","a7350bbae8fe4184890b692580073ff1"],
+ ["Les suspensions","Train (9x9,5 cm), carrousel (12x9 cm) et cœur (7x11 cm), ornés de rubans et pompons.","a7350bbae8fe4184890b692580073ff1"],
  ["Les montgolfières","Pour la décoration de la chambre.","98f94db080fe46fcacadb27f4ff86f47"],
  ["Porte-vêtements","Cintres habillés de tissu.","b6640d22e049468abeba086496e2c994"],
  ["Range-pyjamas","Avec leur visage brodé.","7195298987754ffaa12191fc29df1161"],
  ["Les doudous","Avec ou sans bavoirs, toujours dans leur pochette de présentation.","989bede50cba4cbaa17e4f60af0188e3"],
  ["Les chaussons","Doublure en coton, biais contrasté, lien en cuir.","54d3264e898c404599a3827d6f0b1748"],
- ["Les coussins","Carré 26x26 cm, rectangulaire 19x28 cm, cube 13x13 cm.","1fe4e42ed2164fd3951b2cda1eb39d61"]
+ ["Les coussins","Carré 26x26 cm, rectangulaire 19x28 cm, cube 13x13 cm.","1fe4e42ed2164fd3951b2cda1eb39d61"]
 ];
 $('galerie').innerHTML=GAL.map(g=>`<article class="carte reveal"><img src="${W(g[2],400,400)}" alt="${g[0]}" loading="lazy"><div><h3>${g[0]}</h3><p>${g[1]}</p></div></article>`).join('');
 

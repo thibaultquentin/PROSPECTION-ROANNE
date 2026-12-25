@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>AudiEne — DPE et audit énergétique à Roanne et alentours</title>
 <meta name="description" content="AudiEne, diagnostiqueur à Roanne : DPE vente et location, audit énergétique, DPE projeté, mesurages Carrez et Boutin, accompagnement MaPrimeRénov' dans un rayon de 30 km.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +38,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{font-family:'Poppins',system-ui,sans-serif;color:var(--texte);background:var(--fond);line-height:1.6;overflow-x:hidden}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--texte);background:var(--fond);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
@@ -239,6 +240,23 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
   .hero::before{background:rgba(255,255,255,.88)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#outil,#services{scroll-margin-top:86px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:1023px){
+  .menu{display:none;position:absolute;top:100%;left:0px;right:0px;flex-direction:column;background:rgb(255, 255, 255);padding:12px;border-radius:0px 0px 18px 18px;box-shadow:rgba(0, 0, 0, 0.1) 0px 14px 30px}
+  .menu.ouvert{display:flex}
+  .navbox{position:relative;justify-content:space-between;overflow:visible}
+  .logo{min-width:0px;padding:10px 20px;border-radius:18px 0px 0px 18px}
+  .burger{display:block}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .serv::before{background:linear-gradient(rgba(0, 166, 81, 0.25) 0%, rgba(8, 29, 10, 0.92) 100%)}
+  .serv p{max-height:none}
+}
+/* la première barre, la plus courte, garde un espace entre la lettre et sa valeur */
+@media(max-width:420px){.bar:not(.bar ~ .bar) span{padding-right:16px;font-size:.6rem}}
 </style>
 <script type="application/ld+json">
 {
@@ -257,6 +275,42 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
   ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -264,7 +318,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
 
 <div class="wrap topbar">
   <div style="display:flex;gap:22px;flex-wrap:wrap">
-    <a href="tel:+33761081014"><span class="ico">✆</span>07 61 08 10 14</a>
+    <a href="tel:+33761081014"><span class="ico">✆</span>07&nbsp;61&nbsp;08&nbsp;10&nbsp;14</a>
     <a href="mailto:contact@audiene.fr"><span class="ico">✉</span>contact@audiene.fr</a>
   </div>
   <div class="reseau">
@@ -297,14 +351,14 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
       <h1>AudiEne vous accompagne pour</h1>
       <p>améliorer les performances énergétiques<br>de vos biens immobiliers sur Roanne et alentours</p>
       <div class="actions">
-        <a class="btn" href="#outil">Quel diagnostic pour mon projet ? ➔</a>
-        <a class="btn ghost" href="tel:+33761081014">07 61 08 10 14</a>
+        <a class="btn" href="#outil">Quel diagnostic pour mon projet&nbsp;? ➔</a>
+        <a class="btn ghost" href="tel:+33761081014">07&nbsp;61&nbsp;08&nbsp;10&nbsp;14</a>
       </div>
     </div>
     <div class="echelle reveal d2" aria-label="Étiquette DPE interactive">
-      <h2>Où en est votre logement ?</h2>
+      <h2>Où en est votre logement&nbsp;?</h2>
       <div id="echelle"></div>
-      <p class="note" id="noteDPE">Survolez une classe pour voir ce qu'elle implique aujourd'hui.</p>
+      <p class="note" id="noteDPE">Survolez ou touchez une classe pour voir ce qu'elle implique aujourd'hui.</p>
     </div>
   </div>
 </section>
@@ -313,7 +367,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
 <section id="outil">
   <div class="wrap">
     <div class="sur reveal">Votre devis gratuit en ligne</div>
-    <h2 class="t reveal">Vente, location, travaux : de quoi avez-vous besoin ?</h2>
+    <h2 class="t reveal">Vente, location, travaux&nbsp;: de quoi avez-vous besoin&nbsp;?</h2>
     <p class="lead reveal">Trois questions suffisent pour savoir quels diagnostics sont obligatoires pour votre bien, lesquels sont conseillés, et quelles échéances le concernent. La demande de devis part ensuite déjà remplie.</p>
 
     <div class="outil">
@@ -349,7 +403,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
           </div>
         </div>
         <div class="etape" style="margin-bottom:0">
-          <h3><i>4</i><span>Votre DPE date-t-il d'avant le 1<sup>er</sup> juillet 2021 ?</span></h3>
+          <h3><i>4</i><span>Votre DPE date-t-il d'avant le 1<sup>er</sup> juillet 2021&nbsp;?</span></h3>
           <div class="choix" data-q="ancien">
             <button data-v="non">Non, il est récent</button>
             <button data-v="oui">Oui / pas de DPE</button>
@@ -360,7 +414,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
       <div class="carte resultat reveal d2" id="resultat" aria-live="polite">
         <div class="vide">
           <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="6" width="40" height="52" rx="6" stroke="#4fb84f" stroke-width="3"/><path d="M17 20h22M17 30h22M17 40h12" stroke="#957800" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="10" fill="#4fb84f"/><path d="m44 46 3 3 6-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-          Répondez aux questions : la liste de vos diagnostics s'affiche ici, au fur et à mesure.
+          Répondez aux questions&nbsp;: la liste de vos diagnostics s'affiche ici, au fur et à mesure.
         </div>
       </div>
     </div>
@@ -384,7 +438,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
         <img class="fond" src="https://www.audiene.fr/images/renovation.jpeg" alt="">
         <span class="ic"><img src="https://www.audiene.fr/images/PICTO/SERVICES/icone-projete.svg" alt=""></span>
         <h3>DPE projeté pour obtention d'un prêt à taux zéro</h3>
-        <p>Estimation de la performance après travaux : avec le DPE « avant travaux », il constitue le dossier de PTZ pour un logement classé F ou G.</p>
+        <p>Estimation de la performance après travaux&nbsp;: avec le DPE «&nbsp;avant travaux&nbsp;», il constitue le dossier de PTZ pour un logement classé F ou G.</p>
         <span class="plus">EN SAVOIR PLUS ➔</span>
       </a>
       <a class="serv reveal d2" href="#outil">
@@ -405,14 +459,14 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
         <img class="fond" src="https://www.audiene.fr/images/content-right.jpeg" alt="">
         <span class="ic"><img src="https://www.audiene.fr/images/PICTO/SERVICES/icone-aide-renov.svg" alt=""></span>
         <h3>Aides à la rénovation énergétique</h3>
-        <p>MaPrimeRénov', primes énergie, éco-prêt à taux zéro, TVA à 5,5 %… AudiEne vous aide à y accéder et à maximiser les financements.</p>
+        <p>MaPrimeRénov', primes énergie, éco-prêt à taux zéro, TVA à 5,5&nbsp;%… AudiEne vous aide à y accéder et à maximiser les financements.</p>
         <span class="plus">EN SAVOIR PLUS ➔</span>
       </a>
       <a class="serv parcours reveal d2" href="#contact">
         <img class="fond" src="https://www.audiene.fr/images/renov.png" alt="" style="object-fit:contain;object-position:right bottom;opacity:.35">
         <span class="ic"><img src="https://www.audiene.fr/images/logo-icon.png" alt=""></span>
         <h3>Parcours rénovation</h3>
-        <p>De l'audit à la réalisation : mandataire MaPrimeRénov', assistance à maîtrise d'ouvrage et chef de projet en rénovation, votre interlocuteur unique sur le chantier.</p>
+        <p>De l'audit à la réalisation&nbsp;: mandataire MaPrimeRénov', assistance à maîtrise d'ouvrage et chef de projet en rénovation, votre interlocuteur unique sur le chantier.</p>
         <span class="plus">EN SAVOIR PLUS ➔</span>
       </a>
     </div>
@@ -449,8 +503,8 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
       </div>
       <div class="reveal d1">
         <div class="sur">À propos</div>
-        <h2 class="t">AudiEne à Roanne : votre spécialiste en rénovation énergétique</h2>
-        <p class="lead">AudiEne, basée à Roanne, propose une gamme complète de services personnalisés pour améliorer la performance énergétique de vos biens : du bilan thermique initial au projet global de rénovation.</p>
+        <h2 class="t">AudiEne à Roanne&nbsp;: votre spécialiste en rénovation énergétique</h2>
+        <p class="lead">AudiEne, basée à Roanne, propose une gamme complète de services personnalisés pour améliorer la performance énergétique de vos biens&nbsp;: du bilan thermique initial au projet global de rénovation.</p>
         <p class="lead" style="margin-top:14px">Jean-Christophe Verrière, diagnostiqueur d'AudiEne, a obtenu depuis sa reconversion un diplôme Bac+2 de chef de projet en rénovation énergétique avec Wedge Institute et une certification DPE avec We Cert.</p>
         <div class="diplomes">
           <img src="https://www.audiene.fr/images/wedge.jpeg" alt="Wedge Institute">
@@ -473,8 +527,8 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
     <div class="sur reveal">Livre d'or</div>
     <h2 class="t reveal">Ils ont été accompagnés</h2>
     <div class="avis">
-      <div class="avi reveal"><p>« Jean-Christophe est un très bon professionnel qui m'a conseillé et accompagné pour mes démarches administratives afin de bénéficier des aides Ma Prime Rénov. Je recommande la société Audiene. »</p><div class="qui">G. <small>— livre d'or audiene.fr</small></div></div>
-      <div class="avi reveal d1"><p>« Grâce à l'expertise, l'écoute et à la disponibilité de Mr Verrière, j'ai pu réduire le montant initial de mon budget travaux et être informée de toutes les aides mobilisables au regard de mon projet de rénovation. Excellent professionnel. »</p><div class="qui">Varaine <small>— livre d'or audiene.fr</small></div></div>
+      <div class="avi reveal"><p>«&nbsp;Jean-Christophe est un très bon professionnel qui m'a conseillé et accompagné pour mes démarches administratives afin de bénéficier des aides Ma Prime Rénov. Je recommande la société Audiene.&nbsp;»</p><div class="qui">G. <small>— livre d'or audiene.fr</small></div></div>
+      <div class="avi reveal d1"><p>«&nbsp;Grâce à l'expertise, l'écoute et à la disponibilité de Mr Verrière, j'ai pu réduire le montant initial de mon budget travaux et être informée de toutes les aides mobilisables au regard de mon projet de rénovation. Excellent professionnel.&nbsp;»</p><div class="qui">Varaine <small>— livre d'or audiene.fr</small></div></div>
     </div>
   </div>
 </section>
@@ -496,7 +550,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
         <circle class="onde" cx="200" cy="200" r="180" fill="none" stroke="#4fb84f" stroke-width="2"/>
         <circle class="onde b" cx="200" cy="200" r="180" fill="none" stroke="#4fb84f" stroke-width="2"/>
         <circle class="onde c" cx="200" cy="200" r="180" fill="none" stroke="#957800" stroke-width="1.5"/>
-        <text x="200" y="392" text-anchor="middle" font-size="11" fill="#6a6a6a">≈ 30 km (schéma indicatif)</text>
+        <text x="200" y="392" text-anchor="middle" font-size="11" fill="#6a6a6a">≈ 30&nbsp;km (schéma indicatif)</text>
       </svg>
     </div>
   </div>
@@ -511,7 +565,7 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
       <div class="coord reveal">
         <h3>AudiEne</h3>
         <p><span class="ic">⌂</span>16B Boulevard Valmy<br>42300 Roanne</p>
-        <a href="tel:+33761081014"><span class="ic">✆</span>07 61 08 10 14</a>
+        <a href="tel:+33761081014"><span class="ic">✆</span>07&nbsp;61&nbsp;08&nbsp;10&nbsp;14</a>
         <a href="mailto:contact@audiene.fr"><span class="ic">✉</span>contact@audiene.fr</a>
         <p style="font-size:.85rem;opacity:.85;margin-top:24px">Paiement en ligne et espace client disponibles sur le site.</p>
       </div>
@@ -539,9 +593,9 @@ footer{background:var(--texte);color:#bdbdbd;padding:46px 0 30px;font-size:.85re
     <div class="pied">
       <div><img src="https://www.audiene.fr/images/logo.png" alt="AudiEne"><br>Audit énergétique Roanne<br>16B Boulevard Valmy, 42300 Roanne</div>
       <div>DPE vente et location · DPE projeté<br>Audit énergétique réglementaire et rénovation<br>Mesurages Carrez / Boutin · Mandataire MaPrimeRénov'</div>
-      <div><a href="tel:+33761081014">07 61 08 10 14</a><br><a href="mailto:contact@audiene.fr">contact@audiene.fr</a><br>RCS 930 638 739</div>
+      <div><a href="tel:+33761081014">07&nbsp;61&nbsp;08&nbsp;10&nbsp;14</a><br><a href="mailto:contact@audiene.fr">contact@audiene.fr</a><br>RCS 930 638 739</div>
     </div>
-    <p class="mention">Maquette de démonstration non officielle, réalisée à partir du site public audiene.fr. Couleurs, typographie, logo, photos, pictogrammes, intitulés et avis repris du site actuel (aucune photo d'illustration extérieure). L'outil « de quoi avez-vous besoin ? » donne une orientation générale à partir des règles publiées (loi Climat et Résilience) et ne remplace pas l'analyse du diagnostiqueur. Tout est ajustable : textes, couleurs, présentation.</p>
+    <p class="mention">Maquette de démonstration non officielle, réalisée à partir du site public audiene.fr. Couleurs, typographie, logo, photos, pictogrammes, intitulés et avis repris du site actuel (aucune photo d'illustration extérieure). L'outil «&nbsp;de quoi avez-vous besoin&nbsp;?&nbsp;» donne une orientation générale à partir des règles publiées (loi Climat et Résilience) et ne remplace pas l'analyse du diagnostiqueur. Tout est ajustable&nbsp;: textes, couleurs, présentation.</p>
   </div>
 </footer>
 

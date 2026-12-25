@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Peillard SAS — Électricien à Montbrison et dans le Forez | Neuf et rénovation</title>
 <meta name="description" content="Peillard SAS, électricité générale à Montbrison : installation, rénovation, mise en sécurité, dépannage, VMC et chauffage électrique, en neuf comme en rénovation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -224,8 +225,8 @@ footer .wordmark b{color:#fff}
   .result{position:static}
 }
 @media (max-width:760px){
-  .menu{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid #e6e9e4;transform:translateY(-130%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid #e6e9e4;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .tel-head .btn{display:none}
   .services,.opts{grid-template-columns:1fr}
@@ -237,6 +238,15 @@ footer .wordmark b{color:#fff}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
+}
+/* tablette : le menu ne touche plus le nom */
+@media(min-width:761px) and (max-width:900px){.menu{gap:14px;font-size:13px}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:819px){
+  .menu{position:fixed;inset:72px 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid rgb(230, 233, 228);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .tel-head .btn{display:none}
 }
 </style>
 <script type="application/ld+json">
@@ -252,6 +262,42 @@ footer .wordmark b{color:#fff}
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:30","closes":"17:30"}],
   "logo":"https://le-de.cdn-website.com/4e61be170a27473ab983ef163da744ac/dms3rep/multi/opt/5e3bfb8f4e0000730879a656_os-db9c7645-96w.png"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -272,7 +318,7 @@ footer .wordmark b{color:#fff}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="tel-head">
-      <a class="btn btn-vert" href="tel:+33477585900">04 77 58 59 00</a>
+      <a class="btn btn-vert" href="tel:+33477585900">04&nbsp;77&nbsp;58&nbsp;59&nbsp;00</a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -291,7 +337,7 @@ footer .wordmark b{color:#fff}
       </div>
       <div class="hero-infos rv">
         <span>21 avenue Allard, Montbrison</span>
-        <span>Lun – Ven · 7h–12h / 13h30–17h30</span>
+        <span>Lun – Ven · 7h–&#8288;12h / 13h30–&#8288;17h30</span>
         <span>Devis gratuit</span>
       </div>
     </div>
@@ -317,8 +363,8 @@ footer .wordmark b{color:#fff}
         <div class="eyebrow rv">À propos</div>
         <h2 class="rv">Une entreprise <strong>montbrisonnaise</strong>, à taille humaine</h2>
       </div>
-      <blockquote class="rv">« Disposant d'une équipe qualifiée, l'entreprise vous propose un service de qualité en installation électrique. »</blockquote>
-      <p class="rv" style="margin-top:20px;color:var(--gris)">Installation, rénovation, mise en conformité, dépannage, mais aussi ventilation et chauffage électrique : Peillard SAS intervient chez les particuliers comme pour les professionnels et les commerces.</p>
+      <blockquote class="rv">«&nbsp;Disposant d'une équipe qualifiée, l'entreprise vous propose un service de qualité en installation électrique.&nbsp;»</blockquote>
+      <p class="rv" style="margin-top:20px;color:var(--gris)">Installation, rénovation, mise en conformité, dépannage, mais aussi ventilation et chauffage électrique&nbsp;: Peillard SAS intervient chez les particuliers comme pour les professionnels et les commerces.</p>
       <div class="facts rv">
         <div class="fact"><b>2011</b><span>Création de l'entreprise</span></div>
         <div class="fact"><b>Neuf & réno</b><span>Tous types de chantiers</span></div>
@@ -340,7 +386,7 @@ footer .wordmark b{color:#fff}
       <p class="rv">Les prestations ci-dessous reprennent celles déclarées par l'entreprise dans ses fiches d'annuaire.</p>
     </div>
     <div class="services">
-      <article class="svc rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Installation électrique</h3><p>Maisons neuves, bâtiments, locaux professionnels : installation complète, courant faible et courant fort.</p></article>
+      <article class="svc rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Installation électrique</h3><p>Maisons neuves, bâtiments, locaux professionnels&nbsp;: installation complète, courant faible et courant fort.</p></article>
       <article class="svc rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Rénovation électrique</h3><p>Remise à neuf d'une installation ancienne, remplacement du tableau électrique.</p></article>
       <article class="svc rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Mise en sécurité & conformité</h3><p>Mise aux normes, vérification d'installation, contrôle électrique des ERP.</p></article>
       <article class="svc rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Dépannage</h3><p>Recherche et réparation de pannes électriques.</p></article>
@@ -357,14 +403,14 @@ footer .wordmark b{color:#fff}
     <div class="s-head">
       <div class="eyebrow rv">Outil en ligne</div>
       <h2 class="rv">Le <strong>check-up</strong> de votre installation, en 1 minute</h2>
-      <p class="rv">Quelques questions simples, sans rien démonter. À la fin, votre demande est prête à envoyer à l'entreprise : elle sait déjà de quoi il s'agit avant de vous rappeler.</p>
+      <p class="rv">Quelques questions simples, sans rien démonter. À la fin, votre demande est prête à envoyer à l'entreprise&nbsp;: elle sait déjà de quoi il s'agit avant de vous rappeler.</p>
     </div>
     <div class="tool">
       <div class="panel rv">
         <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
 
         <div class="q active" data-q="0">
-          <h3>Quel est votre besoin ?</h3>
+          <h3>Quel est votre besoin&nbsp;?</h3>
           <p class="hint">Choisissez ce qui se rapproche le plus de votre situation.</p>
           <div class="opts" data-key="besoin">
             <button class="opt" data-v="Panne / dépannage">Panne ou coupure<small>Ça disjoncte, plus de courant…</small></button>
@@ -380,9 +426,9 @@ footer .wordmark b{color:#fff}
           <h3>Votre bâtiment</h3>
           <p class="hint">L'âge de l'installation donne une bonne idée de son état.</p>
           <div class="opts" data-key="age">
-            <button class="opt" data-v="Moins de 15 ans" data-s="0">Moins de 15 ans</button>
-            <button class="opt" data-v="15 à 30 ans" data-s="1">Entre 15 et 30 ans</button>
-            <button class="opt" data-v="Plus de 30 ans" data-s="2">Plus de 30 ans</button>
+            <button class="opt" data-v="Moins de 15 ans" data-s="0">Moins de 15&nbsp;ans</button>
+            <button class="opt" data-v="15 à 30 ans" data-s="1">Entre 15 et 30&nbsp;ans</button>
+            <button class="opt" data-v="Plus de 30 ans" data-s="2">Plus de 30&nbsp;ans</button>
             <button class="opt" data-v="Je ne sais pas" data-s="1">Je ne sais pas</button>
           </div>
         </div>
@@ -392,7 +438,7 @@ footer .wordmark b{color:#fff}
           <p class="hint">Cochez tout ce qui correspond (ou rien si tout va bien).</p>
           <div class="checks" id="signes">
             <label class="chk"><input type="checkbox" value="Fusibles à broches / porcelaine au tableau" data-s="3"><span>Le tableau a encore des fusibles à broches ou en porcelaine</span></label>
-            <label class="chk"><input type="checkbox" value="Pas de disjoncteur différentiel 30 mA identifié" data-s="3"><span>Je ne trouve pas d'interrupteur différentiel « 30 mA » au tableau</span></label>
+            <label class="chk"><input type="checkbox" value="Pas de disjoncteur différentiel 30 mA identifié" data-s="3"><span>Je ne trouve pas d'interrupteur différentiel «&nbsp;30 mA&nbsp;» au tableau</span></label>
             <label class="chk"><input type="checkbox" value="Prises sans terre (2 trous)" data-s="2"><span>Certaines prises n'ont pas de broche de terre</span></label>
             <label class="chk"><input type="checkbox" value="Disjonctions fréquentes" data-s="2"><span>Ça disjoncte souvent</span></label>
             <label class="chk"><input type="checkbox" value="Odeur de chaud / prise qui chauffe ou noircie" data-s="4"><span>Odeur de chaud, prise qui chauffe ou noircie</span></label>
@@ -425,7 +471,7 @@ footer .wordmark b{color:#fff}
         <div class="reco" id="reco">Le résultat s'affiche au fur et à mesure de vos réponses.</div>
         <div class="recap" id="recap"></div>
         <a class="btn btn-vert" id="send" href="mailto:egpeillard@laposte.net">Envoyer ma demande</a>
-        <a class="btn btn-ligne" style="color:#cfd3cc" href="tel:+33477585900">Ou appeler le 04 77 58 59 00</a>
+        <a class="btn btn-ligne" style="color:#cfd3cc" href="tel:+33477585900">Ou appeler le 04&nbsp;77&nbsp;58&nbsp;59&nbsp;00</a>
         <p class="disclaimer">Indications générales, qui ne remplacent pas un diagnostic sur place par un professionnel. En cas d'odeur de brûlé ou d'échauffement, coupez le circuit concerné au tableau.</p>
       </aside>
     </div>
@@ -458,7 +504,7 @@ footer .wordmark b{color:#fff}
       <div class="card-contact rv" style="background:#fff">
         <h3>Peillard SAS</h3>
         <div class="line"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div>21 avenue Allard<br>42600 Montbrison</div></div>
-        <div class="line"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+33477585900">04 77 58 59 00</a></div>
+        <div class="line"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+33477585900">04&nbsp;77&nbsp;58&nbsp;59&nbsp;00</a></div>
         <div class="line"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:egpeillard@laposte.net">egpeillard@laposte.net</a></div>
         <iframe class="map" title="Plan d'accès" loading="lazy" src="https://www.google.com/maps?q=21+avenue+Allard+42600+Montbrison&output=embed"></iframe>
       </div>
@@ -466,11 +512,11 @@ footer .wordmark b{color:#fff}
         <h3>Horaires</h3>
         <div class="status" id="status"><i></i><span>—</span></div>
         <table class="horaires" id="horaires">
-          <tr data-d="1"><td>Lundi</td><td>7h – 12h · 13h30 – 17h30</td></tr>
-          <tr data-d="2"><td>Mardi</td><td>7h – 12h · 13h30 – 17h30</td></tr>
-          <tr data-d="3"><td>Mercredi</td><td>7h – 12h · 13h30 – 17h30</td></tr>
-          <tr data-d="4"><td>Jeudi</td><td>7h – 12h · 13h30 – 17h30</td></tr>
-          <tr data-d="5"><td>Vendredi</td><td>7h – 12h · 13h30 – 17h30</td></tr>
+          <tr data-d="1"><td>Lundi</td><td>7h&nbsp;–&#8288;&nbsp;12h · 13h30&nbsp;–&#8288;&nbsp;17h30</td></tr>
+          <tr data-d="2"><td>Mardi</td><td>7h&nbsp;–&#8288;&nbsp;12h · 13h30&nbsp;–&#8288;&nbsp;17h30</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>7h&nbsp;–&#8288;&nbsp;12h · 13h30&nbsp;–&#8288;&nbsp;17h30</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>7h&nbsp;–&#8288;&nbsp;12h · 13h30&nbsp;–&#8288;&nbsp;17h30</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>7h&nbsp;–&#8288;&nbsp;12h · 13h30&nbsp;–&#8288;&nbsp;17h30</td></tr>
           <tr data-d="6"><td>Samedi</td><td>Fermé</td></tr>
           <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
         </table>
@@ -484,7 +530,7 @@ footer .wordmark b{color:#fff}
 </section>
 </main>
 
-<a class="btn btn-vert mobile-call" href="tel:+33477585900">Appeler · 04 77 58 59 00</a>
+<a class="btn btn-vert mobile-call" href="tel:+33477585900">Appeler · 04&nbsp;77&nbsp;58&nbsp;59&nbsp;00</a>
 
 <div class="lightbox" id="lb" role="dialog" aria-label="Photo agrandie"><button aria-label="Fermer">×</button><img alt=""></div>
 
@@ -492,9 +538,9 @@ footer .wordmark b{color:#fff}
   <div class="wrap">
     <div class="foot">
       <div class="wordmark"><b>PEILLARD</b><span>ÉLECTRICITÉ GÉNÉRALE</span></div>
-      <div>Peillard SAS · 21 avenue Allard, 42600 Montbrison · 04 77 58 59 00<br>SIRET 537 850 232 00019</div>
+      <div>Peillard SAS · 21 avenue Allard, 42600 Montbrison · 04&nbsp;77&nbsp;58&nbsp;59&nbsp;00<br>SIRET 537 850 232 00019</div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non publiée et non contractuelle. Textes repris du site actuel de l'entreprise et de ses fiches d'annuaire ; logo et photos de chantiers : visuels réels publiés par l'entreprise. Les couleurs sont relevées sur le logo en basse définition et restent à ajuster avec les fichiers d'origine. Le check-up en ligne donne des indications générales et ne remplace pas un diagnostic sur place. Photo d'équipe ou de façade : à fournir par l'entreprise si souhaité.</p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non publiée et non contractuelle. Textes repris du site actuel de l'entreprise et de ses fiches d'annuaire&nbsp;; logo et photos de chantiers&nbsp;: visuels réels publiés par l'entreprise. Les couleurs sont relevées sur le logo en basse définition et restent à ajuster avec les fichiers d'origine. Le check-up en ligne donne des indications générales et ne remplace pas un diagnostic sur place. Photo d'équipe ou de façade&nbsp;: à fournir par l'entreprise si souhaité.</p>
   </div>
 </footer>
 

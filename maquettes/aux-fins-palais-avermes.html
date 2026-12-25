@@ -260,9 +260,10 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
   .nav .wrap{grid-template-columns:auto 1fr auto}
   .logo{grid-column:1}
   .burger{display:block;grid-column:3}
+  header.nav.open{display:block;margin-top:0;padding:0;border-radius:0;font:inherit}
   .nav.open ul{display:flex;flex-direction:column;position:absolute;left:0;right:0;background:#fff;padding:1rem 6vw;gap:.9rem;box-shadow:0 14px 30px rgba(0,0,0,.08)}
   .nav.open ul.l{top:100%}
-  .nav.open ul.r{top:calc(100% + 150px);justify-content:flex-start;box-shadow:none}
+  .nav.open ul.r{top:calc(100% + 139px);justify-content:flex-start;box-shadow:none}
   .presta{grid-template-columns:repeat(2,1fr)}
   .simu-grid,.hist,.etab{grid-template-columns:1fr}
   .ticket{position:relative;top:0}
@@ -286,6 +287,25 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#carte,#composer,#contact,#etablissements,#prestations,#top{scroll-margin-top:72px}
+/* boutons : garder l'espace entre les deux quand ils passent l'un sous l'autre */
+.hero .reveal-line>.ctas{display:flex}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  .nav ul{display:none}
+  .nav .wrap{grid-template-columns:auto 1fr auto}
+  .logo{grid-column:1}
+  .burger{display:block;grid-column:3}
+  header.nav.open{display:block;margin-top:0;padding:0;border-radius:0;font:inherit}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;left:0;right:0;background:#fff;padding:1rem 6vw;gap:.9rem;box-shadow:0 14px 30px rgba(0,0,0,.08)}
+  .nav.open ul.l{top:100%}
+  .nav.open ul.r{top:calc(100% + 139px);justify-content:flex-start;box-shadow:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero .reveal-line{overflow:visible;clip-path:inset(-10px -5px -14px)}
+/* lisibilité : petit titre détaché de la photo */
+.hero .gm{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -305,6 +325,42 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
     "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:30","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"15:30","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:30","closes":"13:00"}]}
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -313,7 +369,7 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
 <div class="topbar">
   <div class="wrap">
     <div class="left">
-      <a href="tel:+33470443347">☎ 04 70 44 33 47</a>
+      <a href="tel:+33470443347">☎ 04&nbsp;70&nbsp;44&nbsp;33&nbsp;47</a>
       <a href="mailto:contact@aux-finspalais.com">✉ contact@aux-finspalais.com</a>
     </div>
     <div class="mid">Geoffroy Traiteur</div>
@@ -331,7 +387,7 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
     <a class="logo" href="#top" aria-label="Aux Fins Palais, accueil"><img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2023/05/logo-aux-fins-palais.png" alt="Aux Fins Palais"></a>
     <ul class="r">
       <li><a href="#etablissements">Nos établissements</a></li>
-      <li><a href="#histoire">Qui sommes-nous ?</a></li>
+      <li><a href="#histoire">Qui sommes-nous&nbsp;?</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -369,32 +425,32 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
       <article class="card rv" tabindex="0" data-evt="mariage">
         <img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2025/08/Piece-montee-macarons-768x1024.jpeg" alt="Pièce montée en macarons" loading="lazy">
         <div class="in"><div class="ico"><svg viewBox="0 0 32 32"><circle cx="12" cy="19" r="7"/><circle cx="20" cy="19" r="7"/><path d="M16 9c-1.5-2.5-5-1.5-4 1l4 3 4-3c1-2.5-2.5-3.5-4-1z"/></svg></div>
-        <h3>Mariage</h3><p>Du vin d'honneur au brunch, repas assis ou buffet debout, avec dégustation avant le grand jour.</p><span class="go">Composer →</span></div>
+        <h3>Mariage</h3><p>Du vin d'honneur au brunch, repas assis ou buffet debout, avec dégustation avant le grand jour.</p><span class="go">Composer&nbsp;→</span></div>
       </article>
       <article class="card rv d1" tabindex="0" data-evt="repas">
         <img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2026/07/Presentation-Cote-de-boeuf-1024x768.png" alt="Côte de bœuf présentée" loading="lazy">
         <div class="in"><div class="ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><path d="M5 7v18M3 7v5a2 2 0 004 0V7M27 7c-2 0-3 3-3 7h3v11"/></svg></div>
-        <h3>Dîner, déjeuner assis</h3><p>Un repas servi à l'assiette, construit selon vos envies et votre budget.</p><span class="go">Composer →</span></div>
+        <h3>Dîner, déjeuner assis</h3><p>Un repas servi à l'assiette, construit selon vos envies et votre budget.</p><span class="go">Composer&nbsp;→</span></div>
       </article>
       <article class="card rv d2" tabindex="0" data-evt="cocktail">
         <img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2024/05/Vin-dhonneur-Verrines-et-cuilleres.jpg" alt="Verrines et cuillères de vin d'honneur" loading="lazy">
         <div class="in"><div class="ico"><svg viewBox="0 0 32 32"><path d="M9 6h14l-7 10zM16 16v10M11 26h10"/><circle cx="23" cy="7" r="3"/></svg></div>
-        <h3>Cocktails</h3><p>Formule clé en main, juste à disposer sur une table : pas de préparatifs, ni de vaisselle.</p><span class="go">Composer →</span></div>
+        <h3>Cocktails</h3><p>Formule clé en main, juste à disposer sur une table&nbsp;: pas de préparatifs, ni de vaisselle.</p><span class="go">Composer&nbsp;→</span></div>
       </article>
       <article class="card rv" tabindex="0" data-evt="buffet">
         <img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2024/03/Charcuterie_1.34.1-1-1536x864.png" alt="Planche de charcuterie" loading="lazy">
         <div class="in"><div class="ico"><svg viewBox="0 0 32 32"><path d="M4 22h24M6 25h20M9 22v-6h4v6M15 22v-6h4v6M21 22v-6h4v6M11 16V8M17 16V8M23 16V8"/></svg></div>
-        <h3>Buffets</h3><p>Froid ou avec un plat chaud : livraison, service, vaisselle, verrerie et nappage selon le nombre d'invités.</p><span class="go">Composer →</span></div>
+        <h3>Buffets</h3><p>Froid ou avec un plat chaud&nbsp;: livraison, service, vaisselle, verrerie et nappage selon le nombre d'invités.</p><span class="go">Composer&nbsp;→</span></div>
       </article>
       <article class="card rv d1" tabindex="0" data-evt="plateaux">
         <img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2024/02/Plateaux-repas-froid.jpg" alt="Plateau repas froid" loading="lazy">
         <div class="in"><div class="ico"><svg viewBox="0 0 32 32"><rect x="5" y="14" width="22" height="9" rx="2"/><path d="M8 14v-2h16v2M12 6c0 2 2 2 2 4M16 6c0 2 2 2 2 4M20 6c0 2 2 2 2 4"/></svg></div>
-        <h3>Plateaux repas</h3><p>Livrés sur votre lieu de travail à Moulins, Avermes, Yzeure, Toulon-sur-Allier et communes proches.</p><span class="go">Composer →</span></div>
+        <h3>Plateaux repas</h3><p>Livrés sur votre lieu de travail à Moulins, Avermes, Yzeure, Toulon-sur-Allier et communes proches.</p><span class="go">Composer&nbsp;→</span></div>
       </article>
       <article class="card rv d2" tabindex="0" data-evt="entreprise">
         <img src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2026/07/Atelier-Decoupe-Jambo-Eric-653x1024.jpeg" alt="Atelier découpe de jambon" loading="lazy">
         <div class="in"><div class="ico"><svg viewBox="0 0 32 32"><path d="M6 26l6-16 10 10zM12 10l2-4M22 20l4-2M18 6l1 3M26 12l-3 1"/></svg></div>
-        <h3>Événements d'entreprises</h3><p>Séminaires, réceptions, ateliers animés par un cuisinier : foie gras, mer, bar à charcuterie…</p><span class="go">Composer →</span></div>
+        <h3>Événements d'entreprises</h3><p>Séminaires, réceptions, ateliers animés par un cuisinier&nbsp;: foie gras, mer, bar à charcuterie…</p><span class="go">Composer&nbsp;→</span></div>
       </article>
     </div>
   </div>
@@ -421,7 +477,7 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
         <h3><i>3</i>Nombre d'invités</h3>
         <div class="range"><input type="range" id="nb" min="6" max="200" value="30" aria-label="Nombre d'invités"><output id="nbout">30</output></div>
         <p class="hint" id="hint">À partir de 6 personnes.</p>
-        <label class="opt" id="optEco"><input type="checkbox" id="eco"> Plateau en pulpe végétale compostable (+2 € par plateau)</label>
+        <label class="opt" id="optEco"><input type="checkbox" id="eco"> Plateau en pulpe végétale compostable (+2&nbsp;€ par plateau)</label>
         <label class="opt"><input type="checkbox" id="livr" checked> Livraison sur le lieu de l'événement</label>
         <label class="opt"><input type="checkbox" id="vaiss"> Location de vaisselle, verrerie et nappage</label>
       </div>
@@ -432,17 +488,17 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
         <ul id="menu"></ul>
         <div class="cond" id="cond"></div>
         <a class="btn" id="send" href="#">Envoyer ma demande de devis</a>
-        <a class="alt" href="tel:+33470443347">ou appeler le 04 70 44 33 47</a>
+        <a class="alt" href="tel:+33470443347">ou appeler le 04&nbsp;70&nbsp;44&nbsp;33&nbsp;47</a>
       </aside>
     </div>
-    <p class="note">Prix TTC repris des propositions « Buffet », « Cocktail dînatoire 2027 » et « Plateaux repas Automne-Hiver 2026 » publiées par Aux Fins Palais. Livraison, service et location chiffrés sur devis. Mariages et repas assis : tarification sur rendez-vous.</p>
+    <p class="note">Prix TTC repris des propositions «&nbsp;Buffet&nbsp;», «&nbsp;Cocktail dînatoire 2027&nbsp;» et «&nbsp;Plateaux repas Automne-Hiver 2026&nbsp;» publiées par Aux Fins Palais. Livraison, service et location chiffrés sur devis. Mariages et repas assis&nbsp;: tarification sur rendez-vous.</p>
   </div>
 </section>
 
 <div class="carte" id="carte">
   <div class="wrap">
     <div class="cl rv"><svg viewBox="0 0 64 40"><path d="M6 32h52M10 32a22 22 0 0144 0M32 10V6M28 6h8"/></svg></div>
-    <div class="rv d1"><h2 class="script">À la carte</h2><p>Retrouvez notre carte du moment : la carte de Noël est disponible</p></div>
+    <div class="rv d1"><h2 class="script">À la carte</h2><p>Retrouvez notre carte du moment</p></div>
     <a class="btn rv d2" href="https://www.auxfinspalais-traiteur.fr/notre-carte/">Consulter</a>
   </div>
 </div>
@@ -497,9 +553,9 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
           <h3>La boutique traiteur</h3>
           <p>À deux pas de la place d'Allier, 26/28 rue Datas (voie piétonne) à Moulins.</p>
           <div class="spec"><span>Pâté aux pommes de terre</span><span>Pompe aux grattons</span><span>Pâté à la viande</span><span>Plats cuisinés</span><span>Planches apéritives</span><span>Coffrets de l'Allier</span><span>Vins</span></div>
-          <p class="hor"><b>Mardi au samedi</b> 8 h 30 – 13 h 30 · 15 h 30 – 19 h 30<br><b>Dimanche</b> 8 h 30 – 13 h 00</p>
+          <p class="hor"><b>Mardi au samedi</b> 8&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;13&nbsp;h&nbsp;30 · 15&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;19&nbsp;h&nbsp;30<br><b>Dimanche</b> 8&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;13&nbsp;h&nbsp;00</p>
           <span class="open" id="open"><i></i><em id="openTxt">…</em></span>
-          <p class="hor">Commandes : <a href="tel:+33470440750"><b>04 70 44 07 50</b></a></p>
+          <p class="hor">Commandes&nbsp;: <a href="tel:+33470440750"><b>04&nbsp;70&nbsp;44&nbsp;07&nbsp;50</b></a></p>
         </div>
       </div>
       <div class="lieux">
@@ -521,7 +577,7 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
     <div class="head rv"><h2 class="script">Parlons de votre événement</h2><p>Chaque dossier est étudié individuellement. Nous portons un intérêt à chaque demande.</p></div>
     <div class="contact-cards rv">
       <div><h4>Nous rencontrer</h4><p>Zone C Cap Nord<br>03000 Avermes</p></div>
-      <div><h4>Discuter de votre projet</h4><p><a href="tel:+33470443347">04 70 44 33 47</a></p></div>
+      <div><h4>Discuter de votre projet</h4><p><a href="tel:+33470443347">04&nbsp;70&nbsp;44&nbsp;33&nbsp;47</a></p></div>
       <div><h4>Nous écrire</h4><p><a href="mailto:contact@aux-finspalais.com">contact@aux-finspalais.com</a></p></div>
     </div>
     <p style="text-align:center;margin-top:2rem"><a class="btn btn-rouge" href="#composer">Composer ma réception</a></p>
@@ -532,7 +588,7 @@ footer .legal{font-size:.8rem;color:var(--brun);margin-top:2.5rem;max-width:860p
 <footer>
   <img class="logo-f" src="https://www.auxfinspalais-traiteur.fr/wp-content/uploads/2023/05/logo-aux-fins-palais.png" alt="Aux Fins Palais">
   <p class="sub">Geoffroy Traiteur</p>
-  <p class="legal">Maquette de démonstration réalisée pour Aux Fins Palais. Toutes les photos sont celles publiées par Aux Fins Palais sur son site actuel ; logo et couleurs relevés sur ce même site (la police script d'origine, Shelley, est remplacée provisoirement par une police proche). Prix indicatifs et non contractuels, repris des propositions en téléchargement sur auxfinspalais-traiteur.fr ; livraison, service et location restent sur devis. Aucune donnée n'est envoyée : le bouton de demande prépare simplement un e-mail.</p>
+  <p class="legal">Maquette de démonstration réalisée pour Aux Fins Palais. Toutes les photos sont celles publiées par Aux Fins Palais sur son site actuel&nbsp;; logo et couleurs relevés sur ce même site (la police script d'origine, Shelley, est remplacée provisoirement par une police proche). Prix indicatifs et non contractuels, repris des propositions en téléchargement sur auxfinspalais-traiteur.fr&nbsp;; livraison, service et location restent sur devis. Aucune donnée n'est envoyée&nbsp;: le bouton de demande prépare simplement un e-mail.</p>
 </footer>
 
 <a class="callfab" href="tel:+33470443347" aria-label="Appeler Aux Fins Palais"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg></a>

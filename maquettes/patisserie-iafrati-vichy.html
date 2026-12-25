@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pâtisserie Iafrati — Pâtissier chocolatier à Vichy | Carte des fêtes 2026</title>
+<title>Pâtisserie Iafrati — Pâtissier chocolatier à Vichy | Commande en ligne</title>
 <meta name="description" content="Cédric Iafrati, artisan pâtissier, chocolatier et glacier à Vichy et Creuzier-le-Vieux : bûches de Noël 2026, entremets, chocolats maison et créations sur-mesure.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,7 +216,7 @@ footer .mention{max-width:640px}
   .hero-visuel{height:400px}
   .hero-visuel .pastille{width:105px;height:105px}
   .nav ul{display:none;position:absolute;left:0;right:0;top:58px;background:var(--petrole);flex-direction:column;padding:.6rem 16px 1rem}
-  .nav ul.ouvert{display:flex}
+  .nav ul.ouvert{display:flex;align-items:stretch;border-radius:0;font-size:1rem;font-weight:400}
   .burger{display:block}
   .nav .wrap{justify-content:space-between}
   .boutique{grid-template-columns:1fr}
@@ -235,6 +235,10 @@ footer .mention{max-width:640px}
   .rv{opacity:1;transform:none}
   .flocon{display:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#boutiques,#panier{scroll-margin-top:78px}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(2.2rem, 1.4rem + 3.2vw, 3.8rem),6.1vh)}}
 </style>
 <script type="application/ld+json">
 {
@@ -260,6 +264,42 @@ footer .mention{max-width:640px}
   "sameAs":["https://www.instagram.com/patisserie.iafrati/","https://www.facebook.com/patisserieiafrativichy"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -280,7 +320,7 @@ footer .mention{max-width:640px}
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
     <ul id="menu">
       <li><a href="#creations">Créations gourmandes</a></li>
-      <li><a href="#fetes">Carte des fêtes</a></li>
+      <li><a href="#fetes">Commander</a></li>
       <li><a href="#sur-mesure">Créations sur-mesure</a></li>
       <li><a href="#boutiques">Nos boutiques</a></li>
       <li><a href="#equipe">Équipe</a></li>
@@ -294,15 +334,15 @@ footer .mention{max-width:640px}
 <section class="hero" aria-labelledby="h-hero" style="padding:0">
   <div class="wrap">
     <div class="rv">
-      <span class="etiquette">Carte des fêtes 2026</span>
-      <h1 id="h-hero">Fêtez vos fêtes !<span class="script">avec la Pâtisserie Iafrati</span></h1>
+      <span class="etiquette">Exemple avec votre carte des fêtes 2026</span>
+      <h1 id="h-hero">Fêtez vos fêtes&nbsp;!<span class="script">avec la Pâtisserie Iafrati</span></h1>
       <p class="lead">Bûches pâtissières, bûches glacées, ballotins de chocolats maison… Choisissez vos créations festives directement ici, sans télécharger la carte, et récupérez-les le jour J dans l'une de nos deux boutiques.</p>
       <div class="compte" aria-live="polite">
         <div><b id="c1">–</b><span>jours pour commander<br>pour les 23 et 24 déc.</span></div>
         <div><b id="c2">–</b><span>jours pour commander<br>pour les 30 et 31 déc.</span></div>
       </div>
       <div class="ctas">
-        <a class="btn btn-petrole" href="#fetes">Composer ma commande des fêtes</a>
+        <a class="btn btn-petrole" href="#fetes">Composer ma commande</a>
         <a class="btn btn-ligne" href="#boutiques">Nos boutiques</a>
       </div>
     </div>
@@ -340,7 +380,7 @@ footer .mention{max-width:640px}
 <section class="outil" id="fetes" aria-labelledby="h-fetes">
   <div class="wrap">
     <h2 class="titre rv" id="h-fetes">Votre commande des fêtes <span class="script" style="font-size:1.2em">en quelques clics</span></h2>
-    <p class="sous rv">Toute la carte des fêtes 2026, photos et prix compris. Filtrez, choisissez la taille, ajoutez à votre panier : la date limite de commande se vérifie toute seule.</p>
+    <p class="sous rv">Toute la carte des fêtes 2026, photos et prix compris. Filtrez, choisissez la taille, ajoutez à votre panier&nbsp;: la date limite de commande se vérifie toute seule. La même page peut servir ensuite pour les galettes, la Saint-Valentin ou Pâques.</p>
 
     <div class="filtres" role="group" aria-label="Filtrer la carte">
       <button class="filtre" aria-pressed="true" data-f="tout">Toute la carte</button>
@@ -357,7 +397,7 @@ footer .mention{max-width:640px}
       <aside class="panier" id="panier" aria-labelledby="h-panier">
         <h3 id="h-panier">Mon panier des fêtes <small id="nb">0 article</small></h3>
         <ul id="liste"></ul>
-        <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+        <div class="total"><span>Total</span><span id="total">0,00&nbsp;€</span></div>
         <div class="remise" id="remise"></div>
 
         <label for="boutique">Retrait en boutique</label>
@@ -377,10 +417,10 @@ footer .mention{max-width:640px}
 
         <div class="actions">
           <a class="btn btn-petrole" href="https://patisserieiafrati.shop-and-go.fr/" target="_blank" rel="noopener">Finaliser sur la boutique en ligne</a>
-          <a class="btn btn-ligne" href="tel:+33470321869">Commander par téléphone · 04 70 32 18 69</a>
+          <a class="btn btn-ligne" href="tel:+33470321869">Commander par téléphone · 04&nbsp;70&nbsp;32&nbsp;18&nbsp;69</a>
           <button class="btn btn-ligne" id="copier" type="button">Copier mon récapitulatif</button>
         </div>
-        <p class="note">Code <b>NOEL2026</b> : -10 % sur la boutique en ligne dès 50 € d'achat (selon la carte des fêtes 2026). Fermé le 25 décembre et le 1er janvier.</p>
+        <p class="note">Code <b>NOEL2026</b>&nbsp;: -10&nbsp;% sur la boutique en ligne dès 50&nbsp;€ d'achat (selon la carte des fêtes 2026). Fermé le 25 décembre et le 1er janvier.</p>
       </aside>
     </div>
   </div>
@@ -389,12 +429,12 @@ footer .mention{max-width:640px}
 <section id="douceurs" aria-labelledby="h-douceurs">
   <div class="wrap">
     <h2 class="titre rv" id="h-douceurs">Ballotins et délices sucrés</h2>
-    <p class="sous rv">Tous nos chocolats sont enrobés à partir d'un chocolat noir à 70 % (Guanaja Valrhona) ou d'un chocolat au lait à 40 % (Jivara Valrhona).</p>
+    <p class="sous rv">Tous nos chocolats sont enrobés à partir d'un chocolat noir à 70&nbsp;% (Guanaja Valrhona) ou d'un chocolat au lait à 40&nbsp;% (Jivara Valrhona).</p>
     <div class="douceurs">
-      <div class="douceur rv"><h3>Ballotins</h3><dl><dt>Boîte de 125 g</dt><dd>18,75 €</dd><dt>Boîte de 250 g</dt><dd>37,50 €</dd><dt>Boîte de 350 g</dt><dd>52,50 €</dd><dt>Boîte de 500 g</dt><dd>75 €</dd><dt>En vrac, le kg</dt><dd>150 €</dd></dl></div>
-      <div class="douceur rv"><h3>Macarons &amp; mignardises</h3><dl><dt>Coffret de 15 macarons</dt><dd>18 €</dd><dt>Coffret de 20 macarons</dt><dd>23 €</dd><dt>Plateau de 16 mignardises</dt><dd>22 €</dd><dt>Plateau de 25 mignardises</dt><dd>34 €</dd></dl></div>
-      <div class="douceur rv"><h3>Petits plaisirs</h3><dl><dt>Orangettes, le kg</dt><dd>150 €</dd><dt>Mendiants, le kg</dt><dd>150 €</dd><dt>Marrons glacés, le kg</dt><dd>120 €</dd><dt>Amours de cerises, le kg</dt><dd>60 €</dd><dt>Ours en guimauve</dt><dd>4 €</dd><dt>Coffret 6 oursons</dt><dd>18 €</dd></dl></div>
-      <div class="douceur rv"><h3>Gourmandises salées</h3><dl><dt>Pain surprise petit</dt><dd>30 €</dd><dt>Pain surprise grand</dt><dd>45 €</dd><dt>Pompes (pièce)</dt><dd>15 €</dd><dt>Pâté en croûte Richelieu, le kg</dt><dd>50 €</dd><dt>Foie gras, les 100 g</dt><dd>15 €</dd><dt>Petits fours, le kg</dt><dd>60 €</dd></dl></div>
+      <div class="douceur rv"><h3>Ballotins</h3><dl><dt>Boîte de 125 g</dt><dd>18,75&nbsp;€</dd><dt>Boîte de 250 g</dt><dd>37,50&nbsp;€</dd><dt>Boîte de 350 g</dt><dd>52,50&nbsp;€</dd><dt>Boîte de 500 g</dt><dd>75&nbsp;€</dd><dt>En vrac, le kg</dt><dd>150&nbsp;€</dd></dl></div>
+      <div class="douceur rv"><h3>Macarons &amp; mignardises</h3><dl><dt>Coffret de 15 macarons</dt><dd>18&nbsp;€</dd><dt>Coffret de 20 macarons</dt><dd>23&nbsp;€</dd><dt>Plateau de 16 mignardises</dt><dd>22&nbsp;€</dd><dt>Plateau de 25 mignardises</dt><dd>34&nbsp;€</dd></dl></div>
+      <div class="douceur rv"><h3>Petits plaisirs</h3><dl><dt>Orangettes, le kg</dt><dd>150&nbsp;€</dd><dt>Mendiants, le kg</dt><dd>150&nbsp;€</dd><dt>Marrons glacés, le kg</dt><dd>120&nbsp;€</dd><dt>Amours de cerises, le kg</dt><dd>60&nbsp;€</dd><dt>Ours en guimauve</dt><dd>4&nbsp;€</dd><dt>Coffret 6 oursons</dt><dd>18&nbsp;€</dd></dl></div>
+      <div class="douceur rv"><h3>Gourmandises salées</h3><dl><dt>Pain surprise petit</dt><dd>30&nbsp;€</dd><dt>Pain surprise grand</dt><dd>45&nbsp;€</dd><dt>Pompes (pièce)</dt><dd>15&nbsp;€</dd><dt>Pâté en croûte Richelieu, le kg</dt><dd>50&nbsp;€</dd><dt>Foie gras, les 100 g</dt><dd>15&nbsp;€</dd><dt>Petits fours, le kg</dt><dd>60&nbsp;€</dd></dl></div>
     </div>
   </div>
 </section>
@@ -404,14 +444,14 @@ footer .mention{max-width:640px}
     <div class="img rv"><img loading="lazy" src="https://patisserieiafrati.com/wp-content/uploads/2021/09/numbercake.jpg" alt="Number cake de la Pâtisserie Iafrati"></div>
     <div class="rv">
       <h2 id="h-sm" style="text-transform:uppercase">Créations sur-mesure</h2>
-      <p><span class="script" style="font-size:1.8rem">l'alliée de toutes vos envies gourmandes et créatives !</span></p>
-      <p>Mariage, anniversaire, apéritif, soirée festive : du produit de boulangerie aux bouchées salées, en passant par la pâtisserie et les incontournables entremets, wedding cakes et number cakes, tout est réalisable sur-mesure par Cédric Iafrati et son équipe.</p>
+      <p><span class="script" style="font-size:1.8rem">l'alliée de toutes vos envies gourmandes et créatives&nbsp;!</span></p>
+      <p>Mariage, anniversaire, apéritif, soirée festive&nbsp;: du produit de boulangerie aux bouchées salées, en passant par la pâtisserie et les incontournables entremets, wedding cakes et number cakes, tout est réalisable sur-mesure par Cédric Iafrati et son équipe.</p>
       <ol class="etapes">
         <li><b>Vous nous parlez de votre événement</b>, par téléphone ou directement en boutique.</li>
         <li><b>Nous imaginons ensemble</b> les délices qui rendront votre moment unique, et établissons votre devis.</li>
         <li><b>Pensez à commander 1 à 2 semaines avant le jour J</b>, selon votre demande et la période de l'année.</li>
       </ol>
-      <a class="btn btn-petrole" href="#contact">Contactez-nous !</a>
+      <a class="btn btn-petrole" href="#contact">Contactez-nous&nbsp;!</a>
     </div>
   </div>
 </section>
@@ -419,7 +459,7 @@ footer .mention{max-width:640px}
 <section id="equipe" aria-labelledby="h-eq">
   <div class="wrap">
     <h2 class="titre rv" id="h-eq">L'équipe</h2>
-    <p class="sous rv">Team labo et team boutique : le duo gagnant de la pâtisserie Iafrati !</p>
+    <p class="sous rv">Team labo et team boutique&nbsp;: le duo gagnant de la pâtisserie Iafrati&nbsp;!</p>
     <div class="equipe">
       <div class="membre rv"><div class="ini">C</div><b>Cédric</b><span>Le chef</span></div>
       <div class="membre rv"><div class="ini">B</div><b>Bruno</b><span>Le chef pâtissier</span></div>
@@ -441,9 +481,9 @@ footer .mention{max-width:640px}
           <div class="ouvert" id="o1"><i></i><span>…</span></div>
           <h3>Boutique<br>Vichy Centre</h3>
           <p>3 place de la Victoire<br>03200 VICHY</p>
-          <p class="horaires">Lundi : fermé<br>Mardi – samedi : 7h30 – 19h00<br>Dimanche : 7h30 – 18h00</p>
+          <p class="horaires">Lundi&nbsp;: fermé<br>Mardi – samedi&nbsp;: 7h30&nbsp;–&#8288;&nbsp;19h00<br>Dimanche&nbsp;: 7h30&nbsp;–&#8288;&nbsp;18h00</p>
           <p>Salon de thé, sur place ou à emporter</p>
-          <a href="tel:+33470321869">04 70 32 18 69</a> · <em>choix numéro 1</em>
+          <a href="tel:+33470321869">04&nbsp;70&nbsp;32&nbsp;18&nbsp;69</a> · <em>choix numéro 1</em>
         </div>
       </article>
       <article class="boutique rv">
@@ -452,16 +492,16 @@ footer .mention{max-width:640px}
           <div class="ouvert" id="o2"><i></i><span>…</span></div>
           <h3>Boutique<br>Vichy Rhue</h3>
           <p>74 rue de l'Industrie<br>03300 CREUZIER-LE-VIEUX</p>
-          <p class="horaires">Lundi – vendredi : 6h30 – 19h00<br>Samedi : 8h00 – 19h00<br>Dimanche : 8h00 – 12h30</p>
+          <p class="horaires">Lundi – vendredi&nbsp;: 6h30&nbsp;–&#8288;&nbsp;19h00<br>Samedi&nbsp;: 8h00&nbsp;–&#8288;&nbsp;19h00<br>Dimanche&nbsp;: 8h00&nbsp;–&#8288;&nbsp;12h30</p>
           <p>Parking réservé à la clientèle</p>
-          <a href="tel:+33470321869">04 70 32 18 69</a> · <em>choix numéro 2</em>
+          <a href="tel:+33470321869">04&nbsp;70&nbsp;32&nbsp;18&nbsp;69</a> · <em>choix numéro 2</em>
         </div>
       </article>
     </div>
     <div class="fetes-h rv">
-      <div><b>24 décembre</b>7h30 – 19h</div>
+      <div><b>24 décembre</b>7h30&nbsp;–&#8288;&nbsp;19h</div>
       <div><b>25 décembre</b>Fermé</div>
-      <div><b>31 décembre</b>7h30 – 19h</div>
+      <div><b>31 décembre</b>7h30&nbsp;–&#8288;&nbsp;19h</div>
       <div><b>1er janvier</b>Fermé</div>
       <div><b>Galettes des rois</b>À partir du 2 janvier</div>
     </div>
@@ -480,8 +520,8 @@ footer .mention{max-width:640px}
 <section class="contact" id="contact" aria-labelledby="h-ct">
   <div class="wrap rv">
     <p class="script">Pour une question, un devis ou une information…</p>
-    <h2 id="h-ct" style="text-transform:uppercase">Contactez-nous !</h2>
-    <p>Appelez-nous au 04 70 32 18 69 ou envoyez-nous un mail à contact@patisserieiafrati.com</p>
+    <h2 id="h-ct" style="text-transform:uppercase">Contactez-nous&nbsp;!</h2>
+    <p>Appelez-nous au 04&nbsp;70&nbsp;32&nbsp;18&nbsp;69 ou envoyez-nous un mail à contact@patisserieiafrati.com</p>
     <div class="ctas">
       <a class="btn btn-blanc" href="tel:+33470321869">Appeler la pâtisserie</a>
       <a class="btn btn-blanc" href="mailto:contact@patisserieiafrati.com">Écrire un mail</a>
@@ -493,12 +533,12 @@ footer .mention{max-width:640px}
 
 <footer>
   <div class="wrap">
-    <div>© 2018 – 2026 Pâtisserie Iafrati · 3 place de la Victoire, 03200 Vichy · 74 rue de l'Industrie, 03300 Creuzier-le-Vieux</div>
-    <p class="mention">Maquette de démonstration non contractuelle. Textes, horaires et prix repris du site patisserieiafrati.com et de la carte des fêtes 2026 ; prix donnés à titre indicatif. Photos : visuels réels de la Pâtisserie Iafrati (site et carte des fêtes, photographies Ludovic Combe). Couleurs relevées sur le site actuel ; la police manuscrite du logo est approchée et reste ajustable.</p>
+    <div>© Pâtisserie Iafrati · 3 place de la Victoire, 03200 Vichy · 74 rue de l'Industrie, 03300 Creuzier-le-Vieux</div>
+    <p class="mention">Maquette de démonstration non contractuelle. Textes, horaires et prix repris du site patisserieiafrati.com et de la carte des fêtes 2026&nbsp;; prix donnés à titre indicatif. Photos&nbsp;: visuels réels de la Pâtisserie Iafrati (site et carte des fêtes, photographies Ludovic Combe). Couleurs relevées sur le site actuel&nbsp;; la police manuscrite du logo est approchée et reste ajustable.</p>
   </div>
 </footer>
 
-<a class="mobile-panier" id="mp" href="#panier"><span id="mp-nb">Mon panier</span><span id="mp-total">0,00 €</span></a>
+<a class="mobile-panier" id="mp" href="#panier"><span id="mp-nb">Mon panier</span><span id="mp-total">0,00&nbsp;€</span></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -530,7 +570,7 @@ footer .mention{max-width:640px}
     {id:'bucheron-individuel',n:'Bûcheron individuel',c:'entremets',d:'Cigarettes glacées garnies de glaces et sorbets : vanille framboise ou poire chocolat.',parfums:['Vanille framboise','Poire chocolat'],t:[['Individuel',7]]}
   ];
   const CAT = {patissiere:'Bûche pâtissière',individuelle:'Bûche individuelle',glacee:'Bûche glacée',entremets:'Entremets glacé'};
-  const euro = v => v.toFixed(2).replace('.',',')+' €';
+  const euro = v => v.toFixed(2).replace('.',',')+' €';
   const panier = new Map();
   const zone = document.getElementById('produits');
 
@@ -541,10 +581,10 @@ footer .mention{max-width:640px}
         <span class="cat">${CAT[p.c]}</span>
         <h3>${p.n}</h3>
         <p>${p.d}</p>
-        ${p.t.length>1?`<select aria-label="Taille ${p.n}" data-r="t">${p.t.map((t,i)=>`<option value="${i}">${t[0]} — ${t[1]} €</option>`).join('')}</select>`:`<small style="color:var(--doux)">${p.t[0][0]}</small>`}
+        ${p.t.length>1?`<select aria-label="Taille ${p.n}" data-r="t">${p.t.map((t,i)=>`<option value="${i}">${t[0]} — ${t[1]} €</option>`).join('')}</select>`:`<small style="color:var(--doux)">${p.t[0][0]}</small>`}
         ${p.parfums?`<select aria-label="Parfum ${p.n}" data-r="p">${p.parfums.map(x=>`<option>${x}</option>`).join('')}</select>`:''}
         <div class="ligne-prix">
-          <span class="prix">${p.t[0][1]} €</span>
+          <span class="prix">${p.t[0][1]} €</span>
           <div class="qte"><button type="button" data-a="-" aria-label="Retirer ${p.n}">−</button><output>0</output><button type="button" data-a="+" aria-label="Ajouter ${p.n}">+</button></div>
         </div>
       </div>
@@ -554,7 +594,7 @@ footer .mention{max-width:640px}
     const p = P[i];
     const ts = el.querySelector('[data-r="t"]'), ps = el.querySelector('[data-r="p"]');
     const cle = () => p.id+'|'+(ts?ts.value:0)+'|'+(ps?ps.value:'');
-    const maj = () => { el.querySelector('.prix').textContent = p.t[ts?ts.value:0][1]+' €'; el.querySelector('output').textContent = (panier.get(cle())||{q:0}).q; };
+    const maj = () => { el.querySelector('.prix').textContent = p.t[ts?ts.value:0][1]+' €'; el.querySelector('output').textContent = (panier.get(cle())||{q:0}).q; };
     ts && ts.addEventListener('change', maj); ps && ps.addEventListener('change', maj);
     el.querySelectorAll('.qte button').forEach(b => b.addEventListener('click', () => {
       const k = cle(), t = p.t[ts?ts.value:0];
@@ -578,7 +618,9 @@ footer .mention{max-width:640px}
 
   // Délais (carte des fêtes 2026 : fin des commandes le 21/12 pour 23-24, le 29/12 pour 30-31)
   const limite = j => (j<='2026-12-24') ? new Date('2026-12-21T23:59:59') : new Date('2026-12-29T23:59:59');
-  const jours = d => Math.max(0, Math.ceil((d - new Date())/86400000));
+  // Démonstration : l'outil se cale au 14 décembre 2026, pour rester utilisable une fois les fêtes passées
+  const maintenant = new Date('2026-12-14T10:00:00');
+  const jours = d => Math.max(0, Math.ceil((d - maintenant)/86400000));
   document.getElementById('c1').textContent = jours(limite('2026-12-24'));
   document.getElementById('c2').textContent = jours(limite('2026-12-31'));
 
@@ -597,7 +639,7 @@ footer .mention{max-width:640px}
   function verif(){
     const l = limite(jour.value), j = jours(l);
     const d = l.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-    if (new Date() > l){ alerte.className='alerte non'; alerte.textContent='Les commandes pour ce jour sont closes depuis le '+d+'. Appelez la boutique pour connaître les disponibilités.'; }
+    if (maintenant > l){ alerte.className='alerte non'; alerte.textContent='Les commandes pour ce jour sont closes depuis le '+d+'. Appelez la boutique pour connaître les disponibilités.'; }
     else { alerte.className='alerte'; alerte.textContent='Commande possible jusqu\'au '+d+' inclus — encore '+j+' jour'+(j>1?'s':'')+'.'; }
   }
   jour.addEventListener('change', verif);

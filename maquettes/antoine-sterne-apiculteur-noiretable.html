@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Antoine Sterne — Apiculteur bio dans le Forez | Miels de Noirétable</title>
 <meta name="description" content="Antoine Sterne, apiculteur installé à Noirétable depuis 2018 : miels bio d'acacia, de printemps, de fleurs, de forêt, de montagne et de sapin, propolis. Vente sur les marchés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,8 +58,8 @@ header.nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--miel)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;width:44px;height:44px}
 @media(max-width:900px){
-  .nav ul{position:fixed;inset:68px 0 auto 0;background:var(--noir);flex-direction:column;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);transition:transform .4s var(--ease)}
-  .nav ul.ouvert{transform:none}
+  .nav ul{position:fixed;inset:68px 0 auto 0;background:var(--noir);flex-direction:column;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .nav ul.ouvert{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn.cta-nav{display:none}
 }
@@ -198,6 +199,13 @@ footer p+p{margin-top:.6rem}
 /* abeilles décoratives */
 .abeille{position:absolute;width:22px;height:22px;pointer-events:none;z-index:2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero h1 .mot{opacity:1;transform:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .nav ul{position:fixed;inset:68px 0px auto;background:var(--noir);flex-direction:column;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .nav ul.ouvert{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn.cta-nav{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -212,6 +220,42 @@ footer p+p{margin-top:.6rem}
  "url":"https://antoine-sterne-apiculteur.jimdofree.com/",
  "areaServed":["Forez","Noirétable","Île-de-France","Lyon","Orléans"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -267,7 +311,7 @@ footer p+p{margin-top:.6rem}
       <span class="kicker" style="color:var(--ambre)">Accueil</span>
       <h2 class="titre-sec">Des miels de plaine et de montagne, récoltés dans le Forez</h2>
       <p class="sous">Selon les années, je produis du miel d'acacia, de printemps (fruitiers, aubépine, érable, pissenlit…), de fleurs (ronces, trèfles…), de forêt (miellat), de montagne, de sapin, de bruyère ainsi que de la propolis. Mes ruches sont transhumées sur de courtes distances.</p>
-      <blockquote>« N'hésitez pas si vous avez des remarques, des questions. J'aime échanger sur l'apiculture… »</blockquote>
+      <blockquote>«&nbsp;N'hésitez pas si vous avez des remarques, des questions. J'aime échanger sur l'apiculture…&nbsp;»</blockquote>
       <div class="faits">
         <div><b data-compte="2018">2018</b>Installation à Noirétable</div>
         <div><b data-compte="2019">2019</b>Label Agriculture Biologique</div>
@@ -301,7 +345,7 @@ footer p+p{margin-top:.6rem}
     <div class="reveal">
       <span class="kicker" style="color:var(--ambre)">La vie des abeilles</span>
       <h2 class="titre-sec">Une transhumance courte, de la plaine aux alpages</h2>
-      <p class="sous">L'hiver, les ruches sont disposées pour une part à la montagne, en ruchers fixes, et pour une autre part dans la Plaine du Forez et sur ses coteaux, au plus loin à 40 km. En fin de printemps, elles montent autour de Noirétable, où elles profitent des prairies, alpages et forêts.</p>
+      <p class="sous">L'hiver, les ruches sont disposées pour une part à la montagne, en ruchers fixes, et pour une autre part dans la Plaine du Forez et sur ses coteaux, au plus loin à 40&nbsp;km. En fin de printemps, elles montent autour de Noirétable, où elles profitent des prairies, alpages et forêts.</p>
       <div class="alti">
         <svg viewBox="0 0 400 150" role="img" aria-label="Schéma de la transhumance entre plaine et montagne">
           <defs><linearGradient id="mont" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#282828"/><stop offset="1" stop-color="#555"/></linearGradient></defs>
@@ -317,7 +361,7 @@ footer p+p{margin-top:.6rem}
           <button class="on" data-s="hiver">Hiver</button>
           <button data-s="ete">Fin de printemps & été</button>
         </div>
-        <p id="saisonTxt">Hiver : une partie des colonies reste en ruchers fixes à la montagne, l'autre hiverne dans la Plaine du Forez et sur ses coteaux, au plus loin à 40 km de Noirétable.</p>
+        <p id="saisonTxt">Hiver&nbsp;: une partie des colonies reste en ruchers fixes à la montagne, l'autre hiverne dans la Plaine du Forez et sur ses coteaux, au plus loin à 40&nbsp;km de Noirétable.</p>
       </div>
     </div>
   </div>
@@ -332,7 +376,7 @@ footer p+p{margin-top:.6rem}
       <div class="carte reveal">
         <div class="etape"><i>1</i>Vos miels</div>
         <div id="lignes"></div>
-        <div class="etape"><i>2</i>Où les récupérer ?</div>
+        <div class="etape"><i>2</i>Où les récupérer&nbsp;?</div>
         <div class="points">
           <label><input type="radio" name="point" value="Marché de Noirétable" checked><span><b>Marché de Noirétable</b><small>Un samedi sur deux</small></span></label>
           <label><input type="radio" name="point" value="Les Marchés Paysans, Île-de-France"><span><b>Les Marchés Paysans, Île-de-France</b><small>Montreuil, Pantin, Noisy-le-Sec… selon les dates annoncées</small></span></label>
@@ -349,7 +393,7 @@ footer p+p{margin-top:.6rem}
       <aside class="recap" aria-live="polite">
         <h3>Ma réservation</h3>
         <ul id="recapListe"><li class="vide">Aucun pot sélectionné</li></ul>
-        <div><small style="color:#aaa">Retrait :</small> <b id="recapPoint">Marché de Noirétable</b></div>
+        <div><small style="color:#aaa">Retrait&nbsp;:</small> <b id="recapPoint">Marché de Noirétable</b></div>
         <button class="btn" id="envoyer" disabled>Envoyer ma demande</button>
         <p class="info">La demande ouvre votre messagerie avec un récapitulatif adressé à Antoine. Les quantités sont confirmées selon la récolte de l'année.</p>
       </aside>
@@ -365,8 +409,8 @@ footer p+p{margin-top:.6rem}
       <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=1070x10000:format=jpg/path/s6de53196db23367f/image/i9d600d2a01443345/version/1791798865/image.jpg" alt="" loading="lazy">
       <div>
         <time>Octobre 2026</time>
-        <h3>2026, quel été !</h3>
-        <p>« Malgré cette saison éprouvante, les récoltes de miel ont été très correctes. La végétation a heureusement profité des réserves d'humidité du printemps. […] Ce que je constate c'est que les floraisons sont plus précoces, et qu'elles se rapprochent voire se chevauchent. »</p>
+        <h3>2026, quel été&nbsp;!</h3>
+        <p>«&nbsp;Malgré cette saison éprouvante, les récoltes de miel ont été très correctes. La végétation a heureusement profité des réserves d'humidité du printemps. […] Ce que je constate c'est que les floraisons sont plus précoces, et qu'elles se rapprochent voire se chevauchent.&nbsp;»</p>
         <a class="btn ghost" style="margin-top:1.2rem" href="https://antoine-sterne-apiculteur.jimdofree.com/2026-1/">Lire la suite</a>
       </div>
     </article>
@@ -388,7 +432,7 @@ footer p+p{margin-top:.6rem}
       <h2 class="titre-sec">Contactez-moi</h2>
       <p class="sous">Pour une question sur les miels, une commande ou simplement parler abeilles.</p>
       <div class="coord">
-        <a href="tel:+33630160145"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>06 30 16 01 45</b></span></a>
+        <a href="tel:+33630160145"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>06&nbsp;30&nbsp;16&nbsp;01&nbsp;45</b></span></a>
         <a href="mailto:antoinesterne@protonmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span><b>antoinesterne@protonmail.com</b></span></a>
         <a href="https://www.openstreetmap.org/?mlat=45.816074&mlon=3.766018#map=15/45.816074/3.766018" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>9, rue de la Trava</b><br>42440 Noirétable</span></a>
       </div>
@@ -398,7 +442,7 @@ footer p+p{margin-top:.6rem}
       <ul>
         <li><b>Marché de Noirétable</b><small>Un samedi sur deux</small></li>
         <li><b>Les Marchés Paysans, Île-de-France</b><small>Dates annoncées dans la rubrique Marchés et foires</small></li>
-        <li><b>Orléans et Lyon</b><small>Livraisons : laissez votre adresse mail pour être tenu au courant</small></li>
+        <li><b>Orléans et Lyon</b><small>Livraisons&nbsp;: laissez votre adresse mail pour être tenu au courant</small></li>
       </ul>
       <a class="btn" style="margin-top:1.4rem" href="#reserver">Réserver mes miels</a>
     </div>
@@ -408,8 +452,8 @@ footer p+p{margin-top:.6rem}
 
 <footer>
   <div class="wrap">
-    <p><b style="color:#fff">Antoine Sterne — Apiculteur</b> · 9, rue de la Trava, 42440 Noirétable · 06 30 16 01 45</p>
-    <p>Maquette de démonstration non contractuelle. Photos : vraies photos issues du site actuel d'Antoine Sterne (bandeau « Miel du Forez », portrait, rucher). Couleurs et polices reprises du site actuel, ajustables. Aucun prix n'est affiché ; la liste des miels disponibles et les dates de marchés sont à confirmer par l'apiculteur. Le formulaire de réservation est une démonstration : il prépare un e-mail, sans paiement en ligne.</p>
+    <p><b style="color:#fff">Antoine Sterne — Apiculteur</b> · 9, rue de la Trava, 42440 Noirétable · 06&nbsp;30&nbsp;16&nbsp;01&nbsp;45</p>
+    <p>Maquette de démonstration non contractuelle. Photos&nbsp;: vraies photos issues du site actuel d'Antoine Sterne (bandeau «&nbsp;Miel du Forez&nbsp;», portrait, rucher). Couleurs et polices reprises du site actuel, ajustables. Aucun prix n'est affiché&nbsp;; la liste des miels disponibles et les dates de marchés sont à confirmer par l'apiculteur. Le formulaire de réservation est une démonstration&nbsp;: il prépare un e-mail, sans paiement en ligne.</p>
   </div>
 </footer>
 

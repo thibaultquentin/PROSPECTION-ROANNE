@@ -226,8 +226,8 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
 .mobile-cta{display:none}
 
 @media (max-width:960px){
-  .menu{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--creme);padding:20px;gap:16px;transform:translateY(-130%);transition:transform .35s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--creme);padding:20px;gap:16px;transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility 0s .35s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .intro,.dishes,.planner,.infos{grid-template-columns:1fr}
   .signature{position:relative;top:0}
@@ -249,7 +249,50 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#avis,#carte,#restaurant,#table,#trouver{scroll-margin-top:70px}
+/* lisibilité : fond plus dense derrière le texte */
+.hero::before{background:radial-gradient(rgba(20,17,16,.56),rgba(20,17,16,.8))}
+.hero .tag{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+#hours li{gap:4px 16px}#hours li>span:first-child{white-space:nowrap}#hours li>span:last-child{text-align:right}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo"><b>Maquette de démonstration</b> — proposition de refonte pour Le Coq en Pou(l)pe, non contractuelle</div>
@@ -285,10 +328,10 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
 </section>
 <div class="festoon"></div>
 
-<div class="ribbon" aria-label="Annonce des fêtes">
+<div class="ribbon" aria-label="Annonces">
   <div class="track">
-    <span><i>✦</i> Menu des Fêtes : le 31 décembre au soir et le 1er janvier à midi</span><span><i>✦</i> Pensez au bon cadeau pour les fêtes de Noël</span><span><i>✦</i> Réservations au 04 77 67 17 56</span>
-    <span><i>✦</i> Menu des Fêtes : le 31 décembre au soir et le 1er janvier à midi</span><span><i>✦</i> Pensez au bon cadeau pour les fêtes de Noël</span><span><i>✦</i> Réservations au 04 77 67 17 56</span>
+    <span class="reveillon"><i>✦</i> Menu des Fêtes&nbsp;: le 31 décembre au soir et le 1er janvier à midi</span><span><i>✦</i> Pensez au bon cadeau</span><span><i>✦</i> Réservations au 04&nbsp;77&nbsp;67&nbsp;17&nbsp;56</span>
+    <span class="reveillon"><i>✦</i> Menu des Fêtes&nbsp;: le 31 décembre au soir et le 1er janvier à midi</span><span><i>✦</i> Pensez au bon cadeau</span><span><i>✦</i> Réservations au 04&nbsp;77&nbsp;67&nbsp;17&nbsp;56</span>
   </div>
 </div>
 
@@ -297,11 +340,11 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
     <div class="reveal">
       <div class="kicker">Le restaurant</div>
       <h2>Quand la passion du goût rencontre l'art de recevoir</h2>
-      <p class="lead">Né de l'envie de tourner une nouvelle page après la période du Covid, son nom évoque « avoir le vent en poupe », symbole de renouveau et d'optimisme. Ludovic et Myriam Gagnol ont imaginé un lieu chaleureux où les produits de la terre rencontrent les saveurs de la mer.</p>
-      <p class="lead" style="margin-top:12px">Poissons, fruits de mer, viandes et légumes sont choisis auprès de producteurs locaux, avec une large place au bio et à la saison. Concerts en été comme en hiver, terrasse, salle intimiste : une adresse vivante, à deux pas du Musée Joseph Déchelette et de l'Hôtel de Ville.</p>
+      <p class="lead">Né de l'envie de tourner une nouvelle page après la période du Covid, son nom évoque «&nbsp;avoir le vent en poupe&nbsp;», symbole de renouveau et d'optimisme. Ludovic et Myriam Gagnol ont imaginé un lieu chaleureux où les produits de la terre rencontrent les saveurs de la mer.</p>
+      <p class="lead" style="margin-top:12px">Poissons, fruits de mer, viandes et légumes sont choisis auprès de producteurs locaux, avec une large place au bio et à la saison. Concerts en été comme en hiver, terrasse, salle intimiste&nbsp;: une adresse vivante, à deux pas du Musée Joseph Déchelette et de l'Hôtel de Ville.</p>
       <div class="facts">
-        <div class="fact"><b>5</b><span>semaines : la carte se renouvelle</span></div>
-        <div class="fact"><b>30 ans</b><span>d'expérience du chef, en France et en Suisse</span></div>
+        <div class="fact"><b>5</b><span>semaines&nbsp;: la carte se renouvelle</span></div>
+        <div class="fact"><b>30&nbsp;ans</b><span>d'expérience du chef, en France et en Suisse</span></div>
         <div class="fact"><b>6 j/7</b><span>fermé le mardi, ouvert le dimanche</span></div>
       </div>
     </div>
@@ -336,7 +379,7 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
     <div class="dishes">
       <figure class="signature reveal" id="sig">
         <img id="sigImg" src="https://www.le-coq-en-poulpe-restaurant-roanne.fr/websites/94d12b57174bc13d9e18aaa110e095ca/img/Frame%2076_20240709094953.jpg" alt="Poulpe grillé au safran, la spécialité de la maison" loading="lazy">
-        <figcaption class="cap"><b id="sigT">Notre spécialité : poulpe grillé au safran</b><p id="sigD">29,50 €. Le plat qui a donné son nom à la maison.</p></figcaption>
+        <figcaption class="cap"><b id="sigT">Notre spécialité&nbsp;: poulpe grillé au safran</b><p id="sigD">29,50&nbsp;€. Le plat qui a donné son nom à la maison.</p></figcaption>
       </figure>
       <div>
         <ul class="list" id="list" aria-live="polite"></ul>
@@ -345,11 +388,11 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
     </div>
 
     <div class="menus" style="margin-top:46px">
-      <div class="mcard reveal"><h3>Formule du jour</h3><div class="pr">23 €</div><p>Entrée, plat et dessert. Plat seul 13 €, plat et dessert 18 €.</p></div>
-      <div class="mcard reveal"><h3>La parenthèse</h3><div class="pr">23,50 €</div><p>Moules d'Isigny marinières, frites maison, puis faisselle, glaces artisanales ou mousse au chocolat.</p></div>
-      <div class="mcard reveal"><h3>Menu du coq</h3><div class="pr">35 €</div><p>Velouté ou gâteau de foie, gratin de fruits de mer ou lapin à la moutarde, fromage ou dessert.</p></div>
-      <div class="mcard reveal"><h3>Menu bel horizon</h3><div class="pr">50 €</div><p>Crustacés ou foie gras, poulpe grillé au safran, cabillaud au foie gras ou onglet aux morilles.</p></div>
-      <div class="mcard feast reveal"><h3>Menu des Fêtes</h3><div class="pr">57 € · 70 €</div><p>31 décembre au soir et 1er janvier à midi. 70 € avec poisson et viande. Bûche de la Petite Normande.</p></div>
+      <div class="mcard reveal"><h3>Formule du jour</h3><div class="pr">23&nbsp;€</div><p>Entrée, plat et dessert. Plat seul 13&nbsp;€, plat et dessert 18&nbsp;€.</p></div>
+      <div class="mcard reveal"><h3>La parenthèse</h3><div class="pr">23,50&nbsp;€</div><p>Moules d'Isigny marinières, frites maison, puis faisselle, glaces artisanales ou mousse au chocolat.</p></div>
+      <div class="mcard reveal"><h3>Menu du coq</h3><div class="pr">35&nbsp;€</div><p>Velouté ou gâteau de foie, gratin de fruits de mer ou lapin à la moutarde, fromage ou dessert.</p></div>
+      <div class="mcard reveal"><h3>Menu bel horizon</h3><div class="pr">50&nbsp;€</div><p>Crustacés ou foie gras, poulpe grillé au safran, cabillaud au foie gras ou onglet aux morilles.</p></div>
+      <div class="mcard feast reveillon reveal"><h3>Menu des Fêtes</h3><div class="pr">57&nbsp;€ · 70&nbsp;€</div><p>31 décembre au soir et 1er janvier à midi. 70&nbsp;€ avec poisson et viande. Bûche de la Petite Normande.</p></div>
     </div>
   </div>
 </section>
@@ -360,12 +403,13 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
     <div class="reveal">
       <div class="kicker" style="color:var(--or)">Fêtes, anniversaires, repas de groupe</div>
       <h2>Composez votre table, voyez le total tout de suite</h2>
-      <p class="lead">Choisissez la date, le service et les menus de chacun. Le jour de fermeture et les services du samedi sont pris en compte, le menu des Fêtes s'ajoute de lui-même le 31 au soir et le 1er janvier à midi. Il ne reste qu'à envoyer la demande ou à appeler.</p>
+      <p class="lead">Choisissez la date, le service et les menus de chacun. Le jour de fermeture et les services du samedi sont pris en compte<span class="reveillon">, le menu des Fêtes s'ajoute de lui-même le 31 au soir et le 1er janvier à midi</span>. Il ne reste qu'à envoyer la demande ou à appeler.</p>
+      <script>if(new Date()>new Date('2027-01-01T23:59:59'))document.querySelectorAll('.reveillon').forEach(function(e){e.remove()})</script>
     </div>
     <div class="planner">
       <div class="panel reveal">
         <div class="step">
-          <h3><em>1</em>Quel jour ?</h3>
+          <h3><em>1</em>Quel jour&nbsp;?</h3>
           <div class="row2">
             <div><label class="f" for="date">Date</label><input type="date" id="date"></div>
             <div><span class="f" style="display:block;font-size:13px;color:#e8cfb8;margin-bottom:6px">Service</span>
@@ -389,7 +433,7 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
         </div>
         <div class="cadeau">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D9B26A" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
-          <div><strong style="color:#fff">Envie d'offrir plutôt ?</strong><br><span style="font-size:14px">Le même calcul sert pour un bon cadeau : choisissez les menus à offrir, le total s'affiche, puis un appel suffit.</span>
+          <div><strong style="color:#fff">Envie d'offrir plutôt&nbsp;?</strong><br><span style="font-size:14px">Le même calcul sert pour un bon cadeau&nbsp;: choisissez les menus à offrir, le total s'affiche, puis un appel suffit.</span>
           <div style="margin-top:8px"><button class="chip" id="giftBtn" aria-pressed="false">Mode bon cadeau</button></div></div>
         </div>
       </div>
@@ -398,12 +442,12 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
         <h3 id="recapT">Votre table</h3>
         <div class="meta" id="recapMeta">Choisissez une date</div>
         <ul class="ticket" id="ticket"><li class="empty">Ajoutez des menus pour voir le total.</li></ul>
-        <div class="total"><span id="cov">0 couvert</span><b id="tot">0 €</b></div>
+        <div class="total"><span id="cov">0 couvert</span><b id="tot">0&nbsp;€</b></div>
         <div class="meta">Montant indicatif, hors boissons.</div>
         <div style="margin-top:14px"><label class="f" for="nom" style="color:var(--gris)">Votre nom</label><input type="text" id="nom" placeholder="Nom et prénom" style="background:#fff;color:var(--encre);border-color:#dccbb1"></div>
         <div class="acts">
           <a class="btn btn-b" id="send" href="#">Envoyer ma demande</a>
-          <a class="btn btn-l" href="tel:+33477671756">Appeler le 04 77 67 17 56</a>
+          <a class="btn btn-l" href="tel:+33477671756">Appeler le 04&nbsp;77&nbsp;67&nbsp;17&nbsp;56</a>
           <button class="btn btn-l" id="copy" type="button">Copier le récapitulatif</button>
         </div>
       </aside>
@@ -436,9 +480,9 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
       <div><div class="stars" aria-label="4,8 sur 5">★★★★★</div><strong>499 avis certifiés de clients</strong><br><span style="color:var(--gris);font-size:14px">Avis publiés sur le site actuel du restaurant</span></div>
     </div>
     <div class="quotes">
-      <div class="q reveal"><p>« Très bon restaurant, la spécialité c'est le poulpe au safran… à ne pas manquer. »</p><small>V. — 24 novembre 2026</small></div>
-      <div class="q reveal"><p>« Toujours aussi bien. Merci à Myriam pour sa gentillesse. »</p><small>V. — 1er décembre 2026</small></div>
-      <div class="q reveal"><p>« Très bonne cuisine et accueil chaleureux. »</p><small>Gil M. — 29 novembre 2026</small></div>
+      <div class="q reveal"><p>«&nbsp;Très bon restaurant, la spécialité c'est le poulpe au safran… à ne pas manquer.&nbsp;»</p><small>V. — 24 novembre 2026</small></div>
+      <div class="q reveal"><p>«&nbsp;Toujours aussi bien. Merci à Myriam pour sa gentillesse.&nbsp;»</p><small>V. — 1er décembre 2026</small></div>
+      <div class="q reveal"><p>«&nbsp;Très bonne cuisine et accueil chaleureux.&nbsp;»</p><small>Gil M. — 29 novembre 2026</small></div>
     </div>
   </div>
 </section>
@@ -450,8 +494,8 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
       <h2>23 rue Victor Basch, Roanne</h2>
       <ul class="hours" id="hours"></ul>
       <div class="coords">
-        <span>Téléphone : <a href="tel:+33477671756">04 77 67 17 56</a></span>
-        <span>Mail : <a href="mailto:gagnol.myriam@orange.fr">gagnol.myriam@orange.fr</a></span>
+        <span>Téléphone&nbsp;: <a href="tel:+33477671756">04&nbsp;77&nbsp;67&nbsp;17&nbsp;56</a></span>
+        <span>Mail&nbsp;: <a href="mailto:gagnol.myriam@orange.fr">gagnol.myriam@orange.fr</a></span>
         <span>À deux pas du Musée Joseph Déchelette, de l'Hôtel de Ville et de la Place des Promenades.</span>
       </div>
     </div>
@@ -463,11 +507,11 @@ footer .legal{border-top:1px solid #2e2925;margin-top:30px;padding-top:18px;font
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><div class="b">Le Coq en Pou(l)pe</div><p>Restaurant terre et mer<br>23 rue Victor Basch, 42300 Roanne<br>04 77 67 17 56</p></div>
-      <div><h4>Horaires</h4><p>Lundi, mercredi, jeudi, dimanche : 12h-14h et 19h-21h<br>Vendredi : 12h-14h et 19h-21h30<br>Samedi : 19h-22h<br>Fermé le mardi</p></div>
-      <div><h4>À propos de cette maquette</h4><p>Toutes les photos et le logo sont ceux du site actuel du restaurant. Les couleurs sont relevées sur ce site ; l'écriture du logo est approchée par une police proche (Kaushan Script). Prix et menus indicatifs, non contractuels.</p></div>
+      <div><div class="b">Le Coq en Pou(l)pe</div><p>Restaurant terre et mer<br>23 rue Victor Basch, 42300 Roanne<br>04&nbsp;77&nbsp;67&nbsp;17&nbsp;56</p></div>
+      <div><h4>Horaires</h4><p>Lundi, mercredi, jeudi, dimanche&nbsp;: 12h-&#8288;14h et 19h-&#8288;21h<br>Vendredi&nbsp;: 12h-&#8288;14h et 19h-&#8288;21h30<br>Samedi&nbsp;: 19h-&#8288;22h<br>Fermé le mardi</p></div>
+      <div><h4>À propos de cette maquette</h4><p>Toutes les photos et le logo sont ceux du site actuel du restaurant. Les couleurs sont relevées sur ce site&nbsp;; l'écriture du logo est approchée par une police proche (Kaushan Script). Prix et menus indicatifs, non contractuels.</p></div>
     </div>
-    <div class="legal">Maquette de démonstration réalisée pour Le Coq en Pou(l)pe (SARL LMG). Les demandes envoyées depuis cette page ouvrent simplement un mail prérempli : aucune réservation n'est enregistrée.</div>
+    <div class="legal">Maquette de démonstration réalisée pour Le Coq en Pou(l)pe (SARL LMG). Les demandes envoyées depuis cette page ouvrent simplement un mail prérempli&nbsp;: aucune réservation n'est enregistrée.</div>
   </div>
 </footer>
 
@@ -488,7 +532,7 @@ if(open){const c=H[d].find(([a,b])=>m>=toM(a)&&m<toM(b));txt="Ouvert en ce momen
 else{const nx=H[d].find(([a])=>toM(a)>m);txt=nx?"Fermé pour l'instant, on vous accueille dès "+nx[0].replace(":","h"):(d===2?"Fermé le mardi, à demain":"Fermé pour ce soir, à demain");document.getElementById('dot').classList.add('off');}
 document.getElementById('openTxt').textContent=txt;
 const hl=document.getElementById('hours');
-[1,2,3,4,5,6,0].forEach(k=>{const li=document.createElement('li');if(k===d)li.className='today';li.innerHTML='<span>'+J[k]+'</span><span>'+(H[k].length?H[k].map(x=>x.join(' – ').replace(/:/g,'h')).join(' / '):'Fermé')+'</span>';hl.appendChild(li);});
+[1,2,3,4,5,6,0].forEach(k=>{const li=document.createElement('li');if(k===d)li.className='today';li.innerHTML='<span>'+J[k]+'</span><span>'+(H[k].length?H[k].map(x=>x.join('\u00a0–\u2060\u00a0').replace(/:/g,'h')).join(' / '):'Fermé')+'</span>';hl.appendChild(li);});
 
 /* Nav */
 const nav=document.querySelector('header.nav'),bur=document.querySelector('.burger'),menu=document.getElementById('menu');
@@ -527,7 +571,7 @@ const C=[
 {n:"Saint-Marcellin au four",p:8.5,c:["dessert"]},
 {n:"Panna cotta passion ou fruits rouges",p:6.5,c:["dessert"]},
 {n:"Coupe Chartreuse et Cristille",p:9.5,c:["dessert"]}];
-const eur=v=>v.toFixed(2).replace('.',',').replace(',00','')+' €';
+const eur=v=>v.toFixed(2).replace('.',',').replace(',00','')+' €';
 const list=document.getElementById('list'),sI=document.getElementById('sigImg'),sT=document.getElementById('sigT'),sD=document.getElementById('sigD');
 function draw(f){list.innerHTML='';C.filter(x=>f==='all'||x.c.includes(f)).forEach((x,i)=>{const li=document.createElement('li');li.style.animationDelay=i*40+'ms';li.innerHTML='<span class="n">'+x.n+(x.t?'<span class="t">'+x.t+'</span>':'')+'</span><span class="p">'+eur(x.p)+'</span>'+(x.d?'<span class="d">'+x.d+'</span>':'');
  if(x.img){li.style.cursor='pointer';li.tabIndex=0;const show=()=>{sI.style.opacity=.2;setTimeout(()=>{sI.src=IMG+x.img;sI.alt=x.n;sT.textContent=x.n;sD.textContent=eur(x.p)+(x.d?'. '+x.d:'');sI.style.opacity=1},180)};li.onmouseenter=show;li.onfocus=show;li.onclick=show}

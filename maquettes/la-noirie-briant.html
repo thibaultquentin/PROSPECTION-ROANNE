@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>La Noirie — Chambres d'hôtes à Briant, dans le Brionnais | Piscine, 3 ha</title>
 <meta name="description" content="Chambres d'hôtes Gîtes de France 3 épis à Briant : ferme du XIXe restaurée sur un coteau du Brionnais, suite et chambre familiale, piscine ronde, 3 hectares.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,6 +191,14 @@ footer p+p{margin-top:8px}
 
 :focus-visible{outline:3px solid var(--lanterne);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.line span{opacity:1;transform:none}}
+@media(max-width:480px){.logo{flex-direction:column;align-items:flex-start;gap:1px;font-size:23px;line-height:1.1;white-space:nowrap}.logo small{font-size:10px;letter-spacing:.1em}.nav .btn{padding:10px 15px;font-size:13px;white-space:nowrap}}
+/* le menu reste sur une ligne entre la tablette et le petit ordinateur */
+@media(min-width:861px) and (max-width:1199px){.nav ul{gap:15px;font-size:13.5px}.nav ul a,.nav .logo,.nav .btn{white-space:nowrap}.nav .logo small{display:none}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(20,16,12,.56) 38%,rgba(20,16,12,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(20,16,12,.5)}}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:40px;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -212,6 +221,42 @@ footer p+p{margin-top:8px}
   ],
   "areaServed":"Brionnais, Saône-et-Loire"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -237,10 +282,10 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <span class="kicker">Gîtes de France · 3 épis · Briant, Saône-et-Loire</span>
     <h1 class="line"><span>Une ferme du XIX<sup>e</sup></span> <span style="animation-delay:.15s">au cœur du <em>bocage brionnais</em></span></h1>
-    <p class="reveal in">Sur un coteau exposé plein sud, face à une vallée boisée : deux suites sous les toits, un jardin, deux terrasses et une piscine ronde, sur trois hectares au calme d'un hameau.</p>
+    <p class="reveal in">Sur un coteau exposé plein sud, face à une vallée boisée&nbsp;: deux suites sous les toits, un jardin, deux terrasses et une piscine ronde, sur trois hectares au calme d'un hameau.</p>
     <div class="ctas">
       <a class="btn" href="#sejour">Préparer mon séjour</a>
-      <a class="btn ghost" href="tel:+33608670032">06 08 67 00 32</a>
+      <a class="btn ghost" href="tel:+33608670032">06&nbsp;08&nbsp;67&nbsp;00&nbsp;32</a>
     </div>
   </div>
 </section>
@@ -269,7 +314,7 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <p class="eyebrow reveal">Les chambres</p>
     <h2 class="reveal">Deux suites, chacune avec ses chambres communicantes</h2>
-    <p class="lead reveal">Idéal pour un couple, une famille ou deux couples d'amis : chaque suite garde son intimité et ses salles d'eau privées.</p>
+    <p class="lead reveal">Idéal pour un couple, une famille ou deux couples d'amis&nbsp;: chaque suite garde son intimité et ses salles d'eau privées.</p>
     <div class="cards">
       <article class="card reveal">
         <div class="ph"><span class="tag">Suite</span><img loading="lazy" src="https://www.brionnais-tourisme.fr/tourinsoft/image/hebergement-locatif-hlobou0710002324-2.jpg" alt="Chambre sous les poutres, lit double et tissus colorés"></div>
@@ -306,7 +351,7 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <p class="eyebrow">Préparer votre séjour</p>
     <h2>Vos dates, votre chambre, votre demande en une minute</h2>
-    <p class="lead">Choisissez vos dates et votre suite : le nombre de nuits et le tarif s'affichent aussitôt, puis votre demande part toute prête par mail. Martine et Daniel vous confirment la disponibilité.</p>
+    <p class="lead">Choisissez vos dates et votre suite&nbsp;: le nombre de nuits et le tarif s'affichent aussitôt, puis votre demande part toute prête par mail. Martine et Daniel vous confirment la disponibilité.</p>
 
     <div class="tool">
       <form class="panel" id="form" novalidate>
@@ -358,10 +403,10 @@ footer p+p{margin-top:8px}
         <div class="row"><span>Personnes</span><span id="rP">2</span></div>
         <div>
           <div class="total" id="total">— €</div>
-          <small class="note" id="totNote">Tarif 2026 : 85 € la nuit pour deux personnes.</small>
+          <small class="note" id="totNote">Tarif 2026&nbsp;: 85&nbsp;€ la nuit pour deux personnes.</small>
         </div>
         <button class="btn" type="button" id="send">Envoyer ma demande par mail</button>
-        <a class="btn ghost" href="tel:+33608670032">Ou appeler le 06 08 67 00 32</a>
+        <a class="btn ghost" href="tel:+33608670032">Ou appeler le 06&nbsp;08&nbsp;67&nbsp;00&nbsp;32</a>
         <p class="note">Ouvert toute l'année. La disponibilité est confirmée par la maison, rien n'est réservé ni payé en ligne.</p>
       </aside>
     </div>
@@ -394,7 +439,7 @@ footer p+p{margin-top:8px}
       <div class="act reveal"><svg viewBox="0 0 24 24"><path d="M5 19c2-5 6-8 11-9l2-4 2 1-1 4c0 4-3 7-7 8"/><path d="M8 19v-3"/></svg><h3>Équitation</h3><p>Balades à cheval à proximité.</p></div>
       <div class="act reveal"><svg viewBox="0 0 24 24"><path d="M3 12c3-3 6-3 9 0s6 3 9 0M3 17c3-3 6-3 9 0s6 3 9 0"/></svg><h3>Pêche &amp; baignade</h3><p>Rivières et plans d'eau du Brionnais.</p></div>
     </div>
-    <p class="lead reveal" style="margin-top:28px">Petits commerces à 2 km, restaurants et supermarchés à 15 km. Vignoble à découvrir dans les environs.</p>
+    <p class="lead reveal" style="margin-top:28px">Petits commerces à 2&nbsp;km, restaurants et supermarchés à 15&nbsp;km. Vignoble à découvrir dans les environs.</p>
   </div>
 </section>
 
@@ -405,7 +450,7 @@ footer p+p{margin-top:8px}
     <div class="prat">
       <div class="reveal"><h3>Accès</h3><p>100 Chemin de la Noirie, 71110 Briant. Les 50 derniers mètres se font sur un chemin de terre. Parking privé sur place.</p></div>
       <div class="reveal"><h3>Animaux</h3><p>Vos animaux sont les bienvenus. Abri fermé pour les vélos et les motos.</p></div>
-      <div class="reveal"><h3>Paiement</h3><p>Carte bancaire et Chèques Vacances. Tarif 2026 : 85 € la nuit pour deux personnes.</p></div>
+      <div class="reveal"><h3>Paiement</h3><p>Carte bancaire et Chèques Vacances. Tarif 2026&nbsp;: 85&nbsp;€ la nuit pour deux personnes.</p></div>
     </div>
   </div>
 </section>
@@ -413,13 +458,13 @@ footer p+p{margin-top:8px}
 <section class="contact" id="contact">
   <div class="wrap grid">
     <div class="reveal">
-      <h2>Une question, une date ?</h2>
+      <h2>Une question, une date&nbsp;?</h2>
       <p>Martine et Daniel vous répondent par téléphone ou par mail.</p>
       <address>La Noirie · 100 Chemin de la Noirie · 71110 Briant</address>
     </div>
     <div class="reveal">
-      <a class="big" href="tel:+33608670032">06 08 67 00 32</a>
-      <a class="big" href="tel:+33385258213">03 85 25 82 13</a>
+      <a class="big" href="tel:+33608670032">06&nbsp;08&nbsp;67&nbsp;00&nbsp;32</a>
+      <a class="big" href="tel:+33385258213">03&nbsp;85&nbsp;25&nbsp;82&nbsp;13</a>
       <a class="big" href="mailto:daniel.jacquette@wanadoo.fr" style="font-size:clamp(1.1rem,1rem + .8vw,1.5rem)">daniel.jacquette@wanadoo.fr</a>
       <a class="btn light" href="#sejour" style="margin-top:14px">Préparer mon séjour</a>
     </div>
@@ -430,7 +475,7 @@ footer p+p{margin-top:8px}
 <footer>
   <div class="wrap">
     <p>La Noirie — Chambres d'hôtes labellisées Gîtes de France (3 épis), Briant, Saône-et-Loire.</p>
-    <p>Maquette de démonstration, non contractuelle. Tarif indiqué d'après la fiche de l'office de tourisme (2026), à confirmer par la maison. La Noirie n'ayant pas de site, les couleurs sont tirées des photos de la maison (volets rouges, pierre, lierre) et restent ajustables. Toutes les photos sont celles de La Noirie, publiées sur sa fiche de l'office de tourisme du Brionnais ; aucune photo d'illustration n'a été ajoutée.</p>
+    <p>Maquette de démonstration, non contractuelle. Tarif indiqué d'après la fiche de l'office de tourisme (2026), à confirmer par la maison. La Noirie n'ayant pas de site, les couleurs sont tirées des photos de la maison (volets rouges, pierre, lierre) et restent ajustables. Toutes les photos sont celles de La Noirie, publiées sur sa fiche de l'office de tourisme du Brionnais&nbsp;; aucune photo d'illustration n'a été ajoutée.</p>
   </div>
 </footer>
 
@@ -469,7 +514,7 @@ footer p+p{margin-top:8px}
     $('rDates').textContent=n>0?fr(arr.value)+' → '+fr(dep.value):'À choisir';
     $('rN').textContent=n>0?n+(n>1?' nuits':' nuit'):'—';
     const bar=$('bar');bar.innerHTML='';for(let i=0;i<Math.min(n,21);i++){const d=document.createElement('i');d.style.animationDelay=i*40+'ms';bar.appendChild(d)}
-    if(n>0){$('total').textContent=(pers>2?'dès ':'')+(n*PRIX).toLocaleString('fr-FR')+' €';
+    if(n>0){$('total').textContent=(pers>2?'dès ':'')+(n*PRIX).toLocaleString('fr-FR')+' €';
       $('totNote').textContent=pers<=2?n+' × 85 € la nuit pour deux personnes (tarif 2026).':n+' × 85 € pour deux personnes ; le tarif pour '+pers+' personnes vous sera confirmé par la maison.';}
     else{$('total').textContent='— €';$('totNote').textContent='Tarif 2026 : 85 € la nuit pour deux personnes.'}
   }

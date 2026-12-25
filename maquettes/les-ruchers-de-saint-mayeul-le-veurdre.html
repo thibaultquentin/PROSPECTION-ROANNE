@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Les Ruchers de Saint-Mayeul — Miellerie dans l'Allier depuis 1930 | Miels, coffrets</title>
 <meta name="description" content="Miellerie familiale au Veurdre (Allier) depuis les années 1930 : miels d'Auvergne, du Berry et du Nivernais, gelée royale, pollen, coffrets cadeaux. Marchés et vente en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,7 +199,7 @@ h2{font-family:var(--font-titre);font-weight:600;font-size:clamp(32px,4.4vw,50px
 .contact .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:50px}
 .contact h2{color:#fff}
 .contact .kicker{color:var(--miel)}
-.contact a{color:#fff}
+.contact a:not(.btn){color:#fff}
 .hours{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
 .hours td{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.2)}
 .hours td:last-child{text-align:right}
@@ -211,6 +212,14 @@ footer{background:#22406b;color:#c9d6ea;font-size:13.5px;padding:34px 0;font-fam
 footer p{margin-bottom:8px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:#222;color:#fff;font-family:var(--font-ui);font-size:14px;padding:12px 22px;border-radius:40px;transition:transform .4s;z-index:99}
 .toast.show{transform:translate(-50%,0)}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .nav-right .btn{display:none}
+  .nav ul{display:none}
+  .burger{display:block}
+  .tel{display:none}
+  .nav ul.open{display:flex;flex-direction:column;position:absolute;top:84px;left:0px;right:0px;background:rgb(255, 255, 255);padding:20px 24px;box-shadow:rgba(0, 0, 0, 0.08) 0px 10px 20px}
+}
 </style>
 
 <script type="application/ld+json">
@@ -230,6 +239,42 @@ footer p{margin-bottom:8px}
  ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -246,7 +291,7 @@ footer p{margin-bottom:8px}
    <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
-   <a class="tel" href="tel:+33470664025">04 70 66 40 25</a>
+   <a class="tel" href="tel:+33470664025">04&nbsp;70&nbsp;66&nbsp;40&nbsp;25</a>
    <a class="btn" href="#coffret">Composer un coffret</a>
    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </div>
@@ -261,7 +306,7 @@ footer p{margin-bottom:8px}
    <p>Découvrez notre gamme de miel français, récolté et produit avec soin en Auvergne, dans le Berry et le Nivernais. Chaque pot est un symbole de qualité, de tradition et de notre savoir-faire.</p>
    <div class="cta">
     <a class="btn" href="#boutique">Découvrir</a>
-    <a class="btn bleu" href="#coffret">Composer mon coffret de Noël</a>
+    <a class="btn bleu" href="#coffret">Composer mon coffret</a>
    </div>
   </div>
   <div class="jars">
@@ -279,7 +324,7 @@ footer p{margin-bottom:8px}
   <div class="reveal">
    <div class="kicker">La boutique</div>
    <h2>Les trésors de la ruche</h2>
-   <p class="lead">Miels de cru, pollen, gelée royale et gourmandises au miel : retrouvez nos produits en ligne, sur les marchés ou directement à la miellerie.</p>
+   <p class="lead">Miels de cru, pollen, gelée royale et gourmandises au miel&nbsp;: retrouvez nos produits en ligne, sur les marchés ou directement à la miellerie.</p>
   </div>
   <div class="cats">
    <div class="cat reveal">
@@ -297,30 +342,30 @@ footer p{margin-bottom:8px}
    <div class="cat reveal">
     <div class="ci"><img src="https://lesruchersdesaintmayeul.fr/214-home_default/pain-d-epice-d-autrefois.jpg" alt="Pain d'épice d'autrefois"></div>
     <h3>Gourmandises</h3>
-    <p>Madeleines, pain d'épices, pastilles, confitures au miel, hydromel : le goût du miel jusque dans la cuisine.</p>
+    <p>Madeleines, pain d'épices, pastilles, confitures au miel, hydromel&nbsp;: le goût du miel jusque dans la cuisine.</p>
     <a href="#coffret" data-filter="Gourmand">Voir les gourmandises →</a>
    </div>
   </div>
  </div>
 </section>
 
-<div class="pano"><p class="reveal">« Miels 100 % récoltés et conditionnés en France »</p></div>
+<div class="pano"><p class="reveal">«&nbsp;Miels 100&nbsp;% récoltés et conditionnés en France&nbsp;»</p></div>
 
 <section id="ruchers">
  <div class="wrap hist">
   <div class="reveal">
    <div class="kicker">Les ruchers</div>
    <h2>Une maison de tradition</h2>
-   <p class="lead">Miellerie de tradition et de passion : la passion se transmet et l'exploitation se modernise.</p>
+   <p class="lead">Miellerie de tradition et de passion&nbsp;: la passion se transmet et l'exploitation se modernise.</p>
    <div class="gm">★ Recommandé par le Gault & Millau</div>
-   <div class="equipe">Emplacement photo : la miellerie, les ruchers ou l'équipe<br>(à fournir par le client)</div>
+   <div class="equipe">Emplacement photo&nbsp;: la miellerie, les ruchers ou l'équipe<br>(à fournir par le client)</div>
   </div>
   <div class="timeline reveal">
-   <div class="step"><b>ANNÉES 1930</b><p>Dans la famille Robin, la passion des abeilles commence : Auguste Robin construit ses toutes premières ruches.</p></div>
+   <div class="step"><b>ANNÉES 1930</b><p>Dans la famille Robin, la passion des abeilles commence&nbsp;: Auguste Robin construit ses toutes premières ruches.</p></div>
    <div class="step"><b>1937</b><p>Son travail est récompensé par un concours remporté avec ses ruchers.</p></div>
    <div class="step"><b>ANNÉES 1940</b><p>Installation dans le département de l'Allier — un choix déterminant pour toute l'aventure familiale.</p></div>
    <div class="step"><b>DE GÉNÉRATION EN GÉNÉRATION</b><p>L'entreprise se transmet jusqu'à Christiane et Alain Bongard.</p></div>
-   <div class="step"><b>1<sup>er</sup> JANVIER 2020</b><p>Michel Bandon reprend l'entreprise et en assure la continuité avec la même équipe : Olivier, Marina et Marie.</p></div>
+   <div class="step"><b>1<sup>er</sup> JANVIER 2020</b><p>Michel Bandon reprend l'entreprise et en assure la continuité avec la même équipe&nbsp;: Olivier, Marina et Marie.</p></div>
   </div>
  </div>
 </section>
@@ -331,7 +376,7 @@ footer p{margin-bottom:8px}
   <div class="reveal">
    <div class="kicker">Coffret sur mesure</div>
    <h2>Composez votre coffret, alvéole par alvéole</h2>
-   <p class="lead">Choisissez vos produits, voyez le total en direct, indiquez où vous souhaitez le retirer : votre demande part toute prête à la miellerie. Idéal pour Noël, un anniversaire ou un comité d'entreprise.</p>
+   <p class="lead">Choisissez vos produits, voyez le total en direct, indiquez où vous souhaitez le retirer&nbsp;: votre demande part toute prête à la miellerie. Idéal pour Noël, un anniversaire ou un comité d'entreprise.</p>
   </div>
   <div class="composer">
    <div>
@@ -342,17 +387,17 @@ footer p{margin-bottom:8px}
     <h3>Mon coffret</h3>
     <div class="comb" id="comb"></div>
     <ul class="list" id="list"><li class="empty">Votre coffret est vide — ajoutez un premier produit.</li></ul>
-    <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+    <div class="total"><span>Total</span><span id="total">0,00&nbsp;€</span></div>
     <div class="bar"><div id="bar"></div></div>
-    <div class="small" id="hint">Livraison offerte dès 100 € d'achat (si applicable).</div>
+    <div class="small" id="hint">Livraison offerte dès 100&nbsp;€ d'achat (si applicable).</div>
     <div class="retrait">
      <label for="lieu">Retrait ou livraison</label>
      <select id="lieu"></select>
-     <label for="pour">Pour qui ? (facultatif)</label>
+     <label for="pour">Pour qui&nbsp;? (facultatif)</label>
      <input id="pour" placeholder="Ex. : coffret pour mes parents, CE de 12 personnes…">
     </div>
     <button class="btn" id="send">Envoyer ma demande à la miellerie</button>
-    <p class="small" style="margin-top:12px">Ou par téléphone au <a href="tel:+33470664025" style="color:#fff">04 70 66 40 25</a>.</p>
+    <p class="small" style="margin-top:12px">Ou par téléphone au <a href="tel:+33470664025" style="color:#fff">04&nbsp;70&nbsp;66&nbsp;40&nbsp;25</a>.</p>
    </aside>
   </div>
  </div>
@@ -366,9 +411,9 @@ footer p{margin-bottom:8px}
    <p class="lead">Une gamme de colis pour tous les goûts et toutes les bourses, composés de nos produits connus et moins connus à base de miel, gelée royale, propolis et pollen.</p>
   </div>
   <div class="coffrets">
-   <div class="cof reveal"><h4>Secrets de la Ruche</h4><ul><li>Miel de fleurs 260 g</li><li>Miel de tilleul 260 g</li><li>Vinaigre 25 cl</li><li>Boules fourrées miel liquide 180 g</li></ul></div>
-   <div class="cof reveal"><h4>Découverte</h4><ul><li>Miel toutes fleurs 260 g</li><li>Confiture d'abricot 370 g</li><li>Vinaigre au miel 250 ml</li><li>Miel de forêt 260 g</li><li>Savonnette miel & propolis 100 g</li><li>Pastilles miel sève de pin eucalyptus</li></ul></div>
-   <div class="cof reveal"><h4>Gourmand</h4><ul><li>Miel d'acacia de notre production 260 g</li><li>Pain d'épice maison 400 g</li><li>Barre de nougat au miel 100 g</li><li>Confiture de fraise 370 g</li><li>Hydromel 75 cl</li><li>Pastilles au miel maison 220 g</li></ul></div>
+   <div class="cof reveal"><h4>Secrets de la Ruche</h4><ul><li>Miel de fleurs 260 g</li><li>Miel de tilleul 260 g</li><li>Vinaigre 25&nbsp;cl</li><li>Boules fourrées miel liquide 180 g</li></ul></div>
+   <div class="cof reveal"><h4>Découverte</h4><ul><li>Miel toutes fleurs 260 g</li><li>Confiture d'abricot 370 g</li><li>Vinaigre au miel 250&nbsp;ml</li><li>Miel de forêt 260 g</li><li>Savonnette miel & propolis 100 g</li><li>Pastilles miel sève de pin eucalyptus</li></ul></div>
+   <div class="cof reveal"><h4>Gourmand</h4><ul><li>Miel d'acacia de notre production 260 g</li><li>Pain d'épice maison 400 g</li><li>Barre de nougat au miel 100 g</li><li>Confiture de fraise 370 g</li><li>Hydromel 75&nbsp;cl</li><li>Pastilles au miel maison 220 g</li></ul></div>
    <div class="cof reveal"><h4>Beauté</h4><ul><li>Crème revitalisante gelée royale / pollen</li><li>Lait corporel à la propolis</li><li>Shampoing bio doux au miel</li><li>Stick lèvres propolis / karité</li></ul></div>
   </div>
  </div>
@@ -382,7 +427,7 @@ footer p{margin-bottom:8px}
    <p class="lead">Nous sommes présents sur les marchés une bonne partie de la semaine. Une occasion de plus pour venir retirer vos commandes passées sur le site, sans frais de port.</p>
   </div>
   <div class="mgrid" id="mgrid"></div>
-  <p class="note reveal">Et à la miellerie du Veurdre, le mardi et le jeudi (9h-12h / 13h30-17h), les autres jours sur rendez-vous.</p>
+  <p class="note reveal">Et à la miellerie du Veurdre, le mardi et le jeudi (9h-&#8288;12h / 13h30-&#8288;17h), les autres jours sur rendez-vous.</p>
  </div>
 </section>
 
@@ -391,7 +436,7 @@ footer p{margin-bottom:8px}
   <div class="reveal">
    <div class="kicker">Nos revendeurs</div>
    <h2>Près de chez vous</h2>
-   <p class="lead">Épiceries fines, commerces, coopératives de producteurs et caves : nos produits sont disponibles en divers points de vente dans notre région et en région parisienne.</p>
+   <p class="lead">Épiceries fines, commerces, coopératives de producteurs et caves&nbsp;: nos produits sont disponibles en divers points de vente dans notre région et en région parisienne.</p>
   </div>
   <div class="rev reveal">
    <div><b>03</b><span>Allier</span></div>
@@ -410,9 +455,9 @@ footer p{margin-bottom:8px}
    <p>Retirez directement vos commandes passées sur le site Internet, sans frais de port.</p>
    <table class="hours" id="hours">
     <tr data-d="1"><td>Lundi</td><td>Fermé ou sur rendez-vous</td></tr>
-    <tr data-d="2"><td>Mardi</td><td>9h-12h / 13h30-17h</td></tr>
+    <tr data-d="2"><td>Mardi</td><td>9h-&#8288;12h / 13h30-&#8288;17h</td></tr>
     <tr data-d="3"><td>Mercredi</td><td>Fermé ou sur rendez-vous</td></tr>
-    <tr data-d="4"><td>Jeudi</td><td>9h-12h / 13h30-17h</td></tr>
+    <tr data-d="4"><td>Jeudi</td><td>9h-&#8288;12h / 13h30-&#8288;17h</td></tr>
     <tr data-d="5"><td>Vendredi</td><td>Fermé ou sur rendez-vous</td></tr>
     <tr data-d="6"><td>Samedi</td><td>Fermé</td></tr>
     <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
@@ -420,7 +465,7 @@ footer p{margin-bottom:8px}
   </div>
   <div class="card reveal">
    <p><b>Les Ruchers de Saint-Mayeul</b><br>2 rue du Moulin Bonin<br>03320 Le Veurdre</p>
-   <p>Tél. : <a href="tel:+33470664025">04 70 66 40 25</a><br>Mail : <a href="mailto:ruchersdesaintmayeul03@gmail.com">ruchersdesaintmayeul03@gmail.com</a></p>
+   <p>Tél.&nbsp;: <a href="tel:+33470664025">04&nbsp;70&nbsp;66&nbsp;40&nbsp;25</a><br>Mail&nbsp;: <a href="mailto:ruchersdesaintmayeul03@gmail.com">ruchersdesaintmayeul03@<wbr>gmail.com</a></p>
    <p>Expédition en France métropolitaine (Colissimo, Mondial Relay), sous 2 jours ouvrés après paiement.</p>
    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:18px">
     <a class="btn" href="tel:+33470664025">Appeler</a>
@@ -432,8 +477,8 @@ footer p{margin-bottom:8px}
 
 <footer>
  <div class="wrap">
-  <p>© Les Ruchers de Saint-Mayeul — SAS au capital de 5 000 € — 2 rue du Moulin Bonin, 03320 Le Veurdre.</p>
-  <p>Maquette de démonstration réalisée à partir des informations publiques du site lesruchersdesaintmayeul.fr. Prix repris du site à titre indicatif, non contractuels. Toutes les photos et le logo proviennent du site actuel des Ruchers ; la photo de la miellerie / de l'équipe reste à fournir. Couleurs et typographies reprises du site actuel, ajustables.</p>
+  <p>© Les Ruchers de Saint-Mayeul — SAS au capital de 5&nbsp;000&nbsp;€ — 2 rue du Moulin Bonin, 03320 Le Veurdre.</p>
+  <p>Maquette de démonstration réalisée à partir des informations publiques du site lesruchersdesaintmayeul.fr. Prix repris du site à titre indicatif, non contractuels. Toutes les photos et le logo proviennent du site actuel des Ruchers&nbsp;; la photo de la miellerie / de l'équipe reste à fournir. Couleurs et typographies reprises du site actuel, ajustables.</p>
  </div>
 </footer>
 
@@ -453,7 +498,7 @@ const P=[
  ["Miel de Châtaignier",6.00,"362-home_default/miel-de-chataignier.jpg","Miels"],
  ["Miel de Lavande",6.30,"371-home_default/miel-de-lavande.jpg","Miels"],
  ["Miel de Fleurs à tartiner",8.40,"316-home_default/pot-de-miel-de-fleurs-a-tartiner-en-500g.jpg","Miels"],
- ["Miel Crémeux en 1 kg",13.50,"263-home_default/pot-de-miel-de-fleurs-liquide-en-1kg.jpg","Miels"],
+ ["Miel Crémeux en 1 kg",13.50,"263-home_default/pot-de-miel-de-fleurs-liquide-en-1kg.jpg","Miels"],
  ["Gelée Royale Française 10 g",28.30,"295-home_default/flacon-de-gelee-royale-francaise-de-10g.jpg","Ruche"],
  ["Gelée Royale Française 20 g",52.70,"294-home_default/flacon-de-gelee-royale-francaise-de-20g.jpg","Ruche"],
  ["Mélange Royal 250 g",35.50,"292-home_default/melange-royal-en-250g.jpg","Ruche"],
@@ -467,9 +512,9 @@ const P=[
  ["Infusion du soir au Tilleul",7.90,"278-home_default/infusion-du-soir-au-tilleul.jpg","Gourmand"],
  ["Confiture de fraises au miel",4.90,"305-home_default/confiture-de-fraises-au-miel-en-370g.jpg","Gourmand"],
  ["Confiture de myrtilles au miel",7.60,"301-home_default/confiture-de-myrtilles-au-miel-en-370g.jpg","Gourmand"],
- ["Hydromel apéritif liquoreux 75 cl",13.50,"242-home_default/hydromel-aperitif-liquoreux-en-75cl.jpg","Cuisine"],
- ["Hydromel vieilli en fût de chêne 75 cl",26.60,"247-home_default/hydromel-aperitif-liquoreux-en-75cl.jpg","Cuisine"],
- ["Vinaigre de miel 25 cl",6.00,"248-home_default/vinaigre-de-miel-de-25cl.jpg","Cuisine"],
+ ["Hydromel apéritif liquoreux 75 cl",13.50,"242-home_default/hydromel-aperitif-liquoreux-en-75cl.jpg","Cuisine"],
+ ["Hydromel vieilli en fût de chêne 75 cl",26.60,"247-home_default/hydromel-aperitif-liquoreux-en-75cl.jpg","Cuisine"],
+ ["Vinaigre de miel 25 cl",6.00,"248-home_default/vinaigre-de-miel-de-25cl.jpg","Cuisine"],
  ["Moutarde au miel à l'ancienne 230 g",4.90,"293-home_default/moutarde-au-miel-a-l-ancienne-en-230g.jpg","Cuisine"],
  ["Crème de miel aux noisettes 250 g",10.20,"252-home_default/moutarde-au-miel-a-l-ancienne-en-230g.jpg","Cuisine"],
  ["Savon miel, propolis verveine 100 g",3.90,"228-home_default/savon-miel-propolis-parfum-verveine-en-100g.jpg","Beauté"],
@@ -485,7 +530,7 @@ const MARCHES=[
  {j:6,jour:"Samedi",ville:"Nevers",lieu:"Place Carnot, 58000 Nevers",h:"7h – 12h30"},
  {j:6,jour:"Samedi",ville:"Saint-Pourçain-sur-Sioule",lieu:"Place Clemenceau, 03500",h:"8h – 13h"}
 ];
-const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
 const cart={};
 
 /* Filtres + grille */

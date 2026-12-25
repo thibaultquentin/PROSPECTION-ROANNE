@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Au Petit Loup — Chambres d'hôtes à Lupé, Pilat rhodanien | Piscine chauffée, table d'hôtes</title>
 <meta name="description" content="Trois chambres d'hôtes avec entrée indépendante et terrasse à Lupé, dans le Parc du Pilat, entre Vienne et Annonay. Piscine chauffée, table d'hôtes, ViaRhôna à 5 km.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,8 +248,8 @@ footer.site strong{color:#fff}
 .mbar{display:none}
 
 @media (max-width:960px){
-  .menu{position:fixed;inset:72px 0 auto 0;background:#fff;flex-direction:column;padding:20px;gap:14px;transform:translateY(-130%);transition:transform .35s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)}
-  .menu.open{transform:none}
+  .menu{position:absolute;inset:100% 0 auto 0;background:#fff;flex-direction:column;padding:20px;gap:14px;transform:translateY(-130%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn.cta-top{display:none}
   .welcome,.tool,.tgrid,.acces{grid-template-columns:1fr}
@@ -275,6 +276,18 @@ footer.site strong{color:#fff}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  .menu{position:absolute;inset:100% 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:20px;gap:14px;transform:translateY(-130%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 30px}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn.cta-top{display:none}
+}
+/* le prix et son € restent sur la même ligne */
+.price-line{gap:16px}
+.price-line b{white-space:nowrap}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.course{gap:4px 16px}.course>:last-child{text-align:right}
 </style>
 <script type="application/ld+json">
 {
@@ -298,6 +311,42 @@ footer.site strong{color:#fff}
     {"@type":"LocationFeatureSpecification","name":"Table d'hôtes","value":true}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -332,7 +381,7 @@ footer.site strong{color:#fff}
     <p class="lead">Sur les contreforts du massif du Pilat, Chantal et Jean-Paul vous accueillent dans leur maison d'hôtes de Lupé, pour un agréable séjour ou simplement une nuit sympathique.</p>
     <div class="ctas">
       <a class="btn" href="#sejour">Estimer mon séjour</a>
-      <a class="btn ghost" href="tel:+33612608379">Appeler le 06 12 60 83 79</a>
+      <a class="btn ghost" href="tel:+33612608379">Appeler le 06&nbsp;12&nbsp;60&nbsp;83&nbsp;79</a>
     </div>
     <div class="chips">
       <span class="chip">3 chambres, entrée indépendante</span>
@@ -350,12 +399,12 @@ footer.site strong{color:#fff}
     <div>
       <div class="eyebrow reveal">Notre maison d'hôtes</div>
       <h2 class="h2 reveal d1">Entre le Pilat et le Rhône, à proximité des vignobles</h2>
-      <p class="intro reveal d2">Chantal et Jean-Paul ont créé leur maison d'hôtes en 2015. Les trois chambres, de plain-pied, sont aménagées dans un bâtiment attenant à leur maison : chacune a son entrée indépendante sur le jardin, sa salle d'eau avec douche à l'italienne et sa terrasse avec salon de jardin.</p>
-      <p class="intro reveal d2" style="margin-top:12px">Le petit déjeuner est servi dans la salle à manger ou, quand le temps le permet, sur la terrasse : produits régionaux, fruits du verger, pâtisseries maison, yaourt ou fromage fait maison.</p>
+      <p class="intro reveal d2">Chantal et Jean-Paul ont créé leur maison d'hôtes en 2015. Les trois chambres, de plain-pied, sont aménagées dans un bâtiment attenant à leur maison&nbsp;: chacune a son entrée indépendante sur le jardin, sa salle d'eau avec douche à l'italienne et sa terrasse avec salon de jardin.</p>
+      <p class="intro reveal d2" style="margin-top:12px">Le petit déjeuner est servi dans la salle à manger ou, quand le temps le permet, sur la terrasse&nbsp;: produits régionaux, fruits du verger, pâtisseries maison, yaourt ou fromage fait maison.</p>
       <div class="facts reveal d3">
         <div class="fact"><b>2015</b><span>création de la maison d'hôtes</span></div>
-        <div class="fact"><b>3</b><span>chambres : Pomme, Raisin, Cerise</span></div>
-        <div class="fact"><b>2 km</b><span>du chemin de Compostelle</span></div>
+        <div class="fact"><b>3</b><span>chambres&nbsp;: Pomme, Raisin, Cerise</span></div>
+        <div class="fact"><b>2&nbsp;km</b><span>du chemin de Compostelle</span></div>
       </div>
     </div>
     <div class="photo reveal d2">
@@ -387,12 +436,12 @@ footer.site strong{color:#fff}
         <h3>Chambre Pomme</h3>
         <div class="cap">Jusqu'à 3 personnes</div>
         <ul>
-          <li>Deux lits simples de 80 cm, transformables en 160 cm, et une banquette-lit de 90 cm</li>
+          <li>Deux lits simples de 80&nbsp;cm, transformables en 160&nbsp;cm, et une banquette-lit de 90&nbsp;cm</li>
           <li>Salle d'eau avec douche à l'italienne, lavabo et toilettes</li>
           <li>Terrasse couverte avec salon de jardin en été</li>
           <li>Entrée indépendante sur le jardin, armoire, bureau</li>
         </ul>
-        <div class="price-line"><span>La nuit pour 2, petit déjeuner inclus</span><b>80 €</b></div>
+        <div class="price-line"><span>La nuit pour 2, petit déjeuner inclus</span><b>80&nbsp;€</b></div>
       </div>
     </article>
 
@@ -406,12 +455,12 @@ footer.site strong{color:#fff}
         <h3>Chambre Raisin</h3>
         <div class="cap">2 personnes</div>
         <ul>
-          <li>Lit de 160 cm avec matelas à mémoire de forme</li>
+          <li>Lit de 160&nbsp;cm avec matelas à mémoire de forme</li>
           <li>Salle d'eau avec douche à l'italienne, lavabo et toilettes</li>
           <li>Salon de jardin sous une terrasse couverte</li>
           <li>Entrée indépendante sur le jardin, armoire, table</li>
         </ul>
-        <div class="price-line"><span>La nuit pour 2, petit déjeuner inclus</span><b>80 €</b></div>
+        <div class="price-line"><span>La nuit pour 2, petit déjeuner inclus</span><b>80&nbsp;€</b></div>
       </div>
     </article>
 
@@ -425,12 +474,12 @@ footer.site strong{color:#fff}
         <h3>Chambre Cerise</h3>
         <div class="cap">2 personnes</div>
         <ul>
-          <li>Lit de 160 cm avec matelas à mémoire de forme</li>
+          <li>Lit de 160&nbsp;cm avec matelas à mémoire de forme</li>
           <li>Salle d'eau avec douche à l'italienne, lavabo et toilettes</li>
           <li>Entrée indépendante donnant sur le jardin</li>
           <li>Armoire, table, chaise, accès Internet gratuit</li>
         </ul>
-        <div class="price-line"><span>La nuit pour 2, petit déjeuner inclus</span><b>80 €</b></div>
+        <div class="price-line"><span>La nuit pour 2, petit déjeuner inclus</span><b>80&nbsp;€</b></div>
       </div>
     </article>
   </div>
@@ -440,7 +489,7 @@ footer.site strong{color:#fff}
   <div class="wrap">
     <div class="eyebrow reveal">Tarifs</div>
     <h2 class="h2 reveal d1">Préparez votre séjour</h2>
-    <p class="intro reveal d2">Choisissez vos dates, vos chambres et vos repas : le prix s'affiche tout de suite, réductions comprises. Votre demande part ensuite directement chez Chantal, qui vous confirme la disponibilité.</p>
+    <p class="intro reveal d2">Choisissez vos dates, vos chambres et vos repas&nbsp;: le prix s'affiche tout de suite, réductions comprises. Votre demande part ensuite directement chez Chantal, qui vous confirme la disponibilité.</p>
 
     <div class="tool">
       <div class="panel reveal">
@@ -472,15 +521,15 @@ footer.site strong{color:#fff}
 
         <span class="l">Repas (facultatif)</span>
         <div class="opts">
-          <div class="opt"><div>Table d'hôtes, adultes<small>30 € par personne, sur réservation 48 h à l'avance</small></div>
+          <div class="opt"><div>Table d'hôtes, adultes<small>30&nbsp;€ par personne, sur réservation 48&nbsp;h à l'avance</small></div>
             <div class="step"><button type="button" data-s="tha" data-d="-1" aria-label="Moins">−</button><output id="tha">0</output><button type="button" data-s="tha" data-d="1" aria-label="Plus">+</button></div></div>
-          <div class="opt"><div>Table d'hôtes, enfants de moins de 12 ans<small>18 € par enfant</small></div>
+          <div class="opt"><div>Table d'hôtes, enfants de moins de 12&nbsp;ans<small>18&nbsp;€ par enfant</small></div>
             <div class="step"><button type="button" data-s="the" data-d="-1" aria-label="Moins">−</button><output id="the">0</output><button type="button" data-s="the" data-d="1" aria-label="Plus">+</button></div></div>
-          <div class="opt"><div>Plateaux repas ou paniers pique-nique<small>18 € par personne et par repas</small></div>
+          <div class="opt"><div>Plateaux repas ou paniers pique-nique<small>18&nbsp;€ par personne et par repas</small></div>
             <div class="step"><button type="button" data-s="pan" data-d="-1" aria-label="Moins">−</button><output id="pan">0</output><button type="button" data-s="pan" data-d="1" aria-label="Plus">+</button></div></div>
         </div>
-        <div class="note" id="note-ete">La table d'hôtes n'est pas proposée en juillet et en août : les plateaux repas et paniers pique-nique restent possibles.</div>
-        <div class="note" id="note-saison">Vos dates sortent de la période d'ouverture indiquée par l'Office de Tourisme du Pilat (30 avril – 11 novembre) : contactez Chantal pour vérifier.</div>
+        <div class="note" id="note-ete">La table d'hôtes n'est pas proposée en juillet et en août&nbsp;: les plateaux repas et paniers pique-nique restent possibles.</div>
+        <div class="note" id="note-saison">Vos dates sortent de la période d'ouverture indiquée par l'Office de Tourisme du Pilat (30 avril – 11 novembre)&nbsp;: contactez Chantal pour vérifier.</div>
       </div>
 
       <aside class="sum reveal d1" aria-live="polite">
@@ -489,8 +538,8 @@ footer.site strong{color:#fff}
         <div class="total"><span id="total">0</span> €</div>
         <div class="per" id="per">petit déjeuner inclus</div>
         <a class="btn" id="send" href="#">Envoyer ma demande à Chantal</a>
-        <a class="alt" href="tel:+33612608379">ou appeler le 06 12 60 83 79</a>
-        <p class="fine">Prix indicatifs issus de la grille affichée par la maison d'hôtes. Taxe de séjour en sus (par personne de plus de 18 ans). Bébés de moins de 2 ans accueillis gratuitement, lit parapluie et chaise haute prêtés.</p>
+        <a class="alt" href="tel:+33612608379">ou appeler le 06&nbsp;12&nbsp;60&nbsp;83&nbsp;79</a>
+        <p class="fine">Prix indicatifs issus de la grille affichée par la maison d'hôtes. Taxe de séjour en sus (par personne de plus de 18&nbsp;ans). Bébés de moins de 2&nbsp;ans accueillis gratuitement, lit parapluie et chaise haute prêtés.</p>
       </aside>
     </div>
   </div>
@@ -501,12 +550,12 @@ footer.site strong{color:#fff}
     <div class="eyebrow reveal">Fonctionnement de notre maison</div>
     <h2 class="h2 reveal d1">Piscine, jardin et loisirs de plein air</h2>
     <div class="timeline reveal d2">
-      <div class="tl"><b>17 h</b><span>Arrivée dans votre chambre, et accès à la piscine chauffée dès votre arrivée</span></div>
-      <div class="tl"><b>8 h – 9 h</b><span>Petit déjeuner maison, en salle ou sur la terrasse</span></div>
-      <div class="tl"><b>10 h</b><span>Libération de la chambre le jour du départ</span></div>
+      <div class="tl"><b>17&nbsp;h</b><span>Arrivée dans votre chambre, et accès à la piscine chauffée dès votre arrivée</span></div>
+      <div class="tl"><b>8&nbsp;h&nbsp;–&#8288;&nbsp;9&nbsp;h</b><span>Petit déjeuner maison, en salle ou sur la terrasse</span></div>
+      <div class="tl"><b>10&nbsp;h</b><span>Libération de la chambre le jour du départ</span></div>
     </div>
     <div class="house">
-      <div class="hcard reveal"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i2996623c0fc3acfc/version/1467564991/image.jpg" alt="La piscine chauffée dans le jardin" loading="lazy"><div><h3>Piscine chauffée</h3><p>6,50 × 3,50 m, accessible à partir de 17 h le jour de votre arrivée. Pour les longs séjours, dès 10 h.</p></div></div>
+      <div class="hcard reveal"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i2996623c0fc3acfc/version/1467564991/image.jpg" alt="La piscine chauffée dans le jardin" loading="lazy"><div><h3>Piscine chauffée</h3><p>6,50 × 3,50 m, accessible à partir de 17&nbsp;h le jour de votre arrivée. Pour les longs séjours, dès 10&nbsp;h.</p></div></div>
       <div class="hcard reveal d1"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i849e3d21734eb92d/version/1467565124/image.jpg" alt="Le coin cuisine et salle à manger" loading="lazy"><div><h3>Coin cuisine</h3><p>Plaque de cuisson, micro-ondes, réfrigérateur avec congélateur et vaisselle, à partager entre les trois chambres. À préciser lors de la réservation.</p></div></div>
       <div class="hcard reveal d2"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/id9c643b418c80c65/version/1580483161/image.jpg" alt="Le jardin et ses salons" loading="lazy"><div><h3>Jardin et jeux</h3><p>Tables et chaises de jardin pour vos repas en été, tennis de table, terrain de boules lyonnaises et de pétanque.</p></div></div>
     </div>
@@ -525,9 +574,9 @@ footer.site strong{color:#fff}
         <div class="course"><span>Plat du jour et ses accompagnements</span><span>·</span></div>
         <div class="course"><span>Fromage, dessert</span><span>·</span></div>
         <div class="course"><span>Café et vin de pays</span><span>·</span></div>
-        <div class="course"><b>30 € par personne</b><b>18 € moins de 12 ans</b></div>
+        <div class="course"><b>30&nbsp;€ par personne</b><b>18&nbsp;€ moins de 12&nbsp;ans</b></div>
       </div>
-      <p class="reveal d3" style="margin-top:16px;font-size:15px;opacity:.85">Plateaux repas et paniers pique-nique : velouté ou salade, charcuterie ou viande froide, fromage, dessert ou fruit, vin de pays, 18 € par personne.</p>
+      <p class="reveal d3" style="margin-top:16px;font-size:15px;opacity:.85">Plateaux repas et paniers pique-nique&nbsp;: velouté ou salade, charcuterie ou viande froide, fromage, dessert ou fruit, vin de pays, 18&nbsp;€ par personne.</p>
     </div>
     <div class="mosaic reveal d1">
       <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=600x10000:format=jpg/path/sd17253ef8b704e9f/image/i4f633b19e1250dde/version/1580483798/image.jpg" alt="Salade de melon et jambon" loading="lazy">
@@ -542,12 +591,12 @@ footer.site strong{color:#fff}
   <div class="wrap">
     <div class="eyebrow reveal">À voir, à faire</div>
     <h2 class="h2 reveal d1">Autour de Lupé</h2>
-    <p class="intro reveal d2">Eaux vives, vignobles de Condrieu et de Chavanay, sentiers du Pilat, ViaRhôna : de quoi remplir les journées avant de retrouver la piscine.</p>
+    <p class="intro reveal d2">Eaux vives, vignobles de Condrieu et de Chavanay, sentiers du Pilat, ViaRhôna&nbsp;: de quoi remplir les journées avant de retrouver la piscine.</p>
     <div class="slider" tabindex="0" aria-label="Activités à proximité">
-      <article class="spot"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i628fef4c387b8098/version/1454392684/image.jpg" alt="Le bassin d'eaux vives de Saint-Pierre-de-Bœuf" loading="lazy"><div><span class="km">6 km</span><h3>Espace Eaux Vives</h3><p>Le stade d'eaux vives de Saint-Pierre-de-Bœuf, au bord du Rhône.</p></div></article>
-      <article class="spot"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/backgroundarea/ia0438b65c6d166fa/version/1450504967/image.jpg" alt="Les vignobles du Pilat rhodanien à l'automne" loading="lazy"><div><span class="km">Pilat rhodanien</span><h3>Vignobles</h3><p>Visites des vignobles de la région : Condrieu et Chavanay.</p></div></article>
-      <article class="spot"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i2917e3958c1f6889/version/1580483559/image.jpg" alt="Champ de tournesols au pied du Pilat" loading="lazy"><div><span class="km">2 km</span><h3>Chemin de Compostelle</h3><p>Hébergement recommandé par la Confrérie fraternelle des Jacquets de France. Transport : nous consulter.</p></div></article>
-      <article class="spot txt"><div><span class="km">Sports et loisirs</span><h3 style="margin-bottom:12px">Pour les sportifs</h3><ul><li>ViaRhôna à vélo, à 5 km</li><li>Base de loisirs de Condrieu</li><li>Espace nordique des monts du Pilat</li><li>Parcours acrobatiques, via ferrata</li><li>Fatbike, trottinette, VTT électrique</li><li>Pilatrail et nombreux sentiers de randonnée</li></ul></div></article>
+      <article class="spot"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i628fef4c387b8098/version/1454392684/image.jpg" alt="Le bassin d'eaux vives de Saint-Pierre-de-Bœuf" loading="lazy"><div><span class="km">6&nbsp;km</span><h3>Espace Eaux Vives</h3><p>Le stade d'eaux vives de Saint-Pierre-de-Bœuf, au bord du Rhône.</p></div></article>
+      <article class="spot"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/backgroundarea/ia0438b65c6d166fa/version/1450504967/image.jpg" alt="Les vignobles du Pilat rhodanien à l'automne" loading="lazy"><div><span class="km">Pilat rhodanien</span><h3>Vignobles</h3><p>Visites des vignobles de la région&nbsp;: Condrieu et Chavanay.</p></div></article>
+      <article class="spot"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x10000:format=jpg/path/sd17253ef8b704e9f/image/i2917e3958c1f6889/version/1580483559/image.jpg" alt="Champ de tournesols au pied du Pilat" loading="lazy"><div><span class="km">2&nbsp;km</span><h3>Chemin de Compostelle</h3><p>Hébergement recommandé par la Confrérie fraternelle des Jacquets de France. Transport&nbsp;: nous consulter.</p></div></article>
+      <article class="spot txt"><div><span class="km">Sports et loisirs</span><h3 style="margin-bottom:12px">Pour les sportifs</h3><ul><li>ViaRhôna à vélo, à 5&nbsp;km</li><li>Base de loisirs de Condrieu</li><li>Espace nordique des monts du Pilat</li><li>Parcours acrobatiques, via ferrata</li><li>Fatbike, trottinette, VTT électrique</li><li>Pilatrail et nombreux sentiers de randonnée</li></ul></div></article>
     </div>
   </div>
 </section>
@@ -557,9 +606,9 @@ footer.site strong{color:#fff}
     <div class="eyebrow reveal">Livre d'or</div>
     <h2 class="h2 reveal d1">Ils sont passés par Lupé</h2>
     <div class="quotes">
-      <blockquote class="q reveal"><p>La meilleure chambre d'hôtes depuis longtemps : gentillesse, courtoisie, excellente literie. À recommander sans hésiter.</p><footer><b>Christine et Thierry</b> · septembre 2024</footer></blockquote>
+      <blockquote class="q reveal"><p>La meilleure chambre d'hôtes depuis longtemps&nbsp;: gentillesse, courtoisie, excellente literie. À recommander sans hésiter.</p><footer><b>Christine et Thierry</b> · septembre 2024</footer></blockquote>
       <blockquote class="q reveal d1"><p>Merci Chantal et Jean-Paul pour votre accueil plus que chaleureux. La soirée en votre compagnie restera pour nous un très beau souvenir, gourmand et convivial.</p><footer><b>Juliette et Frédéric</b> · septembre 2021</footer></blockquote>
-      <blockquote class="q reveal d2"><p>Lieu calme et paisible, piscine, chambre spacieuse et très propre, petits-déjeuners copieux, gâteaux faits maison excellents ainsi que les confitures !</p><footer><b>Claudine et Jean-François</b> · août 2021</footer></blockquote>
+      <blockquote class="q reveal d2"><p>Lieu calme et paisible, piscine, chambre spacieuse et très propre, petits-déjeuners copieux, gâteaux faits maison excellents ainsi que les confitures&nbsp;!</p><footer><b>Claudine et Jean-François</b> · août 2021</footer></blockquote>
     </div>
     <p class="src">Extraits du livre d'or publié sur le site actuel de la maison d'hôtes.</p>
   </div>
@@ -571,12 +620,12 @@ footer.site strong{color:#fff}
     <h2 class="h2 reveal d1">Entre Vienne et Annonay, à 20 minutes de l'A7</h2>
     <div class="acces">
       <div class="reveal">
-        <p class="intro">Notre maison se situe sur votre route des vacances, à mi-distance entre le nord et le sud de la France. À l'entrée de Lupé, passez devant l'église, continuez sur la route de Maclas : environ 300 m plus loin, vous êtes arrivés.</p>
+        <p class="intro">Notre maison se situe sur votre route des vacances, à mi-distance entre le nord et le sud de la France. À l'entrée de Lupé, passez devant l'église, continuez sur la route de Maclas&nbsp;: environ 300 m plus loin, vous êtes arrivés.</p>
         <div class="dist">
           <div><b>A7 nord</b><span>Depuis Lyon, sortie 10 Condrieu, puis RD 1086 jusqu'au rond-point de Saint-Pierre-de-Bœuf, direction Maclas-Lupé.</span></div>
           <div><b>A7 sud</b><span>Sortie 12 Chanas, direction Serrières par la RD 1086 jusqu'à la sortie de Saint-Pierre-de-Bœuf.</span></div>
-          <div><b>Train</b><span>Gare de Vienne, à 30 minutes. Aéroport le plus proche : Lyon Saint-Exupéry.</span></div>
-          <div><b>À pied</b><span>Chemin de Compostelle à 2 km. ViaRhôna à vélo à 5 km.</span></div>
+          <div><b>Train</b><span>Gare de Vienne, à 30 minutes. Aéroport le plus proche&nbsp;: Lyon Saint-Exupéry.</span></div>
+          <div><b>À pied</b><span>Chemin de Compostelle à 2&nbsp;km. ViaRhôna à vélo à 5&nbsp;km.</span></div>
         </div>
       </div>
       <div class="map reveal d1">
@@ -596,7 +645,7 @@ footer.site strong{color:#fff}
     </div>
     <div class="cgrid">
       <div class="reveal"><b>Adresse</b>Chantal Liotard<br>285, route de Saint-Pierre-de-Bœuf<br>42520 Lupé</div>
-      <div class="reveal d1"><b>Téléphone</b><a href="tel:+33612608379">06 12 60 83 79</a><br><a href="tel:+33951925341">09 51 92 53 41</a></div>
+      <div class="reveal d1"><b>Téléphone</b><a href="tel:+33612608379">06&nbsp;12&nbsp;60&nbsp;83&nbsp;79</a><br><a href="tel:+33951925341">09&nbsp;51&nbsp;92&nbsp;53&nbsp;41</a></div>
       <div class="reveal d2"><b>Mail</b><a href="mailto:chantal.liotardloire@gmail.com">chantal.liotardloire@gmail.com</a></div>
     </div>
     <div class="labels reveal">
@@ -611,7 +660,7 @@ footer.site strong{color:#fff}
 <footer class="site">
   <div class="wrap">
     <div><strong>Au Petit Loup</strong> — Chambres d'hôtes à Lupé, Parc naturel régional du Pilat. Cet établissement soutient les baliseurs bénévoles de la FFRandonnée Loire.</div>
-    <div><strong>Maquette de démonstration</strong>, non contractuelle, réalisée à partir des informations publiques du site actuel et de l'Office de Tourisme du Pilat. Prix indicatifs issus de la grille affichée en 2025-2026, à confirmer. Toutes les photos sont celles du site actuel de la maison d'hôtes ; aucune image d'illustration n'a été ajoutée. Couleurs et typographies reprises du thème actuel, ajustables.</div>
+    <div><strong>Maquette de démonstration</strong>, non contractuelle, réalisée à partir des informations publiques du site actuel et de l'Office de Tourisme du Pilat. Prix indicatifs issus de la grille affichée en 2025-&#8288;2026, à confirmer. Toutes les photos sont celles du site actuel de la maison d'hôtes&nbsp;; aucune image d'illustration n'a été ajoutée. Couleurs et typographies reprises du thème actuel, ajustables.</div>
   </div>
 </footer>
 
@@ -678,10 +727,10 @@ footer.site strong{color:#fff}
       if(!on)return;
       var p=S.p[r],prix=p===1?T.un:T.deux+Math.max(0,p-2)*T.sup;
       rooms++;pers+=p;base+=prix*n;
-      lines.push(['Chambre '+r.charAt(0).toUpperCase()+r.slice(1)+' · '+p+' pers. × '+n+' nuit'+(n>1?'s':''),prix*n]);
+      lines.push(['Chambre '+r.charAt(0).toUpperCase()+r.slice(1)+' · '+p+' pers. × '+n+' nuit'+(n>1?'s':''),prix*n]);
     });
     var rem=n>=7?.10:(n>=3?.05:0);
-    if(rem){lines.push(['Réduction '+(rem*100)+' % ('+(n>=7?'7':'3')+' nuits et plus)',-Math.round(base*rem*100)/100])}
+    if(rem){lines.push(['Réduction '+(rem*100)+' % ('+(n>=7?'7':'3')+' nuits et plus)',-Math.round(base*rem*100)/100])}
     // Saison / été
     var a=new Date(arr.value),ete=false,hors=false;
     if(!isNaN(a)){for(var i=0;i<n;i++){var x=new Date(a);x.setDate(a.getDate()+i);var mo=x.getMonth(),da=x.getDate();
@@ -696,13 +745,13 @@ footer.site strong{color:#fff}
     }
     if(S.pan){lines.push(['Plateaux / paniers · '+S.pan,S.pan*T.pan]);repas+=S.pan*T.pan}
     var tot=Math.round((base*(1-rem)+repas)*100)/100;
-    document.getElementById('lines').innerHTML=rooms?lines.map(function(l){return '<div><span>'+l[0]+'</span><span>'+(l[1]<0?'− ':'')+eur(Math.abs(l[1]))+' €</span></div>'}).join(''):'<div><span>Sélectionnez au moins une chambre</span></div>';
+    document.getElementById('lines').innerHTML=rooms?lines.map(function(l){return '<div><span>'+l[0]+'</span><span>'+(l[1]<0?'− ':'')+eur(Math.abs(l[1]))+' €</span></div>'}).join(''):'<div><span>Sélectionnez au moins une chambre</span></div>';
     anim(rooms?tot:0);
-    document.getElementById('per').textContent=rooms?(pers+' personne'+(pers>1?'s':'')+' · petit déjeuner inclus'+(n?' · soit '+eur(Math.round(tot/n))+' € par nuit':'')):'';
+    document.getElementById('per').textContent=rooms?(pers+' personne'+(pers>1?'s':'')+' · petit déjeuner inclus'+(n?' · soit '+eur(Math.round(tot/n))+' € par nuit':'')):'';
     // Mail pré-rempli
     var dep=new Date(a);dep.setDate(a.getDate()+n);
     var fmt=function(z){return isNaN(z)?'?':z.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-    var body='Bonjour Chantal,\n\nJe souhaiterais séjourner Au Petit Loup :\n- Arrivée : '+fmt(a)+'\n- Départ : '+fmt(dep)+' ('+n+' nuit'+(n>1?'s':'')+')\n'+lines.map(function(l){return '- '+l[0]+' : '+(l[1]<0?'-':'')+eur(Math.abs(l[1]))+' €'}).join('\n')+'\n- Estimation : '+eur(tot)+' € (hors taxe de séjour)\n\nPouvez-vous me confirmer vos disponibilités ?\n\nMerci et à bientôt,\n';
+    var body='Bonjour Chantal,\n\nJe souhaiterais séjourner Au Petit Loup :\n- Arrivée : '+fmt(a)+'\n- Départ : '+fmt(dep)+' ('+n+' nuit'+(n>1?'s':'')+')\n'+lines.map(function(l){return '- '+l[0]+' : '+(l[1]<0?'-':'')+eur(Math.abs(l[1]))+' €'}).join('\n')+'\n- Estimation : '+eur(tot)+' € (hors taxe de séjour)\n\nPouvez-vous me confirmer vos disponibilités ?\n\nMerci et à bientôt,\n';
     document.getElementById('send').href='mailto:chantal.liotardloire@gmail.com?subject='+encodeURIComponent('Demande de séjour Au Petit Loup')+'&body='+encodeURIComponent(body);
   }
   document.querySelectorAll('[data-s]').forEach(function(btn){btn.addEventListener('click',function(){

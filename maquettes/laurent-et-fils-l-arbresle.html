@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Laurent &amp; Fils — Portails, portes de garage et pergolas | Ouest lyonnais</title>
 <meta name="description" content="Laurent &amp; Fils, entreprise artisanale et familiale depuis 1963 à L'Arbresle : portails aluminium, portes de garage, stores, pergolas, volets et automatismes, posés sans sous-traitant entre Lyon et L'Arbresle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,6 +266,23 @@ footer a{color:#ddd}
 .rv.vu{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.reveal-line>span{transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#contact,#partenaires,#societe{scroll-margin-top:80px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:480px){.prod{aspect-ratio:3/5}.prod div{left:12px;right:12px}.prod h3{font-size:21px}.prod p{font-size:12.5px;max-height:none}.prod::after{background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.3))}}
+/* la légende de la photo ne passe plus sous le cartouche ni sur le titre */
+.hero .legende{top:16px;bottom:auto}
+/* lisibilité : fond plus dense derrière le texte */
+@media (max-width:800px){.hero::after{background:linear-gradient(180deg,rgba(25,25,25,.35) 0%,rgba(25,25,25,.68) 35%,rgba(25,25,25,.78) 100%)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie figure figcaption{transform:none}
+}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{max-width:8.0em}}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.pergo-mode{gap:4px 14px}.pergo-mode>span:nth-child(2){text-align:center}
 </style>
 <script type="application/ld+json">
 {
@@ -286,6 +304,42 @@ footer a{color:#ddd}
  "areaServed":["Lyon","Villefranche-sur-Saône","L'Arbresle","Lentilly","Sain-Bel","Bessenay","La Tour-de-Salvagny","Limonest","Écully","Tassin-la-Demi-Lune","Craponne","Marcy-l'Étoile","Dommartin","Lozanne","Vindry-sur-Turdine","Chazay-d'Azergues","Saint-Didier-au-Mont-d'Or","Champagne-au-Mont-d'Or","Fontaine-sur-Saône"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -296,7 +350,7 @@ footer a{color:#ddd}
     <a href="#accueil" aria-label="Laurent & Fils, accueil"><img src="assets/laurent-et-fils-l-arbresle/logo.png" alt="Laurent & Fils — Fermeture et sécurité de l'habitat, depuis 1963"></a>
     <div class="tel">
       <span class="lbl">Showroom de L'Arbresle</span>
-      <a href="tel:+33474010798">04 74 01 07 98</a>
+      <a href="tel:+33474010798">04&nbsp;74&nbsp;01&nbsp;07&nbsp;98</a>
       <span class="etat" id="etat"><i></i><span>Horaires</span></span>
     </div>
   </div>
@@ -358,8 +412,8 @@ footer a{color:#ddd}
       <p>Notre expérience de terrain nous a permis de sélectionner rigoureusement toute cette gamme parmi les fabricants connus pour leur qualité de fabrication et d'exigence.</p>
     </div>
     <div class="produits">
-      <a class="prod rv" href="#configurateur" data-pre="portail"><span class="tag">Sur mesure</span><img src="assets/laurent-et-fils-l-arbresle/portail-rouge.jpg" alt="Portail aluminium rouge" loading="lazy"><div><h3>Portails aluminium</h3><p>Battants ou coulissants : certains automatismes ouvrent jusqu'à 180°. Fabricants français KSM et Préfalu.</p></div></a>
-      <a class="prod rv d1" href="#configurateur" data-pre="garage"><img src="assets/laurent-et-fils-l-arbresle/garage-battants-rouge.jpg" alt="Porte de garage à battants rouge" loading="lazy"><div><h3>Portes de garage</h3><p>Sectionnelles 42 ou 67 mm, enroulables en aluminium, ou à battants avec serrure 3 points.</p></div></a>
+      <a class="prod rv" href="#configurateur" data-pre="portail"><span class="tag">Sur mesure</span><img src="assets/laurent-et-fils-l-arbresle/portail-rouge.jpg" alt="Portail aluminium rouge" loading="lazy"><div><h3>Portails aluminium</h3><p>Battants ou coulissants&nbsp;: certains automatismes ouvrent jusqu'à 180°. Fabricants français KSM et Préfalu.</p></div></a>
+      <a class="prod rv d1" href="#configurateur" data-pre="garage"><img src="assets/laurent-et-fils-l-arbresle/garage-battants-rouge.jpg" alt="Porte de garage à battants rouge" loading="lazy"><div><h3>Portes de garage</h3><p>Sectionnelles 42 ou 67&nbsp;mm, enroulables en aluminium, ou à battants avec serrure 3 points.</p></div></a>
       <a class="prod rv d2" href="#pergola" data-pre="pergola"><img src="assets/laurent-et-fils-l-arbresle/pergola-terrasse.jpg" alt="Pergola bioclimatique sur une terrasse" loading="lazy"><div><h3>Pergolas &amp; stores</h3><p>Pergolas bioclimatiques à lames orientables, stores de terrasse classiques ou à coffre.</p></div></a>
       <a class="prod rv d3" href="#configurateur" data-pre="volet"><img src="assets/laurent-et-fils-l-arbresle/volets-battants-bois.jpg" alt="Volets battants aluminium ton bois" loading="lazy"><div><h3>Volets aluminium</h3><p>Volets roulants, battants et coulissants, assortis à votre façade.</p></div></a>
     </div>
@@ -374,7 +428,7 @@ footer a{color:#ddd}
   <div class="wrap">
     <div class="tete rv">
       <div><div class="kicker">Nouveau</div><h2>Préparez votre projet<br>en quelques clics</h2></div>
-      <p>Choisissez le produit, l'ouverture, la couleur et vos cotes approximatives : la demande nous arrive complète, et le rendez-vous de métré à domicile va droit à l'essentiel. Devis gratuit, précis et sans surprise.</p>
+      <p>Choisissez le produit, l'ouverture, la couleur et vos cotes approximatives&nbsp;: la demande nous arrive complète, et le rendez-vous de métré à domicile va droit à l'essentiel. Devis gratuit, précis et sans surprise.</p>
     </div>
     <div class="cfg">
       <div class="panel rv">
@@ -421,10 +475,10 @@ footer a{color:#ddd}
             <dt>Option</dt><dd id="r-opt">—</dd>
             <dt>Commune</dt><dd id="r-ville">à préciser</dd>
           </dl>
-          <p class="note">Aucun prix n'est affiché en ligne : chaque installation est chiffrée sur devis après visite, pour un budget adapté à chacun.</p>
+          <p class="note">Aucun prix n'est affiché en ligne&nbsp;: chaque installation est chiffrée sur devis après visite, pour un budget adapté à chacun.</p>
         </div>
         <a class="btn" id="envoyer" href="#">Envoyer ma demande à Laurent &amp; Fils →</a>
-        <a class="btn ghost" href="tel:+33474010798" style="justify-content:center">Ou appeler le 04 74 01 07 98</a>
+        <a class="btn ghost" href="tel:+33474010798" style="justify-content:center">Ou appeler le 04&nbsp;74&nbsp;01&nbsp;07&nbsp;98</a>
       </div>
     </div>
   </div>
@@ -435,9 +489,9 @@ footer a{color:#ddd}
     <div class="rv">
       <div class="kicker">Pergola bioclimatique</div>
       <h2 style="font-size:clamp(36px,4.6vw,56px)">Moduler la lumière, en toutes saisons</h2>
-      <p style="color:var(--gris);margin-top:12px">Faites pivoter les lames : ouverture totale l'hiver pour laisser le soleil chauffer votre intérieur, semi-ouverture (de 0° à 130°) pour un effet tamisé ou ombragé avec ventilation naturelle, position fermée pour se protéger du soleil ou d'une averse — l'eau est recueillie par les chéneaux périphériques puis évacuée par les poteaux.</p>
+      <p style="color:var(--gris);margin-top:12px">Faites pivoter les lames&nbsp;: ouverture totale l'hiver pour laisser le soleil chauffer votre intérieur, semi-ouverture (de 0° à 130°) pour un effet tamisé ou ombragé avec ventilation naturelle, position fermée pour se protéger du soleil ou d'une averse — l'eau est recueillie par les chéneaux périphériques puis évacuée par les poteaux.</p>
       <ul>
-        <li>Essai CSTB en soufflerie : jusqu'à 210 km/h, lames en position fermée</li>
+        <li>Essai CSTB en soufflerie&nbsp;: jusqu'à 210&nbsp;km/h, lames en position fermée</li>
         <li>Motorisation cachée, pas de vis apparentes, fixation de pied de poteau cachée</li>
         <li>20 coloris standards et 7 coloris effet bois pour la structure</li>
         <li>Pieds de poteaux, équerres et axes des lames en inox</li>
@@ -498,7 +552,7 @@ footer a{color:#ddd}
     <span>HÖRMANN</span><span>KSM</span><span>FAAC</span><span>SIB</span><span>FRANCIAFLEX</span><span>PRÉFALU</span><span>BTICINO</span><span>AIPHONE</span>
     <span>HÖRMANN</span><span>KSM</span><span>FAAC</span><span>SIB</span><span>FRANCIAFLEX</span><span>PRÉFALU</span><span>BTICINO</span><span>AIPHONE</span>
   </div>
-  <p class="wrap" style="position:absolute;left:-9999px">Partenaires : Hörmann, KSM, FAAC, SIB, Franciaflex, Préfalu, BTicino, Aiphone.</p>
+  <p class="wrap" style="position:absolute;left:-9999px">Partenaires&nbsp;: Hörmann, KSM, FAAC, SIB, Franciaflex, Préfalu, BTicino, Aiphone.</p>
 </div>
 
 <section id="showroom">
@@ -515,7 +569,7 @@ footer a{color:#ddd}
         <div class="adr">
           <div><b>Showroom</b><span>1 rue de Paris<br>69210 L'Arbresle</span></div>
           <div><b>Siège</b><span>567 rue Claude Terrasse<br>69210 L'Arbresle</span></div>
-          <div><b>Téléphone</b><a href="tel:+33474010798">04 74 01 07 98</a></div>
+          <div><b>Téléphone</b><a href="tel:+33474010798">04&nbsp;74&nbsp;01&nbsp;07&nbsp;98</a></div>
           <div><b>Email</b><a href="mailto:contact@laurent-et-fils.com">contact@laurent-et-fils.com</a></div>
         </div>
         <a class="btn" href="#configurateur">Préparer ma demande de devis</a>
@@ -535,8 +589,8 @@ footer a{color:#ddd}
   <div class="wrap">
     <img src="assets/laurent-et-fils-l-arbresle/logo.png" alt="Laurent & Fils">
     <div>
-      <p><b style="color:#fff">Laurent &amp; Fils</b> — S.a.r.l. · 567 rue Claude Terrasse, 69210 L'Arbresle · 04 74 01 07 98 · contact@laurent-et-fils.com</p>
-      <p>Maquette de démonstration réalisée à partir du site actuel laurent-et-fils.com : textes, couleurs (orange et gris de la charte), polices et logo repris à l'identique. Toutes les photos sont de vraies réalisations publiées par l'entreprise. Les aperçus du configurateur sont schématiques ; aucune information tarifaire n'est affichée. Contenus et mise en page entièrement ajustables.</p>
+      <p><b style="color:#fff">Laurent &amp; Fils</b> — S.a.r.l. · 567 rue Claude Terrasse, 69210 L'Arbresle · 04&nbsp;74&nbsp;01&nbsp;07&nbsp;98 · contact@laurent-et-fils.com</p>
+      <p>Maquette de démonstration réalisée à partir du site actuel laurent-et-fils.com&nbsp;: textes, couleurs (orange et gris de la charte), polices et logo repris à l'identique. Toutes les photos sont de vraies réalisations publiées par l'entreprise. Les aperçus du configurateur sont schématiques&nbsp;; aucune information tarifaire n'est affichée. Contenus et mise en page entièrement ajustables.</p>
     </div>
   </div>
 </footer>

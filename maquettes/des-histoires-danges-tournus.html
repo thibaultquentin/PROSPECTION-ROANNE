@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Des Histoires d'Anges — Chambres d'hôtes, gîte et spa à Tournus | Bourgogne du Sud</title>
 <meta name="description" content="Chambres d'hôtes de charme, gîte 3 étoiles et meublés en centre-ville à Tournus (Saône-et-Loire). Maison en pierre du XIXe, parc de 4000 m², jacuzzi, vélos électriques, label Accueil Vélo. Composez votre séjour en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,8 +55,8 @@
   --rayon:4px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:var(--texte);color:var(--encre);background:var(--blanc);line-height:1.7;font-size:16px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--texte);color:var(--encre);background:var(--blanc);line-height:1.7;font-size:16px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--ardoise)}
 h1,h2,h3,h4{font-family:var(--titre);font-weight:400;line-height:1.2;color:var(--ardoise-fonce)}
@@ -300,7 +301,52 @@ footer ul{list-style:none;display:grid;gap:6px}
   *{animation:none!important;transition:none!important}
   .reveal,.intro .poeme span{opacity:1;transform:none}
 }
+@media(min-width:981px) and (max-width:1090px){.menu a{padding:8px 6px;font-size:.8rem}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-txt::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(45,52,60,.5) 38%,rgba(45,52,60,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-txt::before{background:rgba(45,52,60,.48)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.lieu .txt{flex:1;padding-top:84px;background:linear-gradient(transparent,rgba(45,48,52,.55) 78px,rgba(45,48,52,.62))}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.dist li{gap:4px 16px}.dist li b{text-align:right}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -331,10 +377,10 @@ footer ul{list-style:none;display:grid;gap:6px}
     <div class="wrap">
       <div class="kicker reveal">Chambres d'hôtes à Tournus</div>
       <h1 class="reveal d1">Un accueil de charme <em>en Bourgogne du Sud</em></h1>
-      <p class="lead reveal d2">Une maison de caractère du XIXe siècle en pierres du pays, un parc arboré de 4000 m² autour d'un cèdre centenaire, à deux minutes du centre de Tournus.</p>
+      <p class="lead reveal d2">Une maison de caractère du XIXe siècle en pierres du pays, un parc arboré de 4000&nbsp;m² autour d'un cèdre centenaire, à deux minutes du centre de Tournus.</p>
       <div class="btns reveal d3">
         <a class="btn btn-sable" href="#sejour">Composer mon séjour →</a>
-        <a class="btn btn-ghost" href="tel:+33671263014">06 71 26 30 14</a>
+        <a class="btn btn-ghost" href="tel:+33671263014">06&nbsp;71&nbsp;26&nbsp;30&nbsp;14</a>
       </div>
     </div>
   </div>
@@ -345,12 +391,12 @@ footer ul{list-style:none;display:grid;gap:6px}
 <section class="intro" id="intro">
   <div class="wrap">
     <div class="poeme">
-      <span>Vous recherchez d'abord de l'authenticité ?</span>
-      <span>Vous voulez respirer, loin des spots saturés ?</span>
+      <span>Vous recherchez d'abord de l'authenticité&nbsp;?</span>
+      <span>Vous voulez respirer, loin des spots saturés&nbsp;?</span>
       <span>Se retrouver, se rencontrer, prendre le temps, se poser, partager de bons moments…</span>
-      <span>Ce choix n'appartient qu'à vous !</span>
+      <span>Ce choix n'appartient qu'à vous&nbsp;!</span>
     </div>
-    <p class="sign reveal">Amoureux de la nature, épicuriens, amateurs de bonne chère et de bons vins : venez goûter aux plaisirs que la Bourgogne vous réserve sans fin.</p>
+    <p class="sign reveal">Amoureux de la nature, épicuriens, amateurs de bonne chère et de bons vins&nbsp;: venez goûter aux plaisirs que la Bourgogne vous réserve sans fin.</p>
   </div>
 </section>
 
@@ -393,15 +439,15 @@ footer ul{list-style:none;display:grid;gap:6px}
   <div class="wrap">
     <div class="eyebrow reveal">Tarifs &amp; réservations</div>
     <h2 class="reveal d1">Composez votre séjour</h2>
-    <p class="sous reveal d2">Indiquez votre groupe et vos dates : seuls les logements adaptés restent proposés, les options s'ajoutent en un clic et le montant se calcule tout de suite, taxe de séjour comprise.</p>
+    <p class="sous reveal d2">Indiquez votre groupe et vos dates&nbsp;: seuls les logements adaptés restent proposés, les options s'ajoutent en un clic et le montant se calcule tout de suite, taxe de séjour comprise.</p>
 
     <div class="outil">
       <div class="panneau">
         <div class="etape">
           <h4><i>1</i>Vous êtes…</h4>
           <div class="ligne">
-            <div class="compteur"><label>Adultes <small>(18 ans et +)</small></label><button type="button" data-c="adultes" data-d="-1">−</button><output id="o-adultes">2</output><button type="button" data-c="adultes" data-d="1">+</button></div>
-            <div class="compteur"><label>Moins de 18 ans</label><button type="button" data-c="enfants" data-d="-1">−</button><output id="o-enfants">0</output><button type="button" data-c="enfants" data-d="1">+</button></div>
+            <div class="compteur"><label>Adultes <small>(18&nbsp;ans et +)</small></label><button type="button" data-c="adultes" data-d="-1">−</button><output id="o-adultes">2</output><button type="button" data-c="adultes" data-d="1">+</button></div>
+            <div class="compteur"><label>Moins de 18&nbsp;ans</label><button type="button" data-c="enfants" data-d="-1">−</button><output id="o-enfants">0</output><button type="button" data-c="enfants" data-d="1">+</button></div>
           </div>
         </div>
         <div class="etape">
@@ -425,14 +471,14 @@ footer ul{list-style:none;display:grid;gap:6px}
         <h4 id="r-titre">Votre séjour</h4>
         <div class="quand" id="r-quand"></div>
         <ul id="r-lignes"></ul>
-        <div class="total"><span>Total estimé</span><b id="r-total">0 €</b></div>
+        <div class="total"><span>Total estimé</span><b id="r-total">0&nbsp;€</b></div>
         <p class="note" id="r-note"></p>
         <div class="alerte" id="r-alerte"></div>
         <div class="btns">
           <a class="btn btn-ardoise" id="r-mail" href="#">Envoyer ma demande de réservation</a>
-          <a class="btn" style="border-color:var(--ardoise);color:var(--ardoise-fonce)" href="tel:+33671263014">Appeler Fanny — 06 71 26 30 14</a>
+          <a class="btn" style="border-color:var(--ardoise);color:var(--ardoise-fonce)" href="tel:+33671263014">Appeler Fanny — 06&nbsp;71&nbsp;26&nbsp;30&nbsp;14</a>
         </div>
-        <p class="note" style="margin-top:14px">Une empreinte bancaire ou un acompte de 50 % est demandé pour bloquer la réservation. Conditions d'annulation sur demande.</p>
+        <p class="note" style="margin-top:14px">Une empreinte bancaire ou un acompte de 50&nbsp;% est demandé pour bloquer la réservation. Conditions d'annulation sur demande.</p>
       </aside>
     </div>
   </div>
@@ -447,12 +493,12 @@ footer ul{list-style:none;display:grid;gap:6px}
     <div>
       <div class="eyebrow reveal">Le coin des gourmands</div>
       <h2 class="reveal d1">Les tartines du matin vous attendent</h2>
-      <p class="reveal d2">Le petit-déjeuner est servi entre 8h00 et 10h00, sous forme de buffet, dans la grande salle à manger, ou en terrasse si le temps le permet : pains frais du boulanger ou maison, viennoiseries, pâtisseries et confitures maison, fruits de saison, charcuterie, fromages…</p>
+      <p class="reveal d2">Le petit-déjeuner est servi entre 8h00 et 10h00, sous forme de buffet, dans la grande salle à manger, ou en terrasse si le temps le permet&nbsp;: pains frais du boulanger ou maison, viennoiseries, pâtisseries et confitures maison, fruits de saison, charcuterie, fromages…</p>
       <ul class="liste-plus reveal d3">
         <li>Version à emporter avant 8h00, sur demande 48h à l'avance</li>
-        <li>Panier gourmand pour la balade : 12 € l'unité, à commander à l'avance</li>
-        <li>Sur place : planches charcuterie-fromages, croquilles aux escargots, soupes et terrine maison, camembert rôti, sorbets artisanaux locaux… (à réserver 48h avant, pas de dîner le week-end)</li>
-        <li>Vente de confitures 100 % maison et de coffrets gourmands</li>
+        <li>Panier gourmand pour la balade&nbsp;: 12&nbsp;€ l'unité, à commander à l'avance</li>
+        <li>Sur place&nbsp;: planches charcuterie-fromages, croquilles aux escargots, soupes et terrine maison, camembert rôti, sorbets artisanaux locaux… (à réserver 48h avant, pas de dîner le week-end)</li>
+        <li>Vente de confitures 100&nbsp;% maison et de coffrets gourmands</li>
       </ul>
     </div>
   </div>
@@ -466,8 +512,8 @@ footer ul{list-style:none;display:grid;gap:6px}
       <div class="pt reveal"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h6l3 8M9.5 9L8 6H6m7.5 3l-2 8"/></svg><h4>Accueil Vélo</h4><p>Labellisé depuis janvier 2019, à quelques kilomètres de la Voie Bleue. Deux vélos électriques à louer sur place.</p></div>
       <div class="pt reveal d1"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg><h4>Confort thermique</h4><p>Fraîcheur naturelle d'une maison en pierres, zones ombragées, chambres et gîte climatisés.</p></div>
       <div class="pt reveal d2"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6h10v2M6 18v2m12-2v2"/></svg><h4>Parking privé</h4><p>Gratuit et sécurisé, à l'intérieur de la propriété.</p></div>
-      <div class="pt reveal d3"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg><h4>Bébés bienvenus</h4><p>Matelas à langer, chaise haute, transat, baignoire : prêtés gratuitement sur demande.</p></div>
-      <div class="pt reveal"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg><h4>Panier « just married »</h4><p>Champagne et douceurs, 45 €, à commander à la réservation ou au plus tard la veille.</p></div>
+      <div class="pt reveal d3"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg><h4>Bébés bienvenus</h4><p>Matelas à langer, chaise haute, transat, baignoire&nbsp;: prêtés gratuitement sur demande.</p></div>
+      <div class="pt reveal"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg><h4>Panier «&nbsp;just married&nbsp;»</h4><p>Champagne et douceurs, 45&nbsp;€, à commander à la réservation ou au plus tard la veille.</p></div>
       <div class="pt reveal d1"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 013 3v11H7a3 3 0 01-3-3z"/><path d="M8 9h6m-6 4h6"/></svg><h4>Livres &amp; jeux</h4><p>Guides touristiques, livres et jeux de société à disposition.</p></div>
       <div class="pt reveal d2"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16"/></svg><h4>Frigo / congélateur</h4><p>Un petit frigo et un congélateur à votre disposition.</p></div>
       <div class="pt reveal d3"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h4>Paiement facile</h4><p>CB, espèces, chèques, virement, PayPal et chèques vacances ANCV.</p></div>
@@ -479,10 +525,10 @@ footer ul{list-style:none;display:grid;gap:6px}
   <div class="bulles" aria-hidden="true"></div>
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow reveal" style="justify-content:center;color:var(--sable)">Le spa</div>
-    <blockquote class="reveal d1">« Les voyages les plus remarquables sont intérieurs, libérés du temps et de l'espace. »</blockquote>
+    <blockquote class="reveal d1">«&nbsp;Les voyages les plus remarquables sont intérieurs, libérés du temps et de l'espace.&nbsp;»</blockquote>
     <cite class="reveal d1">Henning Mankell</cite>
     <p class="reveal d2">Éteignez vos téléphones portables, posez vos tablettes, allumez quelques bougies et laissez-vous tenter par une expérience sensorielle hors du commun.</p>
-    <div class="prix-spa reveal d3"><b>25 €</b> la séance d'une heure, de 1 à 5 personnes — sur réservation, au plus tard le matin même</div>
+    <div class="prix-spa reveal d3"><b>25&nbsp;€</b> la séance d'une heure, de 1 à 5 personnes — sur réservation, au plus tard le matin même</div>
   </div>
 </section>
 
@@ -491,7 +537,7 @@ footer ul{list-style:none;display:grid;gap:6px}
     <div class="eyebrow reveal" style="justify-content:center">Livre d'or</div>
     <h2 class="reveal d1" style="text-align:center">Ils nous ont laissé un mot</h2>
     <div class="avis-zone">
-      <div class="avis on"><p>Le lieu est absolument charmant, plein de caractère, avec une rénovation magnifique, réalisée avec beaucoup de goût et un grand souci du détail. La literie est excellente et le petit-déjeuner délicieux !</p><div class="auteur">Thierry et Delphine — novembre 2026</div></div>
+      <div class="avis on"><p>Le lieu est absolument charmant, plein de caractère, avec une rénovation magnifique, réalisée avec beaucoup de goût et un grand souci du détail. La literie est excellente et le petit-déjeuner délicieux&nbsp;!</p><div class="auteur">Thierry et Delphine — novembre 2026</div></div>
       <div class="avis"><p>Nous avons passé un excellent week-end dans un endroit chaleureux, accueillant et d'une grande propreté. Des hôtes attentionnés, disponibles et toujours à l'écoute.</p><div class="auteur">Christine et Stéphane — novembre 2026</div></div>
     </div>
     <div class="avis-nav"><button class="on" aria-label="Avis 1"></button><button aria-label="Avis 2"></button></div>
@@ -522,20 +568,20 @@ footer ul{list-style:none;display:grid;gap:6px}
     <div class="acces-g">
       <div class="reveal">
         <ul class="dist">
-          <li><span>Autoroute A6, sortie Tournus</span><b>2,5 km · 5 min</b></li>
-          <li><span>Gare de Tournus</span><b>1,8 km · 3 min</b></li>
-          <li><span>Mâcon</span><b>32 km · 30 min</b></li>
-          <li><span>Chalon-sur-Saône</span><b>28 km · 23 min</b></li>
-          <li><span>Lyon</span><b>106 km · 1h06</b></li>
-          <li><span>Aéroport Lyon Saint-Exupéry</span><b>124 km · 1h10</b></li>
-          <li><span>Paris</span><b>367 km · 3h09</b></li>
-          <li><span>Voie Bleue → côté jardin / côté ville</span><b>2,7 km / 1,1 km</b></li>
+          <li><span>Autoroute A6, sortie Tournus</span><b>2,5&nbsp;km · 5&nbsp;min</b></li>
+          <li><span>Gare de Tournus</span><b>1,8&nbsp;km · 3&nbsp;min</b></li>
+          <li><span>Mâcon</span><b>32&nbsp;km · 30&nbsp;min</b></li>
+          <li><span>Chalon-sur-Saône</span><b>28&nbsp;km · 23&nbsp;min</b></li>
+          <li><span>Lyon</span><b>106&nbsp;km · 1h06</b></li>
+          <li><span>Aéroport Lyon Saint-Exupéry</span><b>124&nbsp;km · 1h10</b></li>
+          <li><span>Paris</span><b>367&nbsp;km · 3h09</b></li>
+          <li><span>Voie Bleue → côté jardin / côté ville</span><b>2,7&nbsp;km / 1,1&nbsp;km</b></li>
         </ul>
         <div class="coord">
           <b>Fanny Adam — Des Histoires d'Anges</b>
           917 avenue Gabriel Voisin, 71700 Tournus<br>
-          <a href="tel:+33671263014">06 71 26 30 14</a> · <a href="mailto:deshistoiresdanges@gmail.com">deshistoiresdanges@gmail.com</a><br>
-          <small style="opacity:.8">Côté ville : 4 rue Greuze, 71700 Tournus · Nos amis les animaux ne sont pas autorisés.</small>
+          <a href="tel:+33671263014">06&nbsp;71&nbsp;26&nbsp;30&nbsp;14</a> · <a href="mailto:deshistoiresdanges@gmail.com">deshistoiresdanges@gmail.com</a><br>
+          <small style="opacity:.8">Côté ville&nbsp;: 4 rue Greuze, 71700 Tournus · Nos amis les animaux ne sont pas autorisés.</small>
         </div>
       </div>
       <div class="carte-map reveal d2">
@@ -558,11 +604,11 @@ footer ul{list-style:none;display:grid;gap:6px}
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li><a href="tel:+33671263014">06 71 26 30 14</a></li><li><a href="mailto:deshistoiresdanges@gmail.com">deshistoiresdanges@gmail.com</a></li><li>917 avenue Gabriel Voisin, 71700 Tournus</li></ul>
+        <ul><li><a href="tel:+33671263014">06&nbsp;71&nbsp;26&nbsp;30&nbsp;14</a></li><li><a href="mailto:deshistoiresdanges@gmail.com">deshistoiresdanges@gmail.com</a></li><li>917 avenue Gabriel Voisin, 71700 Tournus</li></ul>
       </div>
     </div>
     <div class="mention">
-      Maquette de démonstration non contractuelle, réalisée à partir du site actuel deshistoiresdanges.fr. Couleurs et polices reprises de sa feuille de style ; logo, textes et tarifs 2026 repris à l'identique. Toutes les photos sont celles publiées sur le site actuel (crédits conservés) ; la photo du gîte reste à fournir. Montants calculés à titre indicatif : les tarifs du gîte sont dégressifs selon la durée et le petit-déjeuner en option des meublés côté ville est à confirmer. Les extraits du livre d'or proviennent du site actuel.
+      Maquette de démonstration non contractuelle, réalisée à partir du site actuel deshistoiresdanges.fr. Couleurs et polices reprises de sa feuille de style&nbsp;; logo, textes et tarifs 2026 repris à l'identique. Toutes les photos sont celles publiées sur le site actuel (crédits conservés)&nbsp;; la photo du gîte reste à fournir. Montants calculés à titre indicatif&nbsp;: les tarifs du gîte sont dégressifs selon la durée et le petit-déjeuner en option des meublés côté ville est à confirmer. Les extraits du livre d'or proviennent du site actuel.
     </div>
   </div>
 </footer>
@@ -583,7 +629,7 @@ const LOGEMENTS = [
    txt:"La chambre des amoureux, avec son lit à baldaquin, et une chambrette avec espace jeux pour accueillir jusqu'à 5 personnes."},
   {id:'studio', nom:"Poussière d'Étoiles", type:'Studio classé ** · côté ville', max:3, taxe:.80, pdj:'option', lieu:'ville',
    prix:{1:70,2:80,3:90}, img:'https://www.deshistoiresdanges.fr/wp-content/uploads/2023/05/Studio-vue-densemble-2.jpg',
-   txt:"Super cosy, une vraie maison de poupée : mezzanine (plafond bas !), kitchenette tout équipée, au cœur de Tournus."},
+   txt:"Super cosy, une vraie maison de poupée : mezzanine (plafond bas !), kitchenette tout équipée, au cœur de Tournus."},
   {id:'duplex', nom:'Halo de lune', type:'Duplex classé *** · côté ville', max:8, taxe:1.10, pdj:'option', lieu:'ville',
    prix:{1:125,2:135,3:145,4:155,5:165,6:175,7:185,8:195}, img:'https://www.deshistoiresdanges.fr/wp-content/uploads/2023/05/Salon-duplex-2.jpg',
    txt:"Spacieux et élégant, plafond à la française et parquets : 2 salles de bains, grande cuisine, jusqu'à 8 personnes + 2 bébés."},
@@ -593,7 +639,7 @@ const LOGEMENTS = [
 ];
 
 const etat = {adultes:2, enfants:0, nuits:2, log:'couette', opts:{}};
-const euro = n => n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
+const euro = n => n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+' €';
 const pers = () => etat.adultes + etat.enfants;
 function prixNuit(l, n){ if(l.prix) return l.prix[Math.min(n, l.max)] ?? null; return l.base + l.sup*Math.max(0,n-1); }
 function apartir(l){ return l.prix ? Math.min(...Object.values(l.prix)) : l.base; }
@@ -610,8 +656,8 @@ LOGEMENTS.forEach((l,i)=>{
       <h3>${l.nom}</h3><div class="type">${l.type}</div>
       <p>${l.txt}</p>
       <div class="bas">
-        <div class="prix">${apartir(l)} €<small>la nuit, à partir de · ${l.pdj==='inclus'?'petit-déj. inclus':'petit-déj. en option'}</small></div>
-        <div style="text-align:right"><div class="cap">jusqu'à ${l.max} pers.</div><button class="lien-choix" data-pick="${l.id}">Choisir →</button></div>
+        <div class="prix">${apartir(l)} €<small>la nuit, à partir de · ${l.pdj==='inclus'?'petit-déj. inclus':'petit-déj. en option'}</small></div>
+        <div style="text-align:right"><div class="cap">jusqu'à ${l.max} pers.</div><button class="lien-choix" data-pick="${l.id}">Choisir →</button></div>
       </div>
     </div>
   </article>`);
@@ -674,7 +720,7 @@ function renduChoix(){
   choix.innerHTML='';
   LOGEMENTS.forEach(l=>{
     const ok=capaciteOk(l), p=prixNuit(l,Math.max(1,pers()));
-    choix.insertAdjacentHTML('beforeend',`<label class="${ok?'':'off'} ${etat.log===l.id?'sel':''}"><input type="radio" name="log" value="${l.id}" ${ok?'':'disabled'} ${etat.log===l.id?'checked':''}><b>${l.nom}</b><small>${l.type.split(' · ')[0]} · ${ok&&p?p+' €/nuit':'max '+l.max+' pers.'}</small></label>`);
+    choix.insertAdjacentHTML('beforeend',`<label class="${ok?'':'off'} ${etat.log===l.id?'sel':''}"><input type="radio" name="log" value="${l.id}" ${ok?'':'disabled'} ${etat.log===l.id?'checked':''}><b>${l.nom}</b><small>${l.type.split(' · ')[0]} · ${ok&&p?p+' €/nuit':'max '+l.max+' pers.'}</small></label>`);
   });
 }
 choix.addEventListener('change',e=>{ etat.log=e.target.value; rendu(); });
@@ -698,7 +744,7 @@ function rendu(){
 
   const n=pers(), nuits=etat.nuits, lignes=[];
   const pn=prixNuit(l,n);
-  lignes.push([`${l.nom} · ${n} pers. × ${nuits} nuit${nuits>1?'s':''}`, pn*nuits]);
+  lignes.push([`${l.nom} · ${n} pers. × ${nuits} nuit${nuits>1?'s':''}`, pn*nuits]);
   const taxe=+(l.taxe*etat.adultes*nuits).toFixed(2);
   if(taxe) lignes.push([`Taxe de séjour (${euro(l.taxe)} × ${etat.adultes} adulte${etat.adultes>1?'s':''} × ${nuits} nuit${nuits>1?'s':''})`, taxe]);
   const visible=id=>!document.getElementById('opt-'+id).classList.contains('cache');
@@ -708,7 +754,7 @@ function rendu(){
   if(visible('panier') && etat.opts.panier) lignes.push([`Panier gourmand × ${etat.opts.panier}`, 12*etat.opts.panier]);
   if(visible('married') && etat.opts.married) lignes.push(['Panier « just married »',45]);
   const pg=+document.getElementById('pg').value;
-  if(visible('pdjgite') && pg) lignes.push([`Petit-déjeuner du gîte (${n} pers. × ${nuits} matin${nuits>1?'s':''})`, pg*n*nuits]);
+  if(visible('pdjgite') && pg) lignes.push([`Petit-déjeuner du gîte (${n} pers. × ${nuits} matin${nuits>1?'s':''})`, pg*n*nuits]);
   if(visible('escape') && etat.opts.escape) lignes.push(['Escape Game',40]);
 
   const total=lignes.reduce((s,x)=>s+x[1],0);

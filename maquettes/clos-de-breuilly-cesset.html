@@ -302,6 +302,18 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.hero .stag,.hero .base,.hero .acts{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact{scroll-margin-top:78px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:1023px){
+  .nav ul,.nav .sep,.nav .cta{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;position:absolute;top:64px;left:0px;right:0px;flex-direction:column;background:var(--ivoire);padding:18px 16px 22px;gap:14px;box-shadow:rgba(0, 0, 0, 0.3) 0px 20px 30px -20px}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .tm .cap p{max-height:none;opacity:1;margin-top:6px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -316,6 +328,42 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
  "areaServed":"FR",
  "sameAs":["https://www.facebook.com/closdebreuilly","https://www.instagram.com/closdebreuilly/","https://www.linkedin.com/company/clos-de-breuilly/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -346,7 +394,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
     <div class="bg" id="heroBg"></div>
     <div class="veil"></div>
     <div class="in">
-      <img class="stag" src="https://closdebreuilly.com/wp-content/uploads/logos/c2b-logo-large.png" alt="Clos de Breuilly">
+      <h1><img class="stag" src="https://closdebreuilly.com/wp-content/uploads/logos/c2b-logo-large.png" alt="Clos de Breuilly"></h1>
       <p class="base">Un produit culturel élaboré naturellement</p>
       <div class="acts">
         <a class="btn light" href="#visite">Réserver une visite-dégustation</a>
@@ -398,11 +446,11 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
       <div class="fill"></div>
       <div class="st" style="transition-delay:.1s"><b>1880</b><p>Le Clos est construit pour un usage exclusivement vinicole.</p></div>
       <div class="st" style="transition-delay:.5s"><b>1990</b><p>Le propriétaire prend sa retraite et ferme le chai à clé.</p></div>
-      <div class="st" style="transition-delay:.9s"><b>2018</b><p>« Regarde cette belle endormie… il faut la réveiller ! »</p></div>
+      <div class="st" style="transition-delay:.9s"><b>2018</b><p>«&nbsp;Regarde cette belle endormie… il faut la réveiller&nbsp;!&nbsp;»</p></div>
       <div class="st" style="transition-delay:1.3s"><b>2020</b><p>En janvier, la belle se réveille. Replantation du Mont Georges en novembre.</p></div>
       <div class="st" style="transition-delay:1.7s"><b>2021</b><p>Les vins sont vinifiés dans la cuverie du Clos entièrement rénovée.</p></div>
     </div>
-    <p class="quote">« Notre vin se déguste comme un poème donné par notre terre du Bourbonnais au monde. »<small>William Taÿ Pamart</small></p>
+    <p class="quote">«&nbsp;Notre vin se déguste comme un poème donné par notre terre du Bourbonnais au monde.&nbsp;»<small>William Taÿ Pamart</small></p>
   </div>
 </section>
 
@@ -411,7 +459,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
   <div class="wrap">
     <p class="kick rv">Les vins du domaine</p>
     <h2 class="h2 rv">Nos cuvées</h2>
-    <p class="lead rv">Deux cuvées de Saint-Pourçain AOP par couleur, des mono-cépages hors AOP, des bulles en méthode traditionnelle et les Cerf Volant, « de copain ». Préparez votre carton : il vous attendra au chai le jour de votre visite.</p>
+    <p class="lead rv">Deux cuvées de Saint-Pourçain AOP par couleur, des mono-cépages hors AOP, des bulles en méthode traditionnelle et les Cerf Volant, «&nbsp;de copain&nbsp;». Préparez votre carton&nbsp;: il vous attendra au chai le jour de votre visite.</p>
     <div class="filters rv" role="group" aria-label="Filtrer les cuvées">
       <button class="chip on" data-f="all">Toutes</button>
       <button class="chip" data-f="rouge">Rouges</button>
@@ -423,7 +471,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
     <div class="carton" id="carton" aria-live="polite">
       <div><b id="cartonN">0 bouteille</b><br><small>à retirer au chai lors de votre visite</small></div>
       <div class="sp"></div>
-      <div><small>Total indicatif</small><br><b id="cartonT">0,00 €</b></div>
+      <div><small>Total indicatif</small><br><b id="cartonT">0,00&nbsp;€</b></div>
       <a class="btn" href="#visite" style="background:#fff;color:var(--encre);border-color:#fff">Joindre à ma visite</a>
     </div>
   </div>
@@ -433,7 +481,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
 <section id="visite" class="resa">
   <div class="wrap">
     <div class="head">
-      <div class="rv"><p class="kick">Visite &amp; dégustation</p><h2 class="h2">Venez au chai : choisissez votre date</h2></div>
+      <div class="rv"><p class="kick">Visite &amp; dégustation</p><h2 class="h2">Venez au chai&nbsp;: choisissez votre date</h2></div>
       <p class="lead rv d1">Au cœur des vignes, face au Puy-de-Dôme et à la montagne bourbonnaise, nous vous racontons l'histoire du domaine et de l'appellation Saint-Pourçain. Le parcours se termine par une dégustation commentée, avec la pompe aux grattons.</p>
     </div>
 
@@ -465,7 +513,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
 
         <div class="q" style="margin-bottom:0">
           <h4><i>4</i>Vos coordonnées</h4>
-          <label class="gift"><input type="checkbox" id="giftChk"> J'ai une carte cadeau « L'expérience Clos de Breuilly »</label>
+          <label class="gift"><input type="checkbox" id="giftChk"> J'ai une carte cadeau «&nbsp;L'expérience Clos de Breuilly&nbsp;»</label>
           <div id="codeWrap" class="fields"><input class="full" id="code" placeholder="Code indiqué sur la carte cadeau"></div>
           <div class="fields">
             <input id="nom" placeholder="Nom" autocomplete="name">
@@ -486,8 +534,8 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
           <dt>Moment</dt><dd id="rM">à choisir</dd>
           <dt>Carton</dt><dd id="rC">aucun</dd>
         </dl>
-        <div class="tot"><span id="totL">Tarif indicatif</span><b id="rT">50 €</b></div>
-        <p class="note" id="note">Tarif repris de la carte cadeau « L'expérience Clos de Breuilly ». L'équipe vous confirme le créneau par retour de mail.</p>
+        <div class="tot"><span id="totL">Tarif indicatif</span><b id="rT">50&nbsp;€</b></div>
+        <p class="note" id="note">Tarif repris de la carte cadeau «&nbsp;L'expérience Clos de Breuilly&nbsp;». L'équipe vous confirme le créneau par retour de mail.</p>
         <div class="go">
           <button class="btn" id="send">Envoyer ma demande</button>
           <button class="btn ghost" id="ics">Ajouter à mon agenda (.ics)</button>
@@ -534,7 +582,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
       <div class="rv"><b>1241</b><span>servis à Saumur lors d'une fête donnée par Saint Louis</span></div>
       <div class="rv d1"><b>1341</b><span>à la table des Papes en Avignon, jusqu'en 1363</span></div>
       <div class="rv d2"><b>2009</b><span>l'appellation obtient l'AOP</span></div>
-      <div class="rv d3"><b>≈650 ha</b><span>de vignoble aujourd'hui</span></div>
+      <div class="rv d3"><b>≈650&nbsp;ha</b><span>de vignoble aujourd'hui</span></div>
     </div>
   </div>
 </section>
@@ -544,13 +592,13 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
   <div class="wrap">
     <p class="kick rv">L'équipe</p>
     <h2 class="h2 rv">Une petite équipe de passionnés</h2>
-    <p class="lead rv">Entourée de quelques amis qui la soutiennent, elle travaille depuis janvier 2020 à relancer le domaine. Survolez un portrait pour lire son engagement.</p>
+    <p class="lead rv">Entourée de quelques amis qui la soutiennent, elle travaille depuis janvier 2020 à relancer le domaine. Survolez ou touchez un portrait pour lire son engagement.</p>
     <div class="team">
-      <div class="tm rv" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-william-300x450.jpg" alt="William Taÿ Pamart" loading="lazy"><div class="cap"><b>William Taÿ Pamart</b><p>« Le vin est un sommet de la civilisation : il relie le local à l'universel. »</p></div></div>
-      <div class="tm rv d1" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-manu-300x450.jpg" alt="Manu Fradier" loading="lazy"><div class="cap"><b>Manu Fradier</b><p>« Une culture respectueuse pour le sol, les plantes et pour les hommes. »</p></div></div>
-      <div class="tm rv d2" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-brian-300x450.jpg" alt="Brian Barbara" loading="lazy"><div class="cap"><b>Brian Barbara</b><p>Maître de chai. « Joindre le passé au futur, transmettre et pérenniser ce vignoble. »</p></div></div>
+      <div class="tm rv" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-william-300x450.jpg" alt="William Taÿ Pamart" loading="lazy"><div class="cap"><b>William Taÿ Pamart</b><p>«&nbsp;Le vin est un sommet de la civilisation&nbsp;: il relie le local à l'universel.&nbsp;»</p></div></div>
+      <div class="tm rv d1" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-manu-300x450.jpg" alt="Manu Fradier" loading="lazy"><div class="cap"><b>Manu Fradier</b><p>«&nbsp;Une culture respectueuse pour le sol, les plantes et pour les hommes.&nbsp;»</p></div></div>
+      <div class="tm rv d2" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-brian-300x450.jpg" alt="Brian Barbara" loading="lazy"><div class="cap"><b>Brian Barbara</b><p>Maître de chai. «&nbsp;Joindre le passé au futur, transmettre et pérenniser ce vignoble.&nbsp;»</p></div></div>
       <div class="tm rv d3" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-ambroise-300x450.jpg" alt="Ambroise Demonceaux" loading="lazy"><div class="cap"><b>Ambroise Demonceaux</b><p>Biodiversité, énergies renouvelables, empreinte carbone négative.</p></div></div>
-      <div class="tm rv" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-stefan-300x450.jpg" alt="Stefan Lehnert" loading="lazy"><div class="cap"><b>Stefan Lehnert</b><p>« Guidés par la passion, de la vigne au chai. »</p></div></div>
+      <div class="tm rv" tabindex="0"><img src="https://closdebreuilly.com/wp-content/uploads/general/team-stefan-300x450.jpg" alt="Stefan Lehnert" loading="lazy"><div class="cap"><b>Stefan Lehnert</b><p>«&nbsp;Guidés par la passion, de la vigne au chai.&nbsp;»</p></div></div>
     </div>
   </div>
 </section>
@@ -565,7 +613,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
         <p>Nous vous accueillons pour visiter le domaine, déguster nos vins et les acheter au chai. Nous vous recommandons de prendre rendez-vous.</p>
         <dl>
           <div><dt>Adresse</dt><dd>3, rue des Monts<br>03500 Cesset (Allier)</dd></div>
-          <div><dt>Téléphone</dt><dd><a href="tel:+33955800017">09 55 80 00 17</a></dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+33955800017">09&nbsp;55&nbsp;80&nbsp;00&nbsp;17</a></dd></div>
           <div><dt>E-mail</dt><dd><a href="mailto:contact@closdebreuilly.com">contact@closdebreuilly.com</a></dd></div>
         </dl>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
@@ -585,7 +633,7 @@ footer .mention{max-width:780px;margin:22px auto 0;font-size:12.5px;color:var(--
     <p>3, rue des Monts — 03500 Cesset France — <a href="mailto:contact@closdebreuilly.com">contact@closdebreuilly.com</a></p>
     <p style="margin-top:12px"><a href="https://www.facebook.com/closdebreuilly">Facebook</a> · <a href="https://www.instagram.com/closdebreuilly/">Instagram</a> · <a href="https://www.linkedin.com/company/clos-de-breuilly/">LinkedIn</a></p>
     <img class="evin" src="https://closdebreuilly.com/wp-content/uploads/misc/regulatory-evin.png" alt="L'abus d'alcool est dangereux pour la santé, à consommer avec modération" style="filter:none;height:auto">
-    <p class="mention">Maquette de démonstration réalisée à partir des informations publiques de closdebreuilly.com : textes, prix et photos sont ceux du site actuel (prix indicatifs, non contractuels). Les couleurs reprennent la palette du site ; la police de texte TT Norms, sous licence, est approchée par Figtree. Le calendrier ne reflète pas vos disponibilités réelles : il transmet une date souhaitée, confirmée ensuite par l'équipe. Le point sur la carte est approximatif.</p>
+    <p class="mention">Maquette de démonstration réalisée à partir des informations publiques de closdebreuilly.com&nbsp;: textes, prix et photos sont ceux du site actuel (prix indicatifs, non contractuels). Les couleurs reprennent la palette du site&nbsp;; la police de texte TT Norms, sous licence, est approchée par Figtree. Le calendrier ne reflète pas vos disponibilités réelles&nbsp;: il transmet une date souhaitée, confirmée ensuite par l'équipe. Le point sur la carte est approximatif.</p>
   </div>
 </footer>
 
@@ -597,17 +645,17 @@ const U='https://closdebreuilly.com/wp-content/uploads/products/';
 const VINS=[
  {n:'Saint-Pourçain rouge',c:'rouge',p:15,img:'wine-spr',d:'Notre Saint-Pourçain emblématique, assemblage de pinot et de gamay, élevé en cuve.',g:1},
  {n:'Barnabooth rouge',c:'rouge',p:25,img:'wine-bar',d:'Saint-Pourçain rouge gastronomique, à majorité de pinot, élevé en fût 12 mois.',g:1},
- {n:'Les Rocs',c:'rouge',p:20,img:'wine-rocs',d:'Cuvée parcellaire 100 % gamay, où se rencontrent granite et argilo-calcaire.',pre:'dès '},
+ {n:'Les Rocs',c:'rouge',p:20,img:'wine-rocs',d:'Cuvée parcellaire 100 % gamay, où se rencontrent granite et argilo-calcaire.',pre:'dès '},
  {n:'Les Grands Rangs',c:'rouge',p:35,img:'wine-pgr',d:'Un pinot noir élevé 18 mois en fûts.'},
  {n:'Cerf Volant rouge',c:'rouge',p:12,img:'wine-cvr-2024',d:'Saint-Pourçain AOP « de copain », plein de fruit, de vivacité et de gaieté.'},
  {n:'Saint-Pourçain blanc',c:'blanc',p:22,img:'wine-spb',d:'Assemblage de chardonnay et de tressallier, élevé en cuve.'},
  {n:'Barnabooth blanc',c:'blanc',p:29,img:'wine-bab',d:'Saint-Pourçain blanc gastronomique, élevé en fût pendant 12 mois.',g:1},
- {n:'Tressallier',c:'blanc',p:19,img:'wine-tre',d:'100 % tressallier, le cépage endémique et emblématique de l\'appellation.',g:1},
+ {n:'Tressallier',c:'blanc',p:19,img:'wine-tre',d:'100 % tressallier, le cépage endémique et emblématique de l\'appellation.',g:1},
  {n:'Cerf Volant blanc',c:'blanc',p:12,img:'wine-cvb-2024',d:'Le Saint-Pourçain « de copain » en blanc.'},
  {n:'Blanc de Noir',c:'blanc',p:15,img:'wine-bdn',d:'Une cuvée insolite : au chai, les possibilités sont infinies.'},
- {n:'Bulles 36 mois',c:'bulles',p:19,img:'wine-bulles3',d:'Brut zéro, méthode traditionnelle, gamay et pinot noir, élevé sur lattes 3 ans.',g:1}
+ {n:'Bulles 36 mois',c:'bulles',p:19,img:'wine-bulles3',d:'Brut zéro, méthode traditionnelle, gamay et pinot noir, élevé sur lattes 3 ans.',g:1}
 ];
-const eur=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const grid=document.getElementById('vinsGrid'),cart={};
 VINS.forEach((v,i)=>{
   const el=document.createElement('article');el.className='vin rv';el.dataset.c=v.c;el.dataset.g=v.g?1:0;
@@ -671,7 +719,7 @@ function majRecap(){
   const rT=document.getElementById('rT'),note=document.getElementById('note');
   if(S.fo==='exp'){
     if(gift.checked){rT.textContent='Carte cadeau';note.textContent='Votre carte cadeau couvre l\'expérience. Indiquez son code : l\'équipe vous confirme le créneau par retour de mail.';}
-    else{rT.textContent=PRIX[S.pax]+' €';note.textContent='Tarif repris de la carte cadeau « L\'expérience Clos de Breuilly » pour '+S.pax+' personnes. L\'équipe vous confirme le créneau par retour de mail.';}
+    else{rT.textContent=PRIX[S.pax]+' €';note.textContent='Tarif repris de la carte cadeau « L\'expérience Clos de Breuilly » pour '+S.pax+' personnes. L\'équipe vous confirme le créneau par retour de mail.';}
   }else{rT.textContent=n?eur(t):'—';note.textContent='Dégustation et achat au chai, sur rendez-vous. Le carton préparé est indiqué dans la demande ; l\'équipe confirme le créneau.';}
   document.getElementById('totL').textContent=S.fo==='exp'&&!gift.checked?'Tarif indicatif':(S.fo==='exp'?'Règlement':'Carton');
   const done=[1,S.pax>0,!!(S.date&&S.mom),!!(document.getElementById('nom').value&&document.getElementById('mail').value)];

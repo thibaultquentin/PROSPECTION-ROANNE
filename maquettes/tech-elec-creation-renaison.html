@@ -67,8 +67,8 @@ header.nav.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .btn-tel:hover{border-color:var(--bleu)}
 .burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
 @media (max-width:960px){
-  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--charbon);padding:.5rem 20px 1.2rem;transform:translateY(-120%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--charbon);padding:.5rem 20px 1.2rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .menu li a{display:block;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
   .burger{display:block}
   .btn-tel .t{display:none}
@@ -257,6 +257,18 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
   .fade{opacity:1;transform:none}
   .reveal-line>span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#simulateur{scroll-margin-top:72px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1179px){
+  .menu{position:fixed;inset:72px 0px auto;flex-direction:column;gap:0px;background:var(--charbon);padding:0.5rem 20px 1.2rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .menu li a{display:block;padding:0.85rem 0px;border-bottom:1px solid rgba(255, 255, 255, 0.08)}
+  .burger{display:block}
+  .btn-tel .t{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.06em -.13em)}
 </style>
 <script type="application/ld+json">
 {
@@ -271,6 +283,42 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
   "areaServed":[{"@type":"AdministrativeArea","name":"Région roannaise"},{"@type":"AdministrativeArea","name":"Loire"}],
   "brand":["Thermor","Atlantic","Daikin","Vaillant"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -292,7 +340,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="btn btn-tel" href="tel:+33627645380"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="t">06 27 64 53 80</span></a>
+      <a class="btn btn-tel" href="tel:+33627645380"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="t">06&nbsp;27&nbsp;64&nbsp;53&nbsp;80</span></a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
   </div>
@@ -328,7 +376,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
   <div class="wrap">
     <span class="kicker" style="color:var(--bleu)">Nos métiers</span>
     <h2 class="titre-sec fade">Un seul interlocuteur, <em>du tableau</em> à la pompe à chaleur.</h2>
-    <p class="sous fade">Les rubriques de votre site actuel, regroupées sur une seule page d'accueil : chacun trouve son sujet en un clic.</p>
+    <p class="sous fade">Les rubriques de votre site actuel, regroupées sur une seule page d'accueil&nbsp;: chacun trouve son sujet en un clic.</p>
     <div class="poles">
       <a class="pole fade" href="#pac">
         <img src="https://tech-elec-creation.fr/wp-content/uploads/2023/07/PAC_ATLANTIC.jpg" alt="Pompe à chaleur Atlantic, unité extérieure et module intérieur" style="object-fit:contain;background:#eef1f3">
@@ -352,13 +400,13 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
     <div>
       <span class="kicker" style="color:var(--bleu)">Pompe à chaleur</span>
       <h2 class="titre-sec fade">Bien choisir <em>sa pompe à chaleur</em> dans le Roannais</h2>
-      <p class="sous fade">Tout commence par l'étude thermique du bâtiment : elle donne les déperditions réelles de votre habitation, la clé de voûte d'une installation efficace, fiable et économique.</p>
+      <p class="sous fade">Tout commence par l'étude thermique du bâtiment&nbsp;: elle donne les déperditions réelles de votre habitation, la clé de voûte d'une installation efficace, fiable et économique.</p>
       <ol class="etapes" id="etapes">
         <div class="prog" id="prog"></div>
         <li><div class="pt">1</div><h3>L'étude thermique</h3><p>Réalisée en interne, elle mesure les déperditions réelles de votre maison.</p></li>
-        <li><div class="pt">2</div><h3>Vos émetteurs</h3><p>Radiateurs, plancher chauffant : on analyse ce que vous avez déjà.</p></li>
+        <li><div class="pt">2</div><h3>Vos émetteurs</h3><p>Radiateurs, plancher chauffant&nbsp;: on analyse ce que vous avez déjà.</p></li>
         <li><div class="pt">3</div><h3>Le réseau hydraulique</h3><p>Sa configuration conditionne le bon fonctionnement de l'ensemble.</p></li>
-        <li><div class="pt">4</div><h3>La bonne marque, le bon dimensionnement</h3><p>Avec notre retour d'expérience, nous vous orientons vers la solution la plus adaptée. Nous travaillons essentiellement avec :</p>
+        <li><div class="pt">4</div><h3>La bonne marque, le bon dimensionnement</h3><p>Avec notre retour d'expérience, nous vous orientons vers la solution la plus adaptée. Nous travaillons essentiellement avec&nbsp;:</p>
           <div class="marques"><span>THERMOR</span><span>ATLANTIC</span><span>DAIKIN</span><span>VAILLANT</span></div></li>
       </ol>
     </div>
@@ -368,7 +416,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
       <p class="s-sous">Un premier ordre de grandeur avant l'étude thermique sur place. Trois questions, un résultat immédiat.</p>
 
       <div class="champ">
-        <label for="surface">Surface chauffée <output id="o-surface">120 m²</output></label>
+        <label for="surface">Surface chauffée <output id="o-surface">120&nbsp;m²</output></label>
         <input type="range" id="surface" min="40" max="300" step="5" value="120">
       </div>
       <div class="champ">
@@ -379,9 +427,9 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
         <span class="lab">Année de construction / isolation</span>
         <div class="choix" data-groupe="iso">
           <button type="button" data-v="1.8" aria-pressed="false">Avant 1975, peu isolée</button>
-          <button type="button" data-v="1.3" aria-pressed="true">1975 – 1990</button>
-          <button type="button" data-v="1.0" aria-pressed="false">1990 – 2005</button>
-          <button type="button" data-v="0.8" aria-pressed="false">2005 – 2012</button>
+          <button type="button" data-v="1.3" aria-pressed="true">1975&nbsp;–&#8288;&nbsp;1990</button>
+          <button type="button" data-v="1.0" aria-pressed="false">1990&nbsp;–&#8288;&nbsp;2005</button>
+          <button type="button" data-v="0.8" aria-pressed="false">2005&nbsp;–&#8288;&nbsp;2012</button>
           <button type="button" data-v="0.6" aria-pressed="false">Après 2012 / BBC</button>
           <button type="button" data-v="1.1" aria-pressed="false">Ancienne, rénovée</button>
         </div>
@@ -411,7 +459,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
         <div class="reco"><b id="reco-t">Pompe à chaleur air/eau</b><p id="reco-p">–</p></div>
       </div>
       <a class="btn btn-bleu" href="#contact" id="vers-etude">Demander l'étude thermique <span aria-hidden="true">→</span></a>
-      <p class="note">Estimation indicative (méthode du coefficient G, intérieur à 19 °C). Seule l'étude thermique réalisée sur place permet de dimensionner l'installation.</p>
+      <p class="note">Estimation indicative (méthode du coefficient G, intérieur à 19&nbsp;°C). Seule l'étude thermique réalisée sur place permet de dimensionner l'installation.</p>
     </div>
   </div>
 </section>
@@ -420,7 +468,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
 <section id="fonctionnement">
   <div class="wrap">
     <span class="kicker" style="color:var(--bleu)">Principe de fonctionnement</span>
-    <h2 class="titre-sec fade">Comment fonctionne <em>une pompe à chaleur</em> ?</h2>
+    <h2 class="titre-sec fade">Comment fonctionne <em>une pompe à chaleur</em>&nbsp;?</h2>
     <p class="sous fade">Elle extrait les calories de l'air ambiant pour les restituer dans votre habitation, sous forme d'air ou d'eau à la température souhaitée. Cliquez sur chaque étape du cycle.</p>
     <div class="cycle-grid">
       <div class="cycle fade">
@@ -441,9 +489,9 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
       </div>
     </div>
     <div class="types">
-      <div class="type fade"><h4>PAC air/air</h4><p>Ou climatisation réversible : elle refroidit et réchauffe votre habitation selon la saison. Mono-split pour une pièce, multi-split pour plusieurs.</p></div>
+      <div class="type fade"><h4>PAC air/air</h4><p>Ou climatisation réversible&nbsp;: elle refroidit et réchauffe votre habitation selon la saison. Mono-split pour une pièce, multi-split pour plusieurs.</p></div>
       <div class="type fade"><h4>PAC air/eau</h4><p>Le module hydraulique transmet la chaleur aux radiateurs ou au plancher chauffant, et à la production d'eau chaude sanitaire.</p></div>
-      <div class="type fade"><h4>PAC eau/eau</h4><p>Le principe de la géothermie : la chaleur puisée sous la surface de la terre, une énergie renouvelable et inépuisable.</p></div>
+      <div class="type fade"><h4>PAC eau/eau</h4><p>Le principe de la géothermie&nbsp;: la chaleur puisée sous la surface de la terre, une énergie renouvelable et inépuisable.</p></div>
     </div>
   </div>
 </section>
@@ -452,7 +500,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
 <section class="elec" id="electricite">
   <div class="wrap">
     <span class="kicker">Électricité générale</span>
-    <h2 class="titre-sec fade">Un problème ? Une question ? <em style="color:var(--etincelle)">Un nouveau projet ?</em></h2>
+    <h2 class="titre-sec fade">Un problème&nbsp;? Une question&nbsp;? <em style="color:var(--etincelle)">Un nouveau projet&nbsp;?</em></h2>
     <p class="sous fade">À Roanne ou dans sa région, en rénovation comme en neuf, pour les particuliers et les professionnels de la région roannaise et de la Loire.</p>
     <div class="elec-grid">
       <div>
@@ -462,7 +510,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
           <button role="tab" aria-selected="false" data-p="2">Réseau VDI</button>
         </div>
         <div class="panneau on" role="tabpanel"><h3>Création d'installation neuve</h3><p>En étroite collaboration avec le maître d'œuvre, nous réalisons les schémas et procédons à l'installation électrique en fonction de vos besoins, dans le respect de la norme NF C 15-100.</p></div>
-        <div class="panneau" role="tabpanel"><h3>Rénovation et mise en conformité</h3><p>Vous venez d'acquérir un bien immobilier ou un local professionnel ? Nous vérifions s'il est aux normes, s'il répondra à vos besoins en puissance et en sécurité (alarme incendie, BAES, NF C 15-100…), et réalisons si besoin les travaux de mise en conformité. De la mise en sécurité à la mise en conformité complète.</p></div>
+        <div class="panneau" role="tabpanel"><h3>Rénovation et mise en conformité</h3><p>Vous venez d'acquérir un bien immobilier ou un local professionnel&nbsp;? Nous vérifions s'il est aux normes, s'il répondra à vos besoins en puissance et en sécurité (alarme incendie, BAES, NF C 15-100…), et réalisons si besoin les travaux de mise en conformité. De la mise en sécurité à la mise en conformité complète.</p></div>
         <div class="panneau" role="tabpanel"><h3>Réseau VDI</h3><p>Nous apportons notre savoir-faire pour que vous bénéficiiez d'un réseau rapide et fiable pour le transit et la réception des données numériques. Nous réalisons également des études d'éclairage pour des locaux atypiques.</p></div>
         <div class="domaines fade">
           <span>Vidéosurveillance</span><span>Téléphonie</span><span>Alarmes incendie</span><span>Sécurité ERP et locaux de travail</span><span>Automatismes d'ouvrants</span><span>Domotique</span><span>Dépannage tertiaire</span><span>Dépannage industriel</span><span>Variateurs de fréquence</span><span>Moteurs asynchrones / synchrones</span>
@@ -497,7 +545,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
       <h2 class="titre-sec fade">Depuis Renaison, <em>la région roannaise</em> et la Loire.</h2>
       <p class="sous fade">Un technicien de proximité, rigoureux dans les travaux à effectuer, pour les particuliers comme pour les professionnels.</p>
       <div class="actions fade" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem">
-        <a class="btn btn-bleu" href="tel:+33627645380">Appeler le 06 27 64 53 80</a>
+        <a class="btn btn-bleu" href="tel:+33627645380">Appeler le 06&nbsp;27&nbsp;64&nbsp;53&nbsp;80</a>
       </div>
     </div>
     <div class="carte fade" aria-hidden="true">
@@ -517,7 +565,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
     <h2 class="titre-sec fade">Contactez-nous <em>pour prendre RDV</em></h2>
     <div class="contact-grid">
       <div class="coord fade">
-        <div class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><div><small>Téléphone</small><a href="tel:+33627645380"><strong>06 27 64 53 80</strong></a></div></div>
+        <div class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><div><small>Téléphone</small><a href="tel:+33627645380"><strong>06&nbsp;27&nbsp;64&nbsp;53&nbsp;80</strong></a></div></div>
         <div class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><div><small>E-mail</small><a href="mailto:laurent-berthelier@hotmail.com"><strong>laurent-berthelier@hotmail.com</strong></a></div></div>
         <div class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><small>Adresse</small><strong>1168 rue du Peuil<br>42370 Renaison</strong></div></div>
       </div>
@@ -551,7 +599,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
 <footer>
   <div class="wrap">
     <div class="f">
-      <div><strong style="color:#fff;font-family:var(--f-titre)">Tech Elec Création</strong><br>1168 rue du Peuil, 42370 Renaison<br>06 27 64 53 80 · laurent-berthelier@hotmail.com</div>
+      <div><strong style="color:#fff;font-family:var(--f-titre)">Tech Elec Création</strong><br>1168 rue du Peuil, 42370 Renaison<br>06&nbsp;27&nbsp;64&nbsp;53&nbsp;80 · laurent-berthelier@hotmail.com</div>
       <div>Électricité générale · Pompe à chaleur<br>Climatisation · Chauffe-eau · Dépannage · Maintenance</div>
     </div>
     <p class="mention">Maquette de démonstration réalisée à partir des contenus publics du site tech-elec-creation.fr, non contractuelle et non officielle. Les photos sont celles publiées sur le site actuel de l'entreprise. Couleurs et typographies reprises du site actuel, ajustables. Le simulateur donne un ordre de grandeur indicatif et ne remplace pas l'étude thermique sur place. Aucun avis, chiffre ou certification n'a été ajouté.</p>
@@ -592,7 +640,7 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
   const arc=document.getElementById('arc');let dernier='';
   function calc(){
     const s=+surf.value,h=+haut.value;
-    document.getElementById('o-surface').textContent=s+' m²';
+    document.getElementById('o-surface').textContent=s+' m²';
     document.getElementById('o-hauteur').textContent=h.toFixed(2).replace('.',',')+' m';
     const kw=S.iso*s*h*(19-S.alt)/1000;
     const kwR=Math.round(kw*2)/2;
@@ -601,11 +649,11 @@ footer .mention{margin-top:2rem;border-top:1px solid rgba(255,255,255,.08);paddi
     let t,p;
     if(S.em==='aucun'){t='Pompe à chaleur air/air';p='Sans réseau d\'eau chaude, une PAC air/air (climatisation réversible) en multi-split est la piste la plus simple pour chauffer et rafraîchir.'}
     else if(S.em==='pc'){t='Pompe à chaleur air/eau, basse température';p='Le plancher chauffant fonctionne à basse température : c\'est la configuration où une PAC air/eau donne son meilleur rendement.'}
-    else{t='Pompe à chaleur air/eau';p='Avec des radiateurs à eau, il faut vérifier leur dimensionnement : l\'analyse des émetteurs dira s\'il faut une PAC moyenne ou haute température.'}
+    else{t='Pompe à chaleur air/eau';p='Avec des radiateurs à eau, il faut vérifier leur dimensionnement : l\'analyse des émetteurs dira s\'il faut une PAC moyenne ou haute température.'}
     if(kw>16)p+=' À cette puissance, l\'étude thermique est d\'autant plus déterminante.';
     document.getElementById('reco-t').textContent=t;document.getElementById('reco-p').textContent=p;
     const isoTxt=document.querySelector('[data-groupe=iso] [aria-pressed=true]').textContent;
-    dernier=`Pré-estimation en ligne : ${s} m², ${h.toFixed(2).replace('.',',')} m sous plafond, ${isoTxt.toLowerCase()}, environ ${kwR.toLocaleString('fr-FR')} kW, piste : ${t.toLowerCase()}.`;
+    dernier=`Pré-estimation en ligne : ${s} m², ${h.toFixed(2).replace('.',',')} m sous plafond, ${isoTxt.toLowerCase()}, environ ${kwR.toLocaleString('fr-FR')} kW, piste : ${t.toLowerCase()}.`;
   }
   calc();
   document.getElementById('vers-etude').addEventListener('click',()=>{const r=document.getElementById('resume-simu');r.textContent=dernier;r.classList.add('on');document.getElementById('objet').selectedIndex=0;document.getElementById('msg').value=dernier+'\n'});

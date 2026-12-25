@@ -287,8 +287,8 @@ footer p{max-width:760px}
 
 /* Responsive */
 @media (max-width:980px){
-  nav.main{position:fixed;inset:0;background:var(--noir);flex-direction:column;justify-content:center;gap:24px;transform:translateY(-100%);transition:transform .5s var(--ease)}
-  nav.main.open{transform:none}
+  nav.main{position:fixed;inset:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--noir);flex-direction:column;justify-content:center;gap:24px;transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  nav.main.open{transform:none;visibility:visible;transition-delay:0s}
   nav.main a{font-size:20px}
   .burger{display:block;z-index:2}
   .tool-head,.tool-grid,.shop,.contact-grid{grid-template-columns:1fr}
@@ -320,7 +320,56 @@ footer p{max-width:760px}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  nav.main{position:fixed;inset:0px;height:100dvh;overflow-y:auto;background:var(--noir);flex-direction:column;justify-content:center;gap:24px;transform:translateY(-100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  nav.main.open{transform:none;visibility:visible;transition-delay:0s}
+  nav.main a{font-size:20px}
+  .burger{display:block;z-index:2}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(-1*clamp(16px,6vw,90px));width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(22,25,34,.46) 38%,rgba(22,25,34,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(22,25,34,.42)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.duo .txt{flex:1;padding-top:90px;background:linear-gradient(transparent,rgba(22,25,34,.5) 84px,rgba(22,25,34,.6))}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -333,7 +382,7 @@ footer p{max-width:760px}
     <a href="#univers">Professionnels &amp; collectivités</a>
     <a href="#univers">Particuliers</a>
     <a href="#materiaux">Matériaux</a>
-    <a href="#atelier">Qui sommes nous ?</a>
+    <a href="#atelier">Qui sommes nous&nbsp;?</a>
     <a href="#projet" class="cta">Préparer mon projet</a>
   </nav>
   <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -347,7 +396,7 @@ footer p{max-width:760px}
   <div class="hero-in">
     <div class="kicker">Conception · Fabrication · Pose de mobilier</div>
     <h1>Votre société d'aménagement intérieur, <em>à Brioude</em>.</h1>
-    <p>Pour les particuliers et les professionnels : du premier croquis à la pose, l'Atelier réalise votre aménagement dans le respect de vos ambitions, vos projets et vos contraintes.</p>
+    <p>Pour les particuliers et les professionnels&nbsp;: du premier croquis à la pose, l'Atelier réalise votre aménagement dans le respect de vos ambitions, vos projets et vos contraintes.</p>
     <div class="btns">
       <a class="btn light" href="#projet">Préparer mon projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn ghost" href="#realisations">Nos réalisations</a>
@@ -366,7 +415,7 @@ footer p{max-width:760px}
   <div class="wrap">
     <p class="eyebrow reveal" style="justify-content:center">Depuis 2004 à Brioude</p>
     <p class="lead reveal d1">Société d'aménagement intérieur innovante, l'Atelier met au service des particuliers et des professionnels une large palette de savoir-faire.</p>
-    <p class="lead reveal d2" style="margin-top:14px">Conception de mobilier, agencement intérieur d'espaces professionnels, créations pour les collectivités : nous réalisons votre aménagement dans le respect de vos ambitions, vos projets et vos contraintes.</p>
+    <p class="lead reveal d2" style="margin-top:14px">Conception de mobilier, agencement intérieur d'espaces professionnels, créations pour les collectivités&nbsp;: nous réalisons votre aménagement dans le respect de vos ambitions, vos projets et vos contraintes.</p>
     <div class="links reveal d3">
       <a href="#contact">✉ Nous contacter</a>
       <a href="#atelier">◎ Notre équipe</a>
@@ -404,7 +453,7 @@ footer p{max-width:760px}
         <p class="eyebrow reveal">Votre projet en 4 étapes</p>
         <h2 class="reveal d1">Esquissez votre meuble, <em>on s'occupe du reste</em>.</h2>
       </div>
-      <p class="reveal d2">Indiquez votre espace, vos matériaux et vos mesures approximatives : une fiche projet se dessine à mesure que vous avancez. Elle part ensuite directement à l'Atelier, pour que l'équipe vous rappelle avec les bonnes questions et vous propose ses esquisses.</p>
+      <p class="reveal d2">Indiquez votre espace, vos matériaux et vos mesures approximatives&nbsp;: une fiche projet se dessine à mesure que vous avancez. Elle part ensuite directement à l'Atelier, pour que l'équipe vous rappelle avec les bonnes questions et vous propose ses esquisses.</p>
     </div>
 
     <div class="tool-grid">
@@ -413,7 +462,7 @@ footer p{max-width:760px}
 
         <div class="step on" data-step="0">
           <h4>Vous êtes…</h4>
-          <p class="hint">Le projet est-il pour votre logement ou pour un lieu professionnel ?</p>
+          <p class="hint">Le projet est-il pour votre logement ou pour un lieu professionnel&nbsp;?</p>
           <div class="chips" id="who">
             <button type="button" class="chip" data-v="Particulier" aria-pressed="false">Particulier<small>maison, appartement</small></button>
             <button type="button" class="chip" data-v="Professionnel" aria-pressed="false">Professionnel<small>commerce, bureau, CHR</small></button>
@@ -422,13 +471,13 @@ footer p{max-width:760px}
         </div>
 
         <div class="step" data-step="1">
-          <h4>Quel espace ?</h4>
+          <h4>Quel espace&nbsp;?</h4>
           <p class="hint">Choisissez la pièce ou le type de lieu à aménager.</p>
           <div class="chips" id="space"></div>
         </div>
 
         <div class="step" data-step="2">
-          <h4>Quels matériaux ?</h4>
+          <h4>Quels matériaux&nbsp;?</h4>
           <p class="hint">Plusieurs choix possibles — l'Atelier vous conseillera de toute façon.</p>
           <div class="chips mat" id="mat">
             <button type="button" class="chip" data-v="Bois massif" aria-pressed="false"><span class="swatch sw-massif"></span>Massif</button>
@@ -442,12 +491,12 @@ footer p{max-width:760px}
 
         <div class="step" data-step="3">
           <h4>Mesures &amp; coordonnées</h4>
-          <p class="hint">Des mesures approximatives suffisent : elles seront reprises sur place.</p>
+          <p class="hint">Des mesures approximatives suffisent&nbsp;: elles seront reprises sur place.</p>
           <div class="fields">
             <div class="field full"><label for="lg">Longueur du mur ou de l'ensemble</label>
-              <div class="range-row"><input type="range" id="lg" min="60" max="800" step="10" value="300"><output id="lgo">300 cm</output></div></div>
+              <div class="range-row"><input type="range" id="lg" min="60" max="800" step="10" value="300"><output id="lgo">300&nbsp;cm</output></div></div>
             <div class="field full"><label for="ht">Hauteur souhaitée</label>
-              <div class="range-row"><input type="range" id="ht" min="40" max="300" step="5" value="220"><output id="hto">220 cm</output></div></div>
+              <div class="range-row"><input type="range" id="ht" min="40" max="300" step="5" value="220"><output id="hto">220&nbsp;cm</output></div></div>
             <div class="field"><label for="delai">Délai souhaité</label>
               <select id="delai"><option>Pas de date précise</option><option>D'ici 3 mois</option><option>D'ici 6 mois</option><option>Plus tard dans l'année</option></select></div>
             <div class="field"><label for="ville">Commune du chantier</label><input id="ville" placeholder="ex. Brioude" autocomplete="address-level2"></div>
@@ -472,15 +521,15 @@ footer p{max-width:760px}
           <div><small>Client</small><b id="c-who">—</b></div>
           <div><small>Espace</small><b id="c-space">—</b></div>
           <div class="wide"><small>Matériaux</small><b id="c-mat">—</b></div>
-          <div><small>Dimensions</small><b id="c-dim">300 × 220 cm</b></div>
+          <div><small>Dimensions</small><b id="c-dim">300 × 220&nbsp;cm</b></div>
           <div><small>Délai</small><b id="c-delai">—</b></div>
           <div class="wide"><small>Atelier</small>L'Atelier · 30 avenue de la Gare · 43100 Brioude</div>
         </div>
         <div class="foot">
           <a class="btn dark" id="send" href="#">Envoyer ma fiche</a>
-          <a class="btn" style="border:1px solid var(--anthracite)" href="tel:+33471743367">04 71 74 33 67</a>
+          <a class="btn" style="border:1px solid var(--anthracite)" href="tel:+33471743367">04&nbsp;71&nbsp;74&nbsp;33&nbsp;67</a>
         </div>
-        <p class="note">Croquis indicatif, sans valeur de devis : l'équipe de l'Atelier vous propose ensuite différentes esquisses de mobilier entièrement sur mesure.</p>
+        <p class="note">Croquis indicatif, sans valeur de devis&nbsp;: l'équipe de l'Atelier vous propose ensuite différentes esquisses de mobilier entièrement sur mesure.</p>
       </aside>
     </div>
   </div>
@@ -490,7 +539,7 @@ footer p{max-width:760px}
   <div class="wrap">
     <p class="eyebrow reveal">Matériaux</p>
     <h2 class="reveal d1">Le bon matériau <em>pour chaque usage</em>.</h2>
-    <p class="reveal d2" style="max-width:720px;color:var(--gris-texte)">Nous sommes constamment à la recherche du meilleur matériau pour répondre à vos demandes : bois, mais aussi les matériaux de synthèse les plus innovants, performants et adaptés à chaque projet.</p>
+    <p class="reveal d2" style="max-width:720px;color:var(--gris-texte)">Nous sommes constamment à la recherche du meilleur matériau pour répondre à vos demandes&nbsp;: bois, mais aussi les matériaux de synthèse les plus innovants, performants et adaptés à chaque projet.</p>
     <div class="mats">
       <article class="reveal"><span class="swatch sw-massif" style="display:block"></span><h3>Massif</h3><p>Des meubles en bois massif, pour le caractère et la durée.</p></article>
       <article class="reveal d1"><span class="swatch sw-plaque" style="display:block"></span><h3>Plaquage bois</h3><p>L'aspect du bois véritable sur de grandes surfaces.</p></article>
@@ -533,7 +582,7 @@ footer p{max-width:760px}
       <div class="tag"><b id="since">2004</b>Depuis, à Brioude</div>
     </div>
     <div>
-      <p class="eyebrow reveal">Qui sommes nous ?</p>
+      <p class="eyebrow reveal">Qui sommes nous&nbsp;?</p>
       <h2 class="reveal d1">Une vision et une expertise <em>à 360°</em>.</h2>
       <p class="reveal d2">Atelier d'agencement expert dans le mobilier sur mesure en bois, nous répondons aux demandes de maîtres d'œuvre ou d'architectes en suivant précisément le cahier des charges, et prenons aussi en main un projet d'aménagement de A à Z, depuis son étude jusqu'à la conception du mobilier.</p>
       <ul class="tools-list reveal d3">
@@ -559,11 +608,11 @@ footer p{max-width:760px}
     <div class="info">
       <p class="eyebrow">Contact</p>
       <h2>Contactez-nous</h2>
-      <p style="color:#d6d2cb">Vous souhaitez mener à bien un projet d'ameublement ? Vous souhaitez avoir un devis ? Notre équipe est à votre écoute. Ensemble, nous étudierons votre projet.</p>
+      <p style="color:#d6d2cb">Vous souhaitez mener à bien un projet d'ameublement&nbsp;? Vous souhaitez avoir un devis&nbsp;? Notre équipe est à votre écoute. Ensemble, nous étudierons votre projet.</p>
       <dl>
         <dt>Adresse</dt><dd>L'Atelier — Raphaël Librobuono<br>30 avenue de la Gare<br>43100 Brioude</dd>
-        <dt>Tél.</dt><dd><a href="tel:+33471743367">04 71 74 33 67</a></dd>
-        <dt>Mobile</dt><dd><a href="tel:+33670380347">06 70 38 03 47</a></dd>
+        <dt>Tél.</dt><dd><a href="tel:+33471743367">04&nbsp;71&nbsp;74&nbsp;33&nbsp;67</a></dd>
+        <dt>Mobile</dt><dd><a href="tel:+33670380347">06&nbsp;70&nbsp;38&nbsp;03&nbsp;47</a></dd>
         <dt>Email</dt><dd><a href="mailto:eurllatelier@latelierbrioude.fr">eurllatelier@latelierbrioude.fr</a></dd>
       </dl>
       <div class="btns">
@@ -578,8 +627,8 @@ footer p{max-width:760px}
 
 <footer>
   <div class="wrap">
-    <p><b style="color:#fff;font-weight:500">L'Atelier</b> — EURL L'Atelier · 30 avenue de la Gare, 43100 Brioude · 04 71 74 33 67</p>
-    <p>Maquette de démonstration non officielle. Toutes les photos proviennent du site actuel de l'Atelier (latelier-brioude.fr) ; aucune image d'illustration n'a été ajoutée. Le croquis de l'outil « Préparer mon projet » est indicatif et ne constitue pas un devis. Textes, couleurs et présentation restent ajustables.</p>
+    <p><b style="color:#fff;font-weight:500">L'Atelier</b> — EURL L'Atelier · 30 avenue de la Gare, 43100 Brioude · 04&nbsp;71&nbsp;74&nbsp;33&nbsp;67</p>
+    <p>Maquette de démonstration non officielle. Toutes les photos proviennent du site actuel de l'Atelier (latelier-brioude.fr)&nbsp;; aucune image d'illustration n'a été ajoutée. Le croquis de l'outil «&nbsp;Préparer mon projet&nbsp;» est indicatif et ne constitue pas un devis. Textes, couleurs et présentation restent ajustables.</p>
   </div>
 </footer>
 
@@ -647,7 +696,7 @@ footer p{max-width:760px}
   $('mat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
     const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
     st.mat=[...$('mat').querySelectorAll('[aria-pressed="true"]')].map(c=>c.dataset.v);update();});
-  ['lg','ht'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=+e.target.value;$(k+'o').textContent=st[k]+' cm';update();}));
+  ['lg','ht'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=+e.target.value;$(k+'o').textContent=st[k]+' cm';update();}));
   $('delai').addEventListener('change',e=>{st.delai=e.target.value;update();});
   ['ville','nom','tel','msg'].forEach(k=>$(k).addEventListener('input',update));
 
@@ -703,8 +752,8 @@ footer p{max-width:760px}
         }
       }
     }
-    g+=`<line x1="${x}" y1="14" x2="${x+w}" y2="14" stroke="#626262" marker-start="url(#a)" marker-end="url(#a)"/><text class="dim" x="${W/2}" y="10" text-anchor="middle">${st.lg} cm</text>`;
-    g+=`<line x1="${x+w+14}" y1="${y}" x2="${x+w+14}" y2="${y+h}" stroke="#626262" marker-start="url(#a)" marker-end="url(#a)"/><text class="dim" x="${x+w+20}" y="${y+h/2}" transform="rotate(90 ${x+w+20} ${y+h/2})" text-anchor="middle">${st.ht} cm</text>`;
+    g+=`<line x1="${x}" y1="14" x2="${x+w}" y2="14" stroke="#626262" marker-start="url(#a)" marker-end="url(#a)"/><text class="dim" x="${W/2}" y="10" text-anchor="middle">${st.lg} cm</text>`;
+    g+=`<line x1="${x+w+14}" y1="${y}" x2="${x+w+14}" y2="${y+h}" stroke="#626262" marker-start="url(#a)" marker-end="url(#a)"/><text class="dim" x="${x+w+20}" y="${y+h/2}" transform="rotate(90 ${x+w+20} ${y+h/2})" text-anchor="middle">${st.ht} cm</text>`;
     $('sketch').innerHTML=`<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5"><circle cx="5" cy="5" r="3" fill="#626262"/></marker></defs>`+g;
   }
 
@@ -712,12 +761,12 @@ footer p{max-width:760px}
     $('c-who').textContent=st.who||'—';
     $('c-space').textContent=st.space||'—';
     $('c-mat').textContent=st.mat.length?st.mat.join(', '):'—';
-    $('c-dim').textContent=`${st.lg} × ${st.ht} cm`;
+    $('c-dim').textContent=`${st.lg} × ${st.ht} cm`;
     $('c-delai').textContent=st.delai;
     sketch();show();
     const body=`Bonjour,%0D%0A%0D%0AVoici ma fiche projet préparée sur votre site :%0D%0A`+
       `- Client : ${enc(st.who)}%0D%0A- Espace : ${enc(st.space)}%0D%0A- Matériaux : ${enc(st.mat.join(', '))}%0D%0A`+
-      `- Dimensions approximatives : ${st.lg} x ${st.ht} cm%0D%0A- Délai : ${enc(st.delai)}%0D%0A- Commune : ${enc($('ville').value)}%0D%0A%0D%0A`+
+      `- Dimensions approximatives : ${st.lg} x ${st.ht} cm%0D%0A- Délai : ${enc(st.delai)}%0D%0A- Commune : ${enc($('ville').value)}%0D%0A%0D%0A`+
       `${enc($('msg').value)}%0D%0A%0D%0A${enc($('nom').value)}%0D%0A${enc($('tel').value)}`;
     $('send').href=`mailto:eurllatelier@latelierbrioude.fr?subject=${encodeURIComponent('Projet sur mesure — '+(st.space||'à préciser'))}&body=${body}`;
   }

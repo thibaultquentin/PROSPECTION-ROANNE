@@ -225,6 +225,21 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
 }
 @media (max-width:480px){.wrap{padding:0 16px}.panel,.recap,.calc{padding:24px}.logo span{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#atelier,#collections,#contact,#or,#services{scroll-margin-top:78px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1099px){
+  .menu{display:none;position:absolute;top:76px;left:0px;right:0px;background:rgb(255, 255, 255);flex-direction:column;padding:20px 24px;gap:14px;box-shadow:rgba(0, 0, 0, 0.08) 0px 10px 20px}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .tel span{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .gal figure figcaption{transform:none}
+}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(2.3rem, 1.6rem + 3vw, 4.2rem),7.4vh)}}
 </style>
 <script type="application/ld+json">
 {
@@ -241,6 +256,42 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
  "areaServed":["Villefranche-sur-Saône","Beaujolais","Belleville-en-Beaujolais","Anse","Lyon"],
  "description":"Artisan joaillier créateur à Villefranche-sur-Saône : création et transformation de bijoux sur mesure, alliances, bagues de fiançailles, réparation et restauration, rachat d'or."
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -260,7 +311,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
       <li><a href="#or">Rachat d'or</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="tel" href="tel:+33426853685">☎ <span>04 26 85 36 85</span></a>
+    <a class="tel" href="tel:+33426853685">☎ <span>04&nbsp;26&nbsp;85&nbsp;36&nbsp;85</span></a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -269,7 +320,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
 <section class="hero" style="padding:0">
   <div class="hero-txt">
     <div class="eyebrow">Bijouterie joaillerie · Villefranche-sur-Saône</div>
-    <h1>Florentin Poyet : bijouterie et <em>créateur</em> à Villefranche-sur-Saône</h1>
+    <h1>Florentin Poyet&nbsp;: bijouterie et <em>créateur</em> à Villefranche-sur-Saône</h1>
     <p class="lead">De l'esquisse au polissage, chaque étape révèle la beauté d'une réalisation. Bijoux uniques dessinés et fabriqués dans notre propre atelier, au 146 rue Victor Hugo.</p>
     <div class="ctas">
       <a href="#atelier" class="btn btn-p">Imaginer mon bijou →</a>
@@ -279,7 +330,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
   <div class="hero-img">
     <img src="https://www.florentinpoyet.com/public/img/big/2510Florentinbijouterielytheo26jpg_694681ba93d078.46574878.jpg" alt="Sertissage d'un saphir à l'atelier Florentin Poyet">
     <div class="glint"></div>
-    <div class="hero-badge"><b>Derrière la verrière</b>L'atelier est visible depuis la boutique : vos bijoux sont fabriqués sur place.</div>
+    <div class="hero-badge"><b>Derrière la verrière</b>L'atelier est visible depuis la boutique&nbsp;: vos bijoux sont fabriqués sur place.</div>
   </div>
 </section>
 
@@ -298,8 +349,8 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
       <div class="eyebrow">Le joaillier</div>
       <h2>Un savoir-faire de la Place Vendôme, revenu dans sa ville natale</h2>
       <p>Sortant de la Haute École de Joaillerie de la rue du Louvre à Paris, Florentin Poyet intègre les équipes joaillières d'ateliers de prototypage, au service des marques prestigieuses de la haute joaillerie de la Place Vendôme.</p>
-      <p>C'est à Villefranche-sur-Saône, sa ville natale, qu'il laisse libre cours à son imagination, en collaboration avec ses clients : commandes spécifiques, sur mesure, ou bijoux uniques dessinés et fabriqués dans son propre atelier.</p>
-      <blockquote>« Toute demande sera honorée, de l'esquisse au polissage. »</blockquote>
+      <p>C'est à Villefranche-sur-Saône, sa ville natale, qu'il laisse libre cours à son imagination, en collaboration avec ses clients&nbsp;: commandes spécifiques, sur mesure, ou bijoux uniques dessinés et fabriqués dans son propre atelier.</p>
+      <blockquote>«&nbsp;Toute demande sera honorée, de l'esquisse au polissage.&nbsp;»</blockquote>
       <p>Or 18 carats, platine, diamants, pierres précieuses, pierres fines et perles de culture.</p>
     </div>
   </div>
@@ -310,20 +361,20 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
     <div class="sec-head rv">
       <div class="eyebrow">Nos services</div>
       <h2>Création, transformation, réparation</h2>
-      <p>Bagues, pendentifs, boucles d'oreilles, en or jaune, blanc ou rose, avec des diamants ou des pierres précieuses : l'imagination est notre seule limite.</p>
+      <p>Bagues, pendentifs, boucles d'oreilles, en or jaune, blanc ou rose, avec des diamants ou des pierres précieuses&nbsp;: l'imagination est notre seule limite.</p>
     </div>
     <div class="svc-grid">
       <a class="svc rv" href="#atelier">
         <div class="ph"><img loading="lazy" src="https://www.florentinpoyet.com/public/img/big/IMG1003jpg6578607cbe812015790188jpg_6639ebbaf2b30.jpg" alt="Bague en or rose création unique"></div>
-        <div class="tx"><h3>Création de bijoux uniques</h3><p>Un premier échange, une esquisse crayonnée, une vue 3D, puis la fabrication : rêvez-le, réalisez-le et révélez votre personnalité.</p><div class="more">Lancer mon projet →</div></div>
+        <div class="tx"><h3>Création de bijoux uniques</h3><p>Un premier échange, une esquisse crayonnée, une vue 3D, puis la fabrication&nbsp;: rêvez-le, réalisez-le et révélez votre personnalité.</p><div class="more">Lancer mon projet →</div></div>
       </a>
       <a class="svc rv" href="#atelier">
         <div class="ph"><img loading="lazy" src="https://www.florentinpoyet.com/public/img/medium/IMG1125transformationdebijouxavillefrancheFLORENTINPOYETJOAILLIERJPG_657dbae41490b3.24706902.JPG" alt="Bague issue d'une transformation de bijoux"></div>
-        <div class="tx"><h3>Transformation de bijoux</h3><p>Faites que l'histoire se poursuive : l'or et les pierres de vos anciens bijoux deviennent une pièce nouvelle, qui garde leur valeur sentimentale.</p><div class="more">Transformer un bijou →</div></div>
+        <div class="tx"><h3>Transformation de bijoux</h3><p>Faites que l'histoire se poursuive&nbsp;: l'or et les pierres de vos anciens bijoux deviennent une pièce nouvelle, qui garde leur valeur sentimentale.</p><div class="more">Transformer un bijou →</div></div>
       </a>
       <a class="svc rv" href="#contact">
         <div class="ph"><img loading="lazy" src="https://www.florentinpoyet.com/public/img/big/ReparationdebaguechezunartisanjoaillieravillefrancheJPG_65704589ebff91.82828998.JPG" alt="Réparation d'une bague à l'atelier"></div>
-        <div class="tx"><h3>Réparation &amp; restauration</h3><p>Bijoux cassés, pierres perdues, anneaux usés par le temps : bagues, bracelets, colliers, tout passe par l'établi de l'atelier.</p><div class="more">Apporter un bijou →</div></div>
+        <div class="tx"><h3>Réparation &amp; restauration</h3><p>Bijoux cassés, pierres perdues, anneaux usés par le temps&nbsp;: bagues, bracelets, colliers, tout passe par l'établi de l'atelier.</p><div class="more">Apporter un bijou →</div></div>
       </a>
     </div>
   </div>
@@ -358,7 +409,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
     <div class="sec-head rv">
       <div class="eyebrow">Votre projet sur mesure</div>
       <h2>Préparez votre rendez-vous à l'atelier</h2>
-      <p>Choisissez le type de bijou, l'or, la pierre : votre fiche projet se compose en direct. Envoyez-la à Florentin Poyet ou réservez un créneau pour en parler en boutique.</p>
+      <p>Choisissez le type de bijou, l'or, la pierre&nbsp;: votre fiche projet se compose en direct. Envoyez-la à Florentin Poyet ou réservez un créneau pour en parler en boutique.</p>
     </div>
     <div class="config">
       <div class="panel rv">
@@ -387,7 +438,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
           <button class="chip" data-c="#3d3f48"><i class="sw" style="background:#3d3f48"></i>Perle de Tahiti</button>
           <button class="chip" data-c="none">Sans pierre</button>
         </div></div>
-        <div class="q"><h4>4 · Vous avez de l'or ancien à réutiliser ?</h4><div class="chips" data-k="ancien">
+        <div class="q"><h4>4 · Vous avez de l'or ancien à réutiliser&nbsp;?</h4><div class="chips" data-k="ancien">
           <button class="chip" aria-pressed="true">Non</button>
           <button class="chip">Oui, je l'apporte</button>
         </div></div>
@@ -418,7 +469,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
           <select id="heure" aria-label="Choisir une heure"></select>
         </div>
         <button class="btn btn-o" id="ics">Ajouter le rendez-vous à mon agenda</button>
-        <p class="note">Le samedi, la boutique reçoit uniquement sur rendez-vous. Aucun prix n'est affiché : chaque pièce fait l'objet d'un devis personnalisé.</p>
+        <p class="note">Le samedi, la boutique reçoit uniquement sur rendez-vous. Aucun prix n'est affiché&nbsp;: chaque pièce fait l'objet d'un devis personnalisé.</p>
       </aside>
     </div>
   </div>
@@ -439,7 +490,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
       <button class="chip" data-f="atelier">À l'atelier</button>
     </div>
     <div class="gal" id="gal"></div>
-    <p class="brands">En boutique également : bijoux en argent <b>Una Storia</b> et bijoux pour hommes <b>Ikoba</b>.</p>
+    <p class="brands">En boutique également&nbsp;: bijoux en argent <b>Una Storia</b> et bijoux pour hommes <b>Ikoba</b>.</p>
   </div>
 </section>
 
@@ -448,7 +499,7 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
     <div class="rv">
       <div class="eyebrow" style="color:var(--rose)">Rachat d'or</div>
       <h2>Donnez une nouvelle vie à votre or</h2>
-      <p>Des bijoux en or qui dorment dans vos tiroirs ? Florentin Poyet les rachète, ou les transforme en une création qui vous ressemble.</p>
+      <p>Des bijoux en or qui dorment dans vos tiroirs&nbsp;? Florentin Poyet les rachète, ou les transforme en une création qui vous ressemble.</p>
       <ul>
         <li>Prix de rachat indexé sur le cours de l'or en bourse, actualisé deux fois par jour</li>
         <li>Sans rendez-vous, aux heures d'ouverture</li>
@@ -458,9 +509,9 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
       <a href="#contact" class="btn btn-p">Venir en boutique</a>
     </div>
     <div class="calc rv">
-      <h3>Combien d'or fin dans vos bijoux ?</h3>
-      <p style="font-size:14px">Un repère avant de passer en boutique : le poids d'or pur selon le titre de vos bijoux.</p>
-      <label for="poids">Poids de vos bijoux : <span class="val" id="pv">12 g</span></label>
+      <h3>Combien d'or fin dans vos bijoux&nbsp;?</h3>
+      <p style="font-size:14px">Un repère avant de passer en boutique&nbsp;: le poids d'or pur selon le titre de vos bijoux.</p>
+      <label for="poids">Poids de vos bijoux&nbsp;: <span class="val" id="pv">12 g</span></label>
       <input type="range" id="poids" min="1" max="150" value="12">
       <label>Titre (poinçon)</label>
       <div class="chips" id="titre">
@@ -485,30 +536,30 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
       <div class="card rv">
         <h3>Coordonnées</h3>
         <p><b>Florentin Poyet Joaillier – L'Or du Marais</b><br>146 rue Victor Hugo<br>69400 Villefranche-sur-Saône</p>
-        <p style="margin-top:14px"><a href="tel:+33426853685">04 26 85 36 85</a><br><a href="mailto:florentinpoyet@gmail.com">florentinpoyet@gmail.com</a></p>
+        <p style="margin-top:14px"><a href="tel:+33426853685">04&nbsp;26&nbsp;85&nbsp;36&nbsp;85</a><br><a href="mailto:florentinpoyet@gmail.com">florentinpoyet@gmail.com</a></p>
         <a class="btn btn-o" style="margin-top:18px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=146+rue+Victor+Hugo+69400+Villefranche-sur-Sa%C3%B4ne">Itinéraire →</a>
       </div>
       <div class="card rv">
         <h3>Horaires</h3>
         <ul class="hours" id="hours">
-          <li data-d="1"><span>Lundi</span><span>10h–12h30 · 13h30–18h30</span></li>
-          <li data-d="2"><span>Mardi</span><span>10h–12h30 · 13h30–18h30</span></li>
-          <li data-d="3"><span>Mercredi</span><span>10h–12h30 · 13h30–18h30</span></li>
-          <li data-d="4"><span>Jeudi</span><span>10h–12h30 · 13h30–18h30</span></li>
-          <li data-d="5"><span>Vendredi</span><span>10h–12h30 · 13h30–18h30</span></li>
+          <li data-d="1"><span>Lundi</span><span>10h–&#8288;12h30 · 13h30–&#8288;18h30</span></li>
+          <li data-d="2"><span>Mardi</span><span>10h–&#8288;12h30 · 13h30–&#8288;18h30</span></li>
+          <li data-d="3"><span>Mercredi</span><span>10h–&#8288;12h30 · 13h30–&#8288;18h30</span></li>
+          <li data-d="4"><span>Jeudi</span><span>10h–&#8288;12h30 · 13h30–&#8288;18h30</span></li>
+          <li data-d="5"><span>Vendredi</span><span>10h–&#8288;12h30 · 13h30–&#8288;18h30</span></li>
           <li data-d="6"><span>Samedi</span><span>Sur rendez-vous</span></li>
           <li data-d="0"><span>Dimanche</span><span>Fermé</span></li>
         </ul>
         <span class="open-now" id="opennow"></span>
       </div>
       <div class="card rv">
-        <h3>Une question ?</h3>
-        <p>Un conseil pour réparer ou restaurer un bijou, transformer vos anciens bijoux, vendre de l'or 18 carats : la boutique vous répond.</p>
+        <h3>Une question&nbsp;?</h3>
+        <p>Un conseil pour réparer ou restaurer un bijou, transformer vos anciens bijoux, vendre de l'or 18 carats&nbsp;: la boutique vous répond.</p>
         <a class="btn btn-p" style="margin-top:18px" href="tel:+33426853685">Appeler la boutique</a>
       </div>
     </div>
     <div class="zones rv">
-      <p>Villefranche-sur-Saône se situe à environ 30 km au nord de Lyon, à l'intersection de l'axe Mâcon–Lyon et de l'axe Bourg-en-Bresse–Clermont-Ferrand : la boutique accueille aussi bien les clients du Beaujolais, de Belleville-en-Beaujolais et d'Anse que ceux de l'agglomération lyonnaise.</p>
+      <p>Villefranche-sur-Saône se situe à environ 30&nbsp;km au nord de Lyon, à l'intersection de l'axe Mâcon–Lyon et de l'axe Bourg-en-Bresse–Clermont-Ferrand&nbsp;: la boutique accueille aussi bien les clients du Beaujolais, de Belleville-en-Beaujolais et d'Anse que ceux de l'agglomération lyonnaise.</p>
     </div>
   </div>
 </section>
@@ -517,8 +568,8 @@ footer .disc{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20
 <footer>
   <div class="wrap">
     <div><b style="font-family:var(--serif);font-size:18px;color:#fff;font-weight:400">Florentin Poyet Joaillier</b><br>146 rue Victor Hugo, 69400 Villefranche-sur-Saône</div>
-    <div>04 26 85 36 85 · florentinpoyet@gmail.com</div>
-    <p class="disc">Maquette de démonstration non contractuelle réalisée à titre de proposition. Textes, logo et photos proviennent du site actuel florentinpoyet.com (vraies photos de l'atelier et des créations) ; aucune photo d'illustration n'a été ajoutée. Couleurs et typographie reprises de la charte actuelle (framboise, anthracite, Baskervville) ; la police Avenir est remplacée ici par une police web proche. Le calculateur d'or fin est un repère mathématique (poids × titre), sans valeur d'estimation.</p>
+    <div>04&nbsp;26&nbsp;85&nbsp;36&nbsp;85 · florentinpoyet@gmail.com</div>
+    <p class="disc">Maquette de démonstration non contractuelle réalisée à titre de proposition. Textes, logo et photos proviennent du site actuel florentinpoyet.com (vraies photos de l'atelier et des créations)&nbsp;; aucune photo d'illustration n'a été ajoutée. Couleurs et typographie reprises de la charte actuelle (framboise, anthracite, Baskervville)&nbsp;; la police Avenir est remplacée ici par une police web proche. Le calculateur d'or fin est un repère mathématique (poids × titre), sans valeur d'estimation.</p>
   </div>
 </footer>
 
@@ -585,7 +636,7 @@ function fiche(){return `Bonjour,\n\nVoici mon projet :\n- Projet : ${st.type}\n
 send.onclick=e=>{e.preventDefault();location.href='mailto:florentinpoyet@gmail.com?subject='+encodeURIComponent('Projet sur mesure – '+st.type)+'&body='+encodeURIComponent(fiche())};
 // Jours d'ouverture (lun-ven) + samedi sur RDV
 const J=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-let d=new Date();d.setHours(0,0,0,0);let n=0;while(n<12){d.setDate(d.getDate()+1);if(d.getDay()===0)continue;const o=document.createElement('option');o.value=d.toISOString().slice(0,10);o.dataset.sat=d.getDay()===6;o.text=`${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}${d.getDay()===6?' (sur RDV)':''}`;jour.add(o);n++}
+let d=new Date();d.setHours(0,0,0,0);let n=0;while(n<12){d.setDate(d.getDate()+1);if(d.getDay()===0||[101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))continue;const o=document.createElement('option');o.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');o.dataset.sat=d.getDay()===6;o.text=`${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}${d.getDay()===6?' (sur RDV)':''}`;jour.add(o);n++}
 ['10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'].forEach(h=>heure.add(new Option(h.replace(':','h'),h)));
 ics.onclick=()=>{const dt=jour.value.replace(/-/g,''),[h,m]=heure.value.split(':');const end=String(+h+1).padStart(2,'0')+m;
  const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Florentin Poyet//Maquette//FR','BEGIN:VEVENT','UID:'+Date.now()+'@florentinpoyet','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',

@@ -252,6 +252,16 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+.nav .btn{white-space:nowrap;padding:.75rem 1.15rem}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#metiers,#portes-ouvertes{scroll-margin-top:84px}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .inner{position:relative;z-index:1}
+.hero .inner::before{content:"";position:absolute;z-index:-1;top:0;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(30,25,15,.35) 38%,rgba(30,25,15,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .inner::before{background:rgba(30,25,15,.48)}}
+.hero .script{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{max-width:13.1em}}
 </style>
 <script type="application/ld+json">
 {
@@ -266,6 +276,42 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
  ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -276,7 +322,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
     <a class="logo" href="#top" aria-label="Huguet, retour en haut"><img src="assets/ets-huguet-saint-honore-les-bains/logo.png" alt="Huguet — votre jardinier, votre producteur…" width="260" height="52"></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" id="burger">☰</button>
     <ul id="menu">
-      <li><a href="#visite">Ouvert aujourd'hui ?</a></li>
+      <li><a href="#visite">Ouvert aujourd'hui&nbsp;?</a></li>
       <li><a href="#sites">Nos deux sites</a></li>
       <li><a href="#metiers">Création · Piscines · Entretien</a></li>
       <li><a href="#realisations">Réalisations</a></li>
@@ -293,10 +339,10 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
   <div class="wrap inner">
     <span class="script">votre jardinier, votre producteur…</span>
     <h1>Paysagiste, pisciniste, <em>horticulteur</em> et pépiniériste</h1>
-    <p class="sub">Entreprise familiale installée à Saint-Honoré-les-Bains depuis 1975 et à Bourbon-Lancy depuis 2017 : deux sites de production et de vente, à votre service pour la conception et l'aménagement de vos extérieurs.</p>
+    <p class="sub">Entreprise familiale installée à Saint-Honoré-les-Bains depuis 1975 et à Bourbon-Lancy depuis 2017&nbsp;: deux sites de production et de vente, à votre service pour la conception et l'aménagement de vos extérieurs.</p>
     <div class="live" id="liveChips" aria-live="polite"></div>
     <div class="ctas">
-      <a class="btn btn-citron" href="#visite">Quel site est ouvert ?</a>
+      <a class="btn btn-citron" href="#visite">Quel site est ouvert&nbsp;?</a>
       <a class="btn btn-ghost" href="#projet">Demander un devis</a>
     </div>
   </div>
@@ -308,7 +354,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
   <div class="wrap">
     <span class="kicker rv">Expérience</span>
     <h2 class="rv">Un producteur, pas seulement un magasin</h2>
-    <p class="lead rv">L'entreprise est scindée en trois parties complémentaires : la production de plantes pour la vente de détail et de gros, la création et l'entretien d'espaces verts, et la construction et l'aménagement de piscines.</p>
+    <p class="lead rv">L'entreprise est scindée en trois parties complémentaires&nbsp;: la production de plantes pour la vente de détail et de gros, la création et l'entretien d'espaces verts, et la construction et l'aménagement de piscines.</p>
     <div class="stats">
       <div class="stat rv"><b data-count="1975" data-plain="1">0</b><span>installés à Saint-Honoré-les-Bains</span></div>
       <div class="stat rv"><b data-count="6000" data-suffix=" m²">0</b><span>de serres couvertes en production</span></div>
@@ -324,8 +370,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
 <section id="visite">
   <div class="wrap" style="position:relative">
     <span class="kicker rv">Préparer votre visite</span>
-    <h2 class="rv">Lequel de nos deux sites est ouvert ?</h2>
-    <p class="lead rv">Les horaires de Saint-Honoré-les-Bains et de Bourbon-Lancy changent selon la saison, le dimanche et les jours fériés. Choisissez un jour : vous voyez tout de suite qui vous accueille, à quelle heure, et ce que vous trouverez en ce moment.</p>
+    <h2 class="rv">Lequel de nos deux sites est ouvert&nbsp;?</h2>
+    <p class="lead rv">Les horaires de Saint-Honoré-les-Bains et de Bourbon-Lancy changent selon la saison, le dimanche et les jours fériés. Choisissez un jour&nbsp;: vous voyez tout de suite qui vous accueille, à quelle heure, et ce que vous trouverez en ce moment.</p>
     <div class="days" id="days" role="group" aria-label="Choisir un jour"></div>
     <div class="planner" id="planner" aria-live="polite"></div>
     <div class="season rv" id="season"></div>
@@ -341,28 +387,28 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
         <div class="ph"><img loading="lazy" src="assets/ets-huguet-saint-honore-les-bains/site-saint-honore.jpg" alt="Pépinière et poteries du site de Saint-Honoré-les-Bains"><span class="tag">Saint Honoré les Bains</span></div>
         <div class="body">
           <h3>Le site historique, depuis 1975</h3>
-          <p>Notre production s'étale sur 6000 m² de serres couvertes produisant environ 500 000 plants de fleurs et 200 000 plants de légumes. Toute notre production vous est proposée à la vente au détail ou en gros.</p>
+          <p>Notre production s'étale sur 6000&nbsp;m² de serres couvertes produisant environ 500 000 plants de fleurs et 200 000 plants de légumes. Toute notre production vous est proposée à la vente au détail ou en gros.</p>
           <ul>
             <li>Plantes à massifs, géraniums, plants de légumes</li>
             <li>Suspensions et compositions, chrysanthèmes, pensées, primevères</li>
-            <li>4000 m² extérieurs de pépinière toute l'année</li>
+            <li>4000&nbsp;m² extérieurs de pépinière toute l'année</li>
             <li>Remises quantitatives toute l'année</li>
           </ul>
-          <table class="h"><tr><th>Lundi au samedi</th><td>8h – 12h / 14h – 18h</td></tr><tr><th>Dimanche (mars, avril, mai, juin, octobre, novembre, décembre)</th><td>9h – 12h / 14h – 18h</td></tr><tr><th>Adresse</th><td>24 rue du Chemin Ferré, 58360 Saint-Honoré-les-Bains</td></tr><tr><th>Téléphone</th><td><a href="tel:+33386307589">03 86 30 75 89</a></td></tr><tr><th>Mail</th><td><a href="mailto:etablissement.huguet@gmail.com">etablissement.huguet@gmail.com</a></td></tr></table>
+          <table class="h"><tr><th>Lundi au samedi</th><td>8h&nbsp;–&#8288;&nbsp;12h / 14h&nbsp;–&#8288;&nbsp;18h</td></tr><tr><th>Dimanche (mars, avril, mai, juin, octobre, novembre, décembre)</th><td>9h&nbsp;–&#8288;&nbsp;12h / 14h&nbsp;–&#8288;&nbsp;18h</td></tr><tr><th>Adresse</th><td>24 rue du Chemin Ferré, 58360 Saint-Honoré-les-Bains</td></tr><tr><th>Téléphone</th><td><a href="tel:+33386307589">03&nbsp;86&nbsp;30&nbsp;75&nbsp;89</a></td></tr><tr><th>Mail</th><td><a href="mailto:etablissement.huguet@gmail.com">etablissement.huguet@gmail.com</a></td></tr></table>
         </div>
       </article>
       <article class="card2 rv">
         <div class="ph"><img loading="lazy" src="assets/ets-huguet-saint-honore-les-bains/facade-bourbon-lancy.jpg" alt="Façade de la serre-magasin Huguet à Bourbon-Lancy"><span class="tag">Bourbon Lancy</span></div>
         <div class="body">
           <h3>Production et vente, depuis 2017</h3>
-          <p>1500 m² de serre, un magasin et une zone de poterie de 1300 m², et 2500 m² de pépinière extérieure.</p>
+          <p>1500&nbsp;m² de serre, un magasin et une zone de poterie de 1300&nbsp;m², et 2500&nbsp;m² de pépinière extérieure.</p>
           <ul>
             <li>Plantes fleuries de saison, plants de légumes, sapins de Noël</li>
             <li>Jardinage, outillage, semences, bulbes, terreau, paillage</li>
             <li>Décoration d'intérieur et de Noël, bassins, fleurs artificielles</li>
             <li>Produits de traitement et accessoires piscine, jacuzzis</li>
           </ul>
-          <table class="h"><tr><th>Lundi au samedi, mars à octobre</th><td>9h – 12h / 14h – 19h</td></tr><tr><th>Lundi au samedi, novembre à février</th><td>9h – 12h / 14h – 18h</td></tr><tr><th>Dimanches et jours fériés, de mars à mi-juin et de mi-octobre au 1<sup>er</sup> novembre</th><td>10h – 12h / 14h – 18h</td></tr><tr><th>Adresse</th><td>ZA les Alouettes, 71140 Bourbon-Lancy</td></tr><tr><th>Téléphone</th><td><a href="tel:+33385856270">03 85 85 62 70</a></td></tr><tr><th>Mail</th><td><a href="mailto:huguet.bourbonlancy@gmail.com">huguet.bourbonlancy@gmail.com</a></td></tr></table>
+          <table class="h"><tr><th>Lundi au samedi, mars à octobre</th><td>9h&nbsp;–&#8288;&nbsp;12h / 14h&nbsp;–&#8288;&nbsp;19h</td></tr><tr><th>Lundi au samedi, novembre à février</th><td>9h&nbsp;–&#8288;&nbsp;12h / 14h&nbsp;–&#8288;&nbsp;18h</td></tr><tr><th>Dimanches et jours fériés, de mars à mi-juin et de mi-octobre au 1<sup>er</sup> novembre</th><td>10h&nbsp;–&#8288;&nbsp;12h / 14h&nbsp;–&#8288;&nbsp;18h</td></tr><tr><th>Adresse</th><td>ZA les Alouettes, 71140 Bourbon-Lancy</td></tr><tr><th>Téléphone</th><td><a href="tel:+33385856270">03&nbsp;85&nbsp;85&nbsp;62&nbsp;70</a></td></tr><tr><th>Mail</th><td><a href="mailto:huguet.bourbonlancy@gmail.com">huguet.bourbonlancy@gmail.com</a></td></tr></table>
         </div>
       </article>
     </div>
@@ -386,7 +432,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
         <div class="ph"><img loading="lazy" src="assets/ets-huguet-saint-honore-les-bains/piscine-1.jpg" alt="Piscine enterrée installée par Huguet devant une maison en pierre"></div>
         <div class="body">
           <h3>Piscines et SPA</h3>
-          <p>Depuis 2005 : piscines enterrées, maçonnées ou hors-sol, coque polyester ou bois. Nous pouvons tout installer, du terrassement aux finitions, réaliser une partie de vos travaux, ou vous vendre le kit avec une assistance. Suivi post-travaux : pièces usagées, appareillages, liner, escaliers et bâches.</p>
+          <p>Depuis 2005&nbsp;: piscines enterrées, maçonnées ou hors-sol, coque polyester ou bois. Nous pouvons tout installer, du terrassement aux finitions, réaliser une partie de vos travaux, ou vous vendre le kit avec une assistance. Suivi post-travaux&nbsp;: pièces usagées, appareillages, liner, escaliers et bâches.</p>
           <div class="tags"><span>Enterrée</span><span>Maçonnée</span><span>Hors-sol</span><span>Coque polyester</span><span>Bois</span><span>Abris piscines</span><span>Jacuzzis</span></div>
         </div>
       </article>
@@ -394,7 +440,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
         <div class="ph"><img loading="lazy" src="assets/ets-huguet-saint-honore-les-bains/entretien-elagage.jpg" alt="Élagage d'un arbre par l'équipe entretien Huguet"></div>
         <div class="body">
           <h3>Entretien</h3>
-          <p>Des équipes spécialement dévouées à l'entretien réalisent les différentes tâches à effectuer dans votre jardin. Plusieurs formules : des contrats ponctuels ou des contrats annuels.</p>
+          <p>Des équipes spécialement dévouées à l'entretien réalisent les différentes tâches à effectuer dans votre jardin. Plusieurs formules&nbsp;: des contrats ponctuels ou des contrats annuels.</p>
           <div class="tags"><span>Tonte</span><span>Taille</span><span>Nettoyage</span><span>Débroussaillage</span><span>Élagage</span><span>Abattage</span><span>Bêchage</span><span>Entretien des massifs</span></div>
           <p class="note" style="margin-top:.8rem">Agrément d'application de produits phytopharmaceutiques en prestation de service N° BO 10214.</p>
         </div>
@@ -426,15 +472,15 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
       <h2>Une entreprise familiale, 20 à 25 personnes</h2>
       <p class="lead">Cette entreprise familiale comprend aujourd'hui une équipe de 20 à 25 personnes qualifiées et disponibles, mettant au service des particuliers et des professionnels leurs connaissances dans le domaine du paysagisme.</p>
       <div class="steps">
-        <div><em>1</em><p><b>On produit.</b> Une équipe de 8 à 10 personnes spécialisées dans la production de plantes, sous 6000 m² de serres.</p></div>
-        <div><em>2</em><p><b>On conçoit et on aménage.</b> Fort d'une expérience de plus de 30 ans, toute l'équipe met son savoir-faire au service de vos projets.</p></div>
+        <div><em>1</em><p><b>On produit.</b> Une équipe de 8 à 10 personnes spécialisées dans la production de plantes, sous 6000&nbsp;m² de serres.</p></div>
+        <div><em>2</em><p><b>On conçoit et on aménage.</b> Fort d'une expérience de plus de 30&nbsp;ans, toute l'équipe met son savoir-faire au service de vos projets.</p></div>
         <div><em>3</em><p><b>On suit.</b> Contrats d'entretien ponctuels ou annuels, et suivi de vos piscines après les travaux.</p></div>
       </div>
     </div>
     <div class="ph rv">
       <img loading="lazy" src="assets/ets-huguet-saint-honore-les-bains/aerien.jpg" alt="Vue aérienne des serres et de la pépinière Huguet">
       <div class="radar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="radar"><b>Nous nous déplaçons dans un rayon de 90 km</b></div>
+      <div class="radar"><b>Nous nous déplaçons dans un rayon de 90&nbsp;km</b></div>
     </div>
   </div>
 </section>
@@ -442,10 +488,10 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
 <section id="portes-ouvertes" style="padding-top:0">
   <div class="wrap">
     <div class="po-band rv">
-      <div class="big">-10 %</div>
+      <div class="big">-10&nbsp;%</div>
       <div>
         <h3>Portes ouvertes en mai et en octobre</h3>
-        <p>Deux périodes portes ouvertes vous permettent de bénéficier d'une remise de 10 % en caisse sur tous vos achats. <span id="poCount"></span></p>
+        <p>Deux périodes portes ouvertes vous permettent de bénéficier d'une remise de 10&nbsp;% en caisse sur tous vos achats. <span id="poCount"></span></p>
         <p class="note" style="color:#4a4720">Dates précises à compléter par l'entreprise.</p>
       </div>
       <a class="btn btn-vert" href="#" id="poIcs">Me le rappeler</a>
@@ -457,7 +503,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
   <div class="wrap">
     <span class="kicker rv">Contact</span>
     <h2 class="rv">Parlez-nous de votre projet</h2>
-    <p class="lead rv">Nous sommes à votre écoute pour vous conseiller et vous guider dans vos choix. Cochez ce qui vous concerne : votre demande arrive déjà précise, et le bon site vous répond.</p>
+    <p class="lead rv">Nous sommes à votre écoute pour vous conseiller et vous guider dans vos choix. Cochez ce qui vous concerne&nbsp;: votre demande arrive déjà précise, et le bon site vous répond.</p>
     <div class="form rv">
       <div class="tabs" role="group" aria-label="Type de projet">
         <button aria-pressed="true" data-t="creation">Création de jardin</button>
@@ -474,7 +520,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
         <label class="full">Votre message<textarea id="fMsg" rows="3" placeholder="Surface, accès au terrain, idées…"></textarea></label>
       </div>
       <div class="recap" id="recap"></div>
-      <div class="send"><a class="btn btn-vert" id="sendBtn" href="#">Envoyer ma demande</a><span class="note">Démonstration : ouvre votre messagerie avec la demande pré-remplie.</span></div>
+      <div class="send"><a class="btn btn-vert" id="sendBtn" href="#">Envoyer ma demande</a><span class="note">Démonstration&nbsp;: ouvre votre messagerie avec la demande pré-remplie.</span></div>
     </div>
   </div>
 </section>
@@ -484,21 +530,21 @@ footer .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding
     <div class="cols">
       <div>
         <img src="assets/ets-huguet-saint-honore-les-bains/logo.png" alt="Huguet" style="height:46px;width:auto;margin-bottom:12px">
-        <p>Paysagiste, pisciniste, horticulteur et pépiniériste. Partenaire : Piscines Groupe GA.</p>
+        <p>Paysagiste, pisciniste, horticulteur et pépiniériste. Partenaire&nbsp;: Piscines Groupe GA.</p>
       </div>
       <div>
         <h4>Saint-Honoré-les-Bains</h4>
-        <p>24 rue du Chemin Ferré<br>58360 Saint-Honoré-les-Bains<br>Tél. <a href="tel:+33386307589">03 86 30 75 89</a><br>Fax 03 86 30 62 05<br><a href="mailto:etablissement.huguet@gmail.com">etablissement.huguet@gmail.com</a></p>
+        <p>24 rue du Chemin Ferré<br>58360 Saint-Honoré-les-Bains<br>Tél. <a href="tel:+33386307589">03&nbsp;86&nbsp;30&nbsp;75&nbsp;89</a><br>Fax 03&nbsp;86&nbsp;30&nbsp;62&nbsp;05<br><a href="mailto:etablissement.huguet@gmail.com">etablissement.huguet@gmail.com</a></p>
       </div>
       <div>
         <h4>Bourbon-Lancy</h4>
-        <p>ZA les Alouettes<br>71140 Bourbon-Lancy<br>Tél. <a href="tel:+33385856270">03 85 85 62 70</a><br><a href="mailto:huguet.bourbonlancy@gmail.com">huguet.bourbonlancy@gmail.com</a></p>
+        <p>ZA les Alouettes<br>71140 Bourbon-Lancy<br>Tél. <a href="tel:+33385856270">03&nbsp;85&nbsp;85&nbsp;62&nbsp;70</a><br><a href="mailto:huguet.bourbonlancy@gmail.com">huguet.bourbonlancy@gmail.com</a></p>
       </div>
     </div>
-    <p class="legal">Maquette de démonstration réalisée à partir du site actuel paysagiste-huguet.com : textes, horaires et coordonnées repris de ce site ; toutes les photos sont celles publiées par l'entreprise (aucune photo d'illustration). Couleurs reprises du logo et de l'enseigne, ajustables. Horaires des jours fériés à Saint-Honoré-les-Bains, dates exactes de « mi-juin » et « mi-octobre » à Bourbon-Lancy et dates des portes ouvertes à confirmer. Le calendrier « en ce moment » est indicatif et reprend uniquement les produits cités sur le site.</p>
+    <p class="legal">Maquette de démonstration réalisée à partir du site actuel paysagiste-huguet.com&nbsp;: textes, horaires et coordonnées repris de ce site&nbsp;; toutes les photos sont celles publiées par l'entreprise (aucune photo d'illustration). Couleurs reprises du logo et de l'enseigne, ajustables. Horaires des jours fériés à Saint-Honoré-les-Bains, dates exactes de «&nbsp;mi-juin&nbsp;» et «&nbsp;mi-octobre&nbsp;» à Bourbon-Lancy et dates des portes ouvertes à confirmer. Le calendrier «&nbsp;en ce moment&nbsp;» est indicatif et reprend uniquement les produits cités sur le site.</p>
   </div>
 </footer>
-<a class="btn btn-citron fab" href="#visite">Ouvert aujourd'hui ?</a>
+<a class="btn btn-citron fab" href="#visite">Ouvert aujourd'hui&nbsp;?</a>
 
 <script>
 (function(){

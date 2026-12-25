@@ -294,7 +294,57 @@ footer a:hover{color:var(--vert)}
   .reveal{opacity:1;transform:none}
   .mot>span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#contact,#estimer,#realisations,#savoir-faire,#zones{scroll-margin-top:78px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:861px) and (max-width:1099px){
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .menu.ouvert{display:flex;flex-direction:column;position:absolute;top:76px;left:0px;right:0px;background:var(--blanc);padding:20px 16px;gap:16px;border-bottom:1px solid var(--gris-clair)}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.mot{padding:.08em .05em .11em;margin:-.08em -.05em -.11em}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie figure figcaption{transform:none;opacity:1}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="barre-prog" id="prog"></div>
@@ -325,7 +375,7 @@ footer a:hover{color:var(--vert)}
       <p class="lead">Une entreprise à caractère familial, créée par M. De Oliveira en 2007, qui réalise vos travaux de la plus petite demande au projet plus complexe, dans toute la plaine et les Monts du Forez.</p>
       <div class="ctas">
         <a class="btn btn-vert" href="#estimer">Estimer mon chantier <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ligne" href="tel:+33477961907">04 77 96 19 07</a>
+        <a class="btn btn-ligne" href="tel:+33477961907">04&nbsp;77&nbsp;96&nbsp;19&nbsp;07</a>
       </div>
       <div class="metiers"><span>Plâtrerie</span><span>Isolation</span><span>Peinture</span><span>Revêtement de sol</span><span>Étanchéité à l'air</span></div>
     </div>
@@ -349,7 +399,7 @@ footer a:hover{color:var(--vert)}
       <div class="surtitre">Présentation</div>
       <h2>Votre peintre plaquiste à Montbrison</h2>
       <p>Avec une expérience professionnelle de plus de 20 années pour le chef d'entreprise, Empreinte &amp; Design aura plaisir à étudier toutes vos demandes.</p>
-      <p>L'entreprise intervient auprès des particuliers, des professionnels ainsi que des collectivités : réfections, rénovations, constructions, agencement de magasins ou de bureaux.</p>
+      <p>L'entreprise intervient auprès des particuliers, des professionnels ainsi que des collectivités&nbsp;: réfections, rénovations, constructions, agencement de magasins ou de bureaux.</p>
       <p>Pour les clients qui ne souhaitent pas faire appel à plusieurs entrepreneurs, elle réalise plâtrerie, étanchéité à l'air, peinture, isolation et revêtement de sol, et coordonne les autres corps de métier avec des artisans partenaires.</p>
       <div class="atouts">
         <div class="atout"><img src="https://empreinte-et-design.fr/wp-content/uploads/2020/03/deadline.png" alt=""><h3>Respect des délais</h3></div>
@@ -393,7 +443,7 @@ footer a:hover{color:var(--vert)}
     <div class="reveal">
       <div class="surtitre">Estimer mon chantier</div>
       <h2>Votre pièce, vos travaux,<br>une première fourchette</h2>
-      <p class="intro">Choisissez la pièce, ajustez ses dimensions et cochez les travaux : l'estimation se met à jour en direct. Ajoutez plusieurs pièces, puis envoyez le tout pour recevoir un vrai devis.</p>
+      <p class="intro">Choisissez la pièce, ajustez ses dimensions et cochez les travaux&nbsp;: l'estimation se met à jour en direct. Ajoutez plusieurs pièces, puis envoyez le tout pour recevoir un vrai devis.</p>
     </div>
     <div class="outil">
       <div class="panneau">
@@ -442,10 +492,10 @@ footer a:hover{color:var(--vert)}
         <div class="panier" id="panier" hidden>
           <strong>Mon projet</strong>
           <ul class="projet" id="projet"></ul>
-          <p style="margin-top:8px"><strong>Total : <span id="totalProjet"></span></strong> · <button type="button" id="vider">vider</button></p>
+          <p style="margin-top:8px"><strong>Total&nbsp;: <span id="totalProjet"></span></strong> · <button type="button" id="vider">vider</button></p>
           <a class="btn btn-ligne" href="#contact" id="versDevis" style="margin-top:12px;width:100%;justify-content:center">Demander le devis de ce projet</a>
         </div>
-        <p class="avert">Ordres de grandeur du marché, calculés sur 1 porte et 1 fenêtre par pièce. Ils ne remplacent pas le devis établi après visite : l'état des supports et les finitions choisies font varier le prix.</p>
+        <p class="avert">Ordres de grandeur du marché, calculés sur 1 porte et 1 fenêtre par pièce. Ils ne remplacent pas le devis établi après visite&nbsp;: l'état des supports et les finitions choisies font varier le prix.</p>
       </div>
     </div>
   </div>
@@ -456,7 +506,7 @@ footer a:hover{color:var(--vert)}
     <div class="reveal">
       <div class="surtitre">Réalisations</div>
       <h2>Des chantiers, du sol au plafond</h2>
-      <p class="intro">Rénovation d'habitation, agencement de commerce, isolation : quelques chantiers déjà présentés sur le site de l'entreprise.</p>
+      <p class="intro">Rénovation d'habitation, agencement de commerce, isolation&nbsp;: quelques chantiers déjà présentés sur le site de l'entreprise.</p>
     </div>
     <div class="galerie">
       <figure class="g1 reveal"><img loading="lazy" src="https://empreinte-et-design.fr/wp-content/uploads/2020/03/m3-crop-u5493.jpg" alt="Séjour rénové avec mur rouge et pierre apparente"><figcaption>Rénovation d'un séjour</figcaption></figure>
@@ -494,11 +544,11 @@ footer a:hover{color:var(--vert)}
       <div class="surtitre">FAQ</div>
       <h2>Vos questions</h2>
     </div>
-    <details class="reveal"><summary>Quelles sont les prestations principales d'Empreinte &amp; Design ?</summary><p>Nos services couvrent la plâtrerie, l'isolation, la peinture, les revêtements de sol et l'étanchéité à l'air. Nous intervenons sur des travaux de réfection, rénovation, construction, ainsi que l'agencement de magasins et bureaux.</p></details>
-    <details class="reveal"><summary>Dans quelle zone géographique intervenez-vous ?</summary><p>Principalement dans toute la plaine et les Monts du Forez, autour de Montbrison, notamment Montrond-les-Bains, Boën-sur-Lignon et d'autres communes de la Loire. Des demandes hors secteur peuvent également être étudiées.</p></details>
-    <details class="reveal"><summary>Pouvez-vous gérer l'ensemble de mon projet de rénovation ?</summary><p>Oui. Nous proposons un service clé en main incluant la conception, la gestion, la coordination et la réalisation complète de votre projet grâce à nos équipes et à notre réseau d'artisans partenaires.</p></details>
-    <details class="reveal"><summary>Quelles garanties offrez-vous sur les travaux ?</summary><p>Empreinte &amp; Design est une SARL bénéficiant d'une garantie décennale Allianz sur tous les travaux. Nos ouvriers qualifiés et polyvalents assurent un travail soigné et des délais respectés.</p></details>
-    <details class="reveal"><summary>Pour quel type de clients travaillez-vous ?</summary><p>Autant pour les particuliers que pour les professionnels et les collectivités, de la simple rénovation à des projets plus ambitieux.</p></details>
+    <details class="reveal"><summary>Quelles sont les prestations principales d'Empreinte &amp; Design&nbsp;?</summary><p>Nos services couvrent la plâtrerie, l'isolation, la peinture, les revêtements de sol et l'étanchéité à l'air. Nous intervenons sur des travaux de réfection, rénovation, construction, ainsi que l'agencement de magasins et bureaux.</p></details>
+    <details class="reveal"><summary>Dans quelle zone géographique intervenez-vous&nbsp;?</summary><p>Principalement dans toute la plaine et les Monts du Forez, autour de Montbrison, notamment Montrond-les-Bains, Boën-sur-Lignon et d'autres communes de la Loire. Des demandes hors secteur peuvent également être étudiées.</p></details>
+    <details class="reveal"><summary>Pouvez-vous gérer l'ensemble de mon projet de rénovation&nbsp;?</summary><p>Oui. Nous proposons un service clé en main incluant la conception, la gestion, la coordination et la réalisation complète de votre projet grâce à nos équipes et à notre réseau d'artisans partenaires.</p></details>
+    <details class="reveal"><summary>Quelles garanties offrez-vous sur les travaux&nbsp;?</summary><p>Empreinte &amp; Design est une SARL bénéficiant d'une garantie décennale Allianz sur tous les travaux. Nos ouvriers qualifiés et polyvalents assurent un travail soigné et des délais respectés.</p></details>
+    <details class="reveal"><summary>Pour quel type de clients travaillez-vous&nbsp;?</summary><p>Autant pour les particuliers que pour les professionnels et les collectivités, de la simple rénovation à des projets plus ambitieux.</p></details>
   </div>
 </section>
 
@@ -507,9 +557,9 @@ footer a:hover{color:var(--vert)}
     <div class="reveal">
       <div class="surtitre">Contact</div>
       <h2>Parlons de votre projet</h2>
-      <p>Une question, un chantier à chiffrer ? Appelez, écrivez, ou envoyez directement votre demande avec l'estimation de votre projet.</p>
+      <p>Une question, un chantier à chiffrer&nbsp;? Appelez, écrivez, ou envoyez directement votre demande avec l'estimation de votre projet.</p>
       <ul class="coord">
-        <li><div><small>Téléphone</small><a href="tel:+33477961907">04 77 96 19 07</a> · <a href="tel:+33608759770">06 08 75 97 70</a></div></li>
+        <li><div><small>Téléphone</small><a href="tel:+33477961907">04&nbsp;77&nbsp;96&nbsp;19&nbsp;07</a> · <a href="tel:+33608759770">06&nbsp;08&nbsp;75&nbsp;97&nbsp;70</a></div></li>
         <li><div><small>E-mail</small><a href="mailto:empreinte-et-design@orange.fr">empreinte-et-design@orange.fr</a></div></li>
         <li><div><small>Adresse</small><a href="https://www.google.com/maps/search/?api=1&query=16+B+All%C3%A9e+de+Charlieu+42600+Montbrison" target="_blank" rel="noopener">16 B Allée de Charlieu, 42600 Montbrison</a></div></li>
       </ul>
@@ -545,9 +595,9 @@ footer a:hover{color:var(--vert)}
     </div>
     <div>
       <h4>Coordonnées</h4>
-      <ul><li>04 77 96 19 07 / 06 08 75 97 70</li><li>empreinte-et-design@orange.fr</li><li>16 B Allée de Charlieu, 42600 Montbrison</li></ul>
+      <ul><li>04&nbsp;77&nbsp;96&nbsp;19&nbsp;07 / 06&nbsp;08&nbsp;75&nbsp;97&nbsp;70</li><li>empreinte-et-design@orange.fr</li><li>16 B Allée de Charlieu, 42600 Montbrison</li></ul>
     </div>
-    <p class="mention">Maquette de démonstration non officielle, réalisée à partir des informations publiées sur empreinte-et-design.fr. Les prix de l'estimateur sont des ordres de grandeur du marché, indicatifs et non contractuels, à remplacer par les tarifs de l'entreprise. Couleurs et typographies reprises du site actuel et du logo, ajustables. Toutes les photos proviennent du site actuel de l'entreprise ; des photos de chantiers récents restent à fournir. Aucun avis client, chiffre ou certification n'a été ajouté.</p>
+    <p class="mention">Maquette de démonstration non officielle, réalisée à partir des informations publiées sur empreinte-et-design.fr. Les prix de l'estimateur sont des ordres de grandeur du marché, indicatifs et non contractuels, à remplacer par les tarifs de l'entreprise. Couleurs et typographies reprises du site actuel et du logo, ajustables. Toutes les photos proviennent du site actuel de l'entreprise&nbsp;; des photos de chantiers récents restent à fournir. Aucun avis client, chiffre ou certification n'a été ajouté.</p>
   </div>
 </footer>
 
@@ -557,7 +607,7 @@ footer a:hover{color:var(--vert)}
 (function(){
   const $=id=>document.getElementById(id);
   const fmt=n=>Math.round(n/10)*10;
-  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
   const m2=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
 
   /* Navigation */
@@ -628,7 +678,7 @@ footer a:hover{color:var(--vert)}
     if($('pPlaf').checked)l.push(['Peinture du plafond',sol,T.plaf]);
     if($('pSol').checked){const k=$('typeSol').value;l.push([NOMS_SOL[k],sol,T.sol[k]]);}
     let mn=0,mx=0;
-    $('lignes').innerHTML=l.length?l.map(([n,s,t])=>{mn+=s*t[0];mx+=s*t[1];return `<li><span>${n} · ${m2(s)} m²</span><span>${eur(s*t[0])} – ${eur(s*t[1])}</span></li>`}).join(''):'<li class="vide">Cochez au moins un type de travaux.</li>';
+    $('lignes').innerHTML=l.length?l.map(([n,s,t])=>{mn+=s*t[0];mx+=s*t[1];return `<li><span>${n} · ${m2(s)} m²</span><span>${eur(s*t[0])} – ${eur(s*t[1])}</span></li>`}).join(''):'<li class="vide">Cochez au moins un type de travaux.</li>';
     $('total').textContent=l.length?eur(mn)+' – '+eur(mx):'—';
     $('jauge').style.width=Math.min(100,mx/150)+'%';
     const surf=l.reduce((a,x)=>a+x[1],0);
@@ -645,7 +695,7 @@ footer a:hover{color:var(--vert)}
   $('vider').addEventListener('click',()=>{projet=[];majProjet()});
   function majProjet(){
     $('panier').hidden=!projet.length;
-    $('projet').innerHTML=projet.map(p=>`<li><span>${p.piece} (${m2(p.L*p.W)} m²)</span><span>${eur(p.mn)} – ${eur(p.mx)}</span></li>`).join('');
+    $('projet').innerHTML=projet.map(p=>`<li><span>${p.piece} (${m2(p.L*p.W)} m²)</span><span>${eur(p.mn)} – ${eur(p.mx)}</span></li>`).join('');
     const a=projet.reduce((s,p)=>s+p.mn,0),b=projet.reduce((s,p)=>s+p.mx,0);
     $('totalProjet').textContent=eur(a)+' – '+eur(b);
     $('msg').value=projet.length?'Bonjour,\nJe souhaite un devis pour les travaux suivants :\n'+projet.map(p=>'- '+p.piece+' ('+m2(p.L)+' × '+m2(p.W)+' m) : '+p.travaux.join(', ')).join('\n')+'\nEstimation indicative obtenue sur le site : '+eur(a)+' – '+eur(b)+'.':'';

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>L'arbre à glaces — Artisan glacier à Saint-Étienne | Glaces du Forez</title>
 <meta name="description" content="Artisan glacier à Saint-Étienne depuis 2007 : crèmes glacées à la crème fraîche du Forez, sorbets plein fruit, bûches glacées. Gammes pour particuliers et professionnels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,6 +210,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
 }
 @media (max-width:520px){.valeurs{grid-template-columns:1fr}.grille{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#acces,#accueil,#buches,#nuancier,#savoir-faire,#services{scroll-margin-top:90px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  .nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;background:var(--noir);flex-direction:column;padding:1rem 1.25rem 1.4rem;gap:1rem}
+  .nav ul.ouvert{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -229,6 +239,42 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
   ],
   "paymentAccepted":"Virement, espèces, chèque"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -260,10 +306,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
     <div>
       <div class="surtitre">Artisan créateur de délices glacés</div>
       <h1>Glaces artisanales<br><span class="r">à Saint-Étienne</span><br>depuis 2007</h1>
-      <p class="lead">Implanté depuis 2007 à Saint-Etienne, L'arbre à glaces, artisan glacier, émoustille vos papilles avec ses délices glacés : crèmes glacées à la crème fraîche du Forez, sorbets plein fruit, du plus classique au plus original.</p>
+      <p class="lead">Implanté depuis 2007 à Saint-Etienne, L'arbre à glaces, artisan glacier, émoustille vos papilles avec ses délices glacés&nbsp;: crèmes glacées à la crème fraîche du Forez, sorbets plein fruit, du plus classique au plus original.</p>
       <div class="ctas">
         <a href="#nuancier" class="btn btn-jaune">Explorer le nuancier du goût</a>
-        <a href="tel:+33477333745" class="btn btn-ligne">04 77 33 37 45</a>
+        <a href="tel:+33477333745" class="btn btn-ligne">04&nbsp;77&nbsp;33&nbsp;37&nbsp;45</a>
       </div>
       <div class="puces"><span>Crème fraîche du Forez</span><span>Sans colorant ni arôme</span><span>Adhérent Loire et Saveurs</span></div>
     </div>
@@ -279,13 +325,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
 <section id="savoir-faire">
   <div class="wrap">
     <div class="kicker reveal">Nos produits</div>
-    <h2 class="reveal">Une qualité « premium »,<br>dans la plus pure tradition</h2>
+    <h2 class="reveal">Une qualité «&nbsp;premium&nbsp;»,<br>dans la plus pure tradition</h2>
     <p class="intro reveal">C'est à partir de recettes que nous avons minutieusement élaborées que nous fabriquons nos sorbets et crèmes glacées. Installés depuis le début de l'aventure à Saint-Etienne, nous sommes fiers de notre terroir et favorisons un approvisionnement local, au cœur du Forez.</p>
     <div class="valeurs">
       <div class="val reveal"><i style="background:#fde9a6">✋</i><h3>Savoir-faire traditionnel</h3><p>Nos glaces contiennent toute la richesse de notre savoir-faire d'artisan glacier.</p></div>
-      <div class="val reveal"><i style="background:#fbd1d3">🍓</i><h3>Ingrédients de qualité</h3><p>Sorbets « plein fruit », crèmes glacées confectionnées à partir de crème fraîche du Forez.</p></div>
-      <div class="val reveal"><i style="background:#d4eedc">🌿</i><h3>Naturalité</h3><p>100 % naturelles : ni colorants, ni exhausteurs de goût, aucun arôme naturel ou artificiel.</p></div>
-      <div class="val reveal"><i style="background:#d2ecf4">✦</i><h3>Innovation</h3><p>Car pour nous, artisan ne rime pas avec obsolescent : nous sommes perpétuellement en quête de nouvelles idées.</p></div>
+      <div class="val reveal"><i style="background:#fbd1d3">🍓</i><h3>Ingrédients de qualité</h3><p>Sorbets «&nbsp;plein fruit&nbsp;», crèmes glacées confectionnées à partir de crème fraîche du Forez.</p></div>
+      <div class="val reveal"><i style="background:#d4eedc">🌿</i><h3>Naturalité</h3><p>100&nbsp;% naturelles&nbsp;: ni colorants, ni exhausteurs de goût, aucun arôme naturel ou artificiel.</p></div>
+      <div class="val reveal"><i style="background:#d2ecf4">✦</i><h3>Innovation</h3><p>Car pour nous, artisan ne rime pas avec obsolescent&nbsp;: nous sommes perpétuellement en quête de nouvelles idées.</p></div>
     </div>
   </div>
 </section>
@@ -294,7 +340,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
   <div class="wrap">
     <div class="kicker reveal" style="color:var(--jaune)">Nuancier du goût</div>
     <h2 class="reveal">Toutes nos gammes,<br>parfum par parfum</h2>
-    <p class="intro reveal">Choisissez votre profil, parcourez les gammes et ajoutez les parfums qui vous intéressent : votre sélection se transforme en demande de devis prête à envoyer, avec le conditionnement de chaque référence.</p>
+    <p class="intro reveal">Choisissez votre profil, parcourez les gammes et ajoutez les parfums qui vous intéressent&nbsp;: votre sélection se transforme en demande de devis prête à envoyer, avec le conditionnement de chaque référence.</p>
 
     <div class="outil">
       <div>
@@ -339,7 +385,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
     <div class="reveal">
       <div class="kicker">Pour les fêtes</div>
       <h2>Bûches glacées<br>&amp; fonds à décorer</h2>
-      <p class="intro">L'arbre à glaces vous accompagne pendant les fêtes de fin d'année pour confectionner vos desserts glacés : un cœur de meringue enrobé de sorbet plein fruit et/ou de crème glacée, prêt à personnaliser.</p>
+      <p class="intro">L'arbre à glaces vous accompagne pendant les fêtes de fin d'année pour confectionner vos desserts glacés&nbsp;: un cœur de meringue enrobé de sorbet plein fruit et/ou de crème glacée, prêt à personnaliser.</p>
       <div class="chiffres">
         <div><b>2 L</b>par rouleau</div>
         <div><b>± 25</b>parts</div>
@@ -352,7 +398,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
       <p>Minimisation de la main-d'œuvre, gain de temps et d'efficacité, et l'expertise du savoir-faire artisanal.</p>
       <ul>
         <li>Vanille Bourbon gousse intégral</li>
-        <li>Chocolat noir 63 % &amp; Vanille Bourbon</li>
+        <li>Chocolat noir 63&nbsp;% &amp; Vanille Bourbon</li>
         <li>Caramel au sel de Guérande &amp; Pêche de vigne</li>
         <li>Marron glacé &amp; Poire vanillée</li>
         <li>Nougat de Montélimar &amp; Fruits rouges</li>
@@ -368,8 +414,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
     <h2 class="reveal">Comment profiter<br>de nos glaces</h2>
     <div class="services">
       <div class="serv reveal"><h3>Vente à emporter</h3><p>Pots, bacs et desserts glacés à retirer à l'atelier, rue Jean-Claude Verpilleux, du lundi au vendredi.</p></div>
-      <div class="serv reveal"><h3>Livraison</h3><p>Pour les professionnels comme pour les commandes importantes : bacs vrac, produits semi-finis, fonds de bûches.</p></div>
-      <div class="serv reveal"><h3>Événements privés</h3><p>Mariages, anniversaires, réceptions : une sélection de parfums pour vos desserts glacés, sur demande.</p></div>
+      <div class="serv reveal"><h3>Livraison</h3><p>Pour les professionnels comme pour les commandes importantes&nbsp;: bacs vrac, produits semi-finis, fonds de bûches.</p></div>
+      <div class="serv reveal"><h3>Événements privés</h3><p>Mariages, anniversaires, réceptions&nbsp;: une sélection de parfums pour vos desserts glacés, sur demande.</p></div>
     </div>
   </div>
 </section>
@@ -392,7 +438,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
       </div>
       <div class="bloc reveal">
         <h3>Contact</h3>
-        <p>📞 <a href="tel:+33477333745">04 77 33 37 45</a></p>
+        <p>📞 <a href="tel:+33477333745">04&nbsp;77&nbsp;33&nbsp;37&nbsp;45</a></p>
         <p>✉️ <a href="mailto:contact@arbre-a-glaces.fr">contact@arbre-a-glaces.fr</a></p>
         <p style="margin-top:1rem"><strong>Moyens de paiement</strong><br>Virement, espèces, chèque</p>
         <a href="#nuancier" class="btn btn-rouge" style="margin-top:1rem">Demander un devis</a>
@@ -406,7 +452,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
   <div class="wrap">
     <div>
       <div class="logo-txt" style="color:#fff;font-size:1.8rem">l'arbre à glaces</div>
-      <p style="margin-top:.6rem">Artisan créateur de délices glacés et autres douceurs. Une entreprise 100 % stéphanoise, adhérente à Loire et Saveurs.</p>
+      <p style="margin-top:.6rem">Artisan créateur de délices glacés et autres douceurs. Une entreprise 100&nbsp;% stéphanoise, adhérente à Loire et Saveurs.</p>
     </div>
     <div>
       <h4>Navigation</h4>
@@ -414,10 +460,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--jaune)}
     </div>
     <div>
       <h4>Coordonnées</h4>
-      <p>11-13 rue Jean-Claude Verpilleux<br>42100 Saint-Étienne<br><a href="tel:+33477333745">04 77 33 37 45</a><br><a href="mailto:contact@arbre-a-glaces.fr">contact@arbre-a-glaces.fr</a></p>
+      <p>11-13 rue Jean-Claude Verpilleux<br>42100 Saint-Étienne<br><a href="tel:+33477333745">04&nbsp;77&nbsp;33&nbsp;37&nbsp;45</a><br><a href="mailto:contact@arbre-a-glaces.fr">contact@arbre-a-glaces.fr</a></p>
     </div>
   </div>
-  <p class="mention">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par l'entreprise. Contenus repris du site et de la plaquette « AAG V05/21 » de L'arbre à glaces (gammes et conditionnements à mettre à jour si besoin). Photo produit : visuel réel de l'entreprise. Photo de la boutique à fournir. Couleurs et polices approchées à partir des emballages, ajustables. Aucun prix affiché : tarifs sur devis. AAG Food International.</p>
+  <p class="mention">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par l'entreprise. Contenus repris du site et de la plaquette «&nbsp;AAG V05/21&nbsp;» de L'arbre à glaces (gammes et conditionnements à mettre à jour si besoin). Photo produit&nbsp;: visuel réel de l'entreprise. Photo de la boutique à fournir. Couleurs et polices approchées à partir des emballages, ajustables. Aucun prix affiché&nbsp;: tarifs sur devis. AAG Food International.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

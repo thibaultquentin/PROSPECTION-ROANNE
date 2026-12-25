@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Elmalu — Menuiseries alu et PVC à Gannat, Vichy, Saint-Pourçain | Fabricant</title>
 <meta name="description" content="Fabricant de menuiseries aluminium à Gannat depuis 1967 : fenêtres, portails, pergolas, vérandas, volets, stores. Showrooms à Gannat et Saint-Pourçain-sur-Sioule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +33,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
-body{font-family:var(--corps);color:var(--texte);background:var(--blanc);line-height:1.6;font-size:16px;overflow-x:hidden}
+body{font-family:var(--corps);color:var(--texte);background:var(--blanc);line-height:1.6;font-size:16px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--titre);color:var(--nuit);line-height:1.15}
@@ -253,6 +254,18 @@ footer .logo-f img{height:44px}
 .sticky-call{position:fixed;right:16px;bottom:16px;z-index:60;display:none}
 @media(max-width:700px){.sticky-call{display:flex}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.line-in>span{transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#top{scroll-margin-top:62px}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.line-in{overflow:visible;clip-path:inset(-.08em -.05em -.09em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .tile p{max-height:none;opacity:1;margin-top:6px}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(33,33,33,.42) 38%,rgba(33,33,33,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(33,33,33,.4)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -272,13 +285,49 @@ footer .logo-f img{height:44px}
  "department":{"@type":"HomeAndConstructionBusiness","name":"Menuiserie Saint-Pourçinoise (Elmalu)","address":{"@type":"PostalAddress","streetAddress":"2 rue Louis Tellier","postalCode":"03500","addressLocality":"Saint-Pourçain-sur-Sioule","addressCountry":"FR"}}
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div id="progress"></div>
 <div class="demo">Maquette de démonstration préparée pour Elmalu — non officielle, contenus et photos repris du site elmalu.net</div>
 
 <div class="topbar"><div class="wrap">
-  <a href="tel:+33470903975">Tél. : 04 70 90 39 75</a>
+  <a href="tel:+33470903975">Tél.&nbsp;: 04&nbsp;70&nbsp;90&nbsp;39&nbsp;75</a>
   <a href="mailto:contact@elmalu.fr">contact@elmalu.fr</a>
 </div></div>
 
@@ -311,7 +360,7 @@ footer .logo-f img{height:44px}
     <div class="badges">
       <div class="badge"><b>Depuis 1967</b> Entreprise Grange</div>
       <div class="badge"><b>RGE</b> Qualibat</div>
-      <div class="badge"><b>800 m²</b> d'atelier à Gannat</div>
+      <div class="badge"><b>800&nbsp;m²</b> d'atelier à Gannat</div>
       <div class="badge"><b>2</b> showrooms</div>
     </div>
   </div>
@@ -323,14 +372,14 @@ footer .logo-f img{height:44px}
     <div class="reveal">
       <span class="eyebrow">Votre projet</span>
       <h2 class="title">Je suis à la recherche de <em>solutions…</em></h2>
-      <p class="sub">Choisissez votre projet, indiquez quelques mesures : vous obtenez une première fourchette de budget, puis vous envoyez votre demande ou réservez un passage au showroom le plus proche.</p>
+      <p class="sub">Choisissez votre projet, indiquez quelques mesures&nbsp;: vous obtenez une première fourchette de budget, puis vous envoyez votre demande ou réservez un passage au showroom le plus proche.</p>
     </div>
     <div class="conf">
       <div class="card reveal">
         <div class="steps" aria-hidden="true"><span class="on" id="s1"></span><span id="s2"></span><span id="s3"></span></div>
 
         <div class="pane on" id="p1">
-          <p class="q">1. Quel est votre projet ?</p>
+          <p class="q">1. Quel est votre projet&nbsp;?</p>
           <div class="chips" id="chips"></div>
         </div>
 
@@ -358,7 +407,7 @@ footer .logo-f img{height:44px}
               <button aria-pressed="false" data-v="Saint-Pourçain-sur-Sioule">Saint-Pourçain</button>
             </div>
           </div>
-          <div class="field"><label for="msg">Un détail à ajouter ?</label><textarea id="msg" rows="3" placeholder="Couleur souhaitée, contraintes de pose, délai…"></textarea></div>
+          <div class="field"><label for="msg">Un détail à ajouter&nbsp;?</label><textarea id="msg" rows="3" placeholder="Couleur souhaitée, contraintes de pose, délai…"></textarea></div>
           <div class="nav-steps">
             <button class="link" data-go="2">← Retour</button>
             <button class="btn btn-cyan" id="send">Envoyer ma demande</button>
@@ -369,7 +418,7 @@ footer .logo-f img{height:44px}
       <aside class="card result reveal" aria-live="polite">
         <h3>Estimation indicative</h3>
         <div class="prod" id="rProd">—</div>
-        <div id="rBody"><p class="empty">Choisissez un projet à gauche : la fourchette se calcule en direct.</p></div>
+        <div id="rBody"><p class="empty">Choisissez un projet&nbsp;: la fourchette se calcule en direct.</p></div>
         <p class="note">Fourchette de marché, fourniture et pose, non contractuelle. Seule une visite technique d'Elmalu permet un devis précis.</p>
       </aside>
     </div>
@@ -407,11 +456,11 @@ footer .logo-f img{height:44px}
     <div class="reveal">
       <span class="eyebrow">Donnez vie à vos projets</span>
       <h2 class="title">Un savoir-faire <em>de père en fille</em></h2>
-      <p class="sub">Spécialisé dans la fabrication de menuiserie aluminium et agréé Aluminier Technal, Elmalu saura répondre à toutes demandes : technico-commerciaux, conducteur de travaux, poseurs, fabricants et bureau d'étude réunis.</p>
+      <p class="sub">Spécialisé dans la fabrication de menuiserie aluminium et agréé Aluminier Technal, Elmalu saura répondre à toutes demandes&nbsp;: technico-commerciaux, conducteur de travaux, poseurs, fabricants et bureau d'étude réunis.</p>
       <ul class="timeline" id="tl">
         <li><b>1967</b>Paul Grange fonde l'Entreprise Grange, référence de la métallurgie auprès du tertiaire, de l'industrie et des collectivités.</li>
         <li><b>2000</b>Son fils Michel reprend l'entreprise et la développe vers le secteur du particulier.</li>
-        <li><b>Un atelier de 800 m² à Gannat</b>Pour fabriquer la menuiserie aluminium : Elmalu voit le jour.</li>
+        <li><b>Un atelier de 800&nbsp;m² à Gannat</b>Pour fabriquer la menuiserie aluminium&nbsp;: Elmalu voit le jour.</li>
         <li><b>2022</b>Lisa Grange, fille de Michel, reprend cette branche d'activité.</li>
         <li><b>1<sup>er</sup> avril 2025</b>Elmalu reprend la Menuiserie Saint-Pourçinoise à Saint-Pourçain-sur-Sioule.</li>
       </ul>
@@ -423,14 +472,14 @@ footer .logo-f img{height:44px}
 <section id="atouts">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">Pourquoi choisir Elmalu ?</span>
+      <span class="eyebrow">Pourquoi choisir Elmalu&nbsp;?</span>
       <h2 class="title">Qualité des produits, pose impeccable, <em>conseils sur mesure</em></h2>
       <p class="sub">Même les défis les plus complexes trouvent une solution simple avec notre équipe d'experts dédiée à votre satisfaction.</p>
     </div>
     <div class="atouts">
       <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-01-150x150.png" alt=""><h3>Des produits <span>de qualité</span></h3><p>Des matériaux durables et performants, alliant esthétisme, robustesse et longévité.</p></div>
       <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-02-150x150.png" alt=""><h3>Une pose <span>sans faille</span></h3><p>Une installation précise et soignée, respectant les normes en vigueur.</p></div>
-      <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-03-150x150.png" alt=""><h3>Des conseils <span>personnalisés</span></h3><p>Chaque projet est unique : des solutions adaptées à votre habitat et à votre mode de vie.</p></div>
+      <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-03-150x150.png" alt=""><h3>Des conseils <span>personnalisés</span></h3><p>Chaque projet est unique&nbsp;: des solutions adaptées à votre habitat et à votre mode de vie.</p></div>
       <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-04-150x150.png" alt=""><h3>Un accompagnement <span>à chaque étape</span></h3><p>De la conception à l'installation, en toute transparence.</p></div>
       <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-05-150x150.png" alt=""><h3>Un savoir-faire <span>artisanal</span></h3><p>Un héritage artisanal précieux, combiné aux innovations technologiques.</p></div>
       <div class="atout reveal"><img loading="lazy" src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu-pictos-beige-web-1080x1080-06-150x150.png" alt=""><h3>Des réponses simples <span>à des projets complexes</span></h3><p>Nous simplifions la mise en œuvre pour concrétiser vos idées sans compromis.</p></div>
@@ -472,7 +521,7 @@ footer .logo-f img{height:44px}
           <span class="status" data-h="08:30-12:00,13:30-17:00">…</span>
           <h3>Gannat</h3>
           <p>Elmalu — 22 Avenue des Portes Occitanes, 03800 Gannat</p>
-          <p class="hours">Lundi – Vendredi : 08:30 – 12:00 / 13:30 – 17:00<br>Tél. : <a href="tel:+33470903975">04 70 90 39 75</a></p>
+          <p class="hours">Lundi – Vendredi&nbsp;: 08:30 – 12:00 / 13:30 – 17:00<br>Tél.&nbsp;: <a href="tel:+33470903975">04&nbsp;70&nbsp;90&nbsp;39&nbsp;75</a></p>
           <a class="btn btn-taupe" href="#projet" data-show="Gannat">Prendre rendez-vous</a>
         </div>
       </article>
@@ -482,7 +531,7 @@ footer .logo-f img{height:44px}
           <span class="status" data-h="09:00-12:00,14:00-18:00">…</span>
           <h3>Saint-Pourçain-sur-Sioule</h3>
           <p>Menuiserie Saint-Pourçinoise — 2 rue Louis Tellier, 03500 Saint-Pourçain-sur-Sioule</p>
-          <p class="hours">Lundi – Vendredi : 09:00 – 12:00 / 14:00 – 18:00</p>
+          <p class="hours">Lundi – Vendredi&nbsp;: 09:00 – 12:00 / 14:00 – 18:00</p>
           <a class="btn btn-taupe" href="#projet" data-show="Saint-Pourçain-sur-Sioule">Prendre rendez-vous</a>
         </div>
       </article>
@@ -494,10 +543,10 @@ footer .logo-f img{height:44px}
 <section id="contact">
   <div class="wrap contact">
     <div class="info reveal">
-      <span class="eyebrow">Une question ? Un projet ?</span>
-      <h2 class="title">Parlons-en !</h2>
+      <span class="eyebrow">Une question&nbsp;? Un projet&nbsp;?</span>
+      <h2 class="title">Parlons-en&nbsp;!</h2>
       <p class="sub">Notre équipe est à votre écoute pour vous accompagner et vous conseiller. Nous vous répondrons dans les plus brefs délais.</p>
-      <a class="big" href="tel:+33470903975">04 70 90 39 75</a>
+      <a class="big" href="tel:+33470903975">04&nbsp;70&nbsp;90&nbsp;39&nbsp;75</a>
       <a href="mailto:contact@elmalu.fr">contact@elmalu.fr</a>
       <p style="margin-top:18px;font-size:14.5px">Basés en Auvergne, nous intervenons dans les régions de Gannat, Vichy et Saint-Pourçain-sur-Sioule, et ces alentours.</p>
     </div>
@@ -517,11 +566,11 @@ footer .logo-f img{height:44px}
   <div class="wrap">
     <div class="cols">
       <div><span class="logo-f"><img src="https://elmalu.net/wp-content/uploads/2025/01/Elmalu.png" alt="Elmalu"></span><p style="margin-top:14px">Fabricant de menuiseries à Gannat (Allier). Agréé Aluminier Technal.</p></div>
-      <div><h4>Nous rendre visite</h4><p>Elmalu<br>22 Avenue des Portes Occitanes<br>03800 Gannat<br>Lun – Ven : 08:30 – 12:00 / 13:30 – 17:00</p></div>
-      <div><h4>Menuiserie St-Pourçinoise</h4><p>2 rue Louis Tellier<br>03500 Saint-Pourçain-sur-Sioule<br>Lun – Ven : 09:00 – 12:00 / 14:00 – 18:00</p></div>
+      <div><h4>Nous rendre visite</h4><p>Elmalu<br>22 Avenue des Portes Occitanes<br>03800 Gannat<br>Lun – Ven&nbsp;: 08:30 – 12:00 / 13:30 – 17:00</p></div>
+      <div><h4>Menuiserie St-Pourçinoise</h4><p>2 rue Louis Tellier<br>03500 Saint-Pourçain-sur-Sioule<br>Lun – Ven&nbsp;: 09:00 – 12:00 / 14:00 – 18:00</p></div>
       <div><h4>Solutions</h4><ul><li><a href="#solutions">Portails</a></li><li><a href="#solutions">Portes de garage</a></li><li><a href="#solutions">Pergolas</a></li><li><a href="#solutions">Volets</a></li><li><a href="#solutions">Menuiseries Alu &amp; PVC</a></li><li><a href="#solutions">Vérandas · Stores · Moustiquaires</a></li></ul></div>
     </div>
-    <div class="mention"><b>Maquette de démonstration</b>, réalisée à partir des contenus publics du site elmalu.net, sans lien officiel avec l'entreprise. <b>Photos :</b> toutes les photos affichées (showroom, atelier, pergolas, portail, volets, porte de garage, pictogrammes, logos partenaires) sont celles déjà publiées sur le site actuel ; aucune image extérieure. Les emplacements « à fournir » (vérandas, stores, showroom de Saint-Pourçain) attendent des photos de l'entreprise. <b>Textes :</b> histoire, atouts, partenariats et horaires repris du site. <b>Couleurs et polices :</b> relevées sur le logo et la feuille de style du site, ajustables. <b>Estimations :</b> fourchettes de marché indicatives (fourniture et pose), non contractuelles, à remplacer par les tarifs d'Elmalu. Les formulaires ne transmettent rien automatiquement : ils préparent un mail à envoyer depuis la messagerie du visiteur.</div>
+    <div class="mention"><b>Maquette de démonstration</b>, réalisée à partir des contenus publics du site elmalu.net, sans lien officiel avec l'entreprise. <b>Photos&nbsp;:</b> toutes les photos affichées (showroom, atelier, pergolas, portail, volets, porte de garage, pictogrammes, logos partenaires) sont celles déjà publiées sur le site actuel&nbsp;; aucune image extérieure. Les emplacements «&nbsp;à fournir&nbsp;» (vérandas, stores, showroom de Saint-Pourçain) attendent des photos de l'entreprise. <b>Textes&nbsp;:</b> histoire, atouts, partenariats et horaires repris du site. <b>Couleurs et polices&nbsp;:</b> relevées sur le logo et la feuille de style du site, ajustables. <b>Estimations&nbsp;:</b> fourchettes de marché indicatives (fourniture et pose), non contractuelles, à remplacer par les tarifs d'Elmalu. Les formulaires ne transmettent rien automatiquement&nbsp;: ils préparent un mail à envoyer depuis la messagerie du visiteur.</div>
   </div>
 </footer>
 
@@ -549,9 +598,9 @@ const P={
    calc:s=>{let r={Sectionnelle:[1400,3200],Enroulable:[1600,3500],Battante:[1000,2600]}[s.type];if(s.mot==="Motorisée")r=[r[0]+400,r[1]+800];return r}},
  portail:{n:"Portail",ask:[{k:"type",l:"Ouverture",o:["Battant","Coulissant"]},{k:"mot",l:"Motorisation",o:["Oui","Non"]},{k:"w",l:"Largeur du passage",min:2.5,max:6,v:3.5,step:.5,u:" m"}],
    calc:s=>{let b=s.type==="Battant"?[1800,3800]:[2400,5000];const f=s.w/3.5;let r=[b[0]*f,b[1]*f];if(s.mot==="Oui")r=[r[0]+700,r[1]+1500];return r}},
- pergola:{n:"Pergola",ask:[{k:"type",l:"Toiture",o:["Bioclimatique (lames orientables)","Toile rétractable"]},{k:"pose",l:"Implantation",o:["Adossée","Autoportante"]},{k:"m2",l:"Surface couverte",min:9,max:40,v:15,u:" m²"}],
+ pergola:{n:"Pergola",ask:[{k:"type",l:"Toiture",o:["Bioclimatique (lames orientables)","Toile rétractable"]},{k:"pose",l:"Implantation",o:["Adossée","Autoportante"]},{k:"m2",l:"Surface couverte",min:9,max:40,v:15,u:" m²"}],
    calc:s=>{let r=s.type.startsWith("Bio")?[400,1000]:[250,550];if(s.pose==="Autoportante")r=[r[0]*1.1,r[1]*1.1];return [r[0]*s.m2,r[1]*s.m2]}},
- veranda:{n:"Véranda",ask:[{k:"toit",l:"Toiture",o:["Panneaux isolants","Vitrée"]},{k:"m2",l:"Surface",min:10,max:40,v:18,u:" m²"}],
+ veranda:{n:"Véranda",ask:[{k:"toit",l:"Toiture",o:["Panneaux isolants","Vitrée"]},{k:"m2",l:"Surface",min:10,max:40,v:18,u:" m²"}],
    calc:s=>{const r=s.toit==="Vitrée"?[1400,2600]:[1200,2200];return [r[0]*s.m2,r[1]*s.m2]}},
  store:{n:"Store",ask:[{k:"type",l:"Type",o:["Store banne","Store intérieur"]},{k:"mot",l:"Manœuvre",o:["Motorisé","Manuel"]},{k:"q",l:"Largeur (banne) ou nombre (intérieur)",min:1,max:7,v:4,u:""}],
    calc:s=>{if(s.type==="Store banne"){let r=[300*s.q+500,600*s.q+700];if(s.mot==="Motorisé")r=[r[0]+300,r[1]+600];return r}let r=s.mot==="Motorisé"?[200,450]:[90,300];return [r[0]*s.q,r[1]*s.q]}},
@@ -561,7 +610,7 @@ const P={
 };
 const st={p:null,v:{},show:"Gannat"};
 const fmt=n=>Math.round(n/50)*50;
-const eur=n=>fmt(n).toLocaleString("fr-FR")+" €";
+const eur=n=>fmt(n).toLocaleString("fr-FR")+" €";
 const chips=document.getElementById("chips");
 Object.entries(P).forEach(([k,o])=>{
   const b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed","false");b.dataset.k=k;

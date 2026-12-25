@@ -241,7 +241,7 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
   .grid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
   .tri-grid{grid-template-columns:1fr}
-  .side{position:static}
+  .side{position:relative;top:auto}
 }
 @media (max-width:720px){
   nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);padding:1.2rem 1.5rem;gap:1rem;border-bottom:1px solid var(--clay-2)}
@@ -260,6 +260,15 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:721px) and (max-width:1023px){
+  nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;flex-direction:column;background:var(--paper);padding:1.2rem 1.5rem;gap:1rem;border-bottom:1px solid var(--clay-2)}
+  nav ul.open{display:flex}
+  .burger{display:block}
+  header .btn{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.14em)}
 </style>
 <script type="application/ld+json">
 {
@@ -274,6 +283,42 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
   "areaServed":{"@type":"Country","name":"France"},
   "sameAs":["https://www.instagram.com/le_poteur/","https://igneceramics.etsy.com","https://www.ungrandmarche.fr/boutique/igne-ceramics"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -320,21 +365,21 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Grès tourné à la main</span><span>Émaillé à la main</span><span>Cuit à plus de 1200 °C</span><span>Pièces uniques</span><span>Emballages récupérés</span><span>Fait en France</span>
-  <span>Grès tourné à la main</span><span>Émaillé à la main</span><span>Cuit à plus de 1200 °C</span><span>Pièces uniques</span><span>Emballages récupérés</span><span>Fait en France</span>
+  <span>Grès tourné à la main</span><span>Émaillé à la main</span><span>Cuit à plus de 1200&nbsp;°C</span><span>Pièces uniques</span><span>Emballages récupérés</span><span>Fait en France</span>
+  <span>Grès tourné à la main</span><span>Émaillé à la main</span><span>Cuit à plus de 1200&nbsp;°C</span><span>Pièces uniques</span><span>Emballages récupérés</span><span>Fait en France</span>
 </div></div>
 
 <section id="atelier" class="about">
   <div class="img-wrap reveal"><img src="https://storage.gra.cloud.ovh.net/v1/AUTH_ca60d77ddd5e42749d7c4c17f753540d/ugm-data/pictures/igne-ceramics/4963201-lot-de-3-tasses-a-cafe-collection-triangle-du-fe-1.jpeg" alt="Les trois tasses de la collection Triangle du feu : oxygène, combustible, énergie" loading="lazy"></div>
   <div class="reveal">
     <span class="kicker">Bienvenue chez igné</span>
-    <blockquote>« Le feu est bien plus qu'un simple processus dans mon travail, c'est une <em>véritable source d'inspiration.</em> »</blockquote>
+    <blockquote>«&nbsp;Le feu est bien plus qu'un simple processus dans mon travail, c'est une <em>véritable source d'inspiration.</em>&nbsp;»</blockquote>
     <p>Je suis un jeune céramiste passionné, créant des pièces uniques en céramique, façonnées avec soin et inspirées par la puissance du feu. Chaque objet raconte une histoire et apporte une touche d'originalité à votre quotidien.</p>
     <p>C'est lui qui donne vie à l'argile, transformant la terre en objets uniques et durables. Ce lien entre la puissance de l'élément et le calme des formes, je cherche à le capturer dans chacune de mes pièces.</p>
     <p style="color:var(--ink);font-weight:500">Adrien Ville, céramiste — atelier-boutique au hameau de Combacon</p>
     <div class="facts">
       <div class="fact"><strong data-count="1200">0</strong><span>°C minimum à la cuisson</span></div>
-      <div class="fact"><strong>100 %</strong><span>tourné et émaillé à la main</span></div>
+      <div class="fact"><strong>100&nbsp;%</strong><span>tourné et émaillé à la main</span></div>
       <div class="fact"><strong>1 à 2</strong><span>semaines pour une pièce sur commande</span></div>
     </div>
   </div>
@@ -343,24 +388,24 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
 <section id="triangle" class="triangle">
   <div class="sec-head reveal">
     <div><span class="kicker" style="color:var(--flame)">Collection</span><h2>Le triangle du <em style="color:var(--flame)">feu</em></h2></div>
-    <p>Trois tasses à café inspirées des éléments essentiels à l'allumage du feu : l'air, le bois, l'étincelle. Survolez-les, ajoutez-les à votre demande.</p>
+    <p>Trois tasses à café inspirées des éléments essentiels à l'allumage du feu&nbsp;: l'air, le bois, l'étincelle. Ajoutez-les à votre demande.</p>
   </div>
   <div class="tri-grid">
     <article class="tri reveal" data-add="oxygene">
       <div class="ph"><img src="https://storage.gra.cloud.ovh.net/v1/AUTH_ca60d77ddd5e42749d7c4c17f753540d/ugm-data/pictures/igne-ceramics/4963200-tasse-a-cafe-en-ceramique-oxygene-poterie-a-3.jpeg" alt="Tasse Oxygène, émail bleuté" loading="lazy"></div>
-      <div class="body"><span class="el">L'air</span><h3>Oxygène</h3><p>Formes organiques et tons bleutés, la fraîcheur de l'air et le souffle indispensable au feu.</p><div class="meta"><span>≈ 125 mL</span><b>19 €</b></div></div>
+      <div class="body"><span class="el">L'air</span><h3>Oxygène</h3><p>Formes organiques et tons bleutés, la fraîcheur de l'air et le souffle indispensable au feu.</p><div class="meta"><span>≈ 125 mL</span><b>19&nbsp;€</b></div></div>
     </article>
     <article class="tri reveal" data-add="combustible">
       <div class="ph"><img src="https://storage.gra.cloud.ovh.net/v1/AUTH_ca60d77ddd5e42749d7c4c17f753540d/ugm-data/pictures/igne-ceramics/4963202-tasse-a-cafe-en-ceramique-combustible-poter-1.jpeg" alt="Tasse Combustible, texture brute et foncée" loading="lazy"></div>
-      <div class="body"><span class="el">Le bois</span><h3>Combustible</h3><p>Textures brutes et foncées, la solidité du bois qui alimente la flamme.</p><div class="meta"><span>≈ 100 mL</span><b>19 €</b></div></div>
+      <div class="body"><span class="el">Le bois</span><h3>Combustible</h3><p>Textures brutes et foncées, la solidité du bois qui alimente la flamme.</p><div class="meta"><span>≈ 100 mL</span><b>19&nbsp;€</b></div></div>
     </article>
     <article class="tri reveal" data-add="energie">
       <div class="ph"><img src="https://storage.gra.cloud.ovh.net/v1/AUTH_ca60d77ddd5e42749d7c4c17f753540d/ugm-data/pictures/igne-ceramics/4963203-tasse-a-cafe-en-ceramique-energie-poterie-a-1.jpeg" alt="Tasse Énergie, nuances orangées" loading="lazy"></div>
-      <div class="body"><span class="el">L'étincelle</span><h3>Énergie</h3><p>Nuances orangées et chaudes, l'étincelle qui déclenche tout.</p><div class="meta"><span>≈ 125 mL</span><b>19 €</b></div></div>
+      <div class="body"><span class="el">L'étincelle</span><h3>Énergie</h3><p>Nuances orangées et chaudes, l'étincelle qui déclenche tout.</p><div class="meta"><span>≈ 125 mL</span><b>19&nbsp;€</b></div></div>
     </article>
   </div>
   <div class="tri-note reveal">
-    <p>Les trois ensemble : <b>lot « triangle du feu » à 49 €</b> au lieu de 57 € à l'unité.</p>
+    <p>Les trois ensemble&nbsp;: <b>lot «&nbsp;triangle du feu&nbsp;» à 49&nbsp;€</b> au lieu de 57&nbsp;€ à l'unité.</p>
     <button class="btn" style="background:var(--ember)" data-add-btn="lot">Ajouter le lot à ma demande</button>
   </div>
 </section>
@@ -382,7 +427,7 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
 <section id="commande" class="tool">
   <div class="sec-head reveal">
     <div><span class="kicker">Commande & cours</span><h2>Une demande, <em>directement</em> à l'atelier.</h2></div>
-    <p>Composez votre sélection ou demandez un cours particulier : la demande part directement par mail à l'atelier, sans passer par une plateforme.</p>
+    <p>Composez votre sélection ou demandez un cours particulier&nbsp;: la demande part directement par mail à l'atelier, sans passer par une plateforme.</p>
   </div>
   <div class="tool-wrap">
     <div class="reveal">
@@ -396,8 +441,8 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
         <p>Ajoutez des pièces avec le bouton +. Les prix sont ceux affichés par l'atelier sur sa boutique en ligne.</p>
         <ul class="basket-list" id="basket"></ul>
         <div class="empty" id="empty">Votre sélection est vide — ajoutez une tasse ou un mug depuis la collection.</div>
-        <div class="total"><span>Total indicatif</span><strong id="total">0 €</strong></div>
-        <div class="tip" id="tip">Vous avez choisi les trois tasses du triangle du feu : le lot revient à <b>49 €</b> au lieu de 57 €. <a href="#" id="swap">Remplacer par le lot</a></div>
+        <div class="total"><span>Total indicatif</span><strong id="total">0&nbsp;€</strong></div>
+        <div class="tip" id="tip">Vous avez choisi les trois tasses du triangle du feu&nbsp;: le lot revient à <b>49&nbsp;€</b> au lieu de 57&nbsp;€. <a href="#" id="swap">Remplacer par le lot</a></div>
         <div class="two">
           <div><label for="c-nom">Votre nom</label><input id="c-nom" autocomplete="name"></div>
           <div><label for="c-mail">Votre e-mail</label><input id="c-mail" type="email" autocomplete="email"></div>
@@ -423,7 +468,7 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
         </div>
         <label for="k-pers">Nombre de personnes</label>
         <select id="k-pers"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-        <label for="k-cad">C'est pour offrir ?</label>
+        <label for="k-cad">C'est pour offrir&nbsp;?</label>
         <select id="k-cad"><option>Non, c'est pour moi</option><option>Oui, en cadeau</option></select>
         <div style="margin-top:1.2rem"><button class="btn" id="send-k">Envoyer ma demande de cours</button></div>
         <div class="sent" id="sent-k"></div>
@@ -438,7 +483,7 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
         <li>Adrien vous répond pour confirmer la disponibilité, le retrait ou l'envoi.</li>
         <li>Pour une pièce sur commande, comptez 1 à 2 semaines de fabrication.</li>
       </ol>
-      <p class="small">Aucun paiement en ligne sur cette maquette : la demande reste une prise de contact.</p>
+      <p class="small">Aucun paiement en ligne sur cette maquette&nbsp;: la demande reste une prise de contact.</p>
     </aside>
   </div>
 </section>
@@ -450,8 +495,8 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
   </div>
   <div class="steps">
     <div class="step reveal"><h3>Tournage</h3><p>Chaque pièce est tournée en grès, à la main, dans l'atelier.</p><div class="bar"><i></i></div></div>
-    <div class="step reveal"><h3>Émaillage</h3><p>Émaux non toxiques, sans plomb, posés à la main : les variations naturelles sont la signature du travail manuel.</p><div class="bar"><i></i></div></div>
-    <div class="step reveal"><h3>Cuisson</h3><p>À plus de 1200 °C, pour une grande résistance et une qualité durable.</p><div class="bar"><i></i></div></div>
+    <div class="step reveal"><h3>Émaillage</h3><p>Émaux non toxiques, sans plomb, posés à la main&nbsp;: les variations naturelles sont la signature du travail manuel.</p><div class="bar"><i></i></div></div>
+    <div class="step reveal"><h3>Cuisson</h3><p>À plus de 1200&nbsp;°C, pour une grande résistance et une qualité durable.</p><div class="bar"><i></i></div></div>
     <div class="step reveal"><h3>Envoi</h3><p>Emballages issus de matériaux récupérés auprès d'entreprises, pour leur offrir une seconde vie.</p><div class="bar"><i></i></div></div>
   </div>
 </section>
@@ -463,8 +508,8 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
       <h2>L'atelier-boutique de Combacon</h2>
       <dl>
         <dt>Adresse</dt><dd>5 hameau de Combacon<br>Saint-Didier-sur-Rochefort<br>42111 La Côte-Saint-Didier</dd>
-        <dt>E-mail</dt><dd><a href="mailto:igneceramics@gmail.com">igneceramics@gmail.com</a></dd>
-        <dt>Téléphone</dt><dd><a href="tel:+33676953767">06 76 95 37 67</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:igneceramics@gmail.com">igneceramics@<wbr>gmail.com</a></dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33676953767">06&nbsp;76&nbsp;95&nbsp;37&nbsp;67</a></dd>
         <dt>Horaires</dt><dd>À confirmer avec l'atelier avant de passer</dd>
       </dl>
       <div class="shops">
@@ -484,7 +529,7 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
     <div><a href="#top" class="logo">igné<span class="acc">.</span> <span>ceramics</span></a><p style="margin-top:.6rem">Céramique artisanale née du feu.</p></div>
     <div>Hameau de Combacon · 42111 La Côte-Saint-Didier<br><a href="mailto:igneceramics@gmail.com">igneceramics@gmail.com</a></div>
   </div>
-  <p class="note">Maquette de démonstration réalisée sans engagement. Textes et prix repris des boutiques en ligne d'Igné Ceramics (prix indicatifs, non contractuels). Toutes les photos de pièces sont les photos réelles publiées par l'atelier ; la photo de l'atelier-boutique reste à fournir. Igné n'ayant pas encore de site, les couleurs sont approchées à partir des émaux des pièces et le logo est provisoire : tout est ajustable. Les horaires et le numéro de téléphone sont à confirmer.</p>
+  <p class="note">Maquette de démonstration réalisée sans engagement. Textes et prix repris des boutiques en ligne d'Igné Ceramics (prix indicatifs, non contractuels). Toutes les photos de pièces sont les photos réelles publiées par l'atelier&nbsp;; la photo de l'atelier-boutique reste à fournir. Igné n'ayant pas encore de site, les couleurs sont approchées à partir des émaux des pièces et le logo est provisoire&nbsp;: tout est ajustable. Les horaires et le numéro de téléphone sont à confirmer.</p>
 </footer>
 
 <a href="#commande" class="fab" id="fab">Ma sélection <span class="count" id="fab-count">0</span></a>
@@ -494,18 +539,18 @@ footer .note{border-top:1px solid #2a211c;padding-top:1.4rem;font-size:.78rem;li
 const IMG='https://storage.gra.cloud.ovh.net/v1/AUTH_ca60d77ddd5e42749d7c4c17f753540d/ugm-data/pictures/igne-ceramics/';
 const P={
   oxygene:{n:'Tasse à café « oxygène »',p:19,c:'cafe',s:'≈ 6,5 × 7 cm · 125 mL · bleus profonds et bruns',i:IMG+'4963200-tasse-a-cafe-en-ceramique-oxygene-poterie-a-3.jpeg'},
-  combustible:{n:'Tasse à café « combustible »',p:19,c:'cafe',s:'≈ 7 × 5,5 cm · 100 mL · texture brute et foncée',i:IMG+'4963202-tasse-a-cafe-en-ceramique-combustible-poter-1.jpeg'},
+  combustible:{n:'Tasse à café « combustible »',p:19,c:'cafe',s:'≈ 7 × 5,5 cm · 100 mL · texture brute et foncée',i:IMG+'4963202-tasse-a-cafe-en-ceramique-combustible-poter-1.jpeg'},
   energie:{n:'Tasse à café « energie »',p:19,c:'cafe',s:'≈ 7,5 × 6 cm · 125 mL · nuances orangées',i:IMG+'4963203-tasse-a-cafe-en-ceramique-energie-poterie-a-1.jpeg'},
   lot:{n:'Lot « triangle du feu » (3 tasses)',p:49,c:'cafe',s:'Oxygène, combustible, énergie',i:IMG+'4963201-lot-de-3-tasses-a-cafe-collection-triangle-du-fe-1.jpeg'},
-  halo650:{n:'Tasse « halo » – édition 650',p:39,c:'tasse',s:'≈ 8 × 9 cm · 200 mL · émail rouge profond · anse orbitale',i:IMG+'product-67ed071213575-6.jpeg'},
-  halo1350:{n:'Tasse « halo » – édition 1350',p:39,c:'tasse',s:'≈ 8 × 9 cm · 200 mL · sur commande, 1 à 2 semaines',i:IMG+'product-67ed02b8ecc4d-2.jpeg'},
-  hotbleu:{n:'Mug de voyage « hot container » – bleu pastel',p:29,c:'voyage',s:'≈ 13 × 9 cm · 300 mL · couvercle silicone',i:IMG+'5024836-mug-de-voyage-hot-container-mug-de-voyage-en-ceramique-7.jpeg'},
-  hotjaune:{n:'Mug de voyage « hot container » – jaune mat',p:29,c:'voyage',s:'≈ 13 × 9 cm · 300 mL · couvercle silicone',i:IMG+'5024837-mug-de-voyage-hot-container-mug-de-voyage-en-ceramiqu-6.jpeg'}
+  halo650:{n:'Tasse « halo » – édition 650',p:39,c:'tasse',s:'≈ 8 × 9 cm · 200 mL · émail rouge profond · anse orbitale',i:IMG+'product-67ed071213575-6.jpeg'},
+  halo1350:{n:'Tasse « halo » – édition 1350',p:39,c:'tasse',s:'≈ 8 × 9 cm · 200 mL · sur commande, 1 à 2 semaines',i:IMG+'product-67ed02b8ecc4d-2.jpeg'},
+  hotbleu:{n:'Mug de voyage « hot container » – bleu pastel',p:29,c:'voyage',s:'≈ 13 × 9 cm · 300 mL · couvercle silicone',i:IMG+'5024836-mug-de-voyage-hot-container-mug-de-voyage-en-ceramique-7.jpeg'},
+  hotjaune:{n:'Mug de voyage « hot container » – jaune mat',p:29,c:'voyage',s:'≈ 13 × 9 cm · 300 mL · couvercle silicone',i:IMG+'5024837-mug-de-voyage-hot-container-mug-de-voyage-en-ceramiqu-6.jpeg'}
 };
 const order=['halo650','halo1350','hotbleu','hotjaune','oxygene','combustible','energie','lot'];
 const labels={cafe:'Tasse à café',tasse:'Pièce unique numérotée',voyage:'Mug nomade'};
 const grid=document.getElementById('grid');
-grid.innerHTML=order.map(k=>{const x=P[k];return `<article class="card reveal" data-c="${x.c}"><div class="ph"><img src="${x.i}" alt="${x.n}" loading="lazy"></div><div class="b"><span class="tag">${labels[x.c]}</span><h3>${x.n}</h3><span class="spec">${x.s}</span><div class="row"><span class="price">${x.p} €</span><button class="add" data-k="${k}" aria-label="Ajouter ${x.n}">+</button></div></div></article>`}).join('');
+grid.innerHTML=order.map(k=>{const x=P[k];return `<article class="card reveal" data-c="${x.c}"><div class="ph"><img src="${x.i}" alt="${x.n}" loading="lazy"></div><div class="b"><span class="tag">${labels[x.c]}</span><h3>${x.n}</h3><span class="spec">${x.s}</span><div class="row"><span class="price">${x.p} €</span><button class="add" data-k="${k}" aria-label="Ajouter ${x.n}">+</button></div></div></article>`}).join('');
 
 /* filtres */
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
@@ -519,10 +564,10 @@ const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.cl
 function add(k){cart[k]=(cart[k]||0)+1;render();toast(P[k].n+' ajouté(e) à votre sélection');}
 function render(){
   const ul=document.getElementById('basket');const keys=Object.keys(cart).filter(k=>cart[k]>0);
-  ul.innerHTML=keys.map(k=>`<li><img src="${P[k].i}" alt=""><span class="n">${P[k].n}<br><small style="color:var(--muted)">${P[k].p} € pièce</small></span><span class="qty"><button data-m="${k}" aria-label="Retirer">−</button><b>${cart[k]}</b><button data-p="${k}" aria-label="Ajouter">+</button></span></li>`).join('');
+  ul.innerHTML=keys.map(k=>`<li><img src="${P[k].i}" alt=""><span class="n">${P[k].n}<br><small style="color:var(--muted)">${P[k].p} € pièce</small></span><span class="qty"><button data-m="${k}" aria-label="Retirer">−</button><b>${cart[k]}</b><button data-p="${k}" aria-label="Ajouter">+</button></span></li>`).join('');
   document.getElementById('empty').style.display=keys.length?'none':'block';
   const tot=keys.reduce((s,k)=>s+P[k].p*cart[k],0);
-  document.getElementById('total').textContent=tot+' €';
+  document.getElementById('total').textContent=tot+' €';
   const n=keys.reduce((s,k)=>s+cart[k],0);
   document.getElementById('fab-count').textContent=n;document.getElementById('fab').classList.toggle('on',n>0);
   document.getElementById('tip').classList.toggle('on',cart.oxygene>0&&cart.combustible>0&&cart.energie>0);
@@ -556,7 +601,7 @@ function mail(subject,body,box){
 document.getElementById('send-c').onclick=()=>{
   const keys=Object.keys(cart).filter(k=>cart[k]>0);
   if(!keys.length){toast('Ajoutez d\'abord une pièce à votre sélection');return}
-  const lines=keys.map(k=>`- ${cart[k]} × ${P[k].n} (${P[k].p} €)`).join('\n');
+  const lines=keys.map(k=>`- ${cart[k]} × ${P[k].n} (${P[k].p} €)`).join('\n');
   mail('Demande de commande – site Igné',`Bonjour Adrien,\n\nJe souhaiterais commander :\n${lines}\n\nTotal indicatif : ${document.getElementById('total').textContent}\nRetrait : ${document.getElementById('c-mode').value}\n\n${document.getElementById('c-msg').value}\n\n${document.getElementById('c-nom').value}\n${document.getElementById('c-mail').value}`,'sent-c');
 };
 document.getElementById('send-k').onclick=()=>{

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>La Librairie Bourbonnaise — Livres anciens à Vichy | Achat, vente, expertise</title>
 <meta name="description" content="Librairie de livres anciens et modernes à Vichy depuis 2002 : achat, vente et expertise de bibliothèques, déplacement gratuit dans l'Allier et en Auvergne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +31,7 @@
   --ease:cubic-bezier(.22,.8,.26,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 body{font-family:var(--f-texte);color:var(--encre);background:var(--papier);line-height:1.65;font-size:16px;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -272,6 +273,24 @@ footer a{color:#f5c6e2}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}.clip{clip-path:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#estimation,#photos{scroll-margin-top:106px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1179px){
+  nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;background:var(--papier);flex-direction:column;padding:10px 16px 18px;border-bottom:1px solid var(--gris)}
+  nav ul.open{display:flex}
+  .burger{display:block}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:0;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(35,10,28,.35) 38%,rgba(35,10,28,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(35,10,28,.42)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .g figcaption{transform:none;opacity:1}
+}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{max-width:11.4em}}
 </style>
 <script type="application/ld+json">
 {
@@ -290,6 +309,42 @@ footer a{color:#f5c6e2}
   "founder":{"@type":"Person","name":"Michel Thévenet","jobTitle":"Expert en livres anciens près la Cour d'Appel de Riom"}
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -298,7 +353,7 @@ footer a{color:#f5c6e2}
 <div class="topbar">
   <div class="wrap">
     <span class="open-pill" id="openPill"><i></i><span id="openTxt">Horaires</span></span>
-    <span>8 av. Aristide Briand, Vichy · <a href="tel:+33470989223">04 70 98 92 23</a></span>
+    <span>8 av. Aristide Briand, Vichy · <a href="tel:+33470989223">04&nbsp;70&nbsp;98&nbsp;92&nbsp;23</a></span>
   </div>
 </div>
 
@@ -344,8 +399,8 @@ footer a{color:#f5c6e2}
 <section id="librairie">
   <div class="wrap intro">
     <div class="intro-photos rv">
-      <figure class="p1 clip"><img src="https://le-de.cdn-website.com/1bebf1ca90a64f2e8e039b2afff39950/dms3rep/multi/opt/2b882ffd-422e-47cc-b40a-f704797a80b2-1600-1920w.jpg" alt="Rayonnages et tables de la librairie" loading="lazy"></figure>
-      <figure class="p2 clip"><img src="https://le-de.cdn-website.com/1bebf1ca90a64f2e8e039b2afff39950/dms3rep/multi/opt/394201b7-30eb-4c3f-b460-7fe87d74468e-1600-1920w.jpg" alt="Tables de livres anciens et modernes" loading="lazy"></figure>
+      <figure class="p1 clip"><img src="https://le-de.cdn-website.com/1bebf1ca90a64f2e8e039b2afff39950/dms3rep/multi/opt/2b882ffd-422e-47cc-b40a-f704797a80b2-1600-1920w.jpg" alt="Rayonnages et tables de la librairie"></figure>
+      <figure class="p2 clip"><img src="https://le-de.cdn-website.com/1bebf1ca90a64f2e8e039b2afff39950/dms3rep/multi/opt/394201b7-30eb-4c3f-b460-7fe87d74468e-1600-1920w.jpg" alt="Tables de livres anciens et modernes"></figure>
       <div class="badge-annee"><b>2002</b><small>installée à Vichy</small></div>
     </div>
     <div>
@@ -392,14 +447,14 @@ footer a{color:#f5c6e2}
   <div class="wrap">
     <span class="eyebrow" style="color:#f5b3db">Estimation gratuite</span>
     <h2>Vos livres, <em>décrits en quatre étapes</em></h2>
-    <p class="sub">Une succession, une bibliothèque à vendre, un ouvrage dont vous ignorez la valeur ? Décrivez-le ici et joignez quelques photos : Michel Thévenet reçoit une demande complète et vous recontacte pour un avis ou un déplacement.</p>
+    <p class="sub">Une succession, une bibliothèque à vendre, un ouvrage dont vous ignorez la valeur&nbsp;? Décrivez-le ici et joignez quelques photos&nbsp;: Michel Thévenet reçoit une demande complète et vous recontacte pour un avis ou un déplacement.</p>
 
     <div class="estim-grid">
       <form class="card" id="estimForm" novalidate>
         <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 
         <div class="step active" data-step="1">
-          <h3>Quelle est votre situation ?</h3>
+          <h3>Quelle est votre situation&nbsp;?</h3>
           <p class="hint">Cela aide à préparer le bon type d'intervention.</p>
           <div class="opts">
             <div class="opt"><input type="radio" name="situation" id="s1" value="Succession" checked><label for="s1"><b>Succession</b><small>Inventaire d'une bibliothèque familiale</small></label></div>
@@ -410,7 +465,7 @@ footer a{color:#f5c6e2}
         </div>
 
         <div class="step" data-step="2">
-          <h3>De quoi s'agit-il ?</h3>
+          <h3>De quoi s'agit-il&nbsp;?</h3>
           <p class="hint">Plusieurs choix possibles.</p>
           <div class="opts" id="genres">
             <div class="opt"><input type="checkbox" name="genre" id="g1" value="Livres XVIe–XVIIIe s."><label for="g1"><b>Livres XVIe–XVIIIe</b><small>Reliures veau, maroquin</small></label></div>
@@ -421,7 +476,7 @@ footer a{color:#f5c6e2}
             <div class="opt"><input type="checkbox" name="genre" id="g6" value="Livres modernes, éditions originales"><label for="g6"><b>Modernes</b><small>Éditions originales, beaux-arts</small></label></div>
           </div>
           <div class="field">
-            <label for="nb">Nombre approximatif d'ouvrages : <span class="range-out" id="nbOut">20</span></label>
+            <label for="nb">Nombre approximatif d'ouvrages&nbsp;: <span class="range-out" id="nbOut">20</span></label>
             <input type="range" id="nb" min="1" max="2000" value="20" step="1">
           </div>
         </div>
@@ -438,7 +493,7 @@ footer a{color:#f5c6e2}
         </div>
 
         <div class="step" data-step="4">
-          <h3>Où vous recontacter ?</h3>
+          <h3>Où vous recontacter&nbsp;?</h3>
           <p class="hint">Pour un déplacement, précisez la commune.</p>
           <div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="name"></div>
           <div class="field"><label for="tel">Téléphone ou e-mail</label><input id="tel" autocomplete="tel"></div>
@@ -459,10 +514,10 @@ footer a{color:#f5c6e2}
           <li>La page de titre, bien à plat, en lumière du jour.</li>
           <li>Le dos et les plats de la reliure.</li>
           <li>Les gravures ou planches, s'il y en a.</li>
-          <li>Les défauts visibles : rousseurs, mouillures, coiffes abîmées.</li>
-          <li>Pour une bibliothèque entière : une vue d'ensemble des rayonnages.</li>
+          <li>Les défauts visibles&nbsp;: rousseurs, mouillures, coiffes abîmées.</li>
+          <li>Pour une bibliothèque entière&nbsp;: une vue d'ensemble des rayonnages.</li>
         </ol>
-        <div class="garantie"><b>Expertises garanties</b> par le cabinet d'assurance MMA Beaufils et Surbled à Rouen, jusqu'à hauteur de 310 000 €.</div>
+        <div class="garantie"><b>Expertises garanties</b> par le cabinet d'assurance MMA Beaufils et Surbled à Rouen, jusqu'à hauteur de 310&nbsp;000&nbsp;€.</div>
       </aside>
     </div>
   </div>
@@ -472,7 +527,7 @@ footer a{color:#f5c6e2}
   <div class="wrap">
     <span class="eyebrow rv">Galerie photos</span>
     <h2 class="rv rv-d1">Quelques pièces <em>passées en boutique</em></h2>
-    <p class="sub rv rv-d2">Un aperçu du fonds : régionalisme, livres illustrés, enfantina, enluminure… Cliquez pour agrandir.</p>
+    <p class="sub rv rv-d2">Un aperçu du fonds&nbsp;: régionalisme, livres illustrés, enfantina, enluminure… Cliquez pour agrandir.</p>
     <div class="filters" role="group" aria-label="Filtrer la galerie">
       <button aria-pressed="true" data-f="all">Tout</button>
       <button aria-pressed="false" data-f="boutique">La boutique</button>
@@ -493,7 +548,7 @@ footer a{color:#f5c6e2}
       <figure class="g wide" data-c="anciens" tabindex="0"><img loading="lazy" src="https://le-de.cdn-website.com/1bebf1ca90a64f2e8e039b2afff39950/dms3rep/multi/opt/f50279a4-e510-4300-a0d6-57ff149400ee-1600-1920w.jpg" alt="Vichy féodal, Paul Devaux"><figcaption><b>Vichy féodal</b>Paul Devaux</figcaption></figure>
     </div>
     <div class="catalogue-cta rv">
-      <p style="max-width:56ch;color:var(--encre-douce)">Le catalogue complet de la librairie est consultable en ligne. Une recherche précise ? Appelez-nous, nous vérifions en rayon.</p>
+      <p style="max-width:56ch;color:var(--encre-douce)">Le catalogue complet de la librairie est consultable en ligne. Une recherche précise&nbsp;? Appelez-nous, nous vérifions en rayon.</p>
       <a class="btn btn-plein" href="http://www.livre-rare-book.com/c/b%2FBourbonnaise?l=fr" target="_blank" rel="noopener">Découvrez notre catalogue →</a>
     </div>
   </div>
@@ -508,7 +563,7 @@ footer a{color:#f5c6e2}
       <p class="sub rv rv-d2">Reconnu comme expert auprès des salles des ventes, il officie régulièrement pour les commissaires-priseurs de Clermont-Ferrand. Il se déplace pour réaliser l'inventaire et le catalogue de bibliothèques complètes ou d'ouvrages isolés.</p>
       <div class="facts">
         <div class="fact rv"><b>Plus de dix ans</b><span>d'expérience en expertise de bibliothèques</span></div>
-        <div class="fact rv rv-d1"><b>310 000 €</b><span>garantie des expertises (MMA Beaufils et Surbled, Rouen)</span></div>
+        <div class="fact rv rv-d1"><b>310&nbsp;000&nbsp;€</b><span>garantie des expertises (MMA Beaufils et Surbled, Rouen)</span></div>
         <div class="fact rv rv-d2"><b>Déplacement gratuit</b><span>pour l'achat ou l'estimation de livres, gravures, dessins</span></div>
         <div class="fact rv rv-d3"><b>Catalogues & inventaires</b><span>pour successions, partages, ventes</span></div>
       </div>
@@ -527,15 +582,15 @@ footer a{color:#f5c6e2}
       <div class="infos rv rv-d1">
         <h3>La Librairie Bourbonnaise</h3>
         <p>8 av. Aristide Briand, 03200 Vichy</p>
-        <p>Tél. <a href="tel:+33470989223">04 70 98 92 23</a> · Mobile <a href="tel:+33686960139">06 86 96 01 39</a></p>
+        <p>Tél. <a href="tel:+33470989223">04&nbsp;70&nbsp;98&nbsp;92&nbsp;23</a> · Mobile <a href="tel:+33686960139">06&nbsp;86&nbsp;96&nbsp;01&nbsp;39</a></p>
         <p><a href="mailto:librairie-bourbonnaise@wanadoo.fr">librairie-bourbonnaise@wanadoo.fr</a></p>
         <table class="hours" id="hours">
           <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
-          <tr data-d="2"><td>Mardi</td><td>10h00–13h00 · 14h00–19h00</td></tr>
-          <tr data-d="3"><td>Mercredi</td><td>10h00–13h00 · 14h00–19h00</td></tr>
-          <tr data-d="4"><td>Jeudi</td><td>10h00–13h00 · 14h00–19h00</td></tr>
-          <tr data-d="5"><td>Vendredi</td><td>10h00–13h00 · 14h00–19h00</td></tr>
-          <tr data-d="6"><td>Samedi</td><td>10h00–13h00 · 14h00–19h00</td></tr>
+          <tr data-d="2"><td>Mardi</td><td>10h00–&#8288;13h00 · 14h00–&#8288;19h00</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>10h00–&#8288;13h00 · 14h00–&#8288;19h00</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>10h00–&#8288;13h00 · 14h00–&#8288;19h00</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>10h00–&#8288;13h00 · 14h00–&#8288;19h00</td></tr>
+          <tr data-d="6"><td>Samedi</td><td>10h00–&#8288;13h00 · 14h00–&#8288;19h00</td></tr>
           <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
         </table>
         <div class="pratique"><span>Parking public à 200 m</span><span>Accès PMR facilité</span><span>Chèque · CB · Espèces · Virement</span></div>
@@ -549,9 +604,9 @@ footer a{color:#f5c6e2}
 <footer>
   <div class="wrap">
     <div><b>La Librairie Bourbonnaise</b><p style="margin-top:10px">Achat · Vente · Expertise en livre ancien et moderne.<br>8 av. Aristide Briand, 03200 Vichy</p></div>
-    <div><b>Contact</b><p style="margin-top:10px"><a href="tel:+33470989223">04 70 98 92 23</a><br><a href="mailto:librairie-bourbonnaise@wanadoo.fr">librairie-bourbonnaise@wanadoo.fr</a></p></div>
-    <div><b>Horaires</b><p style="margin-top:10px">Du mardi au samedi<br>10h–13h · 14h–19h</p></div>
-    <p class="mention">Maquette de démonstration non contractuelle, réalisée par Thibault Quentin à partir des informations publiées sur livre-ancien-vichy.fr. Toutes les photos sont celles du site actuel de la librairie. Couleurs reprises du site actuel, ajustables. Le formulaire d'estimation prépare un e-mail : aucun envoi automatique ni stockage dans cette démonstration. Emplacement de la carte approximatif, à vérifier.</p>
+    <div><b>Contact</b><p style="margin-top:10px"><a href="tel:+33470989223">04&nbsp;70&nbsp;98&nbsp;92&nbsp;23</a><br><a href="mailto:librairie-bourbonnaise@wanadoo.fr">librairie-bourbonnaise@wanadoo.fr</a></p></div>
+    <div><b>Horaires</b><p style="margin-top:10px">Du mardi au samedi<br>10h–&#8288;13h · 14h–&#8288;19h</p></div>
+    <p class="mention">Maquette de démonstration non contractuelle, réalisée par Thibault Quentin à partir des informations publiées sur livre-ancien-vichy.fr. Toutes les photos sont celles du site actuel de la librairie. Couleurs reprises du site actuel, ajustables. Le formulaire d'estimation prépare un e-mail&nbsp;: aucun envoi automatique ni stockage dans cette démonstration. Emplacement de la carte approximatif, à vérifier.</p>
   </div>
 </footer>
 
@@ -582,7 +637,7 @@ footer a{color:#f5c6e2}
   const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
   const open=d>=2&&d<=6&&((m>=600&&m<780)||(m>=840&&m<1140));
   const pill=document.getElementById('openPill'),txt=document.getElementById('openTxt');
-  txt.textContent=open?'Ouvert en ce moment':'Fermé actuellement · du mardi au samedi, 10h–13h et 14h–19h';
+  txt.textContent=open?'Ouvert en ce moment':'Fermé actuellement · du mardi au samedi, 10h–\u206013h et 14h–\u206019h';
   pill.classList.toggle('closed',!open);
   const row=document.querySelector('#hours tr[data-d="'+d+'"]');if(row)row.classList.add('today');
 

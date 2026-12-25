@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Domaine Jean Wambergue — Vigneron à Saint-Pourçain-sur-Sioule | Caveau sur rendez-vous</title>
 <meta name="description" content="Vins rouges, blancs et rosés du Domaine Jean Wambergue, vigneron indépendant à Saulcet et Saint-Pourçain-sur-Sioule. Vignes en conversion bio, caveau sur rendez-vous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -214,8 +215,8 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
 
 /* Responsive */
 @media (max-width:980px){
-  .menu{position:fixed;inset:78px 0 auto 0;background:#fff;flex-direction:column;padding:24px 16px;gap:18px;transform:translateY(-120%);transition:transform .45s var(--ease);border-bottom:1px solid var(--jw-gris-clair)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:78px 0 auto 0;background:#fff;flex-direction:column;padding:24px 16px;gap:18px;transform:translateY(-120%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;border-bottom:1px solid var(--jw-gris-clair)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .tel{display:none}
   .hero-grid,.domaine-grid,.visite-grid,.contact-grid,.lieux-grid{grid-template-columns:1fr}
@@ -235,6 +236,18 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.split span{opacity:1!important;transform:none!important}
 }
+.visite-grid>*{min-width:0}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#distributeurs,#vins,#visite{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1279px){
+  .menu{position:fixed;inset:78px 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:24px 16px;gap:18px;transform:translateY(-120%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;border-bottom:1px solid var(--jw-gris-clair)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .tel{display:none}
+}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -251,6 +264,42 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
   "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"description":"Uniquement sur rendez-vous"},
   "description":"Vigneron indépendant à Saulcet, au cœur de l'aire de Saint-Pourçain : vins rouges, blancs et rosés en IGP Val de Loire Allier, vignes en conversion biologique."
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -271,7 +320,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="tel" href="tel:+33647713758">06 47 71 37 58</a>
+      <a class="tel" href="tel:+33647713758">06&nbsp;47&nbsp;71&nbsp;37&nbsp;58</a>
       <a class="btn dark" href="#visite"><span class="lbl">Prenez rendez-vous</span></a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
     </div>
@@ -313,7 +362,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
     <div class="domaine-grid">
       <div class="arch rv"><img data-par="0.05" src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/150911/accueil/3.webp" alt="Le vigneron présentant ses bouteilles"></div>
       <div>
-        <p class="eyebrow rv">Qui suis-je ?</p>
+        <p class="eyebrow rv">Qui suis-je&nbsp;?</p>
         <h2 id="h-domaine" class="rv d1" style="font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem);margin:12px 0 18px">Le domaine, un vignoble de caractère au cœur de l'appellation Saint-Pourçain</h2>
         <p class="rv d2">Situé sur la commune de Saulcet, le domaine s'étend sur des parcelles argilo-calcaires. Issu d’un projet construit progressivement, il s’appuie aujourd’hui sur 4 hectares en production. Formé à l’œnologie, je vinifie moi-même mes récoltes avec un suivi direct de chaque étape.</p>
         <ul class="timeline rv d3">
@@ -347,7 +396,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
       </div>
     </div>
     <div class="cuvees" id="cuvees"></div>
-    <p class="note-prix">Prix indicatifs relevés sur la fiche de l’office de tourisme Val de Sioule (octobre 2026), non contractuels, à confirmer par le domaine. Ajoutez des bouteilles : elles se retrouvent dans votre demande de visite ci-dessous.</p>
+    <p class="note-prix">Prix indicatifs relevés sur la fiche de l’office de tourisme Val de Sioule (octobre 2026), non contractuels, à confirmer par le domaine. Ajoutez des bouteilles&nbsp;: elles se retrouvent dans votre demande de visite ci-dessous.</p>
   </div>
 </section>
 
@@ -358,13 +407,13 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
         <p class="eyebrow rv">Caveau · 8 route de Montmarault</p>
         <h2 id="h-visite" class="rv d1">Préparez votre visite au caveau</h2>
       </div>
-      <p class="rv d2">Le caveau vous accueille du lundi au dimanche, uniquement sur rendez-vous. Choisissez vos bouteilles et un créneau : votre demande part directement au domaine, qui vous confirme le rendez-vous.</p>
+      <p class="rv d2">Le caveau vous accueille du lundi au dimanche, uniquement sur rendez-vous. Choisissez vos bouteilles et un créneau&nbsp;: votre demande part directement au domaine, qui vous confirme le rendez-vous.</p>
     </div>
     <div class="visite-grid">
       <div class="panel rv">
         <h3>Votre sélection</h3>
         <ul class="recap" id="recap" aria-live="polite"><li class="empty">Aucune bouteille pour l’instant — ajoutez-en depuis les cuvées.</li></ul>
-        <div class="total"><span>Total indicatif</span><span id="total">0,00 €</span></div>
+        <div class="total"><span>Total indicatif</span><span id="total">0,00&nbsp;€</span></div>
         <div class="carton" aria-hidden="true"><div id="carton"></div></div>
         <p class="carton-lbl" id="cartonLbl">0 bouteille · un carton de 6 se compose librement</p>
       </div>
@@ -396,7 +445,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="eyebrow rv">Où me trouver ?</p>
+        <p class="eyebrow rv">Où me trouver&nbsp;?</p>
         <h2 id="h-lieux" class="rv d1">Deux lieux pour découvrir les vins du domaine</h2>
       </div>
       <p class="rv d2">Que vous soyez curieux, amateur averti ou professionnel en recherche de nouvelles références, deux lieux vous permettent de découvrir l’univers du Domaine Jean Wambergue.</p>
@@ -406,7 +455,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
         <span class="num">01</span>
         <span class="badge">Ouvert sur rendez-vous</span>
         <h3>Le caveau de dégustation</h3>
-        <p>8 route de Montmarault, 03500 Saint-Pourçain-sur-Sioule. L’ensemble des cuvées, dans un cadre convivial ; c’est aussi un point de vente directe, idéal pour composer votre cave ou trouver un cadeau.</p>
+        <p>8 route de Montmarault, 03500 Saint-Pourçain-sur-Sioule. L’ensemble des cuvées, dans un cadre convivial&nbsp;; c’est aussi un point de vente directe, idéal pour composer votre cave ou trouver un cadeau.</p>
         <a class="map" href="https://www.google.com/maps/search/?api=1&query=8+route+de+Montmarault+03500+Saint-Pour%C3%A7ain-sur-Sioule" target="_blank" rel="noopener">Itinéraire →</a>
       </article>
       <article class="lieu rv d1">
@@ -441,10 +490,10 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
   <div class="wrap contact-grid">
     <div>
       <p class="eyebrow rv">Contact</p>
-      <h2 id="h-contact" class="rv d1" style="font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem);margin-top:12px">Une question sur mes vins ?</h2>
+      <h2 id="h-contact" class="rv d1" style="font-size:clamp(2rem,1.4rem + 2.2vw,3.1rem);margin-top:12px">Une question sur mes vins&nbsp;?</h2>
       <p class="rv d2" style="margin-top:14px;color:#444">Que vous cherchiez un vin rouge de caractère, un blanc minéral ou un rosé fruité, je vous guide pour choisir des bouteilles adaptées à votre usage ou à votre activité.</p>
       <ul class="contact-list rv d3">
-        <li><span>Téléphone</span><a href="tel:+33647713758">06 47 71 37 58</a></li>
+        <li><span>Téléphone</span><a href="tel:+33647713758">06&nbsp;47&nbsp;71&nbsp;37&nbsp;58</a></li>
         <li><span>E-mail</span><a href="mailto:jeanwambergue03@gmail.com">jeanwambergue03@gmail.com</a></li>
         <li><span>Caveau</span><b>8 route de Montmarault, 03500 Saint-Pourçain-sur-Sioule</b></li>
         <li><span>Horaires</span><b>Du lundi au dimanche, uniquement sur rendez-vous</b></li>
@@ -463,7 +512,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
       <nav aria-label="Pied de page"><a href="#domaine">Le domaine</a><a href="#vins">Les vins</a><a href="#distributeurs">Mes distributeurs</a><a href="#contact">Contact</a></nav>
     </div>
     <p class="disclaimer">L’abus d’alcool est dangereux pour la santé, à consommer avec modération.<br>
-    Maquette de démonstration non officielle, réalisée à partir des contenus publics du site domaine-jean-wambergue.com et de la fiche de l’office de tourisme Val de Sioule. Toutes les photos sont celles publiées par le domaine sur son site actuel ; aucune photo d’illustration n’a été ajoutée. Prix indicatifs et non contractuels. Couleurs et typographies reprises de la feuille de style du site actuel, ajustables. La liste des distributeurs reste à fournir par le domaine. La demande de visite ouvre un e-mail prérempli adressé au domaine : aucun paiement ni réservation n’est enregistré.</p>
+    Maquette de démonstration non officielle, réalisée à partir des contenus publics du site domaine-jean-wambergue.com et de la fiche de l’office de tourisme Val de Sioule. Toutes les photos sont celles publiées par le domaine sur son site actuel&nbsp;; aucune photo d’illustration n’a été ajoutée. Prix indicatifs et non contractuels. Couleurs et typographies reprises de la feuille de style du site actuel, ajustables. La liste des distributeurs reste à fournir par le domaine. La demande de visite ouvre un e-mail prérempli adressé au domaine&nbsp;: aucun paiement ni réservation n’est enregistré.</p>
   </div>
 </footer>
 
@@ -480,7 +529,7 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
   ];
   var HALO={rouge:'#d9c3c7',blanc:'#ece5c8',rose:'#f3d6cc'};
   var qty={};
-  var fmt=function(n){return n.toFixed(2).replace('.',',')+' €'};
+  var fmt=function(n){return n.toFixed(2).replace('.',',')+' €'};
   var grid=document.getElementById('cuvees');
   CUVEES.forEach(function(c,i){
     qty[c.id]=0;
@@ -521,8 +570,9 @@ footer{background:var(--jw-noir);color:#bbb;padding:50px 0 30px;font-size:.88rem
   // jours : 14 prochains jours
   var J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   var days=document.getElementById('days'),selDay=null,selSlot=null;
-  for(var i=1;i<=7;i++){
+  for(var i=1,n=0;n<7;i++){
     (function(d){
+      if([101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))return;n++; // fermé le 1er janvier, le 1er mai et à Noël
       var b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed','false');
       b.innerHTML=J[d.getDay()]+'<b>'+d.getDate()+'</b>'+M[d.getMonth()];
       b.addEventListener('click',function(){days.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');selDay=d});

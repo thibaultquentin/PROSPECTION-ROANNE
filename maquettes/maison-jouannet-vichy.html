@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Maison Jouannet — Boulangerie pâtisserie à Vichy | Depuis 1832</title>
 <meta name="description" content="Boulangerie-pâtisserie artisanale à Vichy et Bellerive-sur-Allier depuis 1832 : pain de meule, Quignette, pâtisseries maison, sandwichs et commandes traiteur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +31,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--f-texte);color:var(--encre);background:var(--creme-clair);line-height:1.65;font-size:16px;overflow-x:hidden}
+body{font-family:var(--f-texte);color:var(--encre);background:var(--creme-clair);line-height:1.65;font-size:16px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--bordeaux);outline-offset:3px;border-radius:6px}
@@ -61,7 +62,7 @@ header.scrolled{box-shadow:0 6px 24px rgba(60,20,0,.12)}
 .btn-o{background:transparent;color:var(--bordeaux);border:1.5px solid var(--bordeaux)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:2px;background:var(--bordeaux);margin:5px auto;transition:.3s}
-html{overflow-x:clip}
+html{overflow-x:hidden;overflow-x:clip}
 @media(max-width:980px){
   header{backdrop-filter:none;background:var(--creme-clair)}
   .menu:not(.open){visibility:hidden}
@@ -236,6 +237,19 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero h1 .l,.hero p.sub,.hero .ctas{opacity:1}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#histoire,#jour,#traiteur,#univers{scroll-margin-top:94px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:600px){.u{aspect-ratio:auto;min-height:230px}.u::before{background:linear-gradient(to top,rgba(42,26,18,.92),rgba(42,26,18,.4))}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  header{backdrop-filter:none;background:var(--creme-clair)}
+  .menu:not(.open){visibility:hidden}
+  .menu{position:fixed;inset:0px 0px 0px auto;width:min(320px, 85vw);flex-direction:column;background:var(--creme-clair);padding:6rem 2rem;gap:1.2rem;transform:translateX(100%);transition:transform .45s var(--ease);box-shadow:rgba(0, 0, 0, 0.15) -10px 0px 40px}
+  .menu.open{transform:none}
+  .burger{display:block;z-index:60}
+  .nav .btn-p{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -261,6 +275,42 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
     {"@type":"Bakery","name":"Boulangerie Jouannet - Carré d'As","telephone":"+33470321534","address":{"@type":"PostalAddress","streetAddress":"Centre commercial Carré d'As, 3 avenue Général de Gaulle","postalCode":"03700","addressLocality":"Bellerive-sur-Allier","addressCountry":"FR"}}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -304,7 +354,7 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
 <div class="statut" role="status" aria-live="polite">
   <div class="wrap">
     <span id="ouvert"><span class="dot"></span>Calcul des horaires…</span>
-    <span>Maison Mère · 119 rue Maréchal Lyautey · <a href="tel:+33470321725">04 70 32 17 25</a></span>
+    <span>Maison Mère · 119 rue Maréchal Lyautey · <a href="tel:+33470321725">04&nbsp;70&nbsp;32&nbsp;17&nbsp;25</a></span>
   </div>
 </div>
 
@@ -328,12 +378,12 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
   <div class="wrap">
     <div class="reveal">
       <span class="kicker">Chaque jour mérite sa propre douceur</span>
-      <h2>Aujourd’hui en boutique : <em id="jour-nom">…</em></h2>
+      <h2>Aujourd’hui en boutique&nbsp;: <em id="jour-nom">…</em></h2>
       <p class="lead">En plus de nos créations saisonnières et sur commande, une spécialité différente vous attend selon le jour de la semaine.</p>
     </div>
     <div class="jours" role="group" aria-label="Choisir un jour" id="jours"></div>
     <article class="carte-jour reveal" id="carte-jour" aria-live="polite"></article>
-    <p class="weekend">Tous les week-ends, retrouvez aussi les brioches classiques, aux pralines et aux grattons, le pain de seigle aux noix et raisins, le pain ciabatta aux herbes de Provence et huile d’olive, et le pain 100 % levain.</p>
+    <p class="weekend">Tous les week-ends, retrouvez aussi les brioches classiques, aux pralines et aux grattons, le pain de seigle aux noix et raisins, le pain ciabatta aux herbes de Provence et huile d’olive, et le pain 100&nbsp;% levain.</p>
   </div>
 </section>
 
@@ -346,12 +396,12 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
     <div class="excl">
       <article class="ex reveal">
         <img src="https://www.maison-jouannet.com/uploads/exclusivite1.png" alt="" loading="lazy">
-        <h3>Le pain « La Meule »</h3>
-        <p>Fabriqué à partir de farine de blé moulu sur meule de pierre : une mie dense et savoureuse, une croûte épaisse et dorée, le goût du bon pain d’autrefois.</p>
+        <h3>Le pain «&nbsp;La Meule&nbsp;»</h3>
+        <p>Fabriqué à partir de farine de blé moulu sur meule de pierre&nbsp;: une mie dense et savoureuse, une croûte épaisse et dorée, le goût du bon pain d’autrefois.</p>
       </article>
       <article class="ex reveal">
         <img src="https://www.maison-jouannet.com/uploads/exclusivite2.png" alt="" loading="lazy">
-        <h3>Le pain « La Quignette »</h3>
+        <h3>Le pain «&nbsp;La Quignette&nbsp;»</h3>
         <p>L’autre incontournable de la maison, à découvrir dans nos trois boutiques.</p>
       </article>
     </div>
@@ -366,7 +416,7 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
     </div>
     <div class="univers">
       <a class="u reveal" href="#jour"><img src="https://www.maison-jouannet.com/images/btn2.jpg" alt="Pains ficelés de la boulangerie" loading="lazy"><div><h3>Boulangerie</h3><p>Baguette traditionnelle, pains spéciaux aux céréales, pain meule et viennoiseries maison, du croissant au chausson aux pommes.</p></div></a>
-      <a class="u reveal" href="#jour"><img src="https://www.maison-jouannet.com/images/btn3.jpg" alt="Tarte aux fraises" loading="lazy"><div><h3>Pâtisserie</h3><p>Tartes, pâtisseries saisonnières et individuelles : éclairs, tartelettes aux fraises, mille-feuilles, opéras.</p></div></a>
+      <a class="u reveal" href="#jour"><img src="https://www.maison-jouannet.com/images/btn3.jpg" alt="Tarte aux fraises" loading="lazy"><div><h3>Pâtisserie</h3><p>Tartes, pâtisseries saisonnières et individuelles&nbsp;: éclairs, tartelettes aux fraises, mille-feuilles, opéras.</p></div></a>
       <a class="u reveal" href="#contact"><img src="https://www.maison-jouannet.com/images/btn4.jpg" alt="Sandwich garni au pain maison" loading="lazy"><div><h3>Sandwichs / Salades</h3><p>Sandwichs au pain maison, salades de saison et menus avec boisson et dessert pour la pause déjeuner.</p></div></a>
       <a class="u reveal" href="#traiteur"><img src="https://www.maison-jouannet.com/images/btn6.jpg" alt="Sablé de la Maison Jouannet" loading="lazy"><div><h3>Traiteur</h3><p>Plaques, mignardises, petits fours et pâté aux pommes de terre géant pour vos événements.</p></div></a>
     </div>
@@ -378,7 +428,7 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
     <div class="reveal">
       <span class="kicker">Traiteur et commandes</span>
       <h2>Préparez votre <em>commande</em> en deux minutes</h2>
-      <p class="lead">Mariage, anniversaire, réunion d’affaires : composez votre demande, choisissez la boutique de retrait, et envoyez-la à la maison. L’équipe vous recontacte pour confirmer les quantités, les recettes et le délai.</p>
+      <p class="lead">Mariage, anniversaire, réunion d’affaires&nbsp;: composez votre demande, choisissez la boutique de retrait, et envoyez-la à la maison. L’équipe vous recontacte pour confirmer les quantités, les recettes et le délai.</p>
     </div>
     <div class="tool">
       <form class="panel" id="form" novalidate>
@@ -409,14 +459,14 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
         <span class="kicker" style="color:var(--creme)">Votre récapitulatif</span>
         <h3 id="r-evt">Mariage</h3>
         <p class="parts" id="r-inv">20 <small>invités</small></p>
-        <ul class="ticket" id="ticket"><li class="vide">Ajoutez des créations à gauche…</li></ul>
-        <p class="meta" id="r-meta">Retrait : à préciser</p>
+        <ul class="ticket" id="ticket"><li class="vide">Ajoutez des créations…</li></ul>
+        <p class="meta" id="r-meta">Retrait&nbsp;: à préciser</p>
         <div class="act">
           <button class="btn btn-c" id="envoyer" type="button">Envoyer ma demande</button>
           <a class="btn btn-o" style="color:var(--creme);border-color:var(--creme)" id="appel" href="tel:+33470321725">Appeler la boutique</a>
           <button class="btn btn-o" style="color:var(--creme);border-color:rgba(255,233,181,.5)" id="ics" type="button">Ajouter le retrait à mon agenda</button>
         </div>
-        <p class="note">Demande sans engagement : quantités, délais et tarifs sont confirmés par la boutique.</p>
+        <p class="note">Demande sans engagement&nbsp;: quantités, délais et tarifs sont confirmés par la boutique.</p>
       </aside>
     </div>
   </div>
@@ -459,7 +509,7 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
     <span class="script">Que vous soyez un habitué ou que vous nous découvriez</span>
     <h2>Nous vous réservons un accueil chaleureux</h2>
     <div class="ctas">
-      <a class="btn btn-c" href="tel:+33470321725">04 70 32 17 25</a>
+      <a class="btn btn-c" href="tel:+33470321725">04&nbsp;70&nbsp;32&nbsp;17&nbsp;25</a>
       <a class="btn btn-o" style="color:var(--creme);border-color:var(--creme)" href="#traiteur">Préparer une commande</a>
     </div>
   </div>
@@ -470,10 +520,10 @@ footer b{color:var(--creme);font-family:var(--f-titre);font-size:1.2rem;font-wei
   <div class="wrap">
     <div class="g">
       <div><b>Maison Jouannet</b>Artisan boulanger pâtissier depuis 1832.<br>Maison référencée par Gault&amp;Millau.<br><a href="mailto:richardjouannet@yahoo.fr">richardjouannet@yahoo.fr</a></div>
-      <div><b>Maison Mère</b>119 rue Maréchal Lyautey<br>03200 Vichy<br><a href="tel:+33470321725">04 70 32 17 25</a></div>
-      <div><b>Nos autres boutiques</b>Le Foch — 23 rue Maréchal Foch, Vichy · <a href="tel:+33470325289">04 70 32 52 89</a><br>Carré d’As — 3 avenue Général de Gaulle, Bellerive-sur-Allier · <a href="tel:+33470321534">04 70 32 15 34</a></div>
+      <div><b>Maison Mère</b>119 rue Maréchal Lyautey<br>03200 Vichy<br><a href="tel:+33470321725">04&nbsp;70&nbsp;32&nbsp;17&nbsp;25</a></div>
+      <div><b>Nos autres boutiques</b>Le Foch — 23 rue Maréchal Foch, Vichy · <a href="tel:+33470325289">04&nbsp;70&nbsp;32&nbsp;52&nbsp;89</a><br>Carré d’As — 3 avenue Général de Gaulle, Bellerive-sur-Allier · <a href="tel:+33470321534">04&nbsp;70&nbsp;32&nbsp;15&nbsp;34</a></div>
     </div>
-    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par la Maison Jouannet. Textes, adresses, horaires et spécialités repris du site actuel maison-jouannet.com ; toutes les photos sont celles publiées par la maison sur ce site. Couleurs (#892301 et #ffe9b5) et polices (EB Garamond, Homemade Apple, Poppins) reprises de la charte actuelle. Aucun tarif n’est affiché : le formulaire de commande est une démonstration, les quantités, délais et prix restent à confirmer par la boutique. Horaires indiqués pour la Maison Mère, à vérifier pour les autres boutiques.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par la Maison Jouannet. Textes, adresses, horaires et spécialités repris du site actuel maison-jouannet.com&nbsp;; toutes les photos sont celles publiées par la maison sur ce site. Couleurs (#892301 et #ffe9b5) et polices (EB Garamond, Homemade Apple, Poppins) reprises de la charte actuelle. Aucun tarif n’est affiché&nbsp;: le formulaire de commande est une démonstration, les quantités, délais et prix restent à confirmer par la boutique. Horaires indiqués pour la Maison Mère, à vérifier pour les autres boutiques.</p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
@@ -504,7 +554,7 @@ if(cur){open=true;txt=`Ouvert maintenant, jusqu’à ${cur[1].replace(':','h')}`
 else{const next=plages.find(p=>mn2<m(p[0]));if(next)txt=`Fermé pour le moment, réouverture à ${next[0].replace(':','h')}`;else{let k=1;while(!H[(d+k)%7].length)k++;txt=`Fermé, réouverture ${k===1?'demain':J[(d+k)%7].toLowerCase()} à ${H[(d+k)%7][0][0].replace(':','h')}`}}
 $('#ouvert').innerHTML=`<span class="dot ${open?'':'off'}"></span>${txt}`;
 const ord=[2,3,4,5,6,0,1];
-$('#hor').innerHTML=ord.map(i=>`<dt class="${i===d?'today':''}">${J[i]}</dt><dd class="${i===d?'today':''}">${H[i].length?H[i].map(p=>p.join(' - ').replace(/:/g,'h')).join(' et '):'Fermé'}</dd>`).join('');
+$('#hor').innerHTML=ord.map(i=>`<dt class="${i===d?'today':''}">${J[i]}</dt><dd class="${i===d?'today':''}">${H[i].length?H[i].map(p=>p.join('\u00a0-\u2060\u00a0').replace(/:/g,'h')).join(' et '):'Fermé'}</dd>`).join('');
 
 // Spécialités du jour (contenu du site actuel)
 const IMG='https://www.maison-jouannet.com/';
@@ -528,9 +578,9 @@ show(d);
 
 // Boutiques
 const SH=[
- {n:'Maison Mère',a:'119 rue Maréchal Lyautey',v:'03200 Vichy',t:'04 70 32 17 25',x:'Là où tout a commencé : salle, terrasse et parc.'},
- {n:'Le Foch',a:'23 rue Maréchal Foch',v:'03200 Vichy',t:'04 70 32 52 89',x:'En plein centre de Vichy.'},
- {n:'Carré d’As',a:'Centre commercial Carré d’As, 3 avenue Général de Gaulle',v:'03700 Bellerive-sur-Allier',t:'04 70 32 15 34',x:'Sur la rive gauche de l’Allier.'}
+ {n:'Maison Mère',a:'119 rue Maréchal Lyautey',v:'03200 Vichy',t:'04 70 32 17 25',x:'Là où tout a commencé : salle, terrasse et parc.'},
+ {n:'Le Foch',a:'23 rue Maréchal Foch',v:'03200 Vichy',t:'04 70 32 52 89',x:'En plein centre de Vichy.'},
+ {n:'Carré d’As',a:'Centre commercial Carré d’As, 3 avenue Général de Gaulle',v:'03700 Bellerive-sur-Allier',t:'04 70 32 15 34',x:'Sur la rive gauche de l’Allier.'}
 ];
 $('#shops').innerHTML=SH.map(s=>`<article class="shop reveal vu"><h3>${s.n}</h3><p>${s.a}<br>${s.v}</p><p style="color:var(--gris)">${s.x}</p><div class="lk"><a class="btn btn-p" href="tel:+33${s.t.replace(/\s/g,'').slice(1)}">${s.t}</a><a class="btn btn-o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Boulangerie Jouannet '+s.a+' '+s.v)}">Itinéraire</a></div></article>`).join('');
 $('#bcs').innerHTML=SH.map((s,i)=>`<label class="bc"><input type="radio" name="bq" value="${i}" ${i?'':'checked'}><span><strong>${s.n}</strong> — ${s.a}, ${s.v}</span></label>`).join('');
@@ -556,7 +606,7 @@ function recap(){
   $('#r-evt').textContent=$('#evt').value;
   const n=+$('#inv').value||0;$('#r-inv').innerHTML=`${n} <small>invité${n>1?'s':''}</small>`;
   const l=IT.map((it,i)=>Q[i]?`<li><span>${it.n}</span><span>× ${Q[i]}</span></li>`:'').join('');
-  $('#ticket').innerHTML=l||'<li class="vide">Ajoutez des créations à gauche…</li>';
+  $('#ticket').innerHTML=l||'<li class="vide">Ajoutez des créations…</li>';
   const s=SH[+document.querySelector('input[name=bq]:checked').value];
   $('#r-meta').innerHTML=`Retrait : ${fmt(dt.value)} à ${$('#heure').value.replace(':','h')}<br>${s.n}, ${s.v}`;
   $('#appel').href='tel:+33'+s.t.replace(/\s/g,'').slice(1);$('#appel').textContent='Appeler '+s.n+' · '+s.t;

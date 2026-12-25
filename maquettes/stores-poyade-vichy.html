@@ -258,6 +258,18 @@ footer a:hover{color:var(--or)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+@media(max-width:400px){.atout{gap:.6rem}.atout img{width:36px;height:36px}.atout b{font-size:.84rem}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#fermob,#presentation,#produits,#realisations,#simulateur{scroll-margin-top:94px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  .nav ul{position:fixed;inset:0px 0px 0px auto;width:min(320px, 85vw);background:var(--blanc);flex-direction:column;padding:6rem 2rem;gap:1.2rem;transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:rgba(0, 0, 0, 0.1) -10px 0px 30px}
+  .nav ul.open{transform:none}
+  .burger{display:block;z-index:60}
+  .nav .btn{display:none}
+}
+/* le menu ouvert passe devant le lambrequin rayé */
+@media(max-width:1179px){.nav ul{z-index:55}.burger{position:relative}}
 </style>
 <script type="application/ld+json">
 {
@@ -280,6 +292,42 @@ footer a:hover{color:var(--or)}
  "sameAs":["https://www.facebook.com/storespoyade/","https://www.instagram.com/stores.poyade/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -287,7 +335,7 @@ footer a:hover{color:var(--or)}
 
 <div class="topbar"><div class="wrap">
   <span>📍 1 Boulevard de la Mutualité — 03200 Vichy, près du grand marché</span>
-  <span><a href="tel:+33470992831">04 70 99 28 31</a> · <a href="mailto:storespoyade@gmail.com">storespoyade@gmail.com</a></span>
+  <span><a href="tel:+33470992831">04&nbsp;70&nbsp;99&nbsp;28&nbsp;31</a> · <a href="mailto:storespoyade@gmail.com">storespoyade@gmail.com</a></span>
 </div></div>
 
 <header class="nav" id="top">
@@ -323,7 +371,7 @@ footer a:hover{color:var(--or)}
     <p class="lead">Stores extérieurs et intérieurs, volets roulants et motorisation. Nous nous rendons gratuitement chez vous pour vous conseiller et établir un devis.</p>
     <div class="cta">
       <a href="#simulateur" class="btn btn-or">Simuler l'ombre de mon store →</a>
-      <a href="tel:+33470992831" class="btn btn-ligne">04 70 99 28 31</a>
+      <a href="tel:+33470992831" class="btn btn-ligne">04&nbsp;70&nbsp;99&nbsp;28&nbsp;31</a>
     </div>
   </div>
   <div class="dots" role="tablist" aria-label="Choisir une image"></div>
@@ -343,7 +391,7 @@ footer a:hover{color:var(--or)}
       <h2>Un storiste de Vichy, au cœur du quartier du grand marché</h2>
       <p style="margin-top:1.2rem">Implantée à Vichy depuis 1958, notre entreprise accompagne ses clients depuis plusieurs générations, dans la protection solaire et l'aménagement des espaces de vie.</p>
       <p>Notre activité historique et principale est le <strong>store extérieur</strong>. Nous proposons aussi une large gamme de stores intérieurs, de volets roulants et des solutions de <strong>motorisation</strong> pour stores et volets. Nous assurons également la <strong>réparation et la maintenance</strong> de ces équipements.</p>
-      <p>Particuliers, commerçants, entreprises et collectivités : notre équipe de techniciens et de poseurs vous accompagne de la conception à l'installation. Et dans notre showroom coloré, découvrez le mobilier de jardin <strong>Fermob</strong>.</p>
+      <p>Particuliers, commerçants, entreprises et collectivités&nbsp;: notre équipe de techniciens et de poseurs vous accompagne de la conception à l'installation. Et dans notre showroom coloré, découvrez le mobilier de jardin <strong>Fermob</strong>.</p>
       <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem">
         <a href="#contact" class="btn btn-sombre">Venir au showroom</a>
       </div>
@@ -375,7 +423,7 @@ footer a:hover{color:var(--or)}
   <div class="wrap">
     <p class="eyebrow">Simulateur</p>
     <h2>Quelle ombre fera votre store banne&nbsp;?</h2>
-    <p class="lead">Indiquez l'orientation de votre terrasse, la taille du store et l'heure à laquelle vous voulez en profiter : la position réelle du soleil à Vichy est calculée et l'ombre se dessine. Vos réglages composent ensuite une demande de devis prête à envoyer.</p>
+    <p class="lead">Indiquez l'orientation de votre terrasse, la taille du store et l'heure à laquelle vous voulez en profiter&nbsp;: la position réelle du soleil à Vichy est calculée et l'ombre se dessine. Vos réglages composent ensuite une demande de devis prête à envoyer.</p>
 
     <div class="simu-grid">
       <div>
@@ -398,7 +446,7 @@ footer a:hover{color:var(--or)}
             <polygon id="store" points="70,104 70,104 70,112" fill="url(#toile)" stroke="#8a6a12" stroke-width="1"/>
             <path id="lambrequin" d="" fill="url(#toile)"/>
             <g font-family="Urbanist,sans-serif" font-size="13" font-weight="700" fill="#272727">
-              <text id="txtTerr" x="70" y="350">Terrasse : 4,0 m</text>
+              <text id="txtTerr" x="70" y="350">Terrasse&nbsp;: 4,0 m</text>
               <text id="txtSol" x="440" y="370" fill="#5a4a2b"></text>
             </g>
           </svg>
@@ -408,7 +456,7 @@ footer a:hover{color:var(--or)}
           <div><small>Ombre au sol</small><strong id="oOmbre">—</strong></div>
           <div><small>Terrasse couverte</small><strong id="oPct">—</strong></div>
         </div>
-        <p class="note">Calcul solaire pour Vichy (46,1° N), heure légale. Hypothèses : store fixé à 2,70 m, inclinaison 15°. Une estimation pour se projeter : la mesure exacte se fait lors de la visite gratuite à domicile.</p>
+        <p class="note">Calcul solaire pour Vichy (46,1° N), heure légale. Hypothèses&nbsp;: store fixé à 2,70 m, inclinaison 15°. Une estimation pour se projeter&nbsp;: la mesure exacte se fait lors de la visite gratuite à domicile.</p>
       </div>
 
       <div class="panneau">
@@ -430,7 +478,7 @@ footer a:hover{color:var(--or)}
             <button type="button" data-j="258">Septembre</button>
           </div>
         </div>
-        <div class="ctrl"><label for="heure">Heure <output id="vHeure">16 h 00</output></label><input type="range" id="heure" min="8" max="21" step="0.25" value="16"></div>
+        <div class="ctrl"><label for="heure">Heure <output id="vHeure">16&nbsp;h&nbsp;00</output></label><input type="range" id="heure" min="8" max="21" step="0.25" value="16"></div>
         <div class="ctrl"><label for="avancee">Avancée du store <output id="vAv">3,0 m</output></label><input type="range" id="avancee" min="1.5" max="4" step="0.25" value="3"></div>
         <div class="ctrl"><label for="largeur">Largeur du store <output id="vLarg">4,5 m</output></label><input type="range" id="largeur" min="2" max="7" step="0.5" value="4.5"></div>
         <div class="ctrl"><label for="prof">Profondeur de la terrasse <output id="vProf">4,0 m</output></label><input type="range" id="prof" min="2" max="6" step="0.25" value="4"></div>
@@ -476,9 +524,9 @@ footer a:hover{color:var(--or)}
     <div class="panel on" id="p-ext" role="tabpanel">
       <div class="produits">
         <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/onglet-store-banne.jpg" alt="Store banne" loading="lazy"><div class="t"><h3>Store banne</h3><p>Profiter de sa terrasse tout en se protégeant du soleil, avec un modèle qui s'harmonise à votre extérieur.</p></div></article>
-        <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/onglet-embellissez-avec-une-protection-solaire.jpg" alt="Protection solaire extérieure" loading="lazy"><div class="t"><h3>Protection solaire</h3><p>Terrasse, jardin ou véranda : des systèmes adaptés à chaque besoin, toute l'année.</p></div></article>
+        <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/onglet-embellissez-avec-une-protection-solaire.jpg" alt="Protection solaire extérieure" loading="lazy"><div class="t"><h3>Protection solaire</h3><p>Terrasse, jardin ou véranda&nbsp;: des systèmes adaptés à chaque besoin, toute l'année.</p></div></article>
         <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/onglet-pergolas-bioclimatiques.jpg" alt="Pergola bioclimatique" loading="lazy"><div class="t"><h3>Pergolas bioclimatiques</h3><p>Lames orientables pour régler l'ensoleillement, la ventilation et se protéger de la pluie.</p></div></article>
-        <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/ill13.webp" alt="Carport" loading="lazy"><div class="t"><h3>Carports</h3><p>Protéger son véhicule des intempéries, du soleil et du gel : une alternative pratique au garage.</p></div></article>
+        <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/ill13.webp" alt="Carport" loading="lazy"><div class="t"><h3>Carports</h3><p>Protéger son véhicule des intempéries, du soleil et du gel&nbsp;: une alternative pratique au garage.</p></div></article>
       </div>
     </div>
     <div class="panel" id="p-int" role="tabpanel">
@@ -493,7 +541,7 @@ footer a:hover{color:var(--or)}
     </div>
     <div class="panel" id="p-vol" role="tabpanel">
       <div class="produits">
-        <article class="produit"><img src="https://www.storespoyade.com/media/images/gallery/29/big/30.webp" alt="Volet roulant traditionnel motorisé" loading="lazy"><div class="t"><h3>Volets roulants traditionnels</h3><p>Lames aluminium ou PVC, pour tous types de façades : isolation, sécurité, intimité.</p></div></article>
+        <article class="produit"><img src="https://www.storespoyade.com/media/images/gallery/29/big/30.webp" alt="Volet roulant traditionnel motorisé" loading="lazy"><div class="t"><h3>Volets roulants traditionnels</h3><p>Lames aluminium ou PVC, pour tous types de façades&nbsp;: isolation, sécurité, intimité.</p></div></article>
         <article class="produit"><img src="https://www.storespoyade.com/media/images/upload/ill8.webp" alt="Volet roulant solaire" loading="lazy"><div class="t"><h3>Volets roulants solaires</h3><p>Autonomes en énergie, avec les mêmes qualités d'isolation et de protection.</p></div></article>
         <article class="produit"><img src="https://www.storespoyade.com/media/images/gallery/19/big/22.webp" alt="Volets roulants sur baies vitrées" loading="lazy"><div class="t"><h3>Motorisation &amp; réparation</h3><p>Motoriser des stores et volets existants, les réparer et les entretenir dans la durée.</p></div></article>
       </div>
@@ -505,7 +553,7 @@ footer a:hover{color:var(--or)}
   <div class="wrap">
     <div class="head reveal">
       <div><p class="eyebrow">Meubles de jardin</p><h2>Le mobilier Fermob, au showroom</h2></div>
-      <p style="max-width:46ch">Dans notre showroom coloré est exposée une large gamme de mobilier extérieur Fermob, de fabrication française : de quoi aménager une terrasse en même temps que son store.</p>
+      <p style="max-width:46ch">Dans notre showroom coloré est exposée une large gamme de mobilier extérieur Fermob, de fabrication française&nbsp;: de quoi aménager une terrasse en même temps que son store.</p>
     </div>
     <div class="fermob-grid">
       <img class="a reveal" src="https://www.storespoyade.com/media/images/gallery/34/big/73.webp" alt="Table et chaises Fermob sur une terrasse" loading="lazy">
@@ -558,16 +606,16 @@ footer a:hover{color:var(--or)}
       </div>
       <dl>
         <dt>Adresse</dt><dd>1 Boulevard de la Mutualité<br>03200 Vichy</dd>
-        <dt>Téléphone</dt><dd><a href="tel:+33470992831">04 70 99 28 31</a><br><a href="tel:+33422673264">04 22 67 32 64</a></dd>
-        <dt>E-mail</dt><dd><a href="mailto:storespoyade@gmail.com">storespoyade@gmail.com</a></dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33470992831">04&nbsp;70&nbsp;99&nbsp;28&nbsp;31</a><br><a href="tel:+33422673264">04&nbsp;22&nbsp;67&nbsp;32&nbsp;64</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:storespoyade@gmail.com">storespoyade@<wbr>gmail.com</a></dd>
       </dl>
       <table class="horaires" id="horaires">
-        <tr data-d="1"><td>Lundi</td><td>9 h – 12 h · 14 h – 18 h</td></tr>
-        <tr data-d="2"><td>Mardi</td><td>9 h – 12 h · 14 h – 18 h</td></tr>
-        <tr data-d="3"><td>Mercredi</td><td>9 h – 12 h · 14 h – 18 h</td></tr>
-        <tr data-d="4"><td>Jeudi</td><td>9 h – 12 h · 14 h – 18 h</td></tr>
-        <tr data-d="5"><td>Vendredi</td><td>9 h – 12 h · 14 h – 18 h</td></tr>
-        <tr data-d="6"><td>Samedi</td><td>9 h – 12 h</td></tr>
+        <tr data-d="1"><td>Lundi</td><td>9&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 14&nbsp;h&nbsp;–&#8288;&nbsp;18&nbsp;h</td></tr>
+        <tr data-d="2"><td>Mardi</td><td>9&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 14&nbsp;h&nbsp;–&#8288;&nbsp;18&nbsp;h</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>9&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 14&nbsp;h&nbsp;–&#8288;&nbsp;18&nbsp;h</td></tr>
+        <tr data-d="4"><td>Jeudi</td><td>9&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 14&nbsp;h&nbsp;–&#8288;&nbsp;18&nbsp;h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>9&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 14&nbsp;h&nbsp;–&#8288;&nbsp;18&nbsp;h</td></tr>
+        <tr data-d="6"><td>Samedi</td><td>9&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h</td></tr>
         <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
       </table>
       <div style="display:flex;gap:.8rem">
@@ -584,12 +632,12 @@ footer a:hover{color:var(--or)}
     <div class="cols">
       <div>
         <img src="https://www.storespoyade.com/media/images/footer-logo.svg" alt="Stores Poyade" style="height:56px;width:auto;margin-bottom:1rem">
-        <p>Société de stores à Vichy depuis 1958 : stores extérieurs et intérieurs, volets roulants, motorisation, réparation, mobilier Fermob.</p>
+        <p>Société de stores à Vichy depuis 1958&nbsp;: stores extérieurs et intérieurs, volets roulants, motorisation, réparation, mobilier Fermob.</p>
       </div>
       <div><h3>Nos domaines</h3><ul><li><a href="#produits">Stores extérieurs</a></li><li><a href="#produits">Stores intérieurs</a></li><li><a href="#produits">Volets roulants</a></li><li><a href="#fermob">Meubles de jardin</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li>1 Boulevard de la Mutualité, 03200 Vichy</li><li><a href="tel:+33470992831">04 70 99 28 31</a></li><li><a href="mailto:storespoyade@gmail.com">storespoyade@gmail.com</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li>1 Boulevard de la Mutualité, 03200 Vichy</li><li><a href="tel:+33470992831">04&nbsp;70&nbsp;99&nbsp;28&nbsp;31</a></li><li><a href="mailto:storespoyade@gmail.com">storespoyade@gmail.com</a></li></ul></div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non officielle et non contractuelle. Textes, coordonnées, horaires, logo, pictogrammes et photos repris du site actuel storespoyade.com (aucune photo extérieure ajoutée). Couleurs relevées sur le logo et la feuille de style du site ; la police de titre « Felix Titling » est remplacée par une police libre approchante. Le simulateur d'ombre donne une estimation géométrique indicative (hypothèses de hauteur et d'inclinaison), qui ne remplace pas la prise de mesures sur place. SAS Barge - Poyade — SIRET 825 193 287 00018.</p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non officielle et non contractuelle. Textes, coordonnées, horaires, logo, pictogrammes et photos repris du site actuel storespoyade.com (aucune photo extérieure ajoutée). Couleurs relevées sur le logo et la feuille de style du site&nbsp;; la police de titre «&nbsp;Felix Titling&nbsp;» est remplacée par une police libre approchante. Le simulateur d'ombre donne une estimation géométrique indicative (hypothèses de hauteur et d'inclinaison), qui ne remplace pas la prise de mesures sur place. SAS Barge - Poyade — SIRET 825 193 287 00018.</p>
   </div>
 </footer>
 
@@ -679,7 +727,7 @@ function dessine(){
   const pct=s.elev<=0?0:Math.round((fin-deb)/st.prof*100);
   $('#oHaut').textContent=s.elev>0?Math.round(s.elev)+'°':'—';
   $('#oOmbre').textContent=s.elev>0?fmt(fin-deb):'—';
-  $('#oPct').textContent=s.elev>0?pct+' %':'—';
+  $('#oPct').textContent=s.elev>0?pct+' %':'—';
   $('#txtSol').textContent=txt;
   st.pct=pct;st.elev=s.elev;
 }
@@ -687,7 +735,7 @@ function groupe(id,cb){$$('#'+id+' button').forEach(b=>b.onclick=()=>{$$('#'+id+
 groupe('orient',b=>{st.az=+b.dataset.az;st.orient=b.textContent});st.orient='Sud';
 groupe('mois',b=>{st.jour=+b.dataset.j;st.mois=b.textContent});st.mois='Juillet';
 groupe('toiles',b=>{$('#bandeA').setAttribute('fill',b.dataset.a);$('#bandeB').setAttribute('fill',b.dataset.b);st.toile=b.dataset.n});
-const hh=v=>{const h=Math.floor(v),m=Math.round((v-h)*60);return h+' h '+String(m).padStart(2,'0')};
+const hh=v=>{const h=Math.floor(v),m=Math.round((v-h)*60);return h+' h '+String(m).padStart(2,'0')};
 [['heure','vHeure','h',hh],['avancee','vAv','av',fmt],['largeur','vLarg','larg',fmt],['prof','vProf','prof',fmt]].forEach(([id,o,k,f])=>{
   const el=$('#'+id);el.addEventListener('input',()=>{st[k]=+el.value;$('#'+o).textContent=f(st[k]);dessine()});
 });
@@ -704,7 +752,7 @@ $('#go').onclick=()=>{
   const lignes=[
     'Store banne : '+fmt(st.larg)+' de large × '+fmt(st.av)+' d\'avancée',
     'Terrasse : '+fmt(st.prof)+' de profondeur, façade orientée '+st.orient,
-    'Usage principal : '+st.mois.toLowerCase()+' vers '+hh(st.h)+' (ombre estimée '+st.pct+' % de la terrasse)',
+    'Usage principal : '+st.mois.toLowerCase()+' vers '+hh(st.h)+' (ombre estimée '+st.pct+' % de la terrasse)',
     'Toile : '+st.toile,
     'Options : '+(opts.length?opts.join(', '):'aucune')
   ];

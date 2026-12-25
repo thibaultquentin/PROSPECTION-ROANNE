@@ -62,8 +62,8 @@ header.scrolled{border-color:var(--lin)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:1.5px;background:var(--noir);margin:6px auto;transition:.3s}
 @media (max-width:960px){
-  .menu{position:fixed;inset:74px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 1.5rem 2rem;gap:1rem;font-size:1.05rem;transform:translateY(-130%);transition:transform .45s var(--ease);border-bottom:1px solid var(--lin)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:74px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 1.5rem 2rem;gap:1rem;font-size:1.05rem;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;border-bottom:1px solid var(--lin)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -73,7 +73,7 @@ header.scrolled{border-color:var(--lin)}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .hero h1{font-size:clamp(2.3rem,1.4rem + 4vw,4.4rem);text-transform:uppercase;letter-spacing:.01em}
 .hero h1 .ligne{display:block;overflow:hidden}
-.hero h1 .ligne span{display:inline-block;transform:translateY(105%);animation:monte 1s var(--ease) forwards}
+.hero h1 .ligne span{display:inline-block;transform:translateY(135%);animation:monte 1s var(--ease) forwards}
 .hero h1 .ligne:nth-child(2) span{animation-delay:.12s}
 .hero h1 .ligne:nth-child(3) span{animation-delay:.24s}
 @keyframes monte{to{transform:none}}
@@ -262,6 +262,19 @@ footer a:hover{color:#fff}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#collections,#contact,#cours,#lieux{scroll-margin-top:90px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:480px){.col h3{font-size:1rem}.col .txt{left:.9rem;right:.6rem}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1099px){
+  .menu{position:fixed;inset:74px 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:1.5rem 1.5rem 2rem;gap:1rem;font-size:1.05rem;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;border-bottom:1px solid var(--lin)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .ligne{overflow:visible;clip-path:inset(-.15em -.09em -.10em)}
 </style>
 <script type="application/ld+json">
 {
@@ -278,6 +291,42 @@ footer a:hover{color:#fff}
   "areaServed":["Haut-Beaujolais","Saint-Bonnet-des-Bruyères","Matour"],
   "sameAs":["https://www.instagram.com/agnesbourbonceramique/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -342,7 +391,7 @@ footer a:hover{color:#fff}
     <div class="collections">
       <a class="col rv" href="#contact"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2025/09/Theiere-sucrier-DentelleMG_8522-copie_resultat.jpg" alt="Théière et sucrier de la collection Dentelle" loading="lazy"><div class="txt"><h3>Dentelle</h3><p>Élégante, classique mais pas que…</p></div></a>
       <a class="col rv d1" href="#contact"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2025/11/20251009_205913_resultat.jpg" alt="Collection Vert de gris" loading="lazy"><div class="txt"><h3>Vert de gris</h3><p>La dernière née</p></div></a>
-      <a class="col rv d2" href="#contact"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2026/03/20220223_150736_resultat-edited.jpg" alt="Collection Écorce" loading="lazy"><div class="txt"><h3>Écorce</h3><p>De la matière à toucher : douce et rugueuse à la fois !</p></div></a>
+      <a class="col rv d2" href="#contact"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2026/03/20220223_150736_resultat-edited.jpg" alt="Collection Écorce" loading="lazy"><div class="txt"><h3>Écorce</h3><p>De la matière à toucher&nbsp;: douce et rugueuse à la fois&nbsp;!</p></div></a>
       <a class="col rv d1" href="#contact"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2026/03/20250915_181646_resultat-edited.jpg" alt="Collection Satin jaune" loading="lazy"><div class="txt"><h3>Satin jaune</h3><p>Une collection soyeuse &amp; douce</p></div></a>
       <a class="col rv d2" href="#contact"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2026/03/12-IX-2019-photos-155_resultat-edited.jpg" alt="Collection Bleu de Nîmes" loading="lazy"><div class="txt"><h3>Bleu de Nîmes</h3><p>Bleu du sud</p></div></a>
       <a class="col rv d1" href="#bol"><img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2026/01/20251218_112456_resultat.jpg" alt="Bol à votre prénom" loading="lazy"><div class="txt"><h3>Bols à votre prénom</h3><p>Pour les occasions spéciales</p></div></a>
@@ -359,11 +408,11 @@ footer a:hover{color:#fff}
       <img src="https://agnes-bourbon-ceramique.fr/wp-content/uploads/2025/09/20230308_162116_resultat.jpg" alt="L'atelier pendant un cours" loading="lazy">
     </div>
     <div class="rv d1">
-      <p class="eyebrow">Qui suis-je ?</p>
+      <p class="eyebrow">Qui suis-je&nbsp;?</p>
       <h2>Potière dans le Haut-Beaujolais depuis 2014</h2>
       <p>Passionnée par la céramique, empruntant des sentiers de traverses, je suis installée dans le <strong>Haut-Beaujolais</strong> depuis 2014. Dans un cadre champêtre au milieu des bois, dans l'ancienne étable de la ferme, l'<strong>atelier est ouvert toute l'année sur rendez-vous</strong>.</p>
       <p>J'aime le contenant, le bol, celui qui s'est glissé dans nos maisons depuis plusieurs millénaires. Je fabrique toute une gamme de <strong>céramiques en grès pour les Arts de la table</strong>, et je réalise sur commande <strong>vos pièces personnalisées</strong> pour vos cadeaux de naissance, de mariage, d'anniversaire…</p>
-      <blockquote class="vinck">« Ce ministère de l'objet utile est trop constant, trop important, trop noble, pour être abandonné à des objets médiocres. »<cite>ANTOINE DE VINCK, 1989</cite></blockquote>
+      <blockquote class="vinck">«&nbsp;Ce ministère de l'objet utile est trop constant, trop important, trop noble, pour être abandonné à des objets médiocres.&nbsp;»<cite>ANTOINE DE VINCK, 1989</cite></blockquote>
       <div class="ctas" style="margin-top:2rem"><a class="btn btn--ligne" href="#contact">Me contacter</a></div>
     </div>
   </div>
@@ -388,10 +437,10 @@ footer a:hover{color:#fff}
         <line class="axe" x1="40" y1="260" x2="510" y2="260"/><line class="axe" x1="40" y1="20" x2="40" y2="260"/>
         <path class="zone" d="M40,260 L120,104 L180,104 L240,260 L300,260 L390,40 L450,40 L510,260 Z"/>
         <path class="courbe" d="M40,260 L120,104 L180,104 L240,260 L300,260 L390,40 L450,40 L510,260"/>
-        <text class="pic p1" x="150" y="92" text-anchor="middle">980 °C</text>
-        <text class="pic p2" x="420" y="28" text-anchor="middle">1280 °C</text>
-        <text class="lbl" x="140" y="282" text-anchor="middle">1re cuisson · 12 h</text>
-        <text class="lbl" x="405" y="282" text-anchor="middle">2e cuisson · 12 h</text>
+        <text class="pic p1" x="150" y="92" text-anchor="middle">980&nbsp;°C</text>
+        <text class="pic p2" x="420" y="28" text-anchor="middle">1280&nbsp;°C</text>
+        <text class="lbl" x="140" y="282" text-anchor="middle">1re cuisson · 12&nbsp;h</text>
+        <text class="lbl" x="405" y="282" text-anchor="middle">2e cuisson · 12&nbsp;h</text>
         <text class="lbl" x="270" y="250" text-anchor="middle">émaillage</text>
       </svg>
       <p class="source" style="margin-top:.6rem">Schéma indicatif du cycle décrit sur le site de l'atelier.</p>
@@ -403,8 +452,8 @@ footer a:hover{color:#fff}
 <section class="outil" id="cours">
   <div class="wrap">
     <div class="titre-sec rv">
-      <div><p class="eyebrow">Cours</p><h2>Fabriquez vos propres poteries !</h2></div>
-      <p>Enfants, ados, adultes : choisissez votre atelier, voyez le tarif tout de suite et envoyez votre demande d'inscription — sans bulletin à imprimer.</p>
+      <div><p class="eyebrow">Cours</p><h2>Fabriquez vos propres poteries&nbsp;!</h2></div>
+      <p>Enfants, ados, adultes&nbsp;: choisissez votre atelier, voyez le tarif tout de suite et envoyez votre demande d'inscription — sans bulletin à imprimer.</p>
     </div>
 
     <div class="atelier-app">
@@ -413,19 +462,19 @@ footer a:hover{color:#fff}
         <form id="formAtelier" novalidate>
           <!-- Étape 1 -->
           <div class="etape active" data-etape="1">
-            <h3>Qui vient à l'atelier ?</h3>
-            <p class="aide">Les ateliers se font en petits groupes : 6 enfants ou 5 adultes au maximum.</p>
+            <h3>Qui vient à l'atelier&nbsp;?</h3>
+            <p class="aide">Les ateliers se font en petits groupes&nbsp;: 6 enfants ou 5 adultes au maximum.</p>
             <div class="choix" id="choixPublic">
-              <button type="button" class="carte-choix" data-public="enfant" aria-pressed="false"><strong>Un enfant</strong><small>De 5 à 13 ans. Après-midi récréative de 2 heures : le thème du jour, puis expression libre.</small></button>
-              <button type="button" class="carte-choix" data-public="adulte" aria-pressed="false"><strong>Un ado ou un adulte</strong><small>À partir de 14 ans. Façonnage dans la masse, travail à la plaque, colombin, tournage.</small></button>
+              <button type="button" class="carte-choix" data-public="enfant" aria-pressed="false"><strong>Un enfant</strong><small>De 5 à 13&nbsp;ans. Après-midi récréative de 2 heures&nbsp;: le thème du jour, puis expression libre.</small></button>
+              <button type="button" class="carte-choix" data-public="adulte" aria-pressed="false"><strong>Un ado ou un adulte</strong><small>À partir de 14&nbsp;ans. Façonnage dans la masse, travail à la plaque, colombin, tournage.</small></button>
             </div>
           </div>
           <!-- Étape 2 -->
           <div class="etape" data-etape="2">
-            <h3>Quel format ?</h3>
+            <h3>Quel format&nbsp;?</h3>
             <p class="aide">Terres, outils, cuissons et émaillage compris. Les pièces sont à récupérer une fois cuites (ou expédiées, frais de port en sus).</p>
             <div class="choix" id="choixFormat"></div>
-            <div class="horaires-hebdo" id="horairesHebdo"><strong>Ateliers hebdomadaires</strong> (hors vacances scolaires et janvier) — Mardi et mercredi, de 13 h 40 à 17 h ou de 17 h 40 à 20 h.</div>
+            <div class="horaires-hebdo" id="horairesHebdo"><strong>Ateliers hebdomadaires</strong> (hors vacances scolaires et janvier) — Mardi et mercredi, de 13&nbsp;h&nbsp;40 à 17&nbsp;h ou de 17&nbsp;h&nbsp;40 à 20&nbsp;h.</div>
           </div>
           <!-- Étape 3 -->
           <div class="etape" data-etape="3">
@@ -497,9 +546,9 @@ footer a:hover{color:#fff}
     <div class="rv d1">
       <p class="eyebrow">Pièces personnalisées</p>
       <h2 style="font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);text-transform:uppercase;margin:.5rem 0 1rem">Bol à votre prénom</h2>
-      <p>Vous avez une naissance à fêter ? Un anniversaire ? Une pensée à ne pas oublier ? Un bol au prénom de votre choix, une assiette avec une maxime ou un saladier gravé de toute sorte d'inscription.</p>
+      <p>Vous avez une naissance à fêter&nbsp;? Un anniversaire&nbsp;? Une pensée à ne pas oublier&nbsp;? Un bol au prénom de votre choix, une assiette avec une maxime ou un saladier gravé de toute sorte d'inscription.</p>
       <label class="champ" style="margin-top:1.4rem">Le prénom à graver<input id="prenomBol" maxlength="12" value="Basile"></label>
-      <p class="aide" style="font-size:.85rem;color:#6b625a;margin-top:1rem">Pour les bols : un des cinq engobes au choix, avec ou sans « oreilles » (cinq formes au choix).</p>
+      <p class="aide" style="font-size:.85rem;color:#6b625a;margin-top:1rem">Pour les bols&nbsp;: un des cinq engobes au choix, avec ou sans «&nbsp;oreilles&nbsp;» (cinq formes au choix).</p>
       <div class="bol-options" id="optOreilles">
         <button type="button" aria-pressed="true" data-o="1">Avec oreilles</button>
         <button type="button" aria-pressed="false" data-o="0">Sans oreilles</button>
@@ -519,11 +568,11 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="titre-sec rv"><div><p class="eyebrow">Ils sont passés par l'atelier</p><h2>Ceux qui me connaissent</h2></div></div>
     <div class="temoins-piste rv">
-      <article class="temoin"><p>« L'atelier est un havre de paix où convivialité &amp; bienveillance sont toujours au rendez-vous. Agnès aime transmettre son savoir faire avec pédagogie. »</p><span>Sylvie C.</span></article>
-      <article class="temoin"><p>« Très chouette stage de 3 jours, Agnès est une très bonne pédago, pleine d'idées et à l'écoute. En 3 jours on aborde différentes techniques et on fait plein de poteries ! »</p><span>Cécile B.</span></article>
-      <article class="temoin"><p>« Un stage les mains dans la terre, une ambiance chaleureuse, de belles découvertes… Même les plus timides repartent avec le sourire et un bol pas tout à fait rond. »</p><span>Chloé M.</span></article>
-      <article class="temoin"><p>« Chez Agnès, la poterie, c'est créativité et convivialité ! »</p><span>Odette B.</span></article>
-      <article class="temoin"><p>« Les céramiques d'Agnès sont toujours très élégantes, tout en douceur pour certaines ou en dingueries baroques pour d'autres. »</p><span>Danièle-Frédérique L.</span></article>
+      <article class="temoin"><p>«&nbsp;L'atelier est un havre de paix où convivialité &amp; bienveillance sont toujours au rendez-vous. Agnès aime transmettre son savoir faire avec pédagogie.&nbsp;»</p><span>Sylvie C.</span></article>
+      <article class="temoin"><p>«&nbsp;Très chouette stage de 3 jours, Agnès est une très bonne pédago, pleine d'idées et à l'écoute. En 3 jours on aborde différentes techniques et on fait plein de poteries&nbsp;!&nbsp;»</p><span>Cécile B.</span></article>
+      <article class="temoin"><p>«&nbsp;Un stage les mains dans la terre, une ambiance chaleureuse, de belles découvertes… Même les plus timides repartent avec le sourire et un bol pas tout à fait rond.&nbsp;»</p><span>Chloé M.</span></article>
+      <article class="temoin"><p>«&nbsp;Chez Agnès, la poterie, c'est créativité et convivialité&nbsp;!&nbsp;»</p><span>Odette B.</span></article>
+      <article class="temoin"><p>«&nbsp;Les céramiques d'Agnès sont toujours très élégantes, tout en douceur pour certaines ou en dingueries baroques pour d'autres.&nbsp;»</p><span>Danièle-Frédérique L.</span></article>
     </div>
     <p class="source">Témoignages repris tels qu'ils sont publiés sur le site actuel de l'atelier.</p>
   </div>
@@ -549,8 +598,8 @@ footer a:hover{color:#fff}
       <p class="eyebrow">Contact &amp; horaires</p>
       <h2 style="font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);text-transform:uppercase;margin:.5rem 0 1.6rem">L'atelier est ouvert toute l'année sur rendez-vous</h2>
       <div class="coord">
-        <div><span class="ico">☎</span><p><small>Téléphone</small><a href="tel:+33688649963">06 88 64 99 63</a></p></div>
-        <div><span class="ico">✉</span><p><small>Mail</small><a href="mailto:agnes.bourbon.ceramique@laposte.net">agnes.bourbon.ceramique@laposte.net</a></p></div>
+        <div><span class="ico">☎</span><p><small>Téléphone</small><a href="tel:+33688649963">06&nbsp;88&nbsp;64&nbsp;99&nbsp;63</a></p></div>
+        <div><span class="ico">✉</span><p><small>Mail</small><a href="mailto:agnes.bourbon.ceramique@laposte.net">agnes.bourbon.ceramique@<wbr>laposte.net</a></p></div>
         <div><span class="ico">⌂</span><p><small>Adresse</small>La Croix de Villemartin, 1472 route de l'Ancienne Gare<br>69790 Saint-Bonnet-des-Bruyères</p></div>
         <div><span class="ico">◎</span><p><small>Instagram</small><a href="https://www.instagram.com/agnesbourbonceramique/" target="_blank" rel="noopener">@agnesbourbonceramique</a></p></div>
       </div>
@@ -570,9 +619,9 @@ footer a:hover{color:#fff}
     <div class="pied">
       <div><h4>Agnès Bourbon Céramique</h4><p>Création, production de céramiques utilitaires et décoratives en grès. Cours et stages de poterie dans le Haut-Beaujolais.</p></div>
       <div><h4>Rubriques</h4><ul><li><a href="#atelier">L'Atelier</a></li><li><a href="#collections">Collections</a></li><li><a href="#lieux">Lieux de vente</a></li><li><a href="#cours">Cours</a></li><li><a href="#contact">Contact &amp; horaires</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+33688649963">06 88 64 99 63</a></li><li><a href="mailto:agnes.bourbon.ceramique@laposte.net">agnes.bourbon.ceramique@laposte.net</a></li><li>69790 Saint-Bonnet-des-Bruyères</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33688649963">06&nbsp;88&nbsp;64&nbsp;99&nbsp;63</a></li><li><a href="mailto:agnes.bourbon.ceramique@laposte.net">agnes.bourbon.ceramique@laposte.net</a></li><li>69790 Saint-Bonnet-des-Bruyères</li></ul></div>
     </div>
-    <p class="mention">Maquette de démonstration, non contractuelle, réalisée à partir des informations publiques du site agnes-bourbon-ceramique.fr. Toutes les photos sont celles de l'atelier, publiées sur son site actuel. Couleurs et polices reprises du site actuel (brun #7d3c07, fond blanc, titres en capitales). Tarifs indicatifs relevés sur les documents 2026 de l'atelier ; les tarifs des stages de 3 à 5 jours, qui diffèrent selon les documents, et les dates de la prochaine saison sont à confirmer par l'atelier. L'aperçu du bol est une illustration, pas une teinte d'engobe réelle.</p>
+    <p class="mention">Maquette de démonstration, non contractuelle, réalisée à partir des informations publiques du site agnes-bourbon-ceramique.fr. Toutes les photos sont celles de l'atelier, publiées sur son site actuel. Couleurs et polices reprises du site actuel (brun #7d3c07, fond blanc, titres en capitales). Tarifs indicatifs relevés sur les documents 2026 de l'atelier&nbsp;; les dates et les tarifs de la prochaine saison sont à confirmer par l'atelier. L'aperçu du bol est une illustration, pas une teinte d'engobe réelle.</p>
   </div>
 </footer>
 
@@ -598,13 +647,13 @@ footer a:hover{color:#fff}
       {id:'dec3',t:'Découverte · 3 h',d:'En matinée ou l’après-midi, au choix.',p:60,u:'par personne'},
       {id:'st2',t:'Stage 2 jours',d:'Un week-end, de 9 h 40 à 16 h 40. Repas tirés du sac, pris en commun.',p:170,u:'par personne',a:'arrhes 60 €'},
       {id:'tour',t:'Stage spécial tournage',d:'Deux jours au tour. L’atelier dispose de 4 tours.',p:180,u:'par personne',a:'arrhes 65 €'},
-      {id:'st35',t:'Stage 3, 4 ou 5 jours',d:'Un pont ou une semaine : de quoi réaliser une grosse pièce.',p:null,u:'tarif selon la durée'},
+      {id:'st35',t:'Stage 3, 4 ou 5 jours',d:'Un pont ou une semaine : de quoi réaliser une grosse pièce.',p:null,tot:'245 à 380 €',u:'245 € (3 j), 315 € (4 j), 380 € (5 j)'},
       {id:'hebdo',t:'Ateliers hebdomadaires',d:'Mardi ou mercredi, toute la session. Suivi complet jusqu’à l’émaillage.',p:40,u:'par cours, sur la session'}
     ]};
   const etat={etape:1,public:null,format:null,nb:1};
   const $=id=>document.getElementById(id);
   const etapes=[...document.querySelectorAll('.etape')],barres=[...document.querySelectorAll('.progression i')];
-  const fmtEur=n=>n.toLocaleString('fr-FR')+' €';
+  const fmtEur=n=>n.toLocaleString('fr-FR')+' €';
 
   function maj(){
     etapes.forEach(e=>e.classList.toggle('active',+e.dataset.etape===etat.etape));
@@ -620,7 +669,7 @@ footer a:hover{color:#fff}
     if(f&&f.p!=null){
       if(f.id==='hebdo'){$('rTotal').innerHTML=fmtEur(f.p)+'<small>par cours et par personne, sur la session entière</small>'}
       else{$('rTotal').innerHTML=fmtEur(f.p*etat.nb)+'<small>'+fmtEur(f.p)+' '+f.u+(f.a?' · '+f.a:'')+'</small>'}
-    }else if(f){$('rTotal').innerHTML='Sur demande<small>'+f.u+'</small>'}
+    }else if(f){$('rTotal').innerHTML=(f.tot||'Sur demande')+'<small>'+f.u+'</small>'}
     else{$('rTotal').innerHTML='— €<small>Tarif indicatif</small>'}
     $('horairesHebdo').classList.toggle('on',!!f&&f.id==='hebdo');
   }

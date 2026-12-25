@@ -246,6 +246,10 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
   .svc ul{max-height:220px;opacity:1;margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#projet,#realisations,#services{scroll-margin-top:76px}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.svc .corps{flex:1;padding-top:72px;background:linear-gradient(transparent,rgba(0,0,0,.5) 66px,rgba(0,0,0,.6))}
 </style>
 <script type="application/ld+json">
 {
@@ -265,6 +269,42 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
  ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -281,7 +321,7 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
       <li><a href="#realisations">Réalisations</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="tel" href="tel:+33385238247"><small>Nous contacter</small><strong>03 85 23 82 47</strong></a>
+    <a class="tel" href="tel:+33385238247"><small>Nous contacter</small><strong>03&nbsp;85&nbsp;23&nbsp;82&nbsp;47</strong></a>
   </div>
 </header>
 
@@ -309,7 +349,7 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
     <div class="reveal">
       <span class="logo-carres" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <h2>Votre expert plomberie, chauffage et énergies renouvelables dans l'Ain depuis 1990</h2>
-      <p>L'entreprise <strong>BALLUFFIER DESMARIS</strong> est depuis plus de 30 ans spécialisée dans les domaines de la plomberie, du chauffage, de la climatisation, des énergies renouvelables et dans l'aménagement de salle de bain.</p>
+      <p>L'entreprise <strong>BALLUFFIER DESMARIS</strong> est depuis plus de 30&nbsp;ans spécialisée dans les domaines de la plomberie, du chauffage, de la climatisation, des énergies renouvelables et dans l'aménagement de salle de bain.</p>
       <p>Du neuf à la rénovation, du particulier au professionnel, vous pouvez compter sur nos conseils pour réaliser tous vos projets.</p>
       <div class="pastilles"><span>Qualifications RGE</span><span>Neuf &amp; rénovation</span><span>Particuliers &amp; professionnels</span><span>Vente, pose, entretien, dépannage</span></div>
       <a href="#services" class="btn btn-orange">Découvrir nos services ↓</a>
@@ -328,7 +368,7 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
       <h2>Remplacez votre chaudière</h2>
       <p>Découvrez nos pompes à chaleur Air/Eau. Grâce à nos qualifications RGE, un partenaire vous guide dans vos solutions financières.</p>
       <a href="#projet" class="btn">Étudier mon remplacement →</a>
-      <p class="note">Bloc éditable directement depuis le site : texte, visuel et date de fin d'offre.</p>
+      <p class="note">Bloc éditable directement depuis le site&nbsp;: texte, visuel et date de fin d'offre.</p>
     </div>
     <div class="offre-img">
       <svg class="ondes" viewBox="0 0 120 80" aria-hidden="true"><path d="M5 15 q14 -12 28 0 t28 0 t28 0 t28 0"/><path d="M5 40 q14 -12 28 0 t28 0 t28 0 t28 0"/><path d="M5 65 q14 -12 28 0 t28 0 t28 0 t28 0"/></svg>
@@ -389,11 +429,11 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
 
 <section class="outil" id="projet">
   <div class="wrap">
-    <div class="titre reveal"><h2>Votre projet en 3 questions</h2><p>Une minute pour décrire votre besoin : vous savez vers quelle solution vous orienter, et votre demande arrive au bureau déjà complète.</p></div>
+    <div class="titre reveal"><h2>Votre projet en 3 questions</h2><p>Une minute pour décrire votre besoin&nbsp;: vous savez vers quelle solution vous orienter, et votre demande arrive au bureau déjà complète.</p></div>
     <div class="outil-box reveal">
       <aside class="outil-side">
         <h3>Préparer ma demande</h3>
-        <p>Pas de formulaire vide : répondez simplement, nous préparons le message pour vous.</p>
+        <p>Pas de formulaire vide&nbsp;: répondez simplement, nous préparons le message pour vous.</p>
         <ol class="etapes">
           <li class="on"><b>1</b>Votre besoin</li>
           <li><b>2</b>Votre installation</li>
@@ -403,7 +443,7 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
       </aside>
       <div class="outil-main">
         <div class="q on" data-q="1">
-          <h4>Que souhaitez-vous faire ?</h4>
+          <h4>Que souhaitez-vous faire&nbsp;?</h4>
           <p class="aide">Choisissez ce qui ressemble le plus à votre situation.</p>
           <div class="choix" data-cle="besoin">
             <button data-v="remplacer"><span class="ic">🔥</span><strong>Remplacer mon chauffage</strong><small>Chaudière ancienne, factures élevées</small></button>
@@ -414,13 +454,13 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
           </div>
         </div>
         <div class="q" data-q="2">
-          <h4 id="q2t">Quelle est votre installation actuelle ?</h4>
-          <p class="aide" id="q2a">Si vous ne savez pas, choisissez « Je ne sais pas ».</p>
+          <h4 id="q2t">Quelle est votre installation actuelle&nbsp;?</h4>
+          <p class="aide" id="q2a">Si vous ne savez pas, choisissez «&nbsp;Je ne sais pas&nbsp;».</p>
           <div class="choix" data-cle="install" id="q2c"></div>
           <button class="retour" data-retour>← Revenir</button>
         </div>
         <div class="q" data-q="3">
-          <h4>Quel est votre logement ?</h4>
+          <h4>Quel est votre logement&nbsp;?</h4>
           <p class="aide">Pour que le technicien prépare au mieux sa visite.</p>
           <div class="choix" data-cle="logement">
             <button data-v="Maison individuelle"><span class="ic">🏡</span><strong>Maison individuelle</strong></button>
@@ -444,7 +484,7 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
           <div class="actions">
             <button class="btn btn-petrole" id="envoyer">Envoyer ma demande au bureau</button>
             <button class="btn btn-ligne" id="ics" style="display:none">Me rappeler l'entretien dans un an</button>
-            <a class="btn btn-ligne" href="tel:+33385238247">Appeler le 03 85 23 82 47</a>
+            <a class="btn btn-ligne" href="tel:+33385238247">Appeler le 03&nbsp;85&nbsp;23&nbsp;82&nbsp;47</a>
           </div>
           <p class="info-entretien" id="infoEnt"></p>
           <button class="retour" id="recommencer">↺ Recommencer</button>
@@ -474,9 +514,9 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
   <div class="wrap">
     <div class="titre reveal"><h2>Pourquoi nous confier vos travaux</h2></div>
     <div class="atouts">
-      <div class="atout reveal"><div class="ic">📅</div><h3>Depuis 1990</h3><p>Plus de 30 ans d'expérience en plomberie, chauffage et énergies.</p></div>
+      <div class="atout reveal"><div class="ic">📅</div><h3>Depuis 1990</h3><p>Plus de 30&nbsp;ans d'expérience en plomberie, chauffage et énergies.</p></div>
       <div class="atout reveal"><div class="ic">🌿</div><h3>Qualifications RGE</h3><p>Pour vous permettre de bénéficier d'aides financières sur vos travaux de rénovation énergétique.</p></div>
-      <div class="atout reveal"><div class="ic">📐</div><h3>Étude personnalisée</h3><p>Énergie et émetteurs choisis selon votre logement : bois, granulés, fioul, gaz, PAC.</p></div>
+      <div class="atout reveal"><div class="ic">📐</div><h3>Étude personnalisée</h3><p>Énergie et émetteurs choisis selon votre logement&nbsp;: bois, granulés, fioul, gaz, PAC.</p></div>
       <div class="atout reveal"><div class="ic">🔧</div><h3>Du devis au dépannage</h3><p>Vente, installation, entretien et dépannage de vos équipements.</p></div>
     </div>
   </div>
@@ -489,7 +529,7 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
       <div class="carte-contact reveal">
         <h3>Société Balluffier Desmaris</h3>
         <div class="ligne"><span class="ic">📍</span><span>223 Route de Thoissey<br>01290 Laiz</span></div>
-        <div class="ligne"><span class="ic">📞</span><a href="tel:+33385238247"><strong>03 85 23 82 47</strong></a></div>
+        <div class="ligne"><span class="ic">📞</span><a href="tel:+33385238247"><strong>03&nbsp;85&nbsp;23&nbsp;82&nbsp;47</strong></a></div>
         <div class="ligne"><span class="ic">✉️</span><a href="mailto:bureau@balluffier-desmaris.fr">bureau@balluffier-desmaris.fr</a></div>
         <iframe class="map" loading="lazy" title="Plan d'accès" src="https://www.google.com/maps?q=223+Route+de+Thoissey+01290+Laiz&output=embed"></iframe>
       </div>
@@ -497,15 +537,15 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
         <h3>Permanences secrétariat</h3>
         <span class="statut" id="statut"><i></i><span>—</span></span>
         <table class="horaires" id="horaires">
-          <tr data-j="1"><td>Lundi</td><td>8h30 - 12h00</td></tr>
-          <tr data-j="2"><td>Mardi</td><td>8h30 - 12h00</td></tr>
+          <tr data-j="1"><td>Lundi</td><td>8h30&nbsp;-&#8288;&nbsp;12h00</td></tr>
+          <tr data-j="2"><td>Mardi</td><td>8h30&nbsp;-&#8288;&nbsp;12h00</td></tr>
           <tr data-j="3"><td>Mercredi</td><td>Fermé</td></tr>
-          <tr data-j="4"><td>Jeudi</td><td>8h30 - 12h00</td></tr>
-          <tr data-j="5"><td>Vendredi</td><td>8h30 - 18h00</td></tr>
+          <tr data-j="4"><td>Jeudi</td><td>8h30&nbsp;-&#8288;&nbsp;12h00</td></tr>
+          <tr data-j="5"><td>Vendredi</td><td>8h30&nbsp;-&#8288;&nbsp;18h00</td></tr>
           <tr data-j="6"><td>Samedi</td><td>Fermé</td></tr>
           <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
         </table>
-        <p style="margin-top:18px;font-size:.9rem">En dehors des permanences, l'outil <a href="#projet" style="color:var(--petrole);text-decoration:underline">« Votre projet en 3 questions »</a> prépare votre demande pour qu'elle soit traitée dès la réouverture du bureau.</p>
+        <p style="margin-top:18px;font-size:.9rem">En dehors des permanences, l'outil <a href="#projet" style="color:var(--petrole);text-decoration:underline">«&nbsp;Votre projet en 3 questions&nbsp;»</a> prépare votre demande pour qu'elle soit traitée dès la réouverture du bureau.</p>
         <div style="margin-top:18px"><a href="#projet" class="btn btn-orange">Demander un devis</a></div>
       </div>
     </div>
@@ -517,13 +557,13 @@ footer{background:var(--petrole-fonce);color:#cfe0e6;padding:40px 0 30px;font-si
     <div class="foot">
       <img src="https://www.balluffier-desmaris.fr/wp-content/uploads/2020/03/balluffier-desmaris-logo.svg" alt="Balluffier Desmaris">
       <span>Plomberie · Chauffage · Climatisation · Salle de bain · Énergies renouvelables</span>
-      <span>223 Route de Thoissey, 01290 Laiz — 03 85 23 82 47</span>
+      <span>223 Route de Thoissey, 01290 Laiz — 03&nbsp;85&nbsp;23&nbsp;82&nbsp;47</span>
     </div>
-    <p class="disclaimer">Maquette de démonstration réalisée sans engagement, non contractuelle et non publiée. Textes, services, horaires et coordonnées repris du site actuel balluffier-desmaris.fr. Logo, photos de réalisations et visuels de services : images déjà publiées par Balluffier Desmaris sur son site. Couleurs (bleu pétrole, orange, couleurs des métiers) et police Ubuntu relevées sur le site actuel. L'outil « Votre projet en 3 questions » oriente vers les services réellement proposés et prépare un e-mail : il ne donne aucun prix et ne vaut pas devis. Aucun avis client ni chiffre n'a été ajouté.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée sans engagement, non contractuelle et non publiée. Textes, services, horaires et coordonnées repris du site actuel balluffier-desmaris.fr. Logo, photos de réalisations et visuels de services&nbsp;: images déjà publiées par Balluffier Desmaris sur son site. Couleurs (bleu pétrole, orange, couleurs des métiers) et police Ubuntu relevées sur le site actuel. L'outil «&nbsp;Votre projet en 3 questions&nbsp;» oriente vers les services réellement proposés et prépare un e-mail&nbsp;: il ne donne aucun prix et ne vaut pas devis. Aucun avis client ni chiffre n'a été ajouté.</p>
   </div>
 </footer>
 
-<a class="appel-mobile" href="tel:+33385238247">📞 Appeler le 03 85 23 82 47</a>
+<a class="appel-mobile" href="tel:+33385238247">📞 Appeler le 03&nbsp;85&nbsp;23&nbsp;82&nbsp;47</a>
 
 <div class="lightbox" id="lb"><button aria-label="Fermer">×</button><img alt=""></div>
 

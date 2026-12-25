@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Chez Julien et Anaïs — Maraîchers bio à Saint-Romain-la-Motte | Vente à la ferme</title>
 <meta name="description" content="Légumes bio de saison cultivés à Saint-Romain-la-Motte par Julien et Anaïs. Vente à la ferme le mardi de 16h à 19h et au marché de Roanne le vendredi matin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,6 +174,10 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
 .reveal.vu{opacity:1;transform:none}
 :focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* le menu reste sur une ligne entre la tablette et le petit ordinateur */
+@media(min-width:861px) and (max-width:980px){.nav ul{gap:1rem}.nav ul a{font-size:.85rem}.nav ul a,.nav .logo,.nav .btn{white-space:nowrap}}
+/* petit téléphone : le nom et le bouton de l'en-tête restent entiers */
+@media(max-width:480px){.nav .logo{font-size:1.12rem;line-height:1.1}.nav .logo span{margin-left:12px}.nav .btn{white-space:nowrap;padding:.55rem .75rem;font-size:.78rem}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","additionalType":"https://schema.org/FarmersMarket",
@@ -181,6 +186,42 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
 "address":{"@type":"PostalAddress","streetAddress":"781 route de Riorges","postalCode":"42640","addressLocality":"Saint-Romain-la-Motte","addressCountry":"FR"},
 "areaServed":["Saint-Romain-la-Motte","Roanne","Roannais"],
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"16:00","closes":"19:00"}]}
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -202,7 +243,7 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="badge-live" id="badge"><span class="dot"></span><span id="badgeTxt">Vente à la ferme le mardi, 16h–19h</span></span>
+      <span class="badge-live" id="badge"><span class="dot"></span><span id="badgeTxt">Vente à la ferme le mardi, 16h–&#8288;19h</span></span>
       <h1>Des légumes <em>bio</em>,<br>cueillis tout près,<br><span class="rouge">vendus en direct.</span></h1>
       <p class="lead">Julien et Anaïs sont maraîchers biologiques à Saint-Romain-la-Motte. Des légumes de saison et locaux, à retrouver à la ferme le mardi soir ou sur le marché de Roanne le vendredi matin.</p>
       <div class="ctas">
@@ -228,12 +269,12 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
     <div class="reveal">
       <span class="kicker">Où nous trouver</span>
       <h2>Deux rendez-vous par semaine</h2>
-      <p class="intro">Vente à la ferme ou sur les marchés : profitez de beaux légumes de saison et locaux.</p>
+      <p class="intro">Vente à la ferme ou sur les marchés&nbsp;: profitez de beaux légumes de saison et locaux.</p>
     </div>
     <div class="rdv">
       <article class="carte reveal">
         <div class="jour">Mardi</div>
-        <div class="heure">16h – 19h · À la ferme</div>
+        <div class="heure">16h&nbsp;–&#8288;&nbsp;19h · À la ferme</div>
         <p>781 route de Riorges<br>42640 Saint-Romain-la-Motte</p>
         <span class="compte" id="cpt-mardi">…</span>
       </article>
@@ -252,7 +293,7 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
     <div class="outil reveal">
       <span class="kicker" style="color:var(--jaune)">Nouveau · réservation</span>
       <h2>Préparez votre panier avant de venir</h2>
-      <p class="intro">Choisissez le mois, cochez les légumes qui vous font envie, indiquez si vous passez à la ferme ou au marché : votre demande part directement chez Julien et Anaïs, qui mettent votre panier de côté.</p>
+      <p class="intro">Choisissez le mois, cochez les légumes qui vous font envie, indiquez si vous passez à la ferme ou au marché&nbsp;: votre demande part directement chez Julien et Anaïs, qui mettent votre panier de côté.</p>
       <div class="mois" id="mois" role="tablist" aria-label="Mois"></div>
       <div class="grille-outil">
         <div class="legumes" id="legumes" aria-live="polite"></div>
@@ -260,12 +301,12 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
           <h3>Mon panier</h3>
           <ul id="liste"><li class="vide">Touchez un légume pour l'ajouter.</li></ul>
           <div class="choix-retrait">
-            <label><input type="radio" name="retrait" value="ferme" checked><span><b>À la ferme, mardi 16h–19h</b><br><small id="dateFerme"></small></span></label>
+            <label><input type="radio" name="retrait" value="ferme" checked><span><b>À la ferme, mardi 16h–&#8288;19h</b><br><small id="dateFerme"></small></span></label>
             <label><input type="radio" name="retrait" value="marche"><span><b>Au marché de Roanne, vendredi matin</b><br><small id="dateMarche"></small></span></label>
           </div>
           <input type="text" id="nom" placeholder="Votre prénom et nom" autocomplete="name">
           <button class="btn btn-rouge" id="envoyer">Envoyer ma demande</button>
-          <p class="vide" style="margin-top:.6rem;font-size:.8rem">Aucun paiement en ligne : vous réglez sur place.</p>
+          <p class="vide" style="margin-top:.6rem;font-size:.8rem">Aucun paiement en ligne&nbsp;: vous réglez sur place.</p>
         </aside>
       </div>
       <p class="note-outil">Calendrier de saison indicatif, à remplacer par les cultures réelles de la ferme semaine après semaine. Aucun prix n'est affiché dans cette maquette.</p>
@@ -279,7 +320,7 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
     <div class="reveal">
       <span class="kicker">La ferme</span>
       <h2>Julien et Anaïs, maraîchers biologiques</h2>
-      <p class="intro">Ils cultivent leurs légumes en agriculture biologique à Saint-Romain-la-Motte et les vendent eux-mêmes, sans intermédiaire : à la ferme le mardi, au marché de Roanne le vendredi.</p>
+      <p class="intro">Ils cultivent leurs légumes en agriculture biologique à Saint-Romain-la-Motte et les vendent eux-mêmes, sans intermédiaire&nbsp;: à la ferme le mardi, au marché de Roanne le vendredi.</p>
       <div class="engag">
         <div><b>Bio</b><small>Agriculture biologique</small></div>
         <div><b>De saison</b><small>Au rythme des récoltes</small></div>
@@ -295,15 +336,15 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
   <div class="wrap">
     <div class="reveal">
       <span class="kicker">Contact</span>
-      <h2>Une question sur la récolte ?</h2>
+      <h2>Une question sur la récolte&nbsp;?</h2>
     </div>
     <div class="contact">
       <div class="bloc reveal">
         <p><b>Chez Julien et Anaïs</b></p>
         <p>781 route de Riorges, 42640 Saint-Romain-la-Motte</p>
-        <p>Téléphone : <a href="tel:+33761025909">07 61 02 59 09</a></p>
-        <p>Mail : <a href="mailto:juliendouar@icloud.com">juliendouar@icloud.com</a></p>
-        <p style="margin-top:1rem"><b>Vente à la ferme</b> : mardi 16h–19h<br><b>Marché de Roanne</b> : vendredi matin</p>
+        <p>Téléphone&nbsp;: <a href="tel:+33761025909">07&nbsp;61&nbsp;02&nbsp;59&nbsp;09</a></p>
+        <p>Mail&nbsp;: <a href="mailto:juliendouar@icloud.com">juliendouar@icloud.com</a></p>
+        <p style="margin-top:1rem"><b>Vente à la ferme</b>&nbsp;: mardi 16h–&#8288;19h<br><b>Marché de Roanne</b>&nbsp;: vendredi matin</p>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem">
           <a class="btn btn-vert" href="tel:+33761025909">Appeler</a>
           <a class="btn btn-ligne" href="https://www.google.com/maps/search/?api=1&query=781+route+de+Riorges+42640+Saint-Romain-la-Motte" target="_blank" rel="noopener">Itinéraire</a>
@@ -318,7 +359,7 @@ footer .mention{margin-top:1.4rem;font-size:.8rem;color:#a89d8c;max-width:60em}
   <div class="wrap">
     <a href="#" class="logo"><i></i><span>Chez Julien et Anaïs</span></a>
     <p style="margin-top:.8rem">Maraîchers biologiques · Saint-Romain-la-Motte · Marché de Roanne</p>
-    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les photos sont celles publiées pour la ferme sur sa fiche de l'office de tourisme Roannais Tourisme. L'entreprise n'ayant pas encore de site, les couleurs sont tirées de ses photos et restent ajustables. Le calendrier des légumes est indicatif et doit être complété avec les cultures réelles ; le formulaire de réservation prépare un mail, aucune commande n'est enregistrée.</p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les photos sont celles publiées pour la ferme sur sa fiche de l'office de tourisme Roannais Tourisme. L'entreprise n'ayant pas encore de site, les couleurs sont tirées de ses photos et restent ajustables. Le calendrier des légumes est indicatif et doit être complété avec les cultures réelles&nbsp;; le formulaire de réservation prépare un mail, aucune commande n'est enregistrée.</p>
   </div>
 </footer>
 

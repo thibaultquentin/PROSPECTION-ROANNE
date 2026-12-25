@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>GAEC MCD — Viande de bœuf, veau et agneau en vente directe | Perreux, Roannais</title>
 <meta name="description" content="GAEC MCD, éleveurs à Perreux : bœuf, veau et agneau en vente directe à la ferme sur rendez-vous et sur les marchés de Roanne et de Perreux. Livraison possible.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -242,6 +243,19 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
   .reveal{opacity:1;transform:none}
   .line>span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#commande,#contact,#trouver,#viandes{scroll-margin-top:94px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .menu{display:none;position:absolute;top:100%;left:0px;right:0px;background:rgb(255, 255, 255);flex-direction:column;padding:18px 16px;gap:14px;border-bottom:1px solid rgb(231, 231, 224)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .nav .btn-vert{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.line{overflow:visible;clip-path:inset(-.08em -.05em -.13em)}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:40px;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -258,6 +272,42 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
   "logo":"https://cdn.iris-etourism.io/media/ot_roannais_tourisme/7371657/5d51fac83c1bdd7b.webp",
   "foundingDate":"2016"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -295,7 +345,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
     <p class="lead">Agriculteurs de génération en génération, le GAEC MCD vous propose des produits frais et de qualité, en vente à la ferme et sur les marchés de Roanne et de Perreux.</p>
     <div class="ctas">
       <a class="btn btn-vert" href="#commande">Préparer ma commande</a>
-      <a class="btn btn-ligne" href="tel:+33651242059">06 51 24 20 59</a>
+      <a class="btn btn-ligne" href="tel:+33651242059">06&nbsp;51&nbsp;24&nbsp;20&nbsp;59</a>
     </div>
   </div>
 </section>
@@ -343,7 +393,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
         <div>
           <small>Prochain rendez-vous</small>
           <div class="quand" id="p-quand">Vendredi</div>
-          <div class="ou" id="p-ou">Marché de Perreux, 16h – 19h</div>
+          <div class="ou" id="p-ou">Marché de Perreux, 16h&nbsp;–&#8288;&nbsp;19h</div>
         </div>
         <p class="rq">Calcul automatique selon le jour où vous consultez le site. Présence à confirmer les jours fériés.</p>
       </div>
@@ -361,7 +411,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
   <div class="wrap">
     <p class="kicker reveal">Commande en ligne</p>
     <h2 class="reveal d1">Préparez votre commande en 3 étapes</h2>
-    <p class="sub reveal d2">Choisissez vos viandes, le lieu de retrait, laissez vos coordonnées : la demande part directement à la ferme, qui vous recontacte pour confirmer disponibilités et prix.</p>
+    <p class="sub reveal d2">Choisissez vos viandes, le lieu de retrait, laissez vos coordonnées&nbsp;: la demande part directement à la ferme, qui vous recontacte pour confirmer disponibilités et prix.</p>
 
     <div class="tool">
       <div class="panel reveal">
@@ -380,11 +430,11 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
 
         <div class="etape" data-e="2">
           <h3>2. Retrait ou livraison</h3>
-          <p class="aide">Où souhaitez-vous récupérer votre commande ?</p>
+          <p class="aide">Où souhaitez-vous récupérer votre commande&nbsp;?</p>
           <div class="lieux">
             <label><input type="radio" name="l" value="Marché de Roanne (vendredi matin), place Victor Hugo"><span>Marché de Roanne — vendredi matin<small>Place Victor Hugo</small></span></label>
             <label><input type="radio" name="l" value="Marché de Roanne (samedi matin), place Victor Hugo"><span>Marché de Roanne — samedi matin<small>Place Victor Hugo</small></span></label>
-            <label><input type="radio" name="l" value="Marché de Perreux (vendredi 16h-19h)"><span>Marché de Perreux — vendredi 16h-19h</span></label>
+            <label><input type="radio" name="l" value="Marché de Perreux (vendredi 16h-19h)"><span>Marché de Perreux — vendredi 16h-&#8288;19h</span></label>
             <label><input type="radio" name="l" value="Retrait à la ferme sur rendez-vous"><span>À la ferme, sur rendez-vous<small>2473 route de Chogne, Perreux</small></span></label>
             <label><input type="radio" name="l" value="Livraison (à convenir)"><span>Livraison<small>Modalités à convenir avec la ferme</small></span></label>
           </div>
@@ -403,17 +453,17 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
 
         <div class="nav-etapes">
           <button class="btn btn-noir" id="prev" disabled>← Retour</button>
-          <button class="btn btn-vert" id="next">Continuer →</button>
+          <button class="btn btn-vert" id="next">Continuer&nbsp;→</button>
         </div>
       </div>
 
       <aside class="recap reveal d1" aria-live="polite">
         <h3>Ma demande</h3>
         <ul id="recap"><li class="vide">Sélectionnez une viande pour commencer.</li></ul>
-        <p class="note">Pas de paiement en ligne : la ferme confirme disponibilités et prix avant le retrait.</p>
+        <p class="note">Pas de paiement en ligne&nbsp;: la ferme confirme disponibilités et prix avant le retrait.</p>
         <div class="acts">
           <a class="btn btn-vert" id="envoyer" href="#">Envoyer la demande par mail</a>
-          <a class="btn btn-ligne" href="tel:+33651242059">Ou appeler le 06 51 24 20 59</a>
+          <a class="btn btn-ligne" href="tel:+33651242059">Ou appeler le 06&nbsp;51&nbsp;24&nbsp;20&nbsp;59</a>
         </div>
       </aside>
     </div>
@@ -447,7 +497,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
       <div class="txt">
         <span class="tag">Produits fermiers · Perreux</span>
         <h2>Le camion du marché</h2>
-        <p>Vous le reconnaîtrez à son bandeau rouge et jaune : vendredi et samedi matin place Victor Hugo à Roanne, vendredi de 16h à 19h à Perreux.</p>
+        <p>Vous le reconnaîtrez à son bandeau rouge et jaune&nbsp;: vendredi et samedi matin place Victor Hugo à Roanne, vendredi de 16h à 19h à Perreux.</p>
       </div>
     </div>
   </div>
@@ -456,13 +506,13 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <p class="kicker reveal">Contact</p>
-    <h2 class="reveal d1">Une question, une commande ?</h2>
+    <h2 class="reveal d1">Une question, une commande&nbsp;?</h2>
     <div class="contact">
       <div class="cbloc reveal">
         <h3>GAEC MCD</h3>
         <p>2473 route de Chogne<br>42120 Perreux</p>
-        <p>Téléphone : <a href="tel:+33651242059">06 51 24 20 59</a></p>
-        <p>Mail : <a href="mailto:coutaudier.yves@hotmail.fr">coutaudier.yves@hotmail.fr</a></p>
+        <p>Téléphone&nbsp;: <a href="tel:+33651242059">06&nbsp;51&nbsp;24&nbsp;20&nbsp;59</a></p>
+        <p>Mail&nbsp;: <a href="mailto:coutaudier.yves@hotmail.fr">coutaudier.yves@hotmail.fr</a></p>
         <p>Retrait des commandes à la ferme sur rendez-vous. Livraison possible.</p>
       </div>
       <div class="carte-acces reveal d1">
@@ -471,7 +521,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
           <h3 style="font-size:1.6rem">Venir à la ferme</h3>
           <p>Route de Chogne, à Perreux, à quelques minutes de Roanne. Pensez à appeler avant de passer.</p>
         </div>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=46.025017,4.151593" target="_blank" rel="noopener">Itinéraire →</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=46.025017,4.151593" target="_blank" rel="noopener">Itinéraire&nbsp;→</a>
       </div>
     </div>
   </div>
@@ -482,9 +532,9 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#top"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/7371657/5d51fac83c1bdd7b.webp" alt=""><div><span>GAEC MCD</span><small>Bœuf · Veau · Agneau</small></div></a>
-      <p>2473 route de Chogne, 42120 Perreux · <a href="tel:+33651242059">06 51 24 20 59</a></p>
+      <p>2473 route de Chogne, 42120 Perreux · <a href="tel:+33651242059">06&nbsp;51&nbsp;24&nbsp;20&nbsp;59</a></p>
     </div>
-    <p class="mention">Maquette de démonstration réalisée pour présenter une proposition de site au GAEC MCD. Les informations proviennent de la fiche publique de l'exploitation (office de tourisme du Roannais). Les photos et le logo sont ceux publiés par l'exploitation ; les couleurs sont reprises du logo et restent ajustables. Aucun prix n'est affiché : il reste à définir avec la ferme. L'envoi de la demande ouvre simplement un mail pré-rempli.</p>
+    <p class="mention">Maquette de démonstration réalisée pour présenter une proposition de site au GAEC MCD. Les informations proviennent de la fiche publique de l'exploitation (office de tourisme du Roannais). Les photos et le logo sont ceux publiés par l'exploitation&nbsp;; les couleurs sont reprises du logo et restent ajustables. Aucun prix n'est affiché&nbsp;: il reste à définir avec la ferme. L'envoi de la demande ouvre simplement un mail pré-rempli.</p>
   </div>
 </footer>
 
@@ -511,7 +561,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
     {j:6,h:8,fin:12.5,t:'Samedi matin',o:'Marché de Roanne, place Victor Hugo'}
   ];
   const now=new Date(),d=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
-  let best=null,bd=99;
+  let best=null,bd=Infinity;
   rdv.forEach(r=>{let diff=(r.j-d+7)%7; if(diff===0&&hr>=r.fin)diff=7; const score=diff*24+r.h; if(score<bd){bd=score;best={...r,diff}}});
   const q=document.getElementById('p-quand'),o=document.getElementById('p-ou');
   const enCours=best.diff===0&&hr>=best.h&&hr<best.fin;
@@ -523,7 +573,7 @@ footer .mention{font-size:.82rem;color:#8f8f88;max-width:90ch}
   // Outil de commande
   let etape=1;const qte={};
   const qBox=document.getElementById('qte');
-  const fmt=v=>v>=1?(v%1?v.toFixed(1).replace('.',','):v)+' kg':(v*1000)+' g';
+  const fmt=v=>v>=1?(v%1?v.toFixed(1).replace('.',','):v)+' kg':(v*1000)+' g';
   document.querySelectorAll('input[name=v]').forEach(cb=>{
     const row=document.createElement('div');row.className='qrow';
     row.innerHTML=`<span>${cb.value}</span><div class="stepper"><button type="button" aria-label="Moins">−</button><output>1 kg</output><button type="button" aria-label="Plus">+</button></div>`;

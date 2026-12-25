@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>SARL Rival Damien — Plombier chauffagiste à Violay | Dépannage, RGE</title>
 <meta name="description" content="Plomberie et chauffage à Violay : installation, dépannage, entretien de chaudière, qualification RGE. Boutique électroménager et quincaillerie, 56 rue Célestin Linder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,9 +70,9 @@ header.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.07)}
 .btn-ardoise:hover{background:var(--ardoise-nuit);transform:translateY(-2px)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:3px;background:var(--ardoise);margin:5px auto;border-radius:2px;transition:.3s}
-@media(max-width:940px){
-  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 24px 28px;gap:18px;transform:translateY(-110%);transition:transform .4s var(--ease);box-shadow:var(--ombre)}
-  .menu.open{transform:none}
+@media(max-width:1160px){
+  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 24px 28px;gap:18px;transform:translateY(-110%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:var(--ombre)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block;z-index:60}
   .nav .btn-tel{display:none}
 }
@@ -270,6 +271,12 @@ footer a{color:var(--jaune)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+.menu a,.nav .btn,.logo small,.logo span{white-space:nowrap}
+@media(min-width:1161px){.menu{gap:18px}.menu a{font-size:.9rem}.nav .btn{padding:11px 18px;font-size:.92rem}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#activites,#apropos,#boutique,#depannage,#devis,#entretien,#infos{scroll-margin-top:74px}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -284,6 +291,42 @@ footer a{color:var(--jaune)}
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Saturday"],"opens":"09:30","closes":"12:00"}],
   "paymentAccepted":"Chèque, Espèces"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -306,7 +349,7 @@ footer a{color:var(--jaune)}
     </ul>
     <a class="btn btn-jaune btn-tel" href="tel:+33474639156">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-      04 74 63 91 56</a>
+      04&nbsp;74&nbsp;63&nbsp;91&nbsp;56</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -326,21 +369,21 @@ footer a{color:var(--jaune)}
       </div>
     </div>
     <aside class="carte-urgence" aria-label="Accès rapide dépannage">
-      <h2>Quel est votre problème ?</h2>
+      <h2>Quel est votre problème&nbsp;?</h2>
       <div class="choix-rapides">
         <button data-pb="fuite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7s6 6.6 6 11.3a6 6 0 0 1-12 0c0-4.7 6-11.3 6-11.3z"/></svg>Fuite d'eau</button>
         <button data-pb="chauffage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-11-2 3-3 4-3 6-1-1-2-2-2-4-2 2-4 5-4 9 0 4 3 7 7 7z"/></svg>Chauffage en panne</button>
         <button data-pb="eauchaude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h16M6 14v6h12v-6M9 10c0-2 2-2 2-4M13 10c0-2 2-2 2-4"/></svg>Plus d'eau chaude</button>
         <button data-pb="electromenager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 5h.01M11 5h.01"/></svg>Électroménager</button>
       </div>
-      <a class="tel-big" href="tel:+33474639156"><small>ou appelez directement</small>04 74 63 91 56</a>
+      <a class="tel-big" href="tel:+33474639156"><small>ou appelez directement</small>04&nbsp;74&nbsp;63&nbsp;91&nbsp;56</a>
     </aside>
   </div>
 </section>
 
 <div class="defile" aria-hidden="true"><div class="defile-piste">
-  <span>Installation de plomberie</span><span>Dépannage de plomberie</span><span>Installation de chauffage</span><span>Dépannage de chauffage</span><span>Entretien de chaudière</span><span>Qualification RGE</span><span>Électroménager : vente et dépannage</span><span>Quincaillerie</span>
-  <span>Installation de plomberie</span><span>Dépannage de plomberie</span><span>Installation de chauffage</span><span>Dépannage de chauffage</span><span>Entretien de chaudière</span><span>Qualification RGE</span><span>Électroménager : vente et dépannage</span><span>Quincaillerie</span>
+  <span>Installation de plomberie</span><span>Dépannage de plomberie</span><span>Installation de chauffage</span><span>Dépannage de chauffage</span><span>Entretien de chaudière</span><span>Qualification RGE</span><span>Électroménager&nbsp;: vente et dépannage</span><span>Quincaillerie</span>
+  <span>Installation de plomberie</span><span>Dépannage de plomberie</span><span>Installation de chauffage</span><span>Dépannage de chauffage</span><span>Entretien de chaudière</span><span>Qualification RGE</span><span>Électroménager&nbsp;: vente et dépannage</span><span>Quincaillerie</span>
 </div></div>
 
 <section class="apropos" id="apropos">
@@ -388,12 +431,12 @@ footer a{color:var(--jaune)}
 <section class="outil" id="depannage">
   <svg class="tuyau" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120 H300 Q340 120 340 160 V420 Q340 460 380 460 H820 Q860 460 860 420 V200 Q860 160 900 160 H1220"/><path d="M-20 600 H520 Q560 600 560 560 V520"/></svg>
   <div class="wrap">
-    <div class="titre reveal"><h2>Décrivez votre panne en 1 minute</h2><p>Trois questions, les bons réflexes en attendant, et un message prêt à envoyer : on sait tout de suite quoi apporter.</p></div>
+    <div class="titre reveal"><h2>Décrivez votre panne en 1 minute</h2><p>Trois questions, les bons réflexes en attendant, et un message prêt à envoyer&nbsp;: on sait tout de suite quoi apporter.</p></div>
     <div class="assistant reveal" id="assistant">
       <div class="etapes"><div class="actif" data-e="1">1. Le problème</div><div data-e="2">2. Les détails</div><div data-e="3">3. Envoi</div></div>
 
       <div class="panneau actif" data-p="1">
-        <h3>Qu'est-ce qui se passe ?</h3>
+        <h3>Qu'est-ce qui se passe&nbsp;?</h3>
         <div class="options" id="choixPb">
           <button class="opt" data-pb="fuite"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2.7s6 6.6 6 11.3a6 6 0 0 1-12 0c0-4.7 6-11.3 6-11.3z"/></svg>Fuite d'eau</button>
           <button class="opt" data-pb="chauffage"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-11-2 3-3 4-3 6-1-1-2-2-2-4-2 2-4 5-4 9 0 4 3 7 7 7z"/></svg>Chauffage en panne</button>
@@ -411,7 +454,7 @@ footer a{color:var(--jaune)}
       </div>
 
       <div class="panneau" data-p="3">
-        <div class="urgence" id="urgence">Fuite active : coupez l'arrivée d'eau générale avant toute chose, puis appelez directement le 04 74 63 91 56.</div>
+        <div class="urgence" id="urgence">Fuite active&nbsp;: coupez l'arrivée d'eau générale avant toute chose, puis appelez directement le 04&nbsp;74&nbsp;63&nbsp;91&nbsp;56.</div>
         <div class="reflexes"><h4>En attendant notre passage</h4><ol id="reflexes"></ol></div>
         <div class="champs">
           <input id="nom" placeholder="Votre nom" autocomplete="name">
@@ -429,7 +472,7 @@ footer a{color:var(--jaune)}
             <a class="btn btn-jaune" id="envoyer" href="#">Envoyer par mail</a>
           </div>
         </div>
-        <p class="note-outil">Les conseils affichés sont des gestes de prudence généraux ; en cas de doute, n'intervenez pas vous-même et appelez.</p>
+        <p class="note-outil">Les conseils affichés sont des gestes de prudence généraux&nbsp;; en cas de doute, n'intervenez pas vous-même et appelez.</p>
       </div>
     </div>
   </div>
@@ -440,7 +483,7 @@ footer a{color:var(--jaune)}
     <div class="entretien-texte reveal">
       <div class="titre" style="text-align:left;margin-bottom:24px"><h2 style="display:inline-block">Entretien de chaudière</h2></div>
       <p>L'entretien d'une chaudière (fioul, bois, gaz…) de 4 à 400&nbsp;kW est <strong>obligatoire une fois par an</strong> (décret n°&nbsp;2009-649). Il garde l'appareil sûr, limite les pannes en plein hiver et l'attestation est souvent demandée par l'assureur.</p>
-      <p>Indiquez la date du dernier passage : le calcul vous dit où vous en êtes, et vous pouvez ajouter le rappel dans votre agenda.</p>
+      <p>Indiquez la date du dernier passage&nbsp;: le calcul vous dit où vous en êtes, et vous pouvez ajouter le rappel dans votre agenda.</p>
       <a class="btn btn-jaune" href="#depannage" data-goto="entretien">Demander un entretien</a>
     </div>
     <div class="calc reveal">
@@ -465,7 +508,7 @@ footer a{color:var(--jaune)}
       <figure class="photo-cadre reveal"><img src="https://le-de.cdn-website.com/bd5f85d986cc4460807d561dcede8276/dms3rep/multi/opt/5cc1baa6400000bbe79e8a1b_os-82989d28-1920w.jpg" alt="Décoration de vitrine de saison" loading="lazy"><figcaption>La vitrine de saison</figcaption></figure>
     </div>
     <div class="boutique-infos">
-      <div class="info-box reveal"><h4>Horaires boutique</h4><p>Mardi et samedi, 9h30 – 12h00</p><span class="ouvert" id="etatBoutique"></span></div>
+      <div class="info-box reveal"><h4>Horaires boutique</h4><p>Mardi et samedi, 9h30&nbsp;–&#8288;&nbsp;12h00</p><span class="ouvert" id="etatBoutique"></span></div>
       <div class="info-box reveal"><h4>Moyens de paiement</h4><p>Chèque, espèces</p></div>
       <div class="info-box reveal"><h4>Adresse</h4><p>56 rue Célestin Linder<br>42780 Violay</p></div>
     </div>
@@ -474,15 +517,15 @@ footer a{color:var(--jaune)}
 
 <section id="actualites">
   <div class="wrap">
-    <div class="titre reveal"><h2>Nos actualités</h2><p>Un espace simple à tenir à jour : nouveautés en boutique, conseils de saison, fermetures exceptionnelles.</p></div>
+    <div class="titre reveal"><h2>Nos actualités</h2><p>Un espace simple à tenir à jour&nbsp;: nouveautés en boutique, conseils de saison, fermetures exceptionnelles.</p></div>
     <div class="actus">
       <article class="actu reveal">
         <img src="https://le-de.cdn-website.com/bd5f85d986cc4460807d561dcede8276/dms3rep/multi/opt/5cc1baa6400000bbe79e8a1b_os-82989d28-1920w.jpg" alt="Vitrine de saison" loading="lazy">
-        <div class="txt"><span class="tag">Boutique</span><h3>Nouveautés en boutique</h3><p>Exemple de format : une photo, deux lignes, publié en quelques secondes. Texte à rédiger avec vous.</p></div>
+        <div class="txt"><span class="tag">Boutique</span><h3>Nouveautés en boutique</h3><p>Exemple de format&nbsp;: une photo, deux lignes, publié en quelques secondes. Texte à rédiger avec vous.</p></div>
       </article>
       <article class="actu reveal">
         <div class="vide">Photo à fournir</div>
-        <div class="txt"><span class="tag">Conseil de saison</span><h3>Avant l'hiver, pensez à l'entretien de votre chaudière</h3><p>Exemple de format : un rappel utile, avec un lien direct vers la demande d'entretien.</p></div>
+        <div class="txt"><span class="tag">Conseil de saison</span><h3>Avant l'hiver, pensez à l'entretien de votre chaudière</h3><p>Exemple de format&nbsp;: un rappel utile, avec un lien direct vers la demande d'entretien.</p></div>
       </article>
     </div>
   </div>
@@ -496,7 +539,7 @@ footer a{color:var(--jaune)}
         <h3>Contact</h3>
         <ul class="contact-liste">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>56 rue Célestin Linder<br>42780 Violay</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33474639156">04 74 63 91 56</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33474639156">04&nbsp;74&nbsp;63&nbsp;91&nbsp;56</a></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:damsrival@orange.fr">damsrival@orange.fr</a></li>
         </ul>
         <h3 style="margin-top:26px">Horaires de la boutique</h3>
@@ -535,10 +578,10 @@ footer a{color:var(--jaune)}
   <div class="wrap">
     <div class="pied">
       <div><h4>SARL RIVAL DAMIEN</h4><p>Plomberie, chauffage, entretien de chaudière. Qualification RGE. Boutique électroménager et quincaillerie à Violay.</p></div>
-      <div><h4>Contact</h4><p>56 rue Célestin Linder, 42780 Violay<br><a href="tel:+33474639156">04 74 63 91 56</a><br><a href="mailto:damsrival@orange.fr">damsrival@orange.fr</a></p></div>
+      <div><h4>Contact</h4><p>56 rue Célestin Linder, 42780 Violay<br><a href="tel:+33474639156">04&nbsp;74&nbsp;63&nbsp;91&nbsp;56</a><br><a href="mailto:damsrival@orange.fr">damsrival@orange.fr</a></p></div>
       <div><h4>Liens</h4><p><a href="#depannage">Décrire ma panne</a><br><a href="#entretien">Entretien chaudière</a><br><a href="#devis">Demander un devis</a></p></div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à partir des informations publiques du site actuel de la SARL Rival Damien (textes, coordonnées, horaires, couleurs et typographie reprises du site existant). Photos : toutes issues du site actuel de l'entreprise ; la photo de l'actualité « conseil de saison » reste à fournir. Les textes marqués « exemple de format » sont à rédiger avec l'entreprise. Les conseils de l'assistant dépannage sont des gestes de prudence généraux. Mentions légales à reprendre du site actuel (SIRET 752 069 732 00028).</p>
+    <p class="mention">Maquette de démonstration réalisée à partir des informations publiques du site actuel de la SARL Rival Damien (textes, coordonnées, horaires, couleurs et typographie reprises du site existant). Photos&nbsp;: toutes issues du site actuel de l'entreprise&nbsp;; la photo de l'actualité «&nbsp;conseil de saison&nbsp;» reste à fournir. Les textes marqués «&nbsp;exemple de format&nbsp;» sont à rédiger avec l'entreprise. Les conseils de l'assistant dépannage sont des gestes de prudence généraux. Mentions légales à reprendre du site actuel (SIRET 752 069 732 00028).</p>
   </div>
 </footer>
 
@@ -621,7 +664,7 @@ dIn.oninput=()=>{
 $('#ics').onclick=()=>{
   if(!proch)return;const r=new Date(proch);r.setDate(r.getDate()-30);const p=n=>String(n).padStart(2,'0');
   const dt=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}`;
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SARL Rival Damien//Maquette//FR","BEGIN:VEVENT",`UID:${Date.now()}@rival-damien`,`DTSTAMP:${dt(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${dt(r)}`,`DTEND;VALUE=DATE:${dt(r)}`,`SUMMARY:Entretien chaudière (${$('#type').value}) — appeler SARL Rival Damien`,"DESCRIPTION:Entretien annuel obligatoire. SARL Rival Damien\\, 04 74 63 91 56\\, damsrival@orange.fr","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SARL Rival Damien//Maquette//FR","BEGIN:VEVENT",`UID:${Date.now()}@rival-damien`,`DTSTAMP:${dt(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${dt(r)}`,`SUMMARY:Entretien chaudière (${$('#type').value}) — appeler SARL Rival Damien`,"DESCRIPTION:Entretien annuel obligatoire. SARL Rival Damien\\, 04 74 63 91 56\\, damsrival@orange.fr","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='rappel-entretien-chaudiere.ics';a.click();toast('Rappel téléchargé');
 };
 

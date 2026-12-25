@@ -72,7 +72,7 @@ header.scrolled .nav .logo img{height:46px}
 .nav .btn{padding:11px 20px;font-size:.85rem}
 .burger-btn{display:none;background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px}
 @media(max-width:900px){
-  .nav ul{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);flex-direction:column;background:var(--ink);padding:110px 32px;gap:22px;transform:translateX(100%);transition:transform .4s var(--ease)}
+  .nav ul{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,86vw);flex-direction:column;background:var(--ink);padding:110px 32px;gap:22px;transform:translateX(100%);transition:transform .4s var(--ease)}
   .nav ul.open{transform:none}
   .nav ul a{font-size:1.15rem}
   .burger-btn{display:block;z-index:2}
@@ -91,7 +91,7 @@ header.scrolled .nav .logo img{height:46px}
 .hero p.lead{color:#eadfd5;margin:22px 0 30px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
 .reveal-line{display:block;overflow:hidden}
-.reveal-line>span{display:block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+.reveal-line>span{display:block;transform:translateY(135%);animation:up 1s var(--ease) forwards}
 .reveal-line:nth-child(2)>span{animation-delay:.12s}
 .reveal-line:nth-child(3)>span{animation-delay:.24s}
 @keyframes up{to{transform:none}}
@@ -282,6 +282,16 @@ footer strong{color:#e9d9c6;font-weight:500}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#carte,#galerie,#infos,#reserver{scroll-margin-top:106px}
+/* lisibilité : voile plus dense derrière le texte */
+@media (max-width:800px){.hero::after{background:linear-gradient(180deg,rgba(20,12,10,.6) 0%,rgba(20,12,10,.55) 35%,rgba(20,12,10,.88) 100%)}}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.17em -.05em -.11em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .gal figure figcaption{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -304,6 +314,42 @@ footer strong{color:#e9d9c6;font-weight:500}
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:30","closes":"21:00"}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -335,7 +381,7 @@ footer strong{color:#e9d9c6;font-weight:500}
         <span class="reveal-line"><span>L'Authentique,</span></span>
         <span class="reveal-line"><span>le fait maison à Chalmazel</span></span>
       </h1>
-      <p class="lead fade-in">Le restaurant qui vous propose un maximum de fait maison : burgers de qualité, sauce champignons, viandes marinées et d'autres suggestions qui raviront vos papilles.</p>
+      <p class="lead fade-in">Le restaurant qui vous propose un maximum de fait maison&nbsp;: burgers de qualité, sauce champignons, viandes marinées et d'autres suggestions qui raviront vos papilles.</p>
       <div class="actions fade-in">
         <a href="#reserver" class="btn light">Réserver une table <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#carte" class="btn ghost">Voir la carte</a>
@@ -345,9 +391,9 @@ footer strong{color:#e9d9c6;font-weight:500}
       <div class="status"><i class="dot" id="dot"></i><span id="statusText">Horaires du jour</span></div>
       <div id="statusSub">Réservation conseillée, surtout en pleine saison.</div>
       <dl>
-        <dt>Midi</dt><dd>tous les jours, 11h30 – 14h</dd>
-        <dt>Soir</dt><dd>du mercredi au dimanche, 18h30 – 21h</dd>
-        <dt>Tél.</dt><dd><a href="tel:+33673760951">06 73 76 09 51</a></dd>
+        <dt>Midi</dt><dd>tous les jours, 11h30&nbsp;–&#8288;&nbsp;14h</dd>
+        <dt>Soir</dt><dd>du mercredi au dimanche, 18h30&nbsp;–&#8288;&nbsp;21h</dd>
+        <dt>Tél.</dt><dd><a href="tel:+33673760951">06&nbsp;73&nbsp;76&nbsp;09&nbsp;51</a></dd>
       </dl>
     </aside>
   </div>
@@ -371,7 +417,7 @@ footer strong{color:#e9d9c6;font-weight:500}
     <div>
       <span class="script rv">Restaurant traditionnel</span>
       <h2 class="h2 rv d1">Une cuisine du Forez, simple et généreuse</h2>
-      <p class="lead rv d2" style="margin-top:18px">Au cœur du village de Chalmazel, L'Authentique sert une restauration à base de produits locaux : burgers à la tomme, à la fourme ou au saint-nectaire, entrecôte, salades, assiettes de fromages et planches apéritives.</p>
+      <p class="lead rv d2" style="margin-top:18px">Au cœur du village de Chalmazel, L'Authentique sert une restauration à base de produits locaux&nbsp;: burgers à la tomme, à la fourme ou au saint-nectaire, entrecôte, salades, assiettes de fromages et planches apéritives.</p>
       <p class="rv d2">Des burgers végétariens ou halals sont également proposés, ainsi que des plats à emporter et un menu pour les enfants. Côté boutique, une sélection de produits locaux vous attend pour prolonger le repas à la maison.</p>
       <div class="chips rv d3">
         <span class="chip">Fait maison</span><span class="chip">Burgers végétariens ou halals</span><span class="chip">Plats à emporter</span><span class="chip">Menu enfant</span><span class="chip">Wifi</span><span class="chip">Infos touristiques</span>
@@ -414,9 +460,9 @@ footer strong{color:#e9d9c6;font-weight:500}
           <div class="dish"><h3>Sorbet fraise</h3><span class="tag">Glacé</span><p>Et d'autres suggestions selon la saison.</p></div>
         </div>
         <div class="price-row rv">
-          <div><b>18 – 23 €</b><span>Menu adulte</span></div>
-          <div><b>10 €</b><span>Menu enfant</span></div>
-          <div><b>dès 11 €</b><span>Plat du jour</span></div>
+          <div><b>18&nbsp;–&nbsp;23&nbsp;€</b><span>Menu adulte</span></div>
+          <div><b>10&nbsp;€</b><span>Menu enfant</span></div>
+          <div><b>dès 11&nbsp;€</b><span>Plat du jour</span></div>
         </div>
         <p class="menu-note">Tarifs relevés sur la fiche de l'Office de Tourisme Loire Forez — carte détaillée et prix exacts à compléter par le restaurant.</p>
       </div>
@@ -429,25 +475,25 @@ footer strong{color:#e9d9c6;font-weight:500}
     <div class="resa-head">
       <span class="script rv">Réserver</span>
       <h2 class="h2 rv d1">Votre table en quelques secondes</h2>
-      <p class="lead rv d2">Choisissez le jour, le service et le nombre de couverts : seuls les créneaux d'ouverture réels sont proposés. Votre demande part directement au restaurant, qui vous la confirme.</p>
+      <p class="lead rv d2">Choisissez le jour, le service et le nombre de couverts&nbsp;: seuls les créneaux d'ouverture réels sont proposés. Votre demande part directement au restaurant, qui vous la confirme.</p>
     </div>
     <div class="resa-box rv">
       <form class="resa-form" id="resaForm" onsubmit="return false" novalidate>
         <div class="steps" aria-hidden="true"><i id="s1"></i><i id="s2"></i><i id="s3"></i><i id="s4"></i></div>
         <div class="field">
-          <span class="lab">1. Quel jour ?</span>
+          <span class="lab">1. Quel jour&nbsp;?</span>
           <div class="days" id="days" role="group" aria-label="Choix du jour"></div>
         </div>
         <div class="field">
-          <span class="lab">2. Quel service ?</span>
+          <span class="lab">2. Quel service&nbsp;?</span>
           <div class="services">
-            <button type="button" class="svc" data-svc="midi" aria-pressed="false"><b>Midi</b><span>11h30 – 14h</span></button>
-            <button type="button" class="svc" data-svc="soir" aria-pressed="false"><b>Soir</b><span id="soirInfo">18h30 – 21h</span></button>
+            <button type="button" class="svc" data-svc="midi" aria-pressed="false"><b>Midi</b><span>11h30&nbsp;–&#8288;&nbsp;14h</span></button>
+            <button type="button" class="svc" data-svc="soir" aria-pressed="false"><b>Soir</b><span id="soirInfo">18h30&nbsp;–&#8288;&nbsp;21h</span></button>
           </div>
           <div class="times" id="times" role="group" aria-label="Heure d'arrivée"></div>
         </div>
         <div class="field">
-          <span class="lab">3. Combien de couverts ?</span>
+          <span class="lab">3. Combien de couverts&nbsp;?</span>
           <div class="counters">
             <div class="counter"><span>Adultes</span><div><button type="button" data-c="ad" data-d="-1" aria-label="Retirer un adulte">−</button><output id="ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="Ajouter un adulte">+</button></div></div>
             <div class="counter"><span>Enfants</span><div><button type="button" data-c="en" data-d="-1" aria-label="Retirer un enfant">−</button><output id="en">0</output><button type="button" data-c="en" data-d="1" aria-label="Ajouter un enfant">+</button></div></div>
@@ -473,14 +519,14 @@ footer strong{color:#e9d9c6;font-weight:500}
           <p><span>Jour</span><b id="tDay">—</b></p>
           <p><span>Service</span><b id="tSvc">—</b></p>
           <p><span>Couverts</span><b id="tCov">2 adultes</b></p>
-          <p class="budget"><span>Budget menus indicatif</span><b id="tBud">36 – 46 €</b></p>
+          <p class="budget"><span>Budget menus indicatif</span><b id="tBud">36&nbsp;–&nbsp;46&nbsp;€</b></p>
         </div>
         <div class="alert" id="alert"></div>
         <div class="side-actions">
           <a class="btn light" id="sendMail" href="#" disabled>Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></a>
           <button class="btn ghost" id="ics" type="button" disabled>Ajouter à mon agenda</button>
-          <a class="btn ghost" href="tel:+33673760951">Ou appeler le 06 73 76 09 51</a>
-          <p class="mini">Demande à confirmer par le restaurant · budget calculé sur les menus (18 – 23 € adulte, 10 € enfant)</p>
+          <a class="btn ghost" href="tel:+33673760951">Ou appeler le 06&nbsp;73&nbsp;76&nbsp;09&nbsp;51</a>
+          <p class="mini">Demande à confirmer par le restaurant · budget calculé sur les menus (18&nbsp;–&nbsp;23&nbsp;€ adulte, 10&nbsp;€ enfant)</p>
         </div>
       </aside>
     </div>
@@ -493,7 +539,7 @@ footer strong{color:#e9d9c6;font-weight:500}
     <div>
       <span class="script rv">Vente de produits locaux</span>
       <h2 class="h2 rv d1">Repartez avec le goût du Forez</h2>
-      <p class="lead rv d2" style="margin-top:16px">Comme le dit le logo, L'Authentique, c'est aussi une boutique : une sélection de produits locaux à emporter, à offrir ou à rapporter de vacances.</p>
+      <p class="lead rv d2" style="margin-top:16px">Comme le dit le logo, L'Authentique, c'est aussi une boutique&nbsp;: une sélection de produits locaux à emporter, à offrir ou à rapporter de vacances.</p>
       <div class="products">
         <div class="product rv"><span class="ico">🍷</span>Apéritifs</div>
         <div class="product rv d1"><span class="ico">🫙</span>Sirops</div>
@@ -530,13 +576,13 @@ footer strong{color:#e9d9c6;font-weight:500}
       <span class="script rv">Infos pratiques</span>
       <h2 class="h2 rv d1">Horaires</h2>
       <ul class="hours rv d2" id="hours">
-        <li data-d="1"><span>Lundi</span><b>11h30 – 14h</b></li>
-        <li data-d="2"><span>Mardi</span><b>11h30 – 14h</b></li>
-        <li data-d="3"><span>Mercredi</span><b>11h30 – 14h · 18h30 – 21h</b></li>
-        <li data-d="4"><span>Jeudi</span><b>11h30 – 14h · 18h30 – 21h</b></li>
-        <li data-d="5"><span>Vendredi</span><b>11h30 – 14h · 18h30 – 21h</b></li>
-        <li data-d="6"><span>Samedi</span><b>11h30 – 14h · 18h30 – 21h</b></li>
-        <li data-d="0"><span>Dimanche</span><b>11h30 – 14h · 18h30 – 21h</b></li>
+        <li data-d="1"><span>Lundi</span><b>11h30&nbsp;–&#8288;&nbsp;14h</b></li>
+        <li data-d="2"><span>Mardi</span><b>11h30&nbsp;–&#8288;&nbsp;14h</b></li>
+        <li data-d="3"><span>Mercredi</span><b>11h30&nbsp;–&#8288;&nbsp;14h · 18h30&nbsp;–&#8288;&nbsp;21h</b></li>
+        <li data-d="4"><span>Jeudi</span><b>11h30&nbsp;–&#8288;&nbsp;14h · 18h30&nbsp;–&#8288;&nbsp;21h</b></li>
+        <li data-d="5"><span>Vendredi</span><b>11h30&nbsp;–&#8288;&nbsp;14h · 18h30&nbsp;–&#8288;&nbsp;21h</b></li>
+        <li data-d="6"><span>Samedi</span><b>11h30&nbsp;–&#8288;&nbsp;14h · 18h30&nbsp;–&#8288;&nbsp;21h</b></li>
+        <li data-d="0"><span>Dimanche</span><b>11h30&nbsp;–&#8288;&nbsp;14h · 18h30&nbsp;–&#8288;&nbsp;21h</b></li>
       </ul>
       <p style="margin-top:14px;font-size:.9rem">Ouvert toute l'année. Possibilité d'ouverture d'autres soirs sur réservation 48 heures à l'avance, sauf jour de fermeture exceptionnelle.</p>
       <div class="services-list"><span class="chip">Carte bancaire</span><span class="chip">Chèque</span><span class="chip">Espèces</span></div>
@@ -546,7 +592,7 @@ footer strong{color:#e9d9c6;font-weight:500}
       <h2 class="h2 rv d1">Contact</h2>
       <div class="contact-list rv d2">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>17 rue de la Mairie<br>42920 Chalmazel-Jeansagnière</span></div>
-        <a href="tel:+33673760951"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06 73 76 09 51</span></a>
+        <a href="tel:+33673760951"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>06&nbsp;73&nbsp;76&nbsp;09&nbsp;51</span></a>
         <a href="mailto:remiviallon@outlook.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span>remiviallon@outlook.fr</span></a>
       </div>
       <div class="map rv d3"><iframe title="Plan d'accès — L'Authentique, Chalmazel" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=3.8406%2C45.6986%2C3.8606%2C45.7086&amp;layer=mapnik&amp;marker=45.703594%2C3.850636"></iframe></div>
@@ -557,11 +603,11 @@ footer strong{color:#e9d9c6;font-weight:500}
 <section class="final">
   <div class="wrap">
     <img class="logo-big rv" src="https://www.authentiquerestaurant.fr/images/logo.webp" alt="" loading="lazy">
-    <span class="script rv">On vous garde une table ?</span>
+    <span class="script rv">On vous garde une table&nbsp;?</span>
     <h2 class="h2 rv d1">En pleine saison, la réservation est fortement conseillée</h2>
     <div class="actions rv d2">
       <a href="#reserver" class="btn light">Réserver en ligne</a>
-      <a href="tel:+33673760951" class="btn ghost">06 73 76 09 51</a>
+      <a href="tel:+33673760951" class="btn ghost">06&nbsp;73&nbsp;76&nbsp;09&nbsp;51</a>
     </div>
   </div>
 </section>
@@ -569,8 +615,8 @@ footer strong{color:#e9d9c6;font-weight:500}
 
 <footer>
   <div class="wrap">
-    <p><strong>L'Authentique</strong> — Restauration, vente de produits locaux · 17 rue de la Mairie, 42920 Chalmazel-Jeansagnière · 06 73 76 09 51</p>
-    <p><strong>Maquette de démonstration, non contractuelle.</strong> Le site actuel étant en maintenance, les couleurs (bordeaux du site) et les polices (Alexandria, La Belle Aurore) ont été relevées dans sa feuille de style encore en ligne, et le logo est celui du site : la structure des rubriques est donc reconstruite et reste ajustable. Informations (horaires, tarifs, produits) reprises de la fiche de l'Office de Tourisme Loire Forez ; carte détaillée et prix exacts à compléter. Toutes les photos sont celles publiées par le restaurant sur cette fiche ; aucune photo d'illustration n'a été ajoutée. Les demandes de réservation de la maquette ouvrent un mail pré-rempli, à confirmer par le restaurant.</p>
+    <p><strong>L'Authentique</strong> — Restauration, vente de produits locaux · 17 rue de la Mairie, 42920 Chalmazel-Jeansagnière · 06&nbsp;73&nbsp;76&nbsp;09&nbsp;51</p>
+    <p><strong>Maquette de démonstration, non contractuelle.</strong> Le site actuel étant en maintenance, les couleurs (bordeaux du site) et les polices (Alexandria, La Belle Aurore) ont été relevées dans sa feuille de style encore en ligne, et le logo est celui du site&nbsp;: la structure des rubriques est donc reconstruite et reste ajustable. Informations (horaires, tarifs, produits) reprises de la fiche de l'Office de Tourisme Loire Forez&nbsp;; carte détaillée et prix exacts à compléter. Toutes les photos sont celles publiées par le restaurant sur cette fiche&nbsp;; aucune photo d'illustration n'a été ajoutée. Les demandes de réservation de la maquette ouvrent un mail pré-rempli, à confirmer par le restaurant.</p>
   </div>
 </footer>
 
@@ -667,7 +713,7 @@ footer strong{color:#e9d9c6;font-weight:500}
     $('#tDay').textContent=dTxt;
     $('#tSvc').textContent=st.svc?(st.svc==='midi'?'Midi':'Soir')+(st.time?' · '+st.time:''):'—';
     $('#tCov').textContent=`${st.ad} adulte${st.ad>1?'s':''}${st.en?` + ${st.en} enfant${st.en>1?'s':''}`:''}`;
-    $('#tBud').textContent=`${st.ad*18+st.en*10} – ${st.ad*23+st.en*10} €`;
+    $('#tBud').textContent=`${st.ad*18+st.en*10} – ${st.ad*23+st.en*10} €`;
     if(msgAlert){alert.textContent=msgAlert;alert.classList.add('show')}
     const nom=$('#nom').value.trim(),tel=$('#tel').value.trim();
     const filled=[!!st.date,!!st.svc&&!!st.time,true,!!nom&&!!tel];

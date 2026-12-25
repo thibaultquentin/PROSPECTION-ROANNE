@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Ets Corgier Ruivard — Charpentier, couvreur, menuisier | Saint-Just-d'Avray (69)</title>
 <meta name="description" content="Charpente traditionnelle en bois massif, couverture, zinguerie, menuiseries, escaliers et ossature bois à Saint-Just-d'Avray, dans le Rhône. Entreprise familiale depuis 1890.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +227,20 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#projet,#savoir-faire{scroll-margin-top:76px}
+/* petit téléphone : le nom et le bouton de l'en-tête restent entiers */
+@media(max-width:480px){.burger{white-space:nowrap;padding:10px 4px}.brand{gap:10px}.brand img{width:70px}.brand b{font-size:16px}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:0;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(44,41,40,.55) 38%,rgba(44,41,40,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(44,41,40,.55)}}
+.hero .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie figure figcaption{opacity:1;transform:none}
+}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -242,6 +257,42 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
   "address":{"@type":"PostalAddress","streetAddress":"681 chemin de la Terrasse, Le Perret","postalCode":"69870","addressLocality":"Saint-Just-d'Avray","addressRegion":"Rhône","addressCountry":"FR"},
   "areaServed":[{"@type":"AdministrativeArea","name":"Rhône (69)"}]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -277,7 +328,7 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
     <p class="lead">Charpente traditionnelle en bois massif de pays, scié dans la région et taillé dans notre atelier. Couverture, zinguerie, menuiseries, escaliers et ossature bois, en neuf comme en rénovation.</p>
     <div class="ctas">
       <a class="btn btn-cuivre" href="#projet">Décrire mon projet →</a>
-      <a class="btn btn-ligne" href="tel:+33474715358">04 74 71 53 58</a>
+      <a class="btn btn-ligne" href="tel:+33474715358">04&nbsp;74&nbsp;71&nbsp;53&nbsp;58</a>
     </div>
     <div class="savoirs" aria-label="Nos savoir-faire">
       <span><i>✓</i>Neuf</span><span><i>✓</i>Rénovation</span><span><i>✓</i>Isolation</span>
@@ -298,7 +349,7 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
       <div class="rv">
         <p class="eyebrow">Notre histoire</p>
         <div class="annee" data-count="1890">1890</div>
-        <p class="citation">« L'entreprise a été créée en 1890 par mon arrière-grand-père Jean Marie Corgier, ses fils lui ont succédé puis mon oncle. Après une expérience sur Grenoble en menuiseries aluminium, je décide de reprendre l'entreprise familiale en 2004. »</p>
+        <p class="citation">«&nbsp;L'entreprise a été créée en 1890 par mon arrière-grand-père Jean Marie Corgier, ses fils lui ont succédé puis mon oncle. Après une expérience sur Grenoble en menuiseries aluminium, je décide de reprendre l'entreprise familiale en 2004.&nbsp;»</p>
         <p class="signature">Rémi Ruivard</p>
         <p class="sous" style="margin-top:14px">L'Ets Corgier Ruivard est spécialisé depuis toujours en charpente, couverture, zinguerie, en menuiseries extérieures et intérieures. Nous évoluons désormais pour proposer à notre clientèle des matériaux plus écologiques et plus performants afin de réaliser des économies d'énergie.</p>
         <div class="badge-rge"><b>RGE</b> Qualibat · logo affiché sur le site actuel</div>
@@ -324,20 +375,20 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
   <div class="wrap">
     <p class="eyebrow rv">Préparer mon projet</p>
     <h2 class="rv">Votre demande, prête en quatre étapes</h2>
-    <p class="sous rv">Choisissez vos travaux et vos matériaux : Rémi Ruivard reçoit une demande complète et vous rappelle pour en parler. Pour un escalier, vous voyez tout de suite l'essence et le style de balustres choisis.</p>
+    <p class="sous rv">Choisissez vos travaux et vos matériaux&nbsp;: Rémi Ruivard reçoit une demande complète et vous rappelle pour en parler. Pour un escalier, vous voyez tout de suite l'essence et le style de balustres choisis.</p>
 
     <div class="config">
       <div class="etapes" aria-live="polite">
         <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
         <div class="step active" data-step="1">
-          <h3>1. Quels travaux ?</h3>
+          <h3>1. Quels travaux&nbsp;?</h3>
           <p class="aide">Plusieurs choix possibles.</p>
           <div class="choix" id="choixTravaux"></div>
         </div>
 
         <div class="step" data-step="2">
-          <h3>2. Neuf ou rénovation ?</h3>
+          <h3>2. Neuf ou rénovation&nbsp;?</h3>
           <p class="aide">Construction neuve, rénovation d'un bâtiment existant, ou travaux d'isolation.</p>
           <div class="pills" id="choixNature">
             <button class="pill" aria-pressed="false" data-v="Neuf">Neuf</button>
@@ -356,7 +407,7 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
 
         <div class="step" data-step="3">
           <h3>3. Vos matériaux</h3>
-          <p class="aide">Les choix proposés sont ceux que l'entreprise réalise. Rien n'est figé : on en discute ensemble.</p>
+          <p class="aide">Les choix proposés sont ceux que l'entreprise réalise. Rien n'est figé&nbsp;: on en discute ensemble.</p>
           <div id="materiaux"></div>
         </div>
 
@@ -382,7 +433,7 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
       <aside class="recap" aria-label="Récapitulatif de la demande">
         <h3>Ma demande <small>en direct</small></h3>
         <ul id="recapListe"><li class="vide">Vos choix s'afficheront ici au fur et à mesure.</li></ul>
-        <p class="note">Aucun prix n'est affiché : chaque chantier fait l'objet d'un devis. Les travaux d'isolation peuvent ouvrir droit aux aides à la rénovation énergétique en vigueur — l'entreprise vous indique lesquelles au moment du devis.</p>
+        <p class="note">Aucun prix n'est affiché&nbsp;: chaque chantier fait l'objet d'un devis. Les travaux d'isolation peuvent ouvrir droit aux aides à la rénovation énergétique en vigueur — l'entreprise vous indique lesquelles au moment du devis.</p>
         <div class="ok" id="ok">Demande préparée. Votre messagerie s'ouvre avec le récapitulatif adressé à l'entreprise.</div>
       </aside>
     </div>
@@ -406,8 +457,8 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
     <div class="grid">
       <div class="coord rv">
         <div><b>Adresse</b>Ets Corgier Ruivard<br>681 chemin de la Terrasse, Le Perret<br>69870 Saint-Just-d'Avray</div>
-        <div><b>Téléphone</b><a href="tel:+33474715358">04 74 71 53 58</a></div>
-        <div><b>Fax</b>04 74 71 54 07</div>
+        <div><b>Téléphone</b><a href="tel:+33474715358">04&nbsp;74&nbsp;71&nbsp;53&nbsp;58</a></div>
+        <div><b>Fax</b>04&nbsp;74&nbsp;71&nbsp;54&nbsp;07</div>
         <div><b>Mail</b><a href="mailto:remi.ruivard@wanadoo.fr">remi.ruivard@wanadoo.fr</a></div>
         <div><a class="btn btn-cuivre" href="#projet" style="border:0">Préparer mon projet →</a></div>
       </div>
@@ -421,9 +472,9 @@ footer .mention{margin-top:18px;font-size:12.5px;color:#a9a09a;border-top:1px so
 
 <footer>
   <div class="wrap">
-    <b style="color:#fff">Ets Corgier Ruivard</b> — 681 chemin de la Terrasse, Le Perret 69870 Saint-Just-d'Avray — 04 74 71 53 58 — Fax : 04 74 71 54 07 — remi.ruivard@wanadoo.fr
+    <b style="color:#fff">Ets Corgier Ruivard</b> — 681 chemin de la Terrasse, Le Perret 69870 Saint-Just-d'Avray — 04&nbsp;74&nbsp;71&nbsp;53&nbsp;58 — Fax&nbsp;: 04&nbsp;74&nbsp;71&nbsp;54&nbsp;07 — remi.ruivard@wanadoo.fr
     <div class="liens"><a href="#accueil">Accueil</a><a href="#savoir-faire">Charpente Couverture Zinguerie</a><a href="#savoir-faire">Escalier</a><a href="#savoir-faire">Menuiserie</a><a href="#savoir-faire">Ossature Bois</a><a href="#savoir-faire">Véranda</a><a href="#contact">Contact</a><a href="#contact">Mentions légales</a></div>
-    <p class="mention">Maquette de démonstration non contractuelle, réalisée à partir du site actuel ets-corgier-ruivard.fr. Toutes les photos sont celles publiées par l'entreprise sur son site actuel ; textes et intitulés repris de ce site. Couleurs (anthracite et cuivre) relevées à l'écran sur le site actuel : elles sont approchées et ajustables. Le formulaire prépare un mail à l'entreprise, il n'envoie rien automatiquement. Aucun avis client, chiffre ou tarif n'a été ajouté.</p>
+    <p class="mention">Maquette de démonstration non contractuelle, réalisée à partir du site actuel ets-corgier-ruivard.fr. Toutes les photos sont celles publiées par l'entreprise sur son site actuel&nbsp;; textes et intitulés repris de ce site. Couleurs (anthracite et cuivre) relevées à l'écran sur le site actuel&nbsp;: elles sont approchées et ajustables. Le formulaire prépare un mail à l'entreprise, il n'envoie rien automatiquement. Aucun avis client, chiffre ou tarif n'a été ajouté.</p>
   </div>
 </footer>
 

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Monier Génie Clim — Chauffagiste RGE à Yzeure et Moulins | Pompe à chaleur, chaudière, climatisation</title>
 <meta name="description" content="Monier Génie Clim, chauffagiste certifié RGE Qualibat à Yzeure, près de Moulins (Allier) : pompes à chaleur air-eau, géothermiques et air-air, chaudières à condensation, chauffage bois, chauffe-eau thermodynamique, VMC double flux.">
 <script type="application/ld+json">
@@ -210,8 +211,8 @@ footer a{color:#fff;text-decoration:none}
   .hero-grid,.tool,.trust,.contact{grid-template-columns:1fr}
   .svc-grid{grid-template-columns:1fr 1fr}
   .f-grid{grid-template-columns:1fr}
-  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);padding:10px 16px 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);padding:10px 16px 20px;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility 0s .35s;z-index:-1}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .menu a{display:block;padding:14px 0;font-size:17px}
   .burger{display:block}
   .nav .btn-warm{display:none}
@@ -230,7 +231,47 @@ footer a{color:#fff;text-decoration:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact{scroll-margin-top:74px}
+/* outil : les étiquettes passent sous le titre au lieu de sortir de l'écran */
+.tool>*{min-width:0}@media(max-width:640px){.result{padding:22px 18px}.reco h5{flex-wrap:wrap}.badge{white-space:normal}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -261,10 +302,10 @@ footer a{color:#fff;text-decoration:none}
       <div>
         <span class="eyebrow rv"><i></i>Entreprise certifiée RGE Qualibat</span>
         <h1 class="rv d1">Le bon <span class="temp" id="tempWord">confort</span>,<br>été comme hiver.</h1>
-        <p class="lead rv d2">Chauffagiste à Yzeure, aux portes de Moulins : pompes à chaleur, chaudières à condensation, chauffage au bois, climatisation et ventilation, de l'étude à la mise en service.</p>
+        <p class="lead rv d2">Chauffagiste à Yzeure, aux portes de Moulins&nbsp;: pompes à chaleur, chaudières à condensation, chauffage au bois, climatisation et ventilation, de l'étude à la mise en service.</p>
         <div class="hero-ctas rv d3">
           <a href="#orientation" class="btn btn-warm">Trouver ma solution →</a>
-          <a href="tel:+33470443275" class="btn btn-ghost">04 70 44 32 75</a>
+          <a href="tel:+33470443275" class="btn btn-ghost">04&nbsp;70&nbsp;44&nbsp;32&nbsp;75</a>
         </div>
         <div class="hero-facts rv d3">
           <div class="fact"><b>4,9/5</b><span>20 avis vérifiés (Effy)</span></div>
@@ -285,7 +326,7 @@ footer a{color:#fff;text-decoration:none}
             <input type="range" id="dial" min="16" max="26" value="20" step="1" aria-describedby="dialMsg">
           </div>
         </div>
-        <p class="dial-msg" id="dialMsg">Faites glisser : nos équipements couvrent le chauffage, l'eau chaude, la climatisation et le renouvellement d'air.</p>
+        <p class="dial-msg" id="dialMsg">Faites glisser&nbsp;: nos équipements couvrent le chauffage, l'eau chaude, la climatisation et le renouvellement d'air.</p>
       </div>
     </div>
   </section>
@@ -396,7 +437,7 @@ footer a{color:#fff;text-decoration:none}
           </div>
         </div>
         <div class="result rv d1" id="result" aria-live="polite">
-          <p class="empty">Répondez aux trois questions : les solutions adaptées s'affichent ici.</p>
+          <p class="empty">Répondez aux trois questions&nbsp;: les solutions adaptées s'affichent ici.</p>
         </div>
       </div>
     </div>
@@ -413,10 +454,10 @@ footer a{color:#fff;text-decoration:none}
         <span class="kicker">Avis clients</span>
         <div class="score"><b>4,9</b><div><div class="stars" aria-label="4,9 sur 5">★★★★★</div><small style="color:var(--muted)">20 avis vérifiés sur Effy</small></div></div>
         <div class="quotes">
-          <div class="quote">« Entreprise très compétente. Personnel efficace et rapide. »<small>Avis vérifié, décembre 2024</small></div>
-          <div class="quote">« Entreprise que je recommande sans hésiter »<small>Avis vérifié, mars 2022</small></div>
-          <div class="quote">« Tout s'est bien passé dans les temps »<small>Avis vérifié, septembre 2021</small></div>
-          <div class="quote">« Satisfait de leur travail »<small>Avis vérifié, septembre 2020</small></div>
+          <div class="quote">«&nbsp;Entreprise très compétente. Personnel efficace et rapide.&nbsp;»<small>Avis vérifié, décembre 2024</small></div>
+          <div class="quote">«&nbsp;Entreprise que je recommande sans hésiter&nbsp;»<small>Avis vérifié, mars 2022</small></div>
+          <div class="quote">«&nbsp;Tout s'est bien passé dans les temps&nbsp;»<small>Avis vérifié, septembre 2021</small></div>
+          <div class="quote">«&nbsp;Satisfait de leur travail&nbsp;»<small>Avis vérifié, septembre 2020</small></div>
         </div>
       </div>
     </div>
@@ -430,8 +471,8 @@ footer a{color:#fff;text-decoration:none}
       </div>
       <div class="contact">
         <div class="c-card rv">
-          <div class="c-line"><div class="c-ico" aria-hidden="true">📞</div><div><b>Téléphone</b><a href="tel:+33470443275">04 70 44 32 75</a></div></div>
-          <div class="c-line"><div class="c-ico" aria-hidden="true">✉</div><div><b>E-mail</b><a href="mailto:rodrigues@moniergenieclim.fr">rodrigues@moniergenieclim.fr</a></div></div>
+          <div class="c-line"><div class="c-ico" aria-hidden="true">📞</div><div><b>Téléphone</b><a href="tel:+33470443275">04&nbsp;70&nbsp;44&nbsp;32&nbsp;75</a></div></div>
+          <div class="c-line"><div class="c-ico" aria-hidden="true">✉</div><div><b>E-mail</b><a href="mailto:rodrigues@moniergenieclim.fr">rodrigues@<wbr>moniergenieclim.fr</a></div></div>
           <div class="c-line"><div class="c-ico" aria-hidden="true">📍</div><div><b>Adresse</b>Parc de Mothe, rue des Époux Contoux<br>03400 Yzeure</div></div>
           <div class="photo-empty">Photo de l'équipe ou des locaux<br>à fournir par le client</div>
         </div>
@@ -460,10 +501,10 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap">
     <div class="f-grid">
       <div><h4>Monier Génie Clim</h4><p>Chauffage, climatisation, eau chaude et ventilation à Yzeure, près de Moulins (Allier). Entreprise certifiée RGE Qualibat.</p></div>
-      <div><h4>Contact</h4><p><a href="tel:+33470443275">04 70 44 32 75</a><br><a href="mailto:rodrigues@moniergenieclim.fr">rodrigues@moniergenieclim.fr</a></p></div>
+      <div><h4>Contact</h4><p><a href="tel:+33470443275">04&nbsp;70&nbsp;44&nbsp;32&nbsp;75</a><br><a href="mailto:rodrigues@moniergenieclim.fr">rodrigues@moniergenieclim.fr</a></p></div>
       <div><h4>Adresse</h4><p>Parc de Mothe, rue des Époux Contoux<br>03400 Yzeure</p></div>
     </div>
-    <p class="f-note">Maquette de démonstration réalisée sans le site de l'entreprise, qui n'était pas accessible : logo, couleurs et typographies sont proposés et se changent en quelques lignes. Toutes les photos sont des photos d'illustration (Unsplash) en attendant les photos de chantiers de l'entreprise ; la photo de l'équipe reste à fournir. Avis cités : plateforme Effy. Les indications sur les aides de l'outil d'orientation reflètent les règles de MaPrimeRénov' par geste en vigueur depuis le 1er septembre 2026, sont indicatives et non contractuelles, et doivent être confirmées pour chaque dossier.</p>
+    <p class="f-note">Maquette de démonstration réalisée sans le site de l'entreprise, qui n'était pas accessible&nbsp;: logo, couleurs et typographies sont proposés et se changent en quelques lignes. Toutes les photos sont des photos d'illustration (Unsplash) en attendant les photos de chantiers de l'entreprise&nbsp;; la photo de l'équipe reste à fournir. Avis cités&nbsp;: plateforme Effy. Les indications sur les aides de l'outil d'orientation reflètent les règles en vigueur depuis le 11 décembre 2026 (fin de MaPrimeRénov' par geste, prime énergie renforcée), sont indicatives et non contractuelles, et doivent être confirmées pour chaque dossier.</p>
   </div>
 </footer>
 
@@ -505,10 +546,10 @@ footer a{color:#fff;text-decoration:none}
   // outil d'orientation
   var ans={};
   var S={
-    pac_ae:{t:'PAC air-eau',d:'Remplace la chaudière sur vos radiateurs existants, produit aussi l\'eau chaude.',aid:['ok','Aide MaPrimeRénov\' par geste possible']},
-    pac_geo:{t:'PAC géothermique',d:'Capte la chaleur du sol : il faut du terrain pour les capteurs.',aid:['ok','Aide MaPrimeRénov\' par geste possible']},
+    pac_ae:{t:'PAC air-eau',d:'Remplace la chaudière sur vos radiateurs existants, produit aussi l\'eau chaude.',aid:['ok','Prime énergie (CEE) renforcée']},
+    pac_geo:{t:'PAC géothermique',d:'Capte la chaleur du sol : il faut du terrain pour les capteurs.',aid:['ok','Prime énergie (CEE) renforcée']},
     pac_aa:{t:'PAC air-air (climatisation)',d:'Chauffe l\'hiver et rafraîchit l\'été, pièce par pièce.',aid:['no','Plus d\'aide par geste (rénovation d\'ampleur seulement)']},
-    hyb:{t:'PAC hybride',d:'Associe une pompe à chaleur et une chaudière en appoint.',aid:['no','Plus financée par MaPrimeRénov\' (appoint fossile)']},
+    hyb:{t:'PAC hybride',d:'Associe une pompe à chaleur et une chaudière en appoint.',aid:['no','Prime énergie : à vérifier']},
     gaz:{t:'Chaudière gaz à condensation',d:'Remplacement simple d\'une ancienne chaudière gaz, meilleur rendement.',aid:['no','Pas d\'aide MaPrimeRénov\'']},
     fioul:{t:'Chaudière fioul à condensation',d:'Modernisation d\'une installation fioul existante.',aid:['no','Pas d\'aide MaPrimeRénov\'']},
     bois_ch:{t:'Chaudière bois',d:'Chauffage central au bois pour les maisons avec place de stockage.',aid:['chk','Aides : à vérifier selon l\'équipement']},
@@ -540,9 +581,11 @@ footer a{color:#fff;text-decoration:none}
   function render(){
     if(!ans.energie||!ans.priorite||!ans.terrain)return;
     var keys=reco(),h='<span class="kicker">Solutions adaptées</span>';
-    keys.forEach(function(k){var s=S[k];var c=s.aid[0]==='ok'?'b-ok':s.aid[0]==='no'?'b-no':'b-chk';
-      h+='<div class="reco"><h5>'+s.t+'<span class="badge '+c+'">'+s.aid[1]+'</span></h5><p>'+s.d+'</p></div>';});
-    h+='<div class="result-foot"><a class="btn btn-warm" href="#contact" id="toDevis">Demander un devis pour ce projet →</a><small>Indications générales : la solution définitive se décide après visite. Règles d\'aides en vigueur depuis le 1er septembre 2026, à confirmer pour votre dossier.</small></div>';
+    /* la prime renforcée suppose de remplacer une chaudière fioul ou gaz */
+    var chaudiere=ans.energie==='fioul'||ans.energie==='gaz';
+    keys.forEach(function(k){var s=S[k],aid=s.aid[0]==='ok'&&!chaudiere?['chk',ans.energie==='neuf'?'Pas de prime en construction neuve':'Prime énergie : à vérifier']:s.aid;var c=aid[0]==='ok'?'b-ok':aid[0]==='no'?'b-no':'b-chk';
+      h+='<div class="reco"><h5>'+s.t+'<span class="badge '+c+'">'+aid[1]+'</span></h5><p>'+s.d+'</p></div>';});
+    h+='<div class="result-foot"><a class="btn btn-warm" href="#contact" id="toDevis">Demander un devis pour ce projet →</a><small>Indications générales : la solution définitive se décide après visite. Règles d\'aides en vigueur depuis le 11 décembre 2026, à confirmer pour votre dossier.</small></div>';
     res.innerHTML=h;
     document.getElementById('toDevis').addEventListener('click',function(){
       var lab={fioul:'chaudière fioul',gaz:'chaudière gaz',elec:'chauffage électrique',bois:'chauffage bois',neuf:'construction neuve'};

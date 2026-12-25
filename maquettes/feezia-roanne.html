@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Féezia — Magasin de fête à Roanne et Andrézieux | Déguisements, ballons, déco</title>
 <meta name="description" content="Féezia, partenaire de vos fêtes à Roanne (rue de Charlieu) et Andrézieux-Bouthéon : déguisements, ballons et hélium, décoration de table et de salle, dragées.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,6 +213,8 @@ footer .links a:hover{color:var(--vert)}
 footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--vert);color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;transition:transform .35s,opacity .35s;z-index:99;opacity:0;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
+/* questions : la croix tourne sur place, sans se décaler */
+summary::after{align-self:flex-start;flex:none}
 </style>
 <script type="application/ld+json">
 {
@@ -232,6 +235,42 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
      "areaServed":["Andrézieux-Bouthéon","Saint-Étienne","Plaine du Forez"]}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -261,14 +300,14 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
   <div class="wrap">
     <div>
       <h1>Féezia</h1>
-      <p class="base">Partenaire de vos fêtes !</p>
+      <p class="base">Partenaire de vos fêtes&nbsp;!</p>
       <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="lead">Plus de 6 000 références de produits festifs, à Roanne et à Andrézieux-Bouthéon : déguisements, ballons et hélium, décoration de table et de salle, cake design, dragées. Mariage, anniversaire, soirée costumée, dîner entre amis… votre fête doit être unique !</p>
+      <p class="lead">Plus de 6 000 références de produits festifs, à Roanne et à Andrézieux-Bouthéon&nbsp;: déguisements, ballons et hélium, décoration de table et de salle, cake design, dragées. Mariage, anniversaire, soirée costumée, dîner entre amis… votre fête doit être unique&nbsp;!</p>
       <div class="ctas">
         <a class="btn btn-v" href="#ballons">Calculer mes ballons &amp; mon hélium</a>
         <a class="btn btn-o" href="#magasins">Horaires des magasins</a>
       </div>
-      <div class="status"><span class="dot" id="heroDot"></span><span id="heroStatus">Magasins ouverts du lundi au samedi, 10h-12h et 14h-19h</span></div>
+      <div class="status"><span class="dot" id="heroDot"></span><span id="heroStatus">Magasins ouverts du lundi au samedi, 10h-&#8288;12h et 14h-&#8288;19h</span></div>
     </div>
     <figure class="hero-card rv">
       <img src="https://feezia.com/wp-content/uploads/2021/09/Roanne_mag.png" alt="Le magasin Féezia, 199 rue de Charlieu à Roanne">
@@ -329,17 +368,17 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
       <article class="svc rv" style="--c:var(--vert)">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 4.4 3.6 8 7 8s7-3.6 7-8a7 7 0 0 0-7-7zm-1 16-1 2h4l-1-2h-2zm1 2v2"/></svg></div>
         <h3>Location hélium</h3>
-        <p>Bouteilles d'hélium en vente (15 et 30 ballons de 30 cm) ou en location : consignées, elles gonflent environ 170 à 200 ballons de 30 cm. À retirer le vendredi ou le samedi, à rapporter le lundi ou le mardi suivant.</p>
+        <p>Bouteilles d'hélium en vente (15 et 30 ballons de 30&nbsp;cm) ou en location&nbsp;: consignées, elles gonflent environ 170 à 200 ballons de 30&nbsp;cm. À retirer le vendredi ou le samedi, à rapporter le lundi ou le mardi suivant.</p>
       </article>
       <article class="svc rv" style="--c:var(--violet)">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21c0-9 4-15 9-15s9 6 9 15h-2c0-7.5-3.2-13-7-13S5 13.5 5 21H3zm8-19h2v3h-2z"/></svg></div>
         <h3>Arches à ballons &amp; gonfleur</h3>
-        <p>Arches, arbres et cœurs à ballons : toutes les structures pour votre anniversaire ou votre mariage. Et pour ceux qui ont peur de manquer de souffle, des gonfleurs électriques en location.</p>
+        <p>Arches, arbres et cœurs à ballons&nbsp;: toutes les structures pour votre anniversaire ou votre mariage. Et pour ceux qui ont peur de manquer de souffle, des gonfleurs électriques en location.</p>
       </article>
       <article class="svc rv" style="--c:var(--orange)">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16v2H4zm2-6h12v5H6zm2-5h8v4H8zm3-6h2v5h-2z"/></svg></div>
         <h3>Location pièce montée</h3>
-        <p>Pour compléter le rayon cake design, des supports de pièces montées à louer : anniversaire, mariage, baptême, baby shower ou tout autre événement.</p>
+        <p>Pour compléter le rayon cake design, des supports de pièces montées à louer&nbsp;: anniversaire, mariage, baptême, baby shower ou tout autre événement.</p>
       </article>
     </div>
   </div>
@@ -348,14 +387,14 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
 <section id="ballons">
   <div class="wrap">
     <p class="kicker rv">Nouveau — calculateur en ligne</p>
-    <h2 class="rv">Combien de ballons, quelle bouteille d'hélium ?</h2>
-    <p class="intro rv">Composez votre décor, indiquez la date de la fête : le calculateur reprend les repères donnés par l'équipe Féezia et vous dit quoi prévoir, et quand passer en magasin.</p>
+    <h2 class="rv">Combien de ballons, quelle bouteille d'hélium&nbsp;?</h2>
+    <p class="intro rv">Composez votre décor, indiquez la date de la fête&nbsp;: le calculateur reprend les repères donnés par l'équipe Féezia et vous dit quoi prévoir, et quand passer en magasin.</p>
 
     <div class="tool">
       <div class="panel rv">
         <h3>1. Votre décor</h3>
-        <p class="hint">Repères Féezia : arche 150 à 200 ballons latex 30 cm, colonne 100, arche cœur environ 150.</p>
-        <div class="deco-row"><div><strong>Arche à ballons</strong><em>150 à 200 ballons latex 30 cm</em></div><div class="stepper" data-k="arche"><button type="button" data-d="-1" aria-label="Moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
+        <p class="hint">Repères Féezia&nbsp;: arche 150 à 200 ballons latex 30&nbsp;cm, colonne 100, arche cœur environ 150.</p>
+        <div class="deco-row"><div><strong>Arche à ballons</strong><em>150 à 200 ballons latex 30&nbsp;cm</em></div><div class="stepper" data-k="arche"><button type="button" data-d="-1" aria-label="Moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
         <div class="deco-row"><div><strong>Colonne à ballons</strong><em>environ 100 ballons</em></div><div class="stepper" data-k="colonne"><button type="button" data-d="-1" aria-label="Moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
         <div class="deco-row"><div><strong>Arche cœur</strong><em>environ 150 ballons</em></div><div class="stepper" data-k="coeur"><button type="button" data-d="-1" aria-label="Moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
         <div class="deco-row"><div><strong>Ballons à l'hélium (latex)</strong><em>par 5, pour les bouquets et lâchers</em></div><div class="stepper" data-k="helium" data-step="5"><button type="button" data-d="-1" aria-label="Moins">−</button><output>0</output><button type="button" data-d="1" aria-label="Plus">+</button></div></div>
@@ -380,10 +419,10 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
 
       <div class="panel result rv" aria-live="polite">
         <h3>Votre estimation</h3>
-        <div class="big"><b id="total">0</b><span>ballons latex 30 cm</span></div>
+        <div class="big"><b id="total">0</b><span>ballons latex 30&nbsp;cm</span></div>
         <p class="hint" id="detail">Ajoutez un élément de décor pour commencer.</p>
 
-        <div class="reco" id="reco"><h4>Hélium</h4><p>Pas d'hélium nécessaire pour l'instant : les arches et colonnes se gonflent à l'air (gonfleur électrique en location).</p></div>
+        <div class="reco" id="reco"><h4>Hélium</h4><p>Pas d'hélium nécessaire pour l'instant&nbsp;: les arches et colonnes se gonflent à l'air (gonfleur électrique en location).</p></div>
         <div class="reco" id="recoGonfleur" style="border-left-color:var(--violet)"><h4>Gonfleur électrique</h4><p>—</p></div>
 
         <ul class="timeline" id="timeline"></ul>
@@ -403,12 +442,12 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
     <p class="kicker rv">FAQ</p>
     <h2 class="rv">Foire aux questions</h2>
     <div class="faq rv">
-      <details><summary>Achat ou location de déguisements ?</summary><p>Tous les articles proposés sont à la vente : Féezia ne propose pas la location de déguisements en magasin.</p></details>
-      <details><summary>Puis-je essayer les déguisements ?</summary><p>Oui, tous les magasins ont des cabines d'essayage. C'est même fortement conseillé : les tailles varient selon les fournisseurs, et les déguisements ne sont pas repris.</p></details>
-      <details><summary>Combien de temps dure un ballon gonflé à l'hélium ?</summary><p>Les ballons aluminium (Mylar) restent gonflés 5 à 7 jours, les ballons latex environ 6 heures. Pour le latex, mieux vaut gonfler au dernier moment.</p></details>
-      <details><summary>Puis-je retourner la marchandise ?</summary><p>Sur présentation du ticket de caisse, sous 15 jours, si l'article est dans son emballage d'origine et propre à la revente. Pas de remboursement, mais un avoir valable 6 mois. Exceptions : produits alimentaires, déguisements et perruques, bouteilles d'hélium.</p></details>
-      <details><summary>Quels moyens de paiement ?</summary><p>Espèces, cartes bancaires et virements. Les chèques ne sont acceptés que pour les entreprises et associations ayant ouvert un compte.</p></details>
-      <details><summary>Une carte de fidélité ?</summary><p>Oui : demandez-la en magasin et profitez de tous ses avantages.</p></details>
+      <details><summary>Achat ou location de déguisements&nbsp;?</summary><p>Tous les articles proposés sont à la vente&nbsp;: Féezia ne propose pas la location de déguisements en magasin.</p></details>
+      <details><summary>Puis-je essayer les déguisements&nbsp;?</summary><p>Oui, tous les magasins ont des cabines d'essayage. C'est même fortement conseillé&nbsp;: les tailles varient selon les fournisseurs, et les déguisements ne sont pas repris.</p></details>
+      <details><summary>Combien de temps dure un ballon gonflé à l'hélium&nbsp;?</summary><p>Les ballons aluminium (Mylar) restent gonflés 5 à 7 jours, les ballons latex environ 6 heures. Pour le latex, mieux vaut gonfler au dernier moment.</p></details>
+      <details><summary>Puis-je retourner la marchandise&nbsp;?</summary><p>Sur présentation du ticket de caisse, sous 15 jours, si l'article est dans son emballage d'origine et propre à la revente. Pas de remboursement, mais un avoir valable 6 mois. Exceptions&nbsp;: produits alimentaires, déguisements et perruques, bouteilles d'hélium.</p></details>
+      <details><summary>Quels moyens de paiement&nbsp;?</summary><p>Espèces, cartes bancaires et virements. Les chèques ne sont acceptés que pour les entreprises et associations ayant ouvert un compte.</p></details>
+      <details><summary>Une carte de fidélité&nbsp;?</summary><p>Oui&nbsp;: demandez-la en magasin et profitez de tous ses avantages.</p></details>
     </div>
   </div>
 </section>
@@ -426,7 +465,7 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
           <address>199 rue de Charlieu, 42300 Roanne</address>
           <div class="hours"></div>
           <p class="status" style="justify-content:center;display:flex"><span class="dot"></span><span class="st"></span></p>
-          <a class="tel" href="tel:+33477230363">Contact — 04 77 23 03 63</a>
+          <a class="tel" href="tel:+33477230363">Contact — 04&nbsp;77&nbsp;23&nbsp;03&nbsp;63</a>
           <div class="row"><a class="btn" href="tel:+33477230363">Appeler</a><a class="btn" href="https://goo.gl/maps/DafjbXaejbqqoSkS8">Itinéraire</a></div>
         </div>
       </article>
@@ -438,7 +477,7 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
           <address>Parc des Essarts, 42160 Andrézieux-Bouthéon</address>
           <div class="hours"></div>
           <p class="status" style="justify-content:center;display:flex"><span class="dot"></span><span class="st"></span></p>
-          <a class="tel" href="tel:+33477021385">Contact — 04 77 02 13 85</a>
+          <a class="tel" href="tel:+33477021385">Contact — 04&nbsp;77&nbsp;02&nbsp;13&nbsp;85</a>
           <div class="row"><a class="btn" href="tel:+33477021385">Appeler</a><a class="btn" href="https://goo.gl/maps/1MaQ1AjXtccoSk4G6">Itinéraire</a></div>
         </div>
       </article>
@@ -454,14 +493,14 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
   <div class="wrap">
     <div class="stripes" style="max-width:260px;margin-bottom:24px" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="top">
-      <div><strong style="font-family:var(--f-logo);font-size:1.8rem;color:#fff">Féezia</strong><br>Partenaire de vos fêtes !</div>
+      <div><strong style="font-family:var(--f-logo);font-size:1.8rem;color:#fff">Féezia</strong><br>Partenaire de vos fêtes&nbsp;!</div>
       <nav class="links"><a href="https://feezia.com/a-propos/">À propos</a><a href="https://feezia.com/carte-de-fidelite/">Carte de fidélité</a><a href="#faq">FAQ</a><a href="mailto:secretariat@feezia.com">Contact</a><a href="https://feezia.com/confidentialite/">Confidentialité</a></nav>
     </div>
-    <p class="legal">Maquette de démonstration, non contractuelle, réalisée à partir des informations publiées sur feezia.com (textes, horaires, services, FAQ). Toutes les photos sont celles du site actuel de Féezia ; aucune photo d'illustration externe. Les couleurs ont été relevées sur le logo et peuvent être ajustées ; les polices script sont des équivalents proches du logo. Le calculateur donne une estimation indicative à partir des repères de la FAQ Féezia, sans prix.</p>
+    <p class="legal">Maquette de démonstration, non contractuelle, réalisée à partir des informations publiées sur feezia.com (textes, horaires, services, FAQ). Toutes les photos sont celles du site actuel de Féezia&nbsp;; aucune photo d'illustration externe. Les couleurs ont été relevées sur le logo et peuvent être ajustées&nbsp;; les polices script sont des équivalents proches du logo. Le calculateur donne une estimation indicative à partir des repères de la FAQ Féezia, sans prix.</p>
   </div>
 </footer>
 
-<div class="toast" id="toast">Liste copiée !</div>
+<div class="toast" id="toast">Liste copiée&nbsp;!</div>
 
 <script>
 (()=>{
@@ -535,7 +574,7 @@ footer .legal{margin-top:22px;font-size:.78rem;color:#6f6f6f;line-height:1.6}
     const tl=$('#timeline');tl.innerHTML='';const d=new Date(dateEl.value+'T12:00');if(isNaN(d))return;
     const shop=$('#shop').value;const items=[];
     const prep=new Date(d);prep.setDate(prep.getDate()-10);
-    items.push([fmt(prep).replace(/^\w/,c=>c.toUpperCase()),`Passer chez Féezia ${shop} : thème, vaisselle, déco${occ==='Mariage'||occ==='Baptême'?', dragées et contenants':''}${(q.arche||q.coeur)?', réservation de l\'arche':''}.`]);
+    items.push([fmt(prep).replace(/^\w/,c=>c.toUpperCase()),`Passer chez Féezia ${shop} : thème, vaisselle, déco${occ==='Mariage'||occ==='Baptême'?', dragées et contenants':''}${(q.arche||q.coeur)?', réservation de l\'arche':''}.`]);
     if(he>60&&he<=200||he>200){const pick=d.getDay()===5||d.getDay()===6?d:prevDay(d,[5,6]);const back=nextDay(pick,[1,2]);
       items.push([fmt(pick).replace(/^\w/,c=>c.toUpperCase()),'Retrait de la bouteille d\'hélium en location (vendredi ou samedi).']);
       items.push([fmt(back).replace(/^\w/,c=>c.toUpperCase()),'Retour de la bouteille consignée (lundi ou mardi).'])}

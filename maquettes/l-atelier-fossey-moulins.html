@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'atelier Fossey — Pâtissier chocolatier à Moulins | Bûches et commandes de fêtes</title>
+<title>L'atelier Fossey — Pâtissier chocolatier à Moulins | Commande en ligne</title>
 <meta name="description" content="Pâtisserie-chocolaterie de Frédéric Fossey à Moulins : bûches de Noël, entremets, macarons, pièces montées et chocolats, à commander en ligne pour les fêtes.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,6 +234,17 @@ footer a{color:#fff}
   .hero h1 .ligne span{transform:none}
   .baseline,.hero-actions,.compte{opacity:1}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  .nav ul{display:none;position:absolute;top:64px;left:0px;right:0px;background:var(--prune);flex-direction:column;padding:18px 24px;gap:14px}
+  .nav ul.ouvert{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .grille figure figcaption{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -251,6 +262,42 @@ footer a{color:#fff}
   "department":{"@type":"Bakery","name":"Pâtisserie Fossey","telephone":"+33470440870","address":{"@type":"PostalAddress","streetAddress":"10 rue François Péron","postalCode":"03000","addressLocality":"Moulins","addressCountry":"FR"}}
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -261,13 +308,13 @@ footer a{color:#fff}
     <a class="logo" href="#accueil"><span>F</span>L'atelier Fossey</a>
     <ul id="menu">
       <li><a href="#accueil">Accueil</a></li>
-      <li><a href="#fetes">Carte de Noël</a></li>
+      <li><a href="#fetes">Commander</a></li>
       <li><a href="#galerie">Galerie</a></li>
       <li><a href="#evenements">Événements</a></li>
       <li><a href="#apropos">À propos de nous</a></li>
       <li><a href="#contact">Nous contacter</a></li>
     </ul>
-    <a class="btn btn-clair" href="#fetes">Commander pour les fêtes</a>
+    <a class="btn btn-clair" href="#fetes">Commander en ligne</a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -280,7 +327,7 @@ footer a{color:#fff}
       <h1><span class="ligne"><span>L'atelier Fossey</span></span><span class="ligne"><span>Moulins</span></span></h1>
       <p class="baseline">La pâtisserie est un art, une émotion, un souvenir, des bruits et des odeurs...</p>
       <div class="hero-actions">
-        <a class="btn btn-clair" href="#fetes">Commander ma bûche de Noël</a>
+        <a class="btn btn-clair" href="#fetes">Composer ma commande</a>
         <a class="btn btn-ligne" style="border-color:#fff;color:#fff" href="#galerie">Voir nos créations</a>
       </div>
       <div class="compte" id="compteHero" aria-live="polite">
@@ -311,8 +358,8 @@ footer a{color:#fff}
       <p class="surtitre">Votre pâtisserie chocolaterie Moulinoise</p>
       <h2>Pâtisserie-Chocolaterie Fossey</h2>
       <p>Ouvrir mon atelier de Pâtisserie et Chocolaterie dans un quartier qui s'appelle la Madeleine, c'est probablement un signe que ma place était là.</p>
-      <p>Bientôt 25 ans que je suis installé à Moulins dans l'Allier, et toujours la même passion de mon métier de pâtissier, chocolatier. Mes gourmandises, pâtisseries ou douceurs de chocolats, doivent être non seulement belles, mais aussi sucrées, onctueuses, fondantes, parfois acidulées avec du caractère.</p>
-      <p class="citation">« Notre métier de pâtissier, chocolatier est comparable à un travail d'orfèvre. »</p>
+      <p>Bientôt 25&nbsp;ans que je suis installé à Moulins dans l'Allier, et toujours la même passion de mon métier de pâtissier, chocolatier. Mes gourmandises, pâtisseries ou douceurs de chocolats, doivent être non seulement belles, mais aussi sucrées, onctueuses, fondantes, parfois acidulées avec du caractère.</p>
+      <p class="citation">«&nbsp;Notre métier de pâtissier, chocolatier est comparable à un travail d'orfèvre.&nbsp;»</p>
       <div class="atouts">
         <span>Deux boutiques à Moulins</span>
         <span>Sculpture en chocolat</span>
@@ -330,9 +377,9 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="entete-outil reveal">
       <div>
-        <p class="surtitre">Carte de Noël 2026</p>
+        <p class="surtitre">Exemple avec votre carte de Noël 2026</p>
         <h2>Composez votre commande des fêtes</h2>
-        <p>Toute la carte de Noël et de la Saint-Sylvestre, en un seul endroit : choisissez vos bûches, le nombre de parts, la boutique et le jour de retrait. Votre demande part directement à l'atelier.</p>
+        <p>Toute la carte de Noël et de la Saint-Sylvestre, en un seul endroit&nbsp;: choisissez vos bûches, le nombre de parts, la boutique et le jour de retrait. Votre demande part directement à l'atelier. La même page peut servir ensuite pour les galettes, Pâques ou la Fête des Mères.</p>
       </div>
       <div class="echeances">
         <div class="echeance" id="ecNoel"><small>Commandes de Noël</small><b>Lun. 21 déc. · 17h</b><span class="reste"></span></div>
@@ -352,7 +399,7 @@ footer a{color:#fff}
       <aside class="panier" aria-live="polite">
         <h3>Ma commande</h3>
         <ul id="lignes"><li class="vide">Aucun produit pour l'instant.</li></ul>
-        <div class="total"><span>Total indicatif</span><b id="total">0 €</b></div>
+        <div class="total"><span>Total indicatif</span><b id="total">0&nbsp;€</b></div>
         <label>Boutique de retrait
           <select id="boutique">
             <option>L'atelier Fossey — 55 avenue de la Libération</option>
@@ -367,7 +414,7 @@ footer a{color:#fff}
         </label>
         <button class="btn" id="envoyer">Envoyer ma demande à l'atelier</button>
         <p class="alerte" id="alerte"></p>
-        <p class="note-outil">Prix repris de la carte de Noël 2026 (bûches et entremets : 20 € les 4 parts, 30 € les 6 parts ; Livre de Noël 50 € pour 6). Les autres produits sont chiffrés en boutique. La commande est confirmée par l'atelier.</p>
+        <p class="note-outil">Prix repris de la carte de Noël 2026 (bûches et entremets&nbsp;: 20&nbsp;€ les 4 parts, 30&nbsp;€ les 6 parts&nbsp;; Livre de Noël 50&nbsp;€ pour 6). Les autres produits sont chiffrés en boutique. La commande est confirmée par l'atelier.</p>
       </aside>
     </div>
   </div>
@@ -390,7 +437,7 @@ footer a{color:#fff}
     <div class="grille" id="grille">
       <figure data-c="patisserie"><img loading="lazy" src="https://cdn.website.dish.co/media/a5/2c/8793585/Latelier-Fossey-Moulins-20250212-103114-resized-1-jpg.jpg" alt="Douceur de la Saint-Valentin 2025"><figcaption>St Valentin 2025</figcaption></figure>
       <figure data-c="chocolat"><img loading="lazy" src="https://cdn.website.dish.co/media/7a/1d/8997342/Latelier-Fossey-Moulins-20250402-130653-resized-3-jpg.jpg" alt="Carrousel en chocolat de Pâques"><figcaption>Carrousel en chocolat, Pâques 2025</figcaption></figure>
-      <figure data-c="macaron"><img loading="lazy" src="https://cdn.website.dish.co/media/58/ca/8155612/Latelier-Fossey-Moulins-duo-JPG.jpg" alt="Duo macaron pistache et framboises"><figcaption>Duo : macaron pistache, crème pistache et framboises fraîches</figcaption></figure>
+      <figure data-c="macaron"><img loading="lazy" src="https://cdn.website.dish.co/media/58/ca/8155612/Latelier-Fossey-Moulins-duo-JPG.jpg" alt="Duo macaron pistache et framboises"><figcaption>Duo&nbsp;: macaron pistache, crème pistache et framboises fraîches</figcaption></figure>
       <figure data-c="patisserie"><img loading="lazy" src="https://cdn.website.dish.co/media/35/53/6535651/Latelier-Fossey-Moulins-20220709-093142-resized-jpg.jpg" alt="Tartelettes fraise"><figcaption>Tartelette fraise</figcaption></figure>
       <figure data-c="chocolat"><img loading="lazy" src="https://cdn.website.dish.co/media/0b/05/8335464/Latelier-Fossey-Moulins-20240906-133740-resized-jpg.jpg" alt="Champignons en chocolat"><figcaption>Champignons en chocolat</figcaption></figure>
       <figure data-c="evenement"><img loading="lazy" src="https://cdn.website.dish.co/media/16/9f/10084441/Latelier-Fossey-Moulins-7700-jpg.jpg" alt="Pièce montée"><figcaption>Pièce montée</figcaption></figure>
@@ -419,7 +466,7 @@ footer a{color:#fff}
     </div>
     <div class="reveal">
       <p class="surtitre">Les grands événements de votre vie</p>
-      <h2>Venez parler gâteau avec nous !</h2>
+      <h2>Venez parler gâteau avec nous&nbsp;!</h2>
       <p>La vie est faite d'événements importants, petits ou grands mais toujours importants. Et c'est souvent l'occasion de se réunir en famille ou entre amis autour d'un repas. Le dessert est la pièce maîtresse de celui-ci.</p>
       <div class="occasions"><span>Mariages</span><span>Fiançailles</span><span>Baptêmes</span><span>Anniversaires</span><span>Anniversaires de mariage</span><span>Olympiades</span></div>
       <a class="btn btn-clair" href="#contact" data-sujet="Demande pour un événement">Parler de mon événement</a>
@@ -452,19 +499,20 @@ footer a{color:#fff}
       <div class="boutique reveal">
         <h3>L'atelier Fossey</h3>
         <p>55 avenue de la Libération<br>03000 Moulins</p>
-        <p><a href="tel:+33470460618">04 70 46 06 18</a></p>
+        <p><a href="tel:+33470460618">04&nbsp;70&nbsp;46&nbsp;06&nbsp;18</a></p>
         <a class="btn btn-violet" href="https://www.google.com/maps/search/?api=1&query=55%20avenue%20de%20la%20Lib%C3%A9ration%2003000%20Moulins" target="_blank" rel="noopener">Itinéraire</a>
       </div>
       <div class="boutique reveal">
         <h3>Pâtisserie Fossey</h3>
         <p>10 rue François Péron<br>03000 Moulins</p>
-        <p><a href="tel:+33470440870">04 70 44 08 70</a></p>
+        <p><a href="tel:+33470440870">04&nbsp;70&nbsp;44&nbsp;08&nbsp;70</a></p>
         <a class="btn btn-violet" href="https://www.google.com/maps/search/?api=1&query=10%20rue%20Fran%C3%A7ois%20P%C3%A9ron%2003000%20Moulins" target="_blank" rel="noopener">Itinéraire</a>
       </div>
     </div>
     <div class="horaires-fetes reveal">
-      <b>Pendant les fêtes :</b> nos deux boutiques sont ouvertes du 14 décembre 2026 au 3 janvier 2027 inclus, afin de fêter l'Épiphanie ensemble. Fermeture le 1er janvier 2027. Les galettes des rois sont disponibles à partir du 26 décembre.
+      <b>Pendant les fêtes&nbsp;:</b> nos deux boutiques sont ouvertes du 14 décembre 2026 au 3 janvier 2027 inclus, afin de fêter l'Épiphanie ensemble. Fermeture le 1er janvier 2027. Les galettes des rois sont disponibles à partir du 26 décembre.
     </div>
+    <script>if(new Date()>new Date('2027-01-03T23:59:59'))document.querySelector('.horaires-fetes').remove()</script>
   </div>
 </section>
 
@@ -475,8 +523,8 @@ footer a{color:#fff}
       <h2>Envoyez-nous un message</h2>
       <div class="coord">
         <p><a href="mailto:communication@atelier-fossey.fr">communication@atelier-fossey.fr</a></p>
-        <p><a href="tel:+33470460618">04 70 46 06 18</a> · L'atelier</p>
-        <p><a href="tel:+33470440870">04 70 44 08 70</a> · La Pâtisserie</p>
+        <p><a href="tel:+33470460618">04&nbsp;70&nbsp;46&nbsp;06&nbsp;18</a> · L'atelier</p>
+        <p><a href="tel:+33470440870">04&nbsp;70&nbsp;44&nbsp;08&nbsp;70</a> · La Pâtisserie</p>
         <p><a href="https://www.facebook.com/patisserie.fossey" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/patisserie_fossey_moulins03" target="_blank" rel="noopener">Instagram</a></p>
       </div>
     </div>
@@ -494,7 +542,7 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <p><b>L'atelier Fossey</b> — Frédéric Fossey · 55 avenue de la Libération, 03000 Moulins · RCS Cusset B 825 194 053</p>
-    <p>Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les produits et prix sont repris de la carte de Noël 2026 publiée par la maison ; prix indicatifs. Toutes les photos sont celles du site actuel de L'atelier Fossey. Couleurs et polices reprises du site actuel (violet prune, Amatic SC, Andika) et de la carte de Noël (chocolat et or) : ajustables. Horaires habituels hors période des fêtes à compléter.</p>
+    <p>Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les produits et prix sont repris de la carte de Noël 2026 publiée par la maison&nbsp;; prix indicatifs. Toutes les photos sont celles du site actuel de L'atelier Fossey. Couleurs et polices reprises du site actuel (violet prune, Amatic SC, Andika) et de la carte de Noël (chocolat et or)&nbsp;: ajustables. Horaires habituels hors période des fêtes à compléter.</p>
   </div>
 </footer>
 
@@ -536,7 +584,7 @@ const CARTE = {
 };
 const panier = new Map(); // clé -> {nom, parts, qte, prix, demande, famille}
 const prixParts = p => p===6?30:20;
-const fmt = n => n.toLocaleString('fr-FR')+' €';
+const fmt = n => n.toLocaleString('fr-FR')+' €';
 
 function rendre(onglet){
   const box=document.getElementById('catalogue'); box.innerHTML='';
@@ -605,7 +653,9 @@ function maj(){
 
 /* Échéances de commande (carte : lundi 21/12 17h pour Noël, lundi 28/12 17h pour la Saint-Sylvestre) */
 const LIM_NOEL=new Date('2026-12-21T17:00:00+01:00'), LIM_SYL=new Date('2026-12-28T17:00:00+01:00');
-function reste(d){const ms=d-new Date(); if(ms<=0) return null; const j=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return j>0?`encore ${j} j ${h} h`:`encore ${h} h`;}
+/* Démonstration : l'outil se cale au 14 décembre 2026, pour rester utilisable une fois la carte de Noël passée */
+const maintenant=()=>new Date('2026-12-14T10:00:00+01:00');
+function reste(d){const ms=d-maintenant(); if(ms<=0) return null; const j=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5); return j>0?`encore ${j} j ${h} h`:`encore ${h} h`;}
 function echeances(){
   [['ecNoel',LIM_NOEL],['ecSyl',LIM_SYL]].forEach(([id,d])=>{const el=document.getElementById(id),r=reste(d); el.querySelector('.reste').textContent=r||'commandes closes'; el.classList.toggle('passee',!r);});
   const r=LIM_NOEL-new Date(); const cj=document.getElementById('cJours');
@@ -616,8 +666,8 @@ function verifier(){
   const jour=document.getElementById('jour').value;
   if(jour==='2027-01-01'){a.textContent='Nos boutiques sont fermées le 1er janvier : choisissez un autre jour.';return false;}
   const familles=[...panier.values()].map(v=>v.famille);
-  if(familles.includes('Noël') && new Date()>LIM_NOEL){a.textContent='Les commandes de Noël sont closes depuis le 21 décembre à 17h.';return false;}
-  if(familles.includes('Saint-Sylvestre') && new Date()>LIM_SYL){a.textContent='Les commandes de la Saint-Sylvestre sont closes depuis le 28 décembre à 17h.';return false;}
+  if(familles.includes('Noël') && maintenant()>LIM_NOEL){a.textContent='Les commandes de Noël sont closes depuis le 21 décembre à 17h.';return false;}
+  if(familles.includes('Saint-Sylvestre') && maintenant()>LIM_SYL){a.textContent='Les commandes de la Saint-Sylvestre sont closes depuis le 28 décembre à 17h.';return false;}
   return true;
 }
 document.getElementById('jour').addEventListener('change',verifier);

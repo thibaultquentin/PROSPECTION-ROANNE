@@ -100,7 +100,7 @@ header.top.scrolled{box-shadow:0 6px 24px -14px rgba(0,0,0,.35)}
 .enseigne em{font-style:normal;background:var(--anthracite);padding:8px 14px;border-left:1px solid rgba(255,255,255,.2)}
 .hero h1{font-size:clamp(2.1rem,1.2rem + 3.4vw,3.9rem);max-width:15ch;text-transform:uppercase;letter-spacing:.01em}
 .hero h1 .l{display:block;overflow:hidden}
-.hero h1 .l span{display:block;transform:translateY(105%);animation:rise .9s var(--ease) forwards}
+.hero h1 .l span{display:block;transform:translateY(135%);animation:rise .9s var(--ease) forwards}
 .hero h1 .l:nth-child(2) span{animation-delay:.12s}.hero h1 .l:nth-child(3) span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
 .hero p.sub{max-width:52ch;margin:20px 0 30px;font-size:clamp(1rem,.95rem + .3vw,1.15rem);color:#e6e6e6;opacity:0;animation:fade .8s .5s forwards}
@@ -224,7 +224,49 @@ footer p+p{margin-top:8px}
 .sticky-call{position:fixed;right:16px;bottom:16px;z-index:60;display:none}
 @media(max-width:700px){.sticky-call{display:inline-flex}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero h1 .l span{transform:none}}
+.nav .btn{white-space:nowrap;padding:.85em 1.1em}
+@media(min-width:1181px){.menu{gap:18px;letter-spacing:.07em}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#contact,#marques,#outil,#services,#showroom{scroll-margin-top:78px}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.07em -.05em -.10em)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo"><b>Maquette de démonstration</b> — proposition de site pour Les Cheminées d'Henri, non officielle.</div>
@@ -238,7 +280,7 @@ footer p+p{margin-top:8px}
     <ul class="menu" id="menu">
       <li><a href="#accueil">Accueil</a></li>
       <li><a href="#services">Nos services</a></li>
-      <li><a href="#outil">Quel appareil ?</a></li>
+      <li><a href="#outil">Quel appareil&nbsp;?</a></li>
       <li><a href="#showroom">Showroom</a></li>
       <li><a href="#marques">Marques &amp; Produits</a></li>
       <li><a href="#contact">Prendre RDV</a></li>
@@ -264,7 +306,7 @@ footer p+p{margin-top:8px}
   <div class="hero-info">
     <div class="wrap">
       <span><b>Adresse</b>&nbsp; 41 rue du Moulin Paillasson, 42300 Roanne</span>
-      <a href="tel:+33477538567"><b>Tél.</b>&nbsp; 04 77 53 85 67</a>
+      <a href="tel:+33477538567"><b>Tél.</b>&nbsp; 04&nbsp;77&nbsp;53&nbsp;85&nbsp;67</a>
       <span><b>Devis</b>&nbsp; réponse sous 72 heures</span>
     </div>
   </div>
@@ -273,7 +315,7 @@ footer p+p{margin-top:8px}
 <div class="rge">
   <div class="wrap reveal">
     <div class="pastille">RGE</div>
-    <p><strong>Entreprise qualifiée RGE — Qualibois module Air</strong> : pose d'appareils de chauffage au bois indépendants (poêles et inserts). Une qualification que beaucoup de particuliers vérifient avant de choisir leur installateur.</p>
+    <p><strong>Entreprise qualifiée RGE — Qualibois module Air</strong>&nbsp;: pose d'appareils de chauffage au bois indépendants (poêles et inserts). Une qualification que beaucoup de particuliers vérifient avant de choisir leur installateur.</p>
   </div>
 </div>
 
@@ -287,7 +329,7 @@ footer p+p{margin-top:8px}
       <article class="svc"><span class="n">01</span>
         <img src="https://magasin.jotul.fr/roanne/wp-content/uploads/2024/03/conseil.png-39x46-c-center.png" alt="" width="40" height="46">
         <h3>Conseil, installation &amp; entretien</h3>
-        <p>Poêle à bois, à pellet et cheminée : de l'étude de votre maison à la pose, puis l'entretien.</p></article>
+        <p>Poêle à bois, à pellet et cheminée&nbsp;: de l'étude de votre maison à la pose, puis l'entretien.</p></article>
       <article class="svc"><span class="n">02</span>
         <img src="https://magasin.jotul.fr/roanne/wp-content/uploads/2024/03/entretien.png-39x46-c-center.png" alt="" width="40" height="46">
         <h3>Maintenance de nos installations à granulés</h3>
@@ -303,12 +345,12 @@ footer p+p{margin-top:8px}
 <section class="s outil" id="outil">
   <div class="wrap">
     <div class="head reveal">
-      <div><p class="up" style="color:var(--bois)">Avant de venir au magasin</p><h2>Quel appareil pour votre pièce ?</h2></div>
-      <p>Quelques questions sur la pièce à chauffer : vous obtenez une puissance indicative et le type d'appareil à regarder en priorité au showroom. Notre équipe affine ensuite sur place.</p>
+      <div><p class="up" style="color:var(--bois)">Avant de venir au magasin</p><h2>Quel appareil pour votre pièce&nbsp;?</h2></div>
+      <p>Quelques questions sur la pièce à chauffer&nbsp;: vous obtenez une puissance indicative et le type d'appareil à regarder en priorité au showroom. Notre équipe affine ensuite sur place.</p>
     </div>
     <div class="tool reveal">
       <form class="panel" id="calc" onsubmit="return false">
-        <div class="q"><label class="t" for="surf">Surface à chauffer <output id="surfO">40 m²</output></label>
+        <div class="q"><label class="t" for="surf">Surface à chauffer <output id="surfO">40&nbsp;m²</output></label>
           <input type="range" id="surf" min="15" max="200" step="5" value="40"></div>
         <div class="q"><label class="t" for="haut">Hauteur sous plafond <output id="hautO">2,5 m</output></label>
           <input type="range" id="haut" min="2.2" max="5" step="0.1" value="2.5"></div>
@@ -330,7 +372,7 @@ footer p+p{margin-top:8px}
             <input type="radio" name="comb" id="c2" value="granules"><label for="c2">Granulés</label>
             <input type="radio" name="comb" id="c3" value="?"><label for="c3">Je ne sais pas</label>
           </div></div>
-        <div class="q"><span class="t up" style="display:block;margin-bottom:12px;color:#e8e8e8">Vous avez déjà une cheminée ouverte ?</span>
+        <div class="q"><span class="t up" style="display:block;margin-bottom:12px;color:#e8e8e8">Vous avez déjà une cheminée ouverte&nbsp;?</span>
           <div class="opts">
             <input type="radio" name="chem" id="h1" value="non" checked><label for="h1">Non</label>
             <input type="radio" name="chem" id="h2" value="oui"><label for="h2">Oui, à équiper</label>
@@ -421,7 +463,7 @@ footer p+p{margin-top:8px}
       <p style="color:#cfcfcf">Demandez votre devis en ligne. Nous vous répondons sous 72 heures.</p>
       <ul class="coord">
         <li><b>Magasin</b><span>Jøtul Roanne – Les Cheminées d'Henri<br>41 rue du Moulin Paillasson, 42300 Roanne</span></li>
-        <li><b>Téléphone</b><a href="tel:+33477538567">04 77 53 85 67</a></li>
+        <li><b>Téléphone</b><a href="tel:+33477538567">04&nbsp;77&nbsp;53&nbsp;85&nbsp;67</a></li>
         <li><b>E-mail</b><a href="mailto:hello@leschemineesdhenri.fr">hello@leschemineesdhenri.fr</a></li>
         <li><b>Horaires</b><span>Du mardi au vendredi, et le samedi matin<br><small style="color:#8a8a8a">Horaires détaillés à confirmer par le magasin</small></span></li>
       </ul>
@@ -445,7 +487,7 @@ footer p+p{margin-top:8px}
 
 <footer>
   <div class="wrap">
-    <p>Jøtul Roanne – Les Cheminées d'Henri · 41 rue du Moulin Paillasson, 42300 Roanne · 04 77 53 85 67</p>
+    <p>Jøtul Roanne – Les Cheminées d'Henri · 41 rue du Moulin Paillasson, 42300 Roanne · 04&nbsp;77&nbsp;53&nbsp;85&nbsp;67</p>
     <p><strong>Maquette de démonstration</strong>, non contractuelle. Textes repris du site actuel du magasin. Toutes les photos sont celles déjà publiées sur le site actuel du magasin (façade, showroom, appareils). L'outil donne une puissance indicative et ne remplace pas l'étude technique. Horaires détaillés à confirmer. Le formulaire n'envoie rien dans cette maquette.</p>
   </div>
 </footer>
@@ -491,23 +533,23 @@ footer p+p{margin-top:8px}
   let last='';
   function calc(){
     const s=+$('surf').value,h=+$('haut').value;
-    $('surfO').textContent=s+' m²';$('hautO').textContent=h.toFixed(1).replace('.',',')+' m';
+    $('surfO').textContent=s+' m²';$('hautO').textContent=h.toFixed(1).replace('.',',')+' m';
     const iso=+document.querySelector('[name=iso]:checked').value;
     const use=+document.querySelector('[name=use]:checked').value;
     const comb=document.querySelector('[name=comb]:checked').value;
     const chem=document.querySelector('[name=chem]:checked').value;
     const v=s*h;let kw=v*iso*DT/1000*use;kw=Math.max(3,kw);
     const lo=Math.max(3,Math.round(kw*.9*2)/2),hi=Math.round(kw*1.15*2)/2;
-    $('kw').textContent=(lo===hi?lo:lo.toString().replace('.',',')+' – '+hi.toString().replace('.',','))+' kW';
+    $('kw').textContent=(lo===hi?lo:lo.toString().replace('.',',')+' – '+hi.toString().replace('.',','))+' kW';
     $('arc').style.strokeDashoffset=267-267*Math.min(1,kw/16);
-    $('volume').textContent='Volume chauffé : environ '+Math.round(v)+' m³.';
+    $('volume').textContent='Volume chauffé : environ '+Math.round(v)+' m³.';
     let t,p,img;
     if(chem==='oui'){t='Insert ou foyer fermé';p='Votre cheminée ouverte peut être équipée : un foyer fermé chauffe bien davantage qu\'un feu ouvert. À voir avec le magasin selon les dimensions de l\'âtre et le conduit.';img=IMG.insert}
     else if(comb==='granules'||(comb==='?'&&use===1&&iso<1.4)){t='Poêle à granulés';p='Programmable et automatique, la température se règle au degré près. Adapté à un chauffage régulier de la pièce de vie.';img=IMG.granules}
     else{t='Poêle à bois bûche';p=use<.6?'Pour le plaisir du feu et un complément de chaleur, un poêle à bois de petite puissance suffit souvent.':'La solution de chauffage la plus économique, avec le plaisir d\'un vrai feu de bois.';img=IMG.bois}
     if(img!==last){const im=$('recoImg');im.style.opacity=0;setTimeout(()=>{im.src=img;im.style.opacity=1},200);last=img}
     $('recoT').textContent=t;$('recoP').textContent=p;
-    const resume=`Projet : ${t}\nSurface : ${s} m², hauteur ${h.toFixed(1)} m (environ ${Math.round(v)} m³)\nPuissance indicative : ${$('kw').textContent}`;
+    const resume=`Projet : ${t}\nSurface : ${s} m², hauteur ${h.toFixed(1)} m (environ ${Math.round(v)} m³)\nPuissance indicative : ${$('kw').textContent}`;
     $('envoi').dataset.resume=resume;
   }
   document.getElementById('calc').addEventListener('input',calc);calc();

@@ -217,6 +217,21 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
 .fab{position:fixed;right:16px;bottom:16px;z-index:60;display:none}
 @media(max-width:700px){.fab{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.reveal-line>span{transform:none}.media img{transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#domaine,#hebergements,#privatisation,#sejour{scroll-margin-top:70px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  nav.menu{display:none}
+  .season{display:none}
+  .burger{display:block}
+  nav.menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0px;right:0px;background:var(--cream);padding:16px;border-bottom:1px solid var(--line)}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-c::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(42,13,22,.3) 38%,rgba(42,13,22,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-c::before{background:rgba(42,13,22,.42)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.06em -.12em)}
 </style>
 <script type="application/ld+json">
 {
@@ -233,6 +248,42 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
  "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscine extérieure","value":true},{"@type":"LocationFeatureSpecification","name":"Sauna","value":true}],
  "priceRange":"69 € – 234 € / nuitée"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -278,7 +329,7 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
   <h2>Cinq façons de vivre le domaine</h2>
   <p class="lead">Que vous veniez pour célébrer, vous retrouver, vous ressourcer ou vous divertir, l'esprit champêtre et raffiné du lieu sublime chaque instant.</p></div>
   <div class="ways">
-   <div class="way rv"><div class="n">I.</div><h3>Célébrer</h3><p>Vos réceptions prennent une dimension conviviale : grande capacité d'hébergement et liberté totale sur la décoration, la sonorisation et vos photographies.</p></div>
+   <div class="way rv"><div class="n">I.</div><h3>Célébrer</h3><p>Vos réceptions prennent une dimension conviviale&nbsp;: grande capacité d'hébergement et liberté totale sur la décoration, la sonorisation et vos photographies.</p></div>
    <div class="way rv"><div class="n">II.</div><h3>Séjourner</h3><p>Maison d'hôtes de charme, Cottage du parc ou Gîtes de La Masoierie, dans un cocon de confort niché au cœur d'une nature préservée.</p></div>
    <div class="way rv"><div class="n">III.</div><h3>Organiser</h3><p>Vos séminaires résidentiels, entre salles modulables et hébergements paisibles, dans un cadre valorisant l'économie circulaire et durable.</p></div>
    <div class="way rv"><div class="n">IV.</div><h3>Se détendre</h3><p>Les chemins à pied, à vélo ou à cheval, la piscine et l'espace bien-être, les ateliers d'œnologie et de plantes sauvages.</p></div>
@@ -291,10 +342,10 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
  <div class="wrap">
   <div class="rv"><div class="eyebrow">Tarifs 2026</div>
   <h2>Nos hébergements</h2>
-  <p class="lead">Cinq chambres d'hôte dans la demeure principale, trois chambres à La Masoierie et le Cottage du Parc, dans les dépendances. Choisissez un mois : les tarifs se mettent à jour.</p></div>
+  <p class="lead">Cinq chambres d'hôte dans la demeure principale, trois chambres à La Masoierie et le Cottage du Parc, dans les dépendances. Choisissez un mois&nbsp;: les tarifs se mettent à jour.</p></div>
   <div class="tabs" id="months" role="tablist" aria-label="Mois"></div>
   <div class="rooms" id="rooms"></div>
-  <p class="note">Tarifs par nuitée. Petit-déjeuner inclus pour les chambres d'hôte ; 12 € par personne pour La Masoierie et le Cottage du Parc. Taxe de séjour : 0,90 € par adulte et par nuitée. Animaux acceptés au Cottage du Parc uniquement.</p>
+  <p class="note">Tarifs par nuitée. Petit-déjeuner inclus pour les chambres d'hôte&nbsp;; 12&nbsp;€ par personne pour La Masoierie et le Cottage du Parc. Taxe de séjour&nbsp;: 0,90&nbsp;€ par adulte et par nuitée. Animaux acceptés au Cottage du Parc uniquement.</p>
  </div>
 </section>
 
@@ -302,7 +353,7 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
  <div class="wrap">
   <div class="rv"><div class="eyebrow" style="color:var(--gold-light)">Nouveau</div>
   <h2>Composez votre séjour</h2>
-  <p class="lead">Une chambre pour un week-end, le domaine entier pour une fête de famille ou une journée d'étude pour votre équipe : le montant s'affiche tout de suite, et votre demande part déjà complète.</p></div>
+  <p class="lead">Une chambre pour un week-end, le domaine entier pour une fête de famille ou une journée d'étude pour votre équipe&nbsp;: le montant s'affiche tout de suite, et votre demande part déjà complète.</p></div>
 
   <div class="modes" role="tablist">
    <button class="on" data-m="sejour">Séjourner</button>
@@ -322,8 +373,8 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
       <div class="fld"><label>Adultes</label><div class="step"><button type="button" data-t="sA" data-d="-1" aria-label="Moins">−</button><output id="sA">2</output><button type="button" data-t="sA" data-d="1" aria-label="Plus">+</button></div></div>
       <div class="fld"><label>Enfants</label><div class="step"><button type="button" data-t="sE" data-d="-1" aria-label="Moins">−</button><output id="sE">0</output><button type="button" data-t="sE" data-d="1" aria-label="Plus">+</button></div></div>
      </div>
-     <label class="chk"><input type="checkbox" id="sDiner"> Menu du jour au restaurant chaque soir (25 €, entrée, plat & dessert)</label>
-     <label class="chk"><input type="checkbox" id="sSauna"> Une séance de sauna privatif (20 € la 1ʳᵉ personne, puis 10 €)</label>
+     <label class="chk"><input type="checkbox" id="sDiner"> Menu du jour au restaurant chaque soir (25&nbsp;€, entrée, plat & dessert)</label>
+     <label class="chk"><input type="checkbox" id="sSauna"> Une séance de sauna privatif (20&nbsp;€ la 1ʳᵉ personne, puis 10&nbsp;€)</label>
     </div>
 
     <div class="panel" id="p-priv">
@@ -356,7 +407,7 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
       <div class="fld" id="mNwrap"><label>Nuits</label><div class="step"><button type="button" data-t="mN" data-d="-1" aria-label="Moins">−</button><output id="mN">1</output><button type="button" data-t="mN" data-d="1" aria-label="Plus">+</button></div></div>
      </div>
      <div class="fld"><label for="mDate">Date envisagée</label><input type="date" id="mDate"></div>
-     <label class="chk"><input type="checkbox" id="mCock"> Cocktail salé de fin de journée (formule Complet, 6 pièces — 15 €)</label>
+     <label class="chk"><input type="checkbox" id="mCock"> Cocktail salé de fin de journée (formule Complet, 6 pièces — 15&nbsp;€)</label>
     </div>
    </div>
 
@@ -364,10 +415,10 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
     <h3 id="tTitle">Votre séjour</h3>
     <div class="sub" id="tSub"></div>
     <ul class="lines" id="tLines"></ul>
-    <div class="total"><span>Estimation</span><b id="tTot">0 €</b></div>
+    <div class="total"><span>Estimation</span><b id="tTot">0&nbsp;€</b></div>
     <div class="warn" id="tWarn"></div>
     <a class="btn btn-wine" id="tSend" href="#">Envoyer ma demande au domaine</a>
-    <p class="fine">Estimation indicative calculée sur les tarifs 2026 publiés. Disponibilités et montant définitif confirmés par l'équipe du domaine, ou par téléphone au 03 85 25 88 51.</p>
+    <p class="fine">Estimation indicative calculée sur les tarifs 2026 publiés. Disponibilités et montant définitif confirmés par l'équipe du domaine, ou par téléphone au 03&nbsp;85&nbsp;25&nbsp;88&nbsp;51.</p>
    </aside>
   </div>
  </div>
@@ -381,12 +432,12 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
    <h2>Restaurant traditionnel</h2>
    <p class="lead">Une cuisine mettant à l'honneur des produits sélectionnés, y compris locaux et de saison, ou de notre potager, également inspirée de nos voyages et des recettes familiales.</p>
    <div class="menus">
-    <div><span>Menu du jour, le soir (19h – 20h30)</span><b>25 €</b></div>
-    <div><span>Bocaux repas, à midi</span><b>18 €</b></div>
-    <div><span>Menu Convivial (groupes)</span><b>32 €</b></div>
-    <div><span>Menu de Fête</span><b>35 €</b></div>
-    <div><span>Menu de Gala</span><b>45 €</b></div>
-    <div><span>Grand brunch</span><b>20 €</b></div>
+    <div><span>Menu du jour, le soir (19h&nbsp;–&#8288;&nbsp;20h30)</span><b>25&nbsp;€</b></div>
+    <div><span>Bocaux repas, à midi</span><b>18&nbsp;€</b></div>
+    <div><span>Menu Convivial (groupes)</span><b>32&nbsp;€</b></div>
+    <div><span>Menu de Fête</span><b>35&nbsp;€</b></div>
+    <div><span>Menu de Gala</span><b>45&nbsp;€</b></div>
+    <div><span>Grand brunch</span><b>20&nbsp;€</b></div>
    </div>
    <p class="note">Groupes de 10 à 50 personnes sur réservation. Tarifs par personne, hors boissons.</p>
   </div>
@@ -399,9 +450,9 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
   <div class="rv">
    <div class="eyebrow">Espace bien-être</div>
    <h2>Respirez. Le temps ralentit ici.</h2>
-   <p class="lead">Piscine extérieure et sauna, bientôt rejoints par le jacuzzi et l'espace détente : un cocon de calme au cœur du domaine, ouvert à nos hôtes du 1ᵉʳ avril au 30 octobre.</p>
-   <div class="pills"><span>Piscine en accès libre</span><span>Sauna privatif · jusqu'à 6 pers.</span><span>Jacuzzi — prochainement</span><span>L'après-midi gourmand · 20 €</span></div>
-   <p class="note">Sauna : séance d'1 heure de 20h30 à 22h, sur réservation, réservé aux plus de 18 ans. L'après-midi gourmand au bord de la piscine : du lundi au jeudi, 14h – 17h, du 1ᵉʳ juin au 30 septembre, sur réservation 48h à l'avance.</p>
+   <p class="lead">Piscine extérieure et sauna, bientôt rejoints par le jacuzzi et l'espace détente&nbsp;: un cocon de calme au cœur du domaine, ouvert à nos hôtes du 1ᵉʳ avril au 30 octobre.</p>
+   <div class="pills"><span>Piscine en accès libre</span><span>Sauna privatif · jusqu'à 6&nbsp;pers.</span><span>Jacuzzi — prochainement</span><span>L'après-midi gourmand · 20&nbsp;€</span></div>
+   <p class="note">Sauna&nbsp;: séance d'1 heure de 20h30 à 22h, sur réservation, réservé aux plus de 18&nbsp;ans. L'après-midi gourmand au bord de la piscine&nbsp;: du lundi au jeudi, 14h&nbsp;–&#8288;&nbsp;17h, du 1ᵉʳ juin au 30 septembre, sur réservation 48h à l'avance.</p>
   </div>
  </div>
 </section>
@@ -414,12 +465,12 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
   <div class="forfaits">
    <div class="ff rv"><span class="glyph">☀</span><div class="eyebrow">Du 1ᵉʳ avril au 31 octobre</div><h3>Forfait haute saison</h3>
     <ul><li>3 jours / 2 nuits — arrivée vendredi 10h, départ dimanche 16h</li><li>Salle de réception avec espace traiteur jusqu'à 100 personnes</li><li>30 couchages répartis sur les chambres d'hôte et les 2 gîtes</li><li>Hors jours fériés — minimum 2 nuits</li></ul>
-    <div class="px">4 700 €</div></div>
+    <div class="px">4&nbsp;700&nbsp;€</div></div>
    <div class="ff rv"><span class="glyph">❄</span><div class="eyebrow">Du 1ᵉʳ novembre au 31 mars</div><h3>Forfait basse saison</h3>
     <ul><li>2 jours / 1 nuit — arrivée samedi 10h, départ dimanche 16h</li><li>Salle de réception avec espace traiteur jusqu'à 100 personnes</li><li>30 couchages répartis sur les chambres d'hôte et les 2 gîtes</li><li>Hors jours fériés</li></ul>
-    <div class="px">3 500 €</div></div>
+    <div class="px">3&nbsp;500&nbsp;€</div></div>
   </div>
-  <div class="pills rv"><span>Pas de droit de bouchon</span><span>Choix libre des prestataires et du traiteur</span><span>Taxe de séjour 0,90 € / adulte / nuit</span><span>Séminaires de 10 à 50 personnes</span></div>
+  <div class="pills rv"><span>Pas de droit de bouchon</span><span>Choix libre des prestataires et du traiteur</span><span>Taxe de séjour 0,90&nbsp;€ / adulte / nuit</span><span>Séminaires de 10 à 50 personnes</span></div>
   <div class="gal rv">
    <img src="assets/domaine-de-la-reserve-coublanc/reception.jpg" alt="Salle de réception aménagée pour un mariage" loading="lazy">
    <img src="assets/domaine-de-la-reserve-coublanc/seminaire.jpg" alt="Salle de séminaire aménagée" loading="lazy">
@@ -433,9 +484,9 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
  <div class="wrap rv">
   <img src="assets/domaine-de-la-reserve-coublanc/salon.jpg" alt="Le salon avec cheminée de la demeure principale" style="width:min(520px,100%);margin:0 auto 30px;aspect-ratio:4/3;object-fit:cover" loading="lazy">
   <div class="eyebrow">Une histoire, deux cultures</div>
-  <blockquote>« Parce que certains lieux ne se visitent pas. Ils se vivent. »</blockquote>
+  <blockquote>«&nbsp;Parce que certains lieux ne se visitent pas. Ils se vivent.&nbsp;»</blockquote>
   <p>Rija et Jérôme vous accueillent, avec l'envie de faire de chaque séjour une expérience chaleureuse et singulière. Riches de leurs deux cultures, française et malgache, de leurs expériences, de leurs voyages et de leurs passions, ils partagent une même conception de l'hospitalité.</p>
-  <p>Historiquement, une « réserve » désignait un espace à part, protégé. Le Domaine s'inscrit dans cet héritage : un lieu que l'on choisit, que l'on s'approprie et que l'on partage avec ceux qui comptent.</p>
+  <p>Historiquement, une «&nbsp;réserve&nbsp;» désignait un espace à part, protégé. Le Domaine s'inscrit dans cet héritage&nbsp;: un lieu que l'on choisit, que l'on s'approprie et que l'on partage avec ceux qui comptent.</p>
   <div class="sig">Rija &amp; Jérôme</div>
  </div>
 </section>
@@ -444,10 +495,10 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
  <div class="wrap">
   <div class="eyebrow" style="color:var(--gold-light)">Infos pratiques</div>
   <h2>Nous contacter</h2>
-  <p class="lead" style="color:rgba(244,238,226,.8)">Une question, une envie de séjour ou d'événement sur mesure ? L'équipe du Domaine de la Réserve vous répond avec plaisir.</p>
+  <p class="lead" style="color:rgba(244,238,226,.8)">Une question, une envie de séjour ou d'événement sur mesure&nbsp;? L'équipe du Domaine de la Réserve vous répond avec plaisir.</p>
   <div class="cgrid">
    <div><small>Adresse</small><p>1532 Route d'Arcinges<br>71170 Coublanc</p></div>
-   <div><small>Téléphone</small><a href="tel:0385258851">03 85 25 88 51</a></div>
+   <div><small>Téléphone</small><a href="tel:0385258851">03&nbsp;85&nbsp;25&nbsp;88&nbsp;51</a></div>
    <div><small>E-mail</small><a href="mailto:contact@domainedelareserve.fr" style="font-size:20px;word-break:break-all">contact@domainedelareserve.fr</a></div>
   </div>
   <p style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-gold" href="#sejour">Composer mon séjour</a><a class="btn btn-ghost" href="tel:0385258851">Appeler le domaine</a></p>
@@ -457,8 +508,8 @@ footer .mention{border:1px dashed rgba(217,190,135,.4);padding:14px 16px;margin-
 
 <footer>
  <div class="wrap">
-  <div>© 2026 Domaine de la Réserve — SARL Domaine de Coublanc · Tarifs valables pour la saison 2026</div>
-  <div class="mention">Maquette de démonstration, non officielle. Toutes les photos sont celles du site actuel du domaine. Textes, tarifs et coordonnées repris du site actuel ; les estimations de l'outil « Composez votre séjour » sont indicatives et non contractuelles. Les couleurs et typographies reprennent la charte du site actuel et restent ajustables.</div>
+  <div>© Domaine de la Réserve — SARL Domaine de Coublanc · Tarifs valables pour la saison 2026</div>
+  <div class="mention">Maquette de démonstration, non officielle. Toutes les photos sont celles du site actuel du domaine. Textes, tarifs et coordonnées repris du site actuel&nbsp;; les estimations de l'outil «&nbsp;Composez votre séjour&nbsp;» sont indicatives et non contractuelles. Les couleurs et typographies reprennent la charte du site actuel et restent ajustables.</div>
  </div>
 </footer>
 
@@ -481,7 +532,7 @@ const R=[
  {id:'rose',n:'Rose',g:'maso',t:'La Masoierie · Double',cap:'1ᵉʳ étage',max:2,img:'masoierie.jpg',p:MAS,pdj:false},
  {id:'cottage',n:'Le Cottage du Parc',g:'cottage',t:'Cottage · 2 chambres communicantes',cap:'5 personnes max · animaux acceptés',max:5,img:'cottage.jpg',p:[158,158,158,176,205,205,234,234,205,176,158,158],pdj:false}
 ];
-const eur=v=>v.toLocaleString('fr-FR',Number.isInteger(v)?{}:{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur=v=>v.toLocaleString('fr-FR',Number.isInteger(v)?{}:{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 let month=new Date().getMonth();
 
 /* ---- Hébergements : mois + cartes ---- */
@@ -491,7 +542,7 @@ rooms.innerHTML=R.map(r=>`<article class="room rv"><div class="ph"><img src="${A
 function setMonth(i){
  month=i;
  mt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
- R.forEach(r=>{const el=rooms.querySelector(`b[data-r="${r.id}"]`);el.style.opacity=0;setTimeout(()=>{el.textContent=r.p[i]+' €';el.style.opacity=1},150);
+ R.forEach(r=>{const el=rooms.querySelector(`b[data-r="${r.id}"]`);el.style.opacity=0;setTimeout(()=>{el.textContent=r.p[i]+' €';el.style.opacity=1},150);
   const mx=Math.max(...r.p);el.closest('.room').querySelectorAll('.spark i').forEach((s,k)=>{s.style.height=(35+65*r.p[k]/mx)+'%';s.classList.toggle('cur',k===i)})});
  rooms.querySelectorAll('.mn').forEach(s=>s.textContent=MF[i]);
  document.querySelectorAll('.season button').forEach(b=>b.classList.toggle('on',(b.dataset.s==='haute')===(i>=3&&i<=9)));
@@ -523,8 +574,8 @@ function calc(){
   let nuit=0;const per={};
   for(let k=0;k<n;k++){const d=new Date(d0);d.setDate(d.getDate()+k);const m=isNaN(d)?month:d.getMonth();nuit+=r.p[m];per[M[m]]=(per[M[m]]||0)+1}
   L.push([`${n} nuitée${n>1?'s':''} (${Object.entries(per).map(([m,c])=>c+' en '+m).join(', ')})`,nuit]);tot+=nuit;
-  if(r.pdj)L.push(['Petit-déjeuner','inclus']);else{const p=12*(a+e)*n;L.push([`Petit-déjeuner · ${a+e} pers. × ${n}`,p]);tot+=p}
-  if($('sDiner').checked){const p=25*(a+e)*n;L.push([`Menu du jour · ${a+e} pers. × ${n} soir${n>1?'s':''}`,p]);tot+=p}
+  if(r.pdj)L.push(['Petit-déjeuner','inclus']);else{const p=12*(a+e)*n;L.push([`Petit-déjeuner · ${a+e} pers. × ${n}`,p]);tot+=p}
+  if($('sDiner').checked){const p=25*(a+e)*n;L.push([`Menu du jour · ${a+e} pers. × ${n} soir${n>1?'s':''}`,p]);tot+=p}
   if($('sSauna').checked){const s=Math.min(a,6),p=s?20+10*(s-1):0;L.push([`Sauna privatif · ${s} adulte${s>1?'s':''}`,p]);tot+=p}
   const tx=.9*a*n;L.push([`Taxe de séjour · ${a} adulte${a>1?'s':''}`,tx]);tot+=tx;
   if(a+e>r.max)warn=`${r.n} accueille ${r.cap.split('·')[0].trim().toLowerCase()} : pour ${a+e} personnes, ajoutez une seconde chambre dans votre demande.`;
@@ -535,7 +586,7 @@ function calc(){
   const f=haute?4700:3500;L.push(['Forfait privatisation · 30 couchages',f]);tot+=f;
   if(menu){const p=menu*c;L.push([`${$('pMenu').selectedOptions[0].text.split(' — ')[0]} · ${c} convives`,p]);tot+=p;if(menu===32&&c<30)warn='Le Menu Convivial est proposé dès 30 convives.'}
   else L.push(['Traiteur','choix libre']);
-  if(br){const p=br*Math.max(c,h);L.push([`${$('pBrunch').selectedOptions[0].text.split(' — ')[0]} · ${Math.max(c,h)} pers.`,p]);tot+=p}
+  if(br){const p=br*Math.max(c,h);L.push([`${$('pBrunch').selectedOptions[0].text.split(' — ')[0]} · ${Math.max(c,h)} pers.`,p]);tot+=p}
   const tx=.9*h*nuits;L.push([`Taxe de séjour · ${h} adultes × ${nuits}`,tx]);tot+=tx;
   L.push(['Droit de bouchon','aucun']);
   summary=`Privatisation du domaine — ${haute?'forfait haute saison (4 700 €)':'forfait basse saison (3 500 €)'}\nWeek-end souhaité : ${isNaN(d)?'à préciser':fd($('pDate').value)}\nConvives à la réception : ${c}\nAdultes hébergés : ${h}\nRestauration : ${$('pMenu').selectedOptions[0].text}\nLendemain : ${$('pBrunch').selectedOptions[0].text}`;
@@ -543,7 +594,7 @@ function calc(){
   const t=$('mType').value,p=+$('mP').textContent,n=+$('mN').textContent;$('mNwrap').style.display=t==='res'?'':'none';
   if(t==='jour'){title='Journée d\'étude';sub='9h00 – 17h00 · salle, collations, déjeuner, vidéoprojecteur';const v=60*p;L.push([`${p} participants × 60 €`,v]);tot+=v}
   else{title='Séminaire résidentiel';sub='Privatisation · déjeuner, dîner & petit-déjeuner inclus';const v=156*p*n;L.push([`${p} participants × ${n} nuitée${n>1?'s':''} × 156 € (dès)`,v]);tot+=v;const tx=.9*p*n;L.push(['Taxe de séjour',tx]);tot+=tx;if(p>25)warn='Le séminaire résidentiel accueille jusqu\'à 25 collaborateurs (25 couchages).'}
-  if($('mCock').checked){const v=15*p;L.push([`Cocktail salé Complet · ${p} pers.`,v]);tot+=v}
+  if($('mCock').checked){const v=15*p;L.push([`Cocktail salé Complet · ${p} pers.`,v]);tot+=v}
   summary=`${title}\nDate envisagée : ${$('mDate').value?fd($('mDate').value):'à préciser'}\nParticipants : ${p}${t==='res'?'\nNuits : '+n:''}\nCocktail de fin de journée : ${$('mCock').checked?'oui':'non'}`;
  }
  $('tTitle').textContent=title;$('tSub').textContent=sub;
@@ -554,7 +605,7 @@ function calc(){
  $('tSend').href='mailto:contact@domainedelareserve.fr?subject='+encodeURIComponent('Demande depuis le site — '+title)+'&body='+encodeURIComponent(body);
 }
 let raf;function animTo(el,v){cancelAnimationFrame(raf);const from=parseFloat(el.dataset.v||0),t0=performance.now();el.dataset.v=v;
- const step=t=>{const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(v-from)*e).toLocaleString('fr-FR')+' €';if(k<1)raf=requestAnimationFrame(step);else el.textContent=eur(v)};raf=requestAnimationFrame(step)}
+ const step=t=>{const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(v-from)*e).toLocaleString('fr-FR')+' €';if(k<1)raf=requestAnimationFrame(step);else el.textContent=eur(v)};raf=requestAnimationFrame(step)}
 
 setMonth(month);calc();
 

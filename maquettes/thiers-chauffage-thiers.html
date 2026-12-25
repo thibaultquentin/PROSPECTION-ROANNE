@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Thiers Chauffage — Plombier chauffagiste à Thiers et alentours | Depuis 1988</title>
 <meta name="description" content="Thiers Chauffage, plombier chauffagiste familial depuis 1988 : chaudière, pompe à chaleur (QualiPAC RGE), salle de bains et adaptation PMR (Handibat), climatisation et VMC, dans un rayon d'environ 20 km autour de Thiers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +129,7 @@ header.scrolled{box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
 .faits .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,0,0,.07)}
 .fait{background:#fff;padding:2rem 1.4rem}
 .fait b{font-family:var(--f-titre);font-size:2.8rem;color:var(--bleu-acier);font-weight:400;line-height:1}
-.fait span{display:block;color:var(--texte-doux);font-size:.88rem}
+.fait>span{display:block;color:var(--texte-doux);font-size:.88rem}
 @media(max-width:760px){.faits .wrap{grid-template-columns:repeat(2,1fr)}}
 
 section{padding:6rem 0}
@@ -156,7 +157,7 @@ section{padding:6rem 0}
 .outil{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:22px;box-shadow:0 40px 80px -50px rgba(8,72,93,.6);overflow:hidden;border:1px solid rgba(0,0,0,.05)}
 .outil-gauche{padding:2.4rem}
 .progression{display:flex;gap:.4rem;margin-bottom:1.8rem}
-.progression i{flex:1;height:5px;border-radius:9px;background:#e4e9ee;overflow:hidden;position:relative}
+.progression i{flex:1;height:5px;padding:0;border-radius:9px;background:#e4e9ee;overflow:hidden;position:relative}
 .progression i.fait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bleu-ciel),var(--bleu-acier));animation:remplit .5s forwards}
 @keyframes remplit{from{transform:translateX(-100%)}}
 .etape{display:none;animation:apparait .45s ease}
@@ -281,7 +282,52 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
 /* bouton appel mobile */
 .appel-flottant{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--rouge);color:#fff;display:none;place-items:center;text-decoration:none;font-size:1.5rem;box-shadow:0 12px 30px -8px rgba(213,18,24,.7)}
 @media(max-width:980px){.appel-flottant{display:grid}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  .menu{position:fixed;inset:78px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:1.2rem 16px 1.6rem;gap:1rem;transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.35s, opacity 0.35s, visibility 0.35s;box-shadow:rgba(0, 0, 0, 0.3) 0px 20px 30px -20px}
+  .menu.ouvert{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -312,10 +358,10 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
     <div>
       <span class="kicker rv">Artisan plombier chauffagiste · Thiers et ses alentours</span>
       <h1 class="rv d1">Le <span class="chaud">chaud</span>, le <em>frais</em><br>et l'eau, chez vous<br>depuis 1988</h1>
-      <p class="lead rv d2">Depuis plus de 35 ans, notre entreprise familiale réalise vos travaux de plomberie ainsi que l'installation de chauffage, de climatisation et de ventilation, pour les particuliers, les professionnels, les industriels et les collectivités.</p>
+      <p class="lead rv d2">Depuis plus de 35&nbsp;ans, notre entreprise familiale réalise vos travaux de plomberie ainsi que l'installation de chauffage, de climatisation et de ventilation, pour les particuliers, les professionnels, les industriels et les collectivités.</p>
       <div class="ctas rv d3">
-        <a class="btn btn-rouge" href="#assistant">Trouver la solution pour mon projet →</a>
-        <a class="btn btn-ligne" href="tel:+33473801713">04 73 80 17 13</a>
+        <a class="btn btn-rouge" href="#assistant">Trouver la solution pour mon projet&nbsp;→</a>
+        <a class="btn btn-ligne" href="tel:+33473801713">04&nbsp;73&nbsp;80&nbsp;17&nbsp;13</a>
       </div>
       <div class="badges rv d3">
         <span class="badge">QualiPAC RGE</span><span class="badge">Handibat</span><span class="badge">Partenaire GRDF</span><span class="badge">Devis gratuit</span>
@@ -332,7 +378,7 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
   <div class="wrap">
     <div class="fait rv"><b data-compte="1988">1988</b><span>Année de création de l'entreprise familiale</span></div>
     <div class="fait rv d1"><b>~<span data-compte="20">20</span> km</b><span>Rayon d'intervention autour de Thiers</span></div>
-    <div class="fait rv d2"><b data-compte="9">9</b><span>Domaines : chauffage, chaudière, PAC, industriel, salle de bains, PMR, plomberie, clim, VMC</span></div>
+    <div class="fait rv d2"><b data-compte="9">9</b><span>Domaines&nbsp;: chauffage, chaudière, PAC, industriel, salle de bains, PMR, plomberie, clim, VMC</span></div>
     <div class="fait rv d3"><b>1</b><span>Seul interlocuteur, des travaux de A à Z</span></div>
   </div>
 </div>
@@ -341,7 +387,7 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
   <div class="wrap">
     <div class="entete">
       <div><span class="kicker rv">Neuf et rénovation</span><h2 class="rv d1">Découvrez nos différents services</h2></div>
-      <p class="rv d2">Particuliers, professionnels, industriels et collectivités : nos interventions s'effectuent avec des véhicules équipés, pour vous garantir réactivité et qualité de travail.</p>
+      <p class="rv d2">Particuliers, professionnels, industriels et collectivités&nbsp;: nos interventions s'effectuent avec des véhicules équipés, pour vous garantir réactivité et qualité de travail.</p>
     </div>
     <div class="services">
       <a class="service large rv" href="#assistant" data-projet="chauffage">
@@ -381,8 +427,8 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
 <section id="assistant">
   <div class="wrap">
     <div class="entete">
-      <div><span class="kicker rv">Nouveau · en 3 questions</span><h2 class="rv d1">Quelle solution pour votre projet ?</h2></div>
-      <p class="rv d2">Répondez à trois questions : l'assistant vous oriente vers la bonne prestation, vous montre un chantier comparable réalisé par l'équipe, et prépare votre demande de devis gratuit.</p>
+      <div><span class="kicker rv">Nouveau · en 3 questions</span><h2 class="rv d1">Quelle solution pour votre projet&nbsp;?</h2></div>
+      <p class="rv d2">Répondez à trois questions&nbsp;: l'assistant vous oriente vers la bonne prestation, vous montre un chantier comparable réalisé par l'équipe, et prépare votre demande de devis gratuit.</p>
     </div>
 
     <div class="outil rv">
@@ -390,7 +436,7 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
         <div class="progression"><i id="p1"></i><i id="p2"></i><i id="p3"></i></div>
 
         <div class="etape active" data-etape="1">
-          <h3>Quel est votre projet ?</h3>
+          <h3>Quel est votre projet&nbsp;?</h3>
           <p>Choisissez ce qui ressemble le plus à votre besoin.</p>
           <div class="choix" data-cle="projet">
             <button data-v="chauffage"><span class="ic">🔥</span>Remplacer ou installer un chauffage</button>
@@ -403,14 +449,14 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
         </div>
 
         <div class="etape" data-etape="2">
-          <h3 id="q2-titre">Qu'avez-vous aujourd'hui ?</h3>
+          <h3 id="q2-titre">Qu'avez-vous aujourd'hui&nbsp;?</h3>
           <p id="q2-sous">Cela nous aide à préparer la visite.</p>
           <div class="choix" data-cle="existant" id="q2-choix"></div>
           <div class="nav-etapes"><button class="lien-retour" data-retour="1">← Retour</button></div>
         </div>
 
         <div class="etape" data-etape="3">
-          <h3>Pour quel lieu ?</h3>
+          <h3>Pour quel lieu&nbsp;?</h3>
           <p>Nous intervenons chez les particuliers comme chez les professionnels.</p>
           <div class="choix" data-cle="lieu">
             <button data-v="maison"><span class="ic">🏠</span>Maison individuelle</button>
@@ -443,7 +489,7 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
     </div>
     <div class="onglets rv" id="onglets">
       <button class="sel" data-i="0">Chaudière gaz</button>
-      <button data-i="1">Chaudière fioul → gaz</button>
+      <button data-i="1">Chaudière fioul&nbsp;→ gaz</button>
       <button data-i="2">Douche PMR</button>
       <button data-i="3">Coin toilettes</button>
     </div>
@@ -494,7 +540,7 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
     <div class="qualif-grille">
       <div class="carte-q rv"><img src="https://de.cdn-website.com/4773a59bc92941a3867b4e8799e9650d/dms3rep/multi/logo-qualipac-RGE_sans_mill%C3%A9sime.png" alt="QualiPAC RGE" loading="lazy"><h3>QualiPAC RGE</h3><p>Installation de tous types de pompes à chaleur (chauffage) et de chauffe-eau thermodynamiques (eau chaude sanitaire).</p></div>
       <div class="carte-q rv d1"><img src="https://le-de.cdn-website.com/4773a59bc92941a3867b4e8799e9650d/dms3rep/multi/opt/logo-handibat-version-officielle-229f3c26-1920w.jpg" alt="Handibat" loading="lazy" onerror="this.style.display='none'"><h3>Handibat</h3><p>Rénovation de salles de bains pour l'accessibilité des personnes âgées ou à mobilité réduite.</p></div>
-      <div class="carte-q rv d2"><img src="https://le-de.cdn-website.com/4773a59bc92941a3867b4e8799e9650d/dms3rep/multi/opt/PG-installation-maintenance-horizontal-1920w.png" alt="Professionnel du gaz" loading="lazy"><h3>Partenaire GRDF</h3><p>Nous prenons en charge les formalités de raccordement au gaz naturel : maison, immeuble, magasin, usine et ERP.</p></div>
+      <div class="carte-q rv d2"><img src="https://le-de.cdn-website.com/4773a59bc92941a3867b4e8799e9650d/dms3rep/multi/opt/PG-installation-maintenance-horizontal-1920w.png" alt="Professionnel du gaz" loading="lazy"><h3>Partenaire GRDF</h3><p>Nous prenons en charge les formalités de raccordement au gaz naturel&nbsp;: maison, immeuble, magasin, usine et ERP.</p></div>
     </div>
   </div>
 </section>
@@ -503,12 +549,12 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
   <div class="wrap atouts">
     <div class="photo-a rv">
       <img src="https://le-de.cdn-website.com/4773a59bc92941a3867b4e8799e9650d/dms3rep/multi/opt/Chaufferie_APRES-1920w.jpg" alt="Chaufferie réalisée par Thiers Chauffage" loading="lazy">
-      <div class="pastille"><b>35 ans</b><span>de présence dans la région thiernoise</span></div>
+      <div class="pastille"><b>35&nbsp;ans</b><span>de présence dans la région thiernoise</span></div>
     </div>
     <div>
       <span class="kicker rv">Notre entreprise</span>
       <h2 class="rv d1">Faites confiance à notre entreprise de chauffage et plomberie</h2>
-      <p class="rv d2" style="color:var(--texte-doux);margin-top:1rem">Une équipe de professionnels, présente et reconnue dans la région thiernoise, vous accueille et vous conseille. Notre entreprise s'implique aussi dans des pratiques écologiques : en interne, nous avons mis en œuvre des mesures de tri et de valorisation de nos déchets.</p>
+      <p class="rv d2" style="color:var(--texte-doux);margin-top:1rem">Une équipe de professionnels, présente et reconnue dans la région thiernoise, vous accueille et vous conseille. Notre entreprise s'implique aussi dans des pratiques écologiques&nbsp;: en interne, nous avons mis en œuvre des mesures de tri et de valorisation de nos déchets.</p>
       <div class="liste-atouts">
         <div class="rv"><span class="n">01</span><span>Réalisation des travaux de A à Z avec un seul interlocuteur</span></div>
         <div class="rv d1"><span class="n">02</span><span>Devis gratuit</span></div>
@@ -526,7 +572,7 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
       <h2>Votre plombier chauffagiste se déplace autour de Thiers</h2>
       <div class="statut" id="statut"><i></i><span>…</span></div>
       <div class="ligne-c"><span class="ic">📍</span><span>90 Rue de Lyon<br>63300 Thiers</span></div>
-      <div class="ligne-c"><span class="ic">📞</span><a href="tel:+33473801713">04 73 80 17 13</a></div>
+      <div class="ligne-c"><span class="ic">📞</span><a href="tel:+33473801713">04&nbsp;73&nbsp;80&nbsp;17&nbsp;13</a></div>
       <div class="ligne-c"><span class="ic">✉️</span><a href="mailto:thierschauffage@orange.fr">thierschauffage@orange.fr</a></div>
       <div class="ligne-c" style="border:0"><span class="ic">♿</span><span style="font-size:.88rem;color:#cfe6ef">Stationnement gratuit en face de nos locaux, accessibles aux fauteuils roulants. Paiement par chèque, espèces ou virement. Échanges possibles en anglais.</span></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem">
@@ -547,13 +593,13 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
       </table>
       <div class="zone">
         <h3 style="font-size:1.6rem">Zone d'intervention</h3>
-        <p style="font-size:.9rem;color:var(--texte-doux)">Notre équipe se déplace dans un rayon de 20 km environ autour de Thiers.</p>
+        <p style="font-size:.9rem;color:var(--texte-doux)">Notre équipe se déplace dans un rayon de 20&nbsp;km environ autour de Thiers.</p>
         <div class="zone-carte" aria-hidden="true">
           <div class="rayon"></div>
           <span class="centre">Thiers</span>
           <span class="lieu" style="left:14%;top:30%">Peschadoires</span>
           <span class="lieu" style="right:10%;top:62%">Vollore-Montagne</span>
-          <span class="lieu" style="right:12%;top:14%">~20 km</span>
+          <span class="lieu" style="right:12%;top:14%">~20&nbsp;km</span>
         </div>
       </div>
     </div>
@@ -562,9 +608,9 @@ footer .mention{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(2
 
 <footer>
   <div class="wrap">
-    <div class="slogan">L'énergie est notre avenir, économisons-la !</div>
-    <p style="margin-top:.6rem">Thiers Chauffage — SARL Gallet · 90 Rue de Lyon, 63300 Thiers · 04 73 80 17 13</p>
-    <p class="mention">Maquette de démonstration non officielle, préparée pour présenter une évolution possible du site thiers-chauffage.com. Textes, coordonnées, horaires, qualifications et photos repris du site actuel de l'entreprise (toutes les photos sont des photos réelles de l'entreprise). Couleurs et typographies relevées sur le site actuel, ajustables. L'assistant d'orientation ne donne aucun prix : il prépare une demande de devis gratuit. Les aides à la rénovation énergétique dépendent de conditions à vérifier auprès de France Rénov'.</p>
+    <div class="slogan">L'énergie est notre avenir, économisons-la&nbsp;!</div>
+    <p style="margin-top:.6rem">Thiers Chauffage — SARL Gallet · 90 Rue de Lyon, 63300 Thiers · 04&nbsp;73&nbsp;80&nbsp;17&nbsp;13</p>
+    <p class="mention">Maquette de démonstration non officielle, préparée pour présenter une évolution possible du site thiers-chauffage.com. Textes, coordonnées, horaires, qualifications et photos repris du site actuel de l'entreprise (toutes les photos sont des photos réelles de l'entreprise). Couleurs et typographies relevées sur le site actuel, ajustables. L'assistant d'orientation ne donne aucun prix&nbsp;: il prépare une demande de devis gratuit. Les aides à la rénovation énergétique dépendent de conditions à vérifier auprès de France Rénov'.</p>
   </div>
 </footer>
 

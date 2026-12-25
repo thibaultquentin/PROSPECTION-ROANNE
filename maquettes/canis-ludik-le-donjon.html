@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Canis Ludik — Éducation canine, école du chiot et agility au Donjon (Allier)</title>
 <meta name="description" content="Canis Ludik, association d'éducation et de sports canins au Donjon (03) : école du chiot dès 3 mois, éducation canine, agility, jumping, hoopers et balades. Première séance d'essai gratuite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,9 +46,9 @@
   --spring:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 main{overflow-x:clip}
-body{background:var(--noir);color:var(--creme);font-family:var(--texte);font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;overflow-x:hidden}
+body{background:var(--noir);color:var(--creme);font-family:var(--texte);font-size:clamp(1.02rem,.95rem + .35vw,1.18rem);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ambre);outline-offset:3px;border-radius:6px}
@@ -269,7 +270,45 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
 .patte{position:fixed;pointer-events:none;z-index:70;font-size:14px;opacity:.55;transition:opacity 1s linear;color:var(--orange-vif)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#outil,#plannings,#presentation,#tarifs,#vie{scroll-margin-top:108px}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo">Maquette de démonstration — proposition de nouveau site pour Canis Ludik</div>
@@ -285,7 +324,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
       <li><a href="#presentation">Présentation</a></li>
       <li><a href="#tarifs">Adhésion et tarifs</a></li>
       <li><a href="#plannings">Plannings</a></li>
-      <li><a href="#outil" class="alerte">Quel cours pour mon chien ?</a></li>
+      <li><a href="#outil" class="alerte">Quel cours pour mon chien&nbsp;?</a></li>
       <li><a href="#vie">Vie de l'association</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -299,14 +338,14 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
       <p class="kicker">Le Donjon · Allier</p>
       <h1><span>Canis</span> <span>Ludik</span></h1>
       <ul class="activites">
-        <li>Ecole et éveil du chiot</li>
-        <li>Education canine</li>
+        <li>École et éveil du chiot</li>
+        <li>Éducation canine</li>
         <li>Agility · Jumping · Hoopers</li>
         <li>Balades canines</li>
       </ul>
       <span class="signature">Damienne Barralon</span>
       <div class="ctas">
-        <a class="btn btn-plein" href="#outil">Quel cours pour mon chien ? →</a>
+        <a class="btn btn-plein" href="#outil">Quel cours pour mon chien&nbsp;? →</a>
         <a class="btn btn-ligne" href="#contact">Séance d'essai gratuite</a>
       </div>
     </div>
@@ -328,9 +367,9 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
         <p class="kicker">Présentation</p>
         <h2 class="titre">Travailler, s'amuser, grandir et progresser ensemble</h2>
         <p class="chapo">Canis Ludik est une association d'éducation canine, de sports canins et de partage d'activités avec nos chiens. Une ambiance amicale, conviviale et ludique, tout en conservant une rigueur certaine, nécessaire à toute bonne progression.</p>
-        <blockquote>« Dans ce siècle où tout le monde se hâte, où personne n'a le temps de s'arrêter, de réfléchir, d'aimer, le chien est un moyen de se retrouver et d'exister vraiment si on le regarde dans les yeux. »<cite>Joseph Ortega — la phrase que Damienne a faite sienne</cite></blockquote>
+        <blockquote>«&nbsp;Dans ce siècle où tout le monde se hâte, où personne n'a le temps de s'arrêter, de réfléchir, d'aimer, le chien est un moyen de se retrouver et d'exister vraiment si on le regarde dans les yeux.&nbsp;»<cite>Joseph Ortega — la phrase que Damienne a faite sienne</cite></blockquote>
         <div class="valeurs" aria-label="Les maîtres mots de Canis Ludik"><span>Respect</span><span>Tolérance</span><span>Rigueur</span><span>Plaisir</span></div>
-        <p class="formations"><b>Formations :</b> ACACED, stage Méthode Naturelle – École du chiot auprès de Joseph Ortega, formation aux Métiers Animaliers (CEF), formation terrain avec Christophe Gavarry (centre canin Canisball), initiations Hoopers avec Elaine Clark et Canissimo, formations Dunbar Academy et Evolution Canine académie.</p>
+        <p class="formations"><b>Formations&nbsp;:</b> ACACED, stage Méthode Naturelle – École du chiot auprès de Joseph Ortega, formation aux Métiers Animaliers (CEF), formation terrain avec Christophe Gavarry (centre canin Canisball), initiations Hoopers avec Elaine Clark et Canissimo, formations Dunbar Academy et Evolution Canine académie.</p>
       </div>
       <div class="photo-pres reveal">
         <img src="https://canisludik.com/wp-content/uploads/2026/10/20261018_100904-1.jpg?w=900" alt="Séance d'éducation canine en groupe sur le terrain" loading="lazy">
@@ -356,11 +395,11 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
         </article>
         <article class="carte reveal">
           <figure><img src="https://canisludik.com/wp-content/uploads/2026/11/20261107_143229.jpg?w=600" alt="Chien franchissant une haie d'agility" loading="lazy"></figure>
-          <div class="c"><span class="age">dès 10 mois</span><h3>Agility, Jumping, Hoopers</h3><p>Tous niveaux : débutant, loisir, sport, et détente &amp; entretien pour les chiens vieillissants.</p><p class="grp">Créneau d'une heure, possibilité de binôme</p></div>
+          <div class="c"><span class="age">dès 10 mois</span><h3>Agility, Jumping, Hoopers</h3><p>Tous niveaux&nbsp;: débutant, loisir, sport, et détente &amp; entretien pour les chiens vieillissants.</p><p class="grp">Créneau d'une heure, possibilité de binôme</p></div>
         </article>
         <article class="carte reveal">
           <figure><img src="https://canisludik.com/wp-content/uploads/2026/08/20260802_101526.jpg?w=600" alt="Chiens se baignant lors d'une balade collective" loading="lazy"></figure>
-          <div class="c"><span class="age">pour tous</span><h3>Balades canines</h3><p>Promenades éducatives en semi-liberté, « Canisbalades » et sorties détente sur de plus longs parcours.</p><p class="grp">Regroupements festifs occasionnels</p></div>
+          <div class="c"><span class="age">pour tous</span><h3>Balades canines</h3><p>Promenades éducatives en semi-liberté, «&nbsp;Canisbalades&nbsp;» et sorties détente sur de plus longs parcours.</p><p class="grp">Regroupements festifs occasionnels</p></div>
         </article>
       </div>
     </div>
@@ -371,8 +410,8 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
     <div class="wrap">
       <div class="reveal">
         <p class="kicker">Nouveau</p>
-        <h2 class="titre">Quel cours pour mon chien, et quand ?</h2>
-        <p class="chapo">Indiquez l'âge de votre chien et ce que vous recherchez : le site trouve l'activité adaptée, affiche les prochaines séances selon la saison en cours, et calcule la formule d'adhésion la plus avantageuse.</p>
+        <h2 class="titre">Quel cours pour mon chien, et quand&nbsp;?</h2>
+        <p class="chapo">Indiquez l'âge de votre chien et ce que vous recherchez&nbsp;: le site trouve l'activité adaptée, affiche les prochaines séances selon la saison en cours, et calcule la formule d'adhésion la plus avantageuse.</p>
       </div>
       <div class="outil">
         <div class="panneau reveal">
@@ -415,7 +454,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
           <div class="bloc">
             <h4>Formule la plus avantageuse <em id="formNote"></em></h4>
             <div class="formule">
-              <div><div class="prix" id="fPrix">30 €</div><div id="fNom" class="note">Adhésion 1 mois</div></div>
+              <div><div class="prix" id="fPrix">30&nbsp;€</div><div id="fNom" class="note">Adhésion 1 mois</div></div>
               <a class="btn btn-plein" href="#contact" id="fCta">Réserver ma séance d'essai</a>
             </div>
             <ul class="compare" id="compare"></ul>
@@ -455,7 +494,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
           </dl>
         </article>
       </div>
-      <p class="meteo reveal">Cours individuels uniquement sur demande, après prise de contact : le vendredi (3 créneaux selon disponibilités), le samedi et le dimanche (1 ou 2 créneaux). En cas d'absence, merci de prévenir : les places sont limitées.</p>
+      <p class="meteo reveal">Cours individuels uniquement sur demande, après prise de contact&nbsp;: le vendredi (3 créneaux selon disponibilités), le samedi et le dimanche (1 ou 2 créneaux). En cas d'absence, merci de prévenir&nbsp;: les places sont limitées.</p>
     </div>
   </section>
 
@@ -468,17 +507,17 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
         <p class="chapo">L'adhésion permet de participer à toutes les activités proposées (cours d'éducation, sports canins, balades ou autres), en fonction des places disponibles. Cotisation payable d'avance, règlement possible en plusieurs chèques.</p>
       </div>
       <div class="tarifs">
-        <div class="tarif reveal"><small>1 mois</small><b>30 €</b></div>
-        <div class="tarif reveal"><small>3 mois</small><b>75 €</b></div>
-        <div class="tarif reveal"><small>6 mois</small><b>135 €</b></div>
-        <div class="tarif reveal"><small>12 mois</small><b>230 €</b></div>
+        <div class="tarif reveal"><small>1 mois</small><b>30&nbsp;€</b></div>
+        <div class="tarif reveal"><small>3 mois</small><b>75&nbsp;€</b></div>
+        <div class="tarif reveal"><small>6 mois</small><b>135&nbsp;€</b></div>
+        <div class="tarif reveal"><small>12 mois</small><b>230&nbsp;€</b></div>
       </div>
       <div class="tarifs2">
-        <div class="tarif reveal"><small>À la séance</small><b>10 €</b><span>Règlement en début de séance (prévoir l'appoint)</span></div>
-        <div class="tarif reveal"><small>Forfait 5 séances</small><b>50 €</b><span>Pour venir occasionnellement</span></div>
-        <div class="tarif reveal"><small>Forfait 10 séances</small><b>75 €</b><span>Sans engagement plus long</span></div>
+        <div class="tarif reveal"><small>À la séance</small><b>10&nbsp;€</b><span>Règlement en début de séance (prévoir l'appoint)</span></div>
+        <div class="tarif reveal"><small>Forfait 5 séances</small><b>50&nbsp;€</b><span>Pour venir occasionnellement</span></div>
+        <div class="tarif reveal"><small>Forfait 10 séances</small><b>75&nbsp;€</b><span>Sans engagement plus long</span></div>
       </div>
-      <div class="essai reveal"><b>La première leçon « d'essai » est gratuite.</b><span>Cours particulier possible sur le terrain, sur demande, à la séance ou au forfait 5 ou 10 séances.</span></div>
+      <div class="essai reveal"><b>La première leçon «&nbsp;d'essai&nbsp;» est gratuite.</b><span>Cours particulier possible sur le terrain, sur demande, à la séance ou au forfait 5 ou 10 séances.</span></div>
 
       <h3 class="titre reveal" style="font-size:clamp(1.5rem,1.2rem + 1.2vw,2.2rem);margin-top:60px">Pour une adhésion, il est nécessaire…</h3>
       <div class="conds">
@@ -487,7 +526,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
         <div class="cond reveal"><h3>Assurance</h3><p>Le propriétaire possède une assurance responsabilité civile.</p></div>
         <div class="cond reveal"><h3>Chiens catégorisés</h3><p>Permis de détention et déclaration en mairie.</p></div>
       </div>
-      <p class="note reveal" style="margin-top:16px">Le bulletin de demande d'adhésion se renvoie rempli, « lu et approuvé », daté et signé, par mail, MMS ou Messenger. Inutile de fournir les photocopies.</p>
+      <p class="note reveal" style="margin-top:16px">Le bulletin de demande d'adhésion se renvoie rempli, «&nbsp;lu et approuvé&nbsp;», daté et signé, par mail, MMS ou Messenger. Inutile de fournir les photocopies.</p>
     </div>
   </section>
 
@@ -518,7 +557,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
         <p class="chapo">Pour une séance d'essai, une question sur l'adhésion ou un cours individuel.</p>
         <ul class="coord">
           <li><span class="ic" aria-hidden="true">⌂</span><span>Les Grands Gateliers<br>03130 Le Donjon</span></li>
-          <li><span class="ic" aria-hidden="true">☏</span><a href="tel:+33649987138">06 49 98 71 38</a></li>
+          <li><span class="ic" aria-hidden="true">☏</span><a href="tel:+33649987138">06&nbsp;49&nbsp;98&nbsp;71&nbsp;38</a></li>
           <li><span class="ic" aria-hidden="true">✉</span><a href="mailto:canisludik@orange.fr">canisludik@orange.fr</a></li>
           <li><span class="ic" aria-hidden="true">◎</span><a href="https://wa.me/33649987138" rel="noopener">Discuter sur WhatsApp</a></li>
         </ul>
@@ -537,7 +576,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
         </label>
         <label>Message<textarea name="msg" rows="4"></textarea></label>
         <button class="btn btn-plein" type="submit" style="justify-content:center">Envoyer</button>
-        <p class="ok" id="ok">Merci pour votre message ✨ (démonstration : rien n'a été envoyé)</p>
+        <p class="ok" id="ok">Merci pour votre message ✨ (démonstration&nbsp;: rien n'a été envoyé)</p>
       </form>
     </div>
   </section>
@@ -547,7 +586,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
   <div class="wrap">
     <b>Canis Ludik</b>
     <span>Association d'éducation et de sports canins — Les Grands Gateliers, 03130 Le Donjon — association sans but lucratif.</span>
-    <span>Maquette de démonstration réalisée pour présenter une proposition de site : non officielle, contenus repris du site canisludik.com. Toutes les photos proviennent du site actuel de l'association. Couleurs et polices reprises du bandeau, du logo et du thème actuels, ajustables. Tarifs et horaires tels que publiés à ce jour, à confirmer.</span>
+    <span>Maquette de démonstration réalisée pour présenter une proposition de site&nbsp;: non officielle, contenus repris du site canisludik.com. Toutes les photos proviennent du site actuel de l'association. Couleurs et polices reprises du bandeau, du logo et du thème actuels, ajustables. Tarifs et horaires tels que publiés à ce jour, à confirmer.</span>
   </div>
 </footer>
 
@@ -612,7 +651,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
   const age = document.getElementById('age'), ageTxt = document.getElementById('ageTxt'), ageCat = document.getElementById('ageCat');
   let obj = 'bases', nb = 4;
 
-  function fmtAge(v) { return v < 24 ? v + ' mois' : (Math.floor(v / 12) + ' ans' + (v % 12 ? ' ½' : '')); }
+  function fmtAge(v) { return v < 24 ? v + ' mois' : (Math.floor(v / 12) + ' ans' + (v % 12 ? ' ½' : '')); }
 
   function conseil() {
     const a = +age.value;
@@ -659,7 +698,7 @@ footer b{font-family:var(--display);color:var(--orange-vif);font-size:1.3rem;fon
     ];
     return opts.sort((a, b) => a.prix - b.prix);
   }
-  const eur = v => (Math.round(v * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+  const eur = v => (Math.round(v * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
 
   function maj(anim) {
     const a = +age.value;

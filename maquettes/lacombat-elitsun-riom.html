@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Lacombat Elit'sun — Pergolas, stores et menuiseries à Riom | Puy-de-Dôme</title>
 <meta name="description" content="Pergolas bioclimatiques, stores, fenêtres, volets et portails sur mesure posés par nos équipes depuis Riom, dans le Puy-de-Dôme et en Auvergne. Depuis 1924.">
 <link rel="icon" href="https://www.lacombat.fr/wp-content/uploads/2024/10/favicon-lacombat-150x150.png">
@@ -249,6 +250,19 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
   .rv{opacity:1;transform:none}
   .hero h1 .ligne span{transform:none}
 }
+/* la valeur du réglage se lit sur le fond bleu */
+label[for=angle] output{color:var(--or-2)}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .ligne{overflow:visible;clip-path:inset(-.08em -.05em -.10em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .carte p{max-height:none}
+}
+/* lisibilité : les métiers en attente restent lisibles sur la photo */
+.mots span{opacity:.82}
+.mots{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* questions : la croix tourne sur place, sans se décaler */
+summary::after{align-self:flex-start;flex:none}
 </style>
 <script type="application/ld+json">
 {
@@ -273,6 +287,42 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
   "sameAs":["https://www.facebook.com/lacombatelitsun","https://www.instagram.com/lacombatelitsun/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -290,7 +340,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-or tel" href="tel:+33473380501">04 73 38 05 01</a>
+    <a class="btn btn-or tel" href="tel:+33473380501">04&nbsp;73&nbsp;38&nbsp;05&nbsp;01</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
   </div>
 </header>
@@ -339,7 +389,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
     <div class="titre rv">
       <span class="sur">Nouveau · Configurateur</span>
       <h2>Composez votre pergola bioclimatique</h2>
-      <p>Dimensions, pose adossée ou autoportée, largeur de lames, options : la pergola se dessine sous vos yeux et une première fourchette de budget s'affiche. Le métrage à domicile reste gratuit.</p>
+      <p>Dimensions, pose adossée ou autoportée, largeur de lames, options&nbsp;: la pergola se dessine sous vos yeux et une première fourchette de budget s'affiche. Le métrage à domicile reste gratuit.</p>
     </div>
     <div class="config-grid">
       <div class="scene rv">
@@ -368,7 +418,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
           <label for="angle" style="color:#fff">Orientation des lames <output id="angleO">45°</output></label>
           <input type="range" id="angle" min="0" max="90" value="45" step="1">
         </div>
-        <p class="legende-scene" id="legScene">Lames entrouvertes : lumière douce et ventilation naturelle par effet venturi.</p>
+        <p class="legende-scene" id="legScene">Lames entrouvertes&nbsp;: lumière douce et ventilation naturelle par effet venturi.</p>
       </div>
 
       <div class="panneau rv d1">
@@ -383,8 +433,8 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
         </div>
         <div class="champ"><span class="lib">Largeur des lames</span>
           <div class="choix" role="group" aria-label="Largeur des lames">
-            <button type="button" data-lame="160" aria-pressed="true">160 mm</button>
-            <button type="button" data-lame="210" aria-pressed="false">210 mm</button>
+            <button type="button" data-lame="160" aria-pressed="true">160&nbsp;mm</button>
+            <button type="button" data-lame="210" aria-pressed="false">210&nbsp;mm</button>
           </div>
         </div>
         <div class="champ"><span class="lib">Options</span>
@@ -415,7 +465,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
     <div class="rv d1">
       <span class="sur">Le guide offert</span>
       <h2 style="font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem)">Découvrez nos pergolas bioclimatiques</h2>
-      <p style="margin:1rem 0 1.6rem;font-size:1.05rem">10 questions à vous poser avant de faire votre choix : dimensions, adossée ou autoportée, lames, options… Jusqu'à 7 m × 4 m par module, et des modules qui se couplent pour couvrir davantage.</p>
+      <p style="margin:1rem 0 1.6rem;font-size:1.05rem">10 questions à vous poser avant de faire votre choix&nbsp;: dimensions, adossée ou autoportée, lames, options… Jusqu'à 7 m × 4 m par module, et des modules qui se couplent pour couvrir davantage.</p>
       <a class="btn btn-bleu" href="https://www.lacombat.fr/pergolas/livre-blanc-pergola-bioclimatique/">Télécharger le guide</a>
     </div>
   </div>
@@ -425,7 +475,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
   <div class="wrap">
     <div class="titre rv">
       <span class="sur">Les engagements et services elit'sun</span>
-      <h2>10 engagements, 1 seul but : votre satisfaction totale !</h2>
+      <h2>10 engagements, 1 seul but&nbsp;: votre satisfaction totale&nbsp;!</h2>
     </div>
     <div class="eng-grid">
       <div class="eng rv"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-interlocuteur.svg" alt=""><h3>Interlocuteurs dédiés</h3><p>Du 1er contact à la mise en service, un accompagnement constant.</p></div>
@@ -435,8 +485,8 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
       <div class="eng rv d4"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-garantie.svg" alt=""><h3>Garantie gratuite</h3><p>Main d'œuvre et déplacement, détaillée dans votre livret.</p></div>
       <div class="eng rv"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-budget-maitrise.svg" alt=""><h3>Budget maîtrisé</h3><p>Une offre qui respecte votre budget, sans mauvaise surprise.</p></div>
       <div class="eng rv d1"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-equipe-pose.svg" alt=""><h3>Pose par nos équipes</h3><p>Formées régulièrement à nos produits certifiés RGE.</p></div>
-      <div class="eng rv d2"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-delais.svg" alt=""><h3>SAV de qualité</h3><p>Prise en charge de votre demande sous 48 h.</p></div>
-      <div class="eng rv d3"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-sur-mesure.svg" alt=""><h3>100 % sur-mesure</h3><p>Conseil, fabrication, pose : tout est sur mesure.</p></div>
+      <div class="eng rv d2"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-delais.svg" alt=""><h3>SAV de qualité</h3><p>Prise en charge de votre demande sous 48&nbsp;h.</p></div>
+      <div class="eng rv d3"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-sur-mesure.svg" alt=""><h3>100&nbsp;% sur-mesure</h3><p>Conseil, fabrication, pose&nbsp;: tout est sur mesure.</p></div>
       <div class="eng rv d4"><img src="https://www.lacombat.fr/wp-content/uploads/2024/10/icone-lacombat-nettoyage.svg" alt=""><h3>Chantier propre</h3><p>Nettoyage, enlèvement et recyclage de vos anciens équipements.</p></div>
     </div>
   </div>
@@ -446,7 +496,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
   <div class="wrap histoire">
     <div class="rv">
       <span class="sur">À propos de Lacombat Elit'sun</span>
-      <h2 style="font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem)">Plus de 100 ans à Riom, et toujours une longueur d'avance</h2>
+      <h2 style="font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem)">Plus de 100&nbsp;ans à Riom, et toujours une longueur d'avance</h2>
       <p style="margin-top:1rem">Lacombat, créée par la famille homonyme et implantée depuis 1924 à Riom, bénéficie aujourd'hui d'une renommée dans les métiers de la protection solaire et des menuiseries.</p>
       <div class="frise" id="frise"><span class="barre"></span>
         <div class="etape"><b>1924 — La sellerie</b>Spécialisée dans la sellerie à ses débuts, l'entreprise s'installe à Riom.</div>
@@ -471,7 +521,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
 <section class="temoin">
   <div class="wrap citation rv">
     <span class="sur">Témoignage</span>
-    <blockquote>« Wahou : ça c'est une entreprise au top ! 10 volets roulants achetés : tarif compétitif, service génial. Merci à toute l'équipe : commercial, accueil, poseurs tout est impeccable. Je recommande les yeux fermés ! »</blockquote>
+    <blockquote>«&nbsp;Wahou&nbsp;: ça c'est une entreprise au top&nbsp;! 10 volets roulants achetés&nbsp;: tarif compétitif, service génial. Merci à toute l'équipe&nbsp;: commercial, accueil, poseurs tout est impeccable. Je recommande les yeux fermés&nbsp;!&nbsp;»</blockquote>
     <cite>— Madame B. M.</cite>
     <small>Témoignage publié sur lacombat.fr</small>
   </div>
@@ -482,7 +532,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
     <div class="titre rv">
       <span class="sur">Showroom de Riom</span>
       <h2>Venez voir et toucher nos menuiseries alu et PVC</h2>
-      <p>Choisissez un jour et un créneau : votre visite s'ajoute à votre agenda en un clic.</p>
+      <p>Choisissez un jour et un créneau&nbsp;: votre visite s'ajoute à votre agenda en un clic.</p>
     </div>
     <div class="rdv-grid">
       <div class="boite rv">
@@ -494,15 +544,15 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
         <h3 style="font-size:1.15rem">Lacombat Elit'sun Riom</h3>
         <p style="margin-top:.5rem">3 rue Averroes<br>Voie Express Riom Sud<br>63200 Riom</p>
         <table class="horaires" id="horaires">
-          <tr data-j="1"><td>Lundi</td><td>8h–12h · 13h–17h</td></tr>
-          <tr data-j="2"><td>Mardi</td><td>8h–12h · 13h–17h</td></tr>
-          <tr data-j="3"><td>Mercredi</td><td>8h–12h · 13h–17h</td></tr>
-          <tr data-j="4"><td>Jeudi</td><td>8h–12h · 13h–17h</td></tr>
-          <tr data-j="5"><td>Vendredi</td><td>8h–12h · 13h30–16h</td></tr>
+          <tr data-j="1"><td>Lundi</td><td>8h–&#8288;12h · 13h–&#8288;17h</td></tr>
+          <tr data-j="2"><td>Mardi</td><td>8h–&#8288;12h · 13h–&#8288;17h</td></tr>
+          <tr data-j="3"><td>Mercredi</td><td>8h–&#8288;12h · 13h–&#8288;17h</td></tr>
+          <tr data-j="4"><td>Jeudi</td><td>8h–&#8288;12h · 13h–&#8288;17h</td></tr>
+          <tr data-j="5"><td>Vendredi</td><td>8h–&#8288;12h · 13h30–&#8288;16h</td></tr>
           <tr data-j="6"><td>Samedi – Dimanche</td><td>Fermé</td></tr>
         </table>
         <div class="cta" style="margin-top:1.2rem">
-          <a class="btn btn-bleu" href="tel:+33473380501">04 73 38 05 01</a>
+          <a class="btn btn-bleu" href="tel:+33473380501">04&nbsp;73&nbsp;38&nbsp;05&nbsp;01</a>
           <a class="btn btn-or" href="https://www.openstreetmap.org/search?query=3%20rue%20Averroes%2063200%20Riom" target="_blank" rel="noopener">Itinéraire</a>
         </div>
       </div>
@@ -517,11 +567,11 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
       <h2>Les réponses à vos questions</h2>
     </div>
     <div class="faq rv">
-      <details><summary>La pergola bioclimatique est-elle un bon investissement ?</summary><p>Oui : elle apporte une plus-value esthétique à votre maison et, adossée à une baie vitrée, elle aide à réguler la température intérieure — chaleur du soleil en hiver, ombre en été.</p></details>
-      <details><summary>Pergola adossée ou autoportée ?</summary><p>C'est selon vos envies ! Adossée à votre façade, elle prolonge la maison. Autoportée, elle s'installe où vous le souhaitez, comme abri voiture ou abri de piscine.</p></details>
-      <details><summary>Comment financer mon projet ?</summary><p>Nous proposons des solutions de financement sur plusieurs mois pour lisser votre investissement dans le temps. Contactez-nous !</p></details>
-      <details><summary>Est-ce que vous vous déplacez ?</summary><p>Bien sûr ! C'est d'ailleurs l'idéal pour réaliser un devis sur-mesure. Le métrage et le devis sont gratuits.</p></details>
-      <details><summary>Fabriquez-vous vous-mêmes ?</summary><p>Nous disposons de notre propre atelier de conception de stores à Riom, et nos équipes de pose sont formées et expérimentées.</p></details>
+      <details><summary>La pergola bioclimatique est-elle un bon investissement&nbsp;?</summary><p>Oui&nbsp;: elle apporte une plus-value esthétique à votre maison et, adossée à une baie vitrée, elle aide à réguler la température intérieure — chaleur du soleil en hiver, ombre en été.</p></details>
+      <details><summary>Pergola adossée ou autoportée&nbsp;?</summary><p>C'est selon vos envies&nbsp;! Adossée à votre façade, elle prolonge la maison. Autoportée, elle s'installe où vous le souhaitez, comme abri voiture ou abri de piscine.</p></details>
+      <details><summary>Comment financer mon projet&nbsp;?</summary><p>Nous proposons des solutions de financement sur plusieurs mois pour lisser votre investissement dans le temps. Contactez-nous&nbsp;!</p></details>
+      <details><summary>Est-ce que vous vous déplacez&nbsp;?</summary><p>Bien sûr&nbsp;! C'est d'ailleurs l'idéal pour réaliser un devis sur-mesure. Le métrage et le devis sont gratuits.</p></details>
+      <details><summary>Fabriquez-vous vous-mêmes&nbsp;?</summary><p>Nous disposons de notre propre atelier de conception de stores à Riom, et nos équipes de pose sont formées et expérimentées.</p></details>
     </div>
   </div>
 </section>
@@ -537,16 +587,16 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
     <div>
       <h3>Nous trouver</h3>
       <p>3 rue Averroes<br>Voie Express Riom Sud<br>63200 Riom</p>
-      <p style="margin-top:.6rem">Tél : <a href="tel:+33473380501">04 73 38 05 01</a><br>Mail : <a href="mailto:contact@lacombat.com">contact@lacombat.com</a></p>
+      <p style="margin-top:.6rem">Tél&nbsp;: <a href="tel:+33473380501">04&nbsp;73&nbsp;38&nbsp;05&nbsp;01</a><br>Mail&nbsp;: <a href="mailto:contact@lacombat.com">contact@lacombat.com</a></p>
     </div>
     <div>
       <h3>Horaires</h3>
-      <p>Du lundi au jeudi : 8h à 12h | 13h à 17h<br>Le vendredi : 8h à 12h | 13h30 à 16h</p>
-      <a class="btn btn-or" style="margin-top:1rem" href="tel:+33473380501">On s'appelle ?</a>
+      <p>Du lundi au jeudi&nbsp;: 8h à 12h | 13h à 17h<br>Le vendredi&nbsp;: 8h à 12h | 13h30 à 16h</p>
+      <a class="btn btn-or" style="margin-top:1rem" href="tel:+33473380501">On s'appelle&nbsp;?</a>
     </div>
   </div>
   <div class="wrap mention">
-    Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Lacombat Elit'sun. Textes, logo, couleurs (bleus, dégradé or, police Open Sans) et toutes les photos sont repris du site actuel lacombat.fr. Les fourchettes de prix du configurateur sont indicatives et non contractuelles, calées sur des moyennes de marché ; elles sont à remplacer par les tarifs de l'entreprise. Prise de rendez-vous et envoi de projet en démonstration.
+    Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Lacombat Elit'sun. Textes, logo, couleurs (bleus, dégradé or, police Open Sans) et toutes les photos sont repris du site actuel lacombat.fr. Les fourchettes de prix du configurateur sont indicatives et non contractuelles, calées sur des moyennes de marché&nbsp;; elles sont à remplacer par les tarifs de l'entreprise. Prise de rendez-vous et envoi de projet en démonstration.
   </div>
 </footer>
 
@@ -579,7 +629,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
   const $=id=>document.getElementById(id);
   const st={l:4,p:3,pose:'adossee',lame:160,angle:45,meteo:'soleil'};
   const fmt=n=>Math.round(n/100)*100;
-  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
   const virg=n=>n.toFixed(1).replace('.',',');
   const NS='http://www.w3.org/2000/svg';
   const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -616,7 +666,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
     g.appendChild(mk('ellipse',{cx:(x0+x1)/2,cy:338,rx:w/2,ry:8,fill:'#03033a',opacity:.12+.35*(1-ouvre)}));
     // rayons de soleil passant entre les lames
     if(st.meteo==='soleil' && ouvre>.15){for(let i=0;i<n;i+=2){const cx=x0+lw*(i+.5);g.appendChild(mk('polygon',{points:`${cx-1},${top-14} ${cx+lw*.4},${top-14} ${cx+lw*.4+30},330 ${cx+20},330`,fill:'#fff4d6',opacity:.12*ouvre}))}}
-    $('cote').textContent=`${virg(st.l)} m × ${virg(st.p)} m · ${st.pose==='adossee'?'adossée':'autoportée'} · lames ${st.lame} mm`;
+    $('cote').textContent=`${virg(st.l)} m × ${virg(st.p)} m · ${st.pose==='adossee'?'adossée':'autoportée'} · lames ${st.lame} mm`;
   }
   const opt=v=>$('opts').querySelector(`input[value="${v}"]`).checked;
 
@@ -660,8 +710,8 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
     const lst=[];
     $('opts').querySelectorAll('input:checked').forEach(i=>{mn+=+i.dataset.min;mx+=+i.dataset.max;lst.push(i.parentElement.firstChild.nextSibling.textContent.trim())});
     $('prix').textContent=eur(mn)+' – '+eur(mx);
-    $('recap').textContent=`${virg(s)} m² · ${st.pose==='adossee'?'adossée':'autoportée'} · lames ${st.lame} mm${lst.length?' · '+lst.join(', '):''}`;
-    const corps=`Bonjour,%0D%0A%0D%0AJe souhaite un métrage gratuit pour une pergola bioclimatique :%0D%0A- Dimensions : ${virg(st.l)} m x ${virg(st.p)} m (${virg(s)} m²)%0D%0A- Pose : ${st.pose==='adossee'?'adossée':'autoportée'}%0D%0A- Lames : ${st.lame} mm%0D%0A- Options : ${lst.length?lst.join(', '):'aucune'}%0D%0A%0D%0ANom :%0D%0ATéléphone :%0D%0ACode postal :`;
+    $('recap').textContent=`${virg(s)} m² · ${st.pose==='adossee'?'adossée':'autoportée'} · lames ${st.lame} mm${lst.length?' · '+lst.join(', '):''}`;
+    const corps=`Bonjour,%0D%0A%0D%0AJe souhaite un métrage gratuit pour une pergola bioclimatique :%0D%0A- Dimensions : ${virg(st.l)} m x ${virg(st.p)} m (${virg(s)} m²)%0D%0A- Pose : ${st.pose==='adossee'?'adossée':'autoportée'}%0D%0A- Lames : ${st.lame} mm%0D%0A- Options : ${lst.length?lst.join(', '):'aucune'}%0D%0A%0D%0ANom :%0D%0ATéléphone :%0D%0ACode postal :`;
     $('envoi').href=`mailto:contact@lacombat.com?subject=${encodeURIComponent('Demande de métrage - pergola bioclimatique')}&body=${corps}`;
   }
   function maj(){
@@ -683,7 +733,7 @@ footer img{height:56px;width:auto;margin-bottom:1rem}
   const auj=new Date().getDay();
   document.querySelectorAll('#horaires tr').forEach(tr=>{const j=+tr.dataset.j;if(j===auj||(j===6&&(auj===0||auj===6)))tr.classList.add('auj')});
   const jours=[];const d=new Date();d.setHours(0,0,0,0);
-  while(jours.length<10){d.setDate(d.getDate()+1);if(H[d.getDay()])jours.push(new Date(d))}
+  while(jours.length<10){d.setDate(d.getDate()+1);if(H[d.getDay()]&&![101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))jours.push(new Date(d))}
   let jourSel=null;
   const cj=$('jours'),cc=$('creneaux'),conf=$('confirm');
   const hh=h=>`${Math.floor(h)}h${h%1?'30':'00'}`;

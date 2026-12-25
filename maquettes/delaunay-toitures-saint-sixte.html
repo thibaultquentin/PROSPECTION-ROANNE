@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Delaunay Toitures — Charpentier couvreur zingueur dans la Loire | Saint-Sixte</title>
 <meta name="description" content="Entreprise familiale de charpente, couverture et zinguerie à Saint-Sixte, certifiée RGE Qualibat. Interventions à Boën-sur-Lignon, Montbrison, Feurs, Noirétable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,8 +65,8 @@ header.main.scrolled .nav img.logo{height:48px}
 .btn.ghost:hover{background:#fff;color:var(--bordeaux)}
 .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--bordeaux);min-width:44px;min-height:44px}
 @media (max-width:960px){
-  .nav ul{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 24px 30px;transform:translateY(-110%);transition:transform .4s var(--ease);box-shadow:0 20px 40px rgba(0,0,0,.15)}
-  .nav ul.open{transform:none}
+  .nav ul{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 24px 30px;transform:translateY(-110%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block;z-index:60}
   .nav .btn.cta-nav{display:none}
 }
@@ -219,6 +220,15 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1099px){
+  .nav ul{position:fixed;inset:0px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:90px 24px 30px;transform:translateY(-110%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:rgba(0, 0, 0, 0.15) 0px 20px 40px}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block;z-index:60}
+  .nav .btn.cta-nav{display:none}
+}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{max-width:12.0em}}
 </style>
 <script type="application/ld+json">
 {
@@ -235,6 +245,42 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
  "openingHoursSpecification":{"@type":"OpeningHoursSpecification","description":"Horaires à confirmer par l'entreprise"}
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -243,7 +289,7 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
 <div class="topbar"><div class="wrap">
   <span>671 chemin des Rollands, 42130 Saint-Sixte</span>
   <a href="mailto:contact@delaunay-toitures.com">contact@delaunay-toitures.com</a>
-  <a href="tel:+33477245880"><strong>04 77 24 58 80</strong></a>
+  <a href="tel:+33477245880"><strong>04&nbsp;77&nbsp;24&nbsp;58&nbsp;80</strong></a>
 </div></div>
 
 <header class="main" id="top">
@@ -259,7 +305,7 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
       <li><a href="#realisations">Réalisations</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#devis" class="btn cta-nav">Besoin d'un devis ?</a>
+    <a href="#devis" class="btn cta-nav">Besoin d'un devis&nbsp;?</a>
   </div>
 </header>
 
@@ -292,7 +338,7 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
         <li>Isolation des combles perdus</li>
         <li>Fenêtres de toit</li>
       </ul>
-      <small>Qualification « Tuiles à emboîtement ou à glissement », valable jusqu’au 14/06/2027 (source : annuaire officiel des entreprises RGE).</small>
+      <small>Qualification «&nbsp;Tuiles à emboîtement ou à glissement&nbsp;», valable jusqu’au 14/06/2027 (source&nbsp;: annuaire officiel des entreprises RGE).</small>
     </div>
   </div>
 </div>
@@ -333,9 +379,9 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
 
 <section class="block tool-sec" id="devis">
   <div class="wrap">
-    <p class="eyebrow rv">Besoin d’un devis ?</p>
+    <p class="eyebrow rv">Besoin d’un devis&nbsp;?</p>
     <h2 class="title rv">Préparez votre demande en 3 étapes</h2>
-    <p class="intro rv">Choisissez votre type de travaux, indiquez la surface : une première fourchette s’affiche, et votre demande part pré-remplie. Delaunay Toitures vous recontacte pour un devis personnalisé.</p>
+    <p class="intro rv">Choisissez votre type de travaux, indiquez la surface&nbsp;: une première fourchette s’affiche, et votre demande part pré-remplie. Delaunay Toitures vous recontacte pour un devis personnalisé.</p>
 
     <div class="tool">
       <div class="panel rv">
@@ -356,7 +402,7 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
           <h3><b>2</b> <span id="surfLabel">Surface de toiture</span></h3>
           <div class="range-row">
             <input type="range" id="surf" min="20" max="300" step="5" value="100" aria-label="Surface">
-            <div class="surf" id="surfOut">100 m²</div>
+            <div class="surf" id="surfOut">100&nbsp;m²</div>
           </div>
           <svg class="roof-viz" viewBox="0 0 340 150" aria-hidden="true">
             <rect x="60" y="88" width="220" height="58" fill="#efe9e3"/>
@@ -380,16 +426,16 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
 
       <aside class="panel result rv d1" aria-live="polite">
         <h3>Estimation indicative</h3>
-        <div class="price" id="price">8 000 – 16 000 €</div>
-        <div id="unit" style="font-size:.85rem;opacity:.85">80 à 160 € / m² (moyennes de marché)</div>
+        <div class="price" id="price">8 000 – 16&nbsp;000&nbsp;€</div>
+        <div id="unit" style="font-size:.85rem;opacity:.85">80 à 160&nbsp;€ / m² (moyennes de marché)</div>
         <div class="badge-rge" id="rgeBadge">✓ Travaux couverts par la qualification RGE</div>
         <ul class="recap">
           <li><span>Projet</span><span id="rProj">Réfection de toiture</span></li>
-          <li><span>Surface</span><span id="rSurf">100 m²</span></li>
+          <li><span>Surface</span><span id="rSurf">100&nbsp;m²</span></li>
           <li><span>Commune</span><span id="rCom">Boën-sur-Lignon</span></li>
         </ul>
         <a class="btn" id="sendReq" href="#">Envoyer ma demande de devis</a>
-        <a class="btn ghost" href="tel:+33477245880">Appeler le 04 77 24 58 80</a>
+        <a class="btn ghost" href="tel:+33477245880">Appeler le 04&nbsp;77&nbsp;24&nbsp;58&nbsp;80</a>
         <p class="note">Fourchettes issues de moyennes de marché 2026, à titre indicatif et non contractuelles. Seul le devis établi après visite fait foi. Montants à ajuster par Delaunay Toitures.</p>
       </aside>
     </div>
@@ -429,7 +475,7 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
       <p class="eyebrow rv">L’entreprise</p>
       <h2 class="title rv">Une entreprise familiale</h2>
       <blockquote class="rv">Chez Delaunay, nous travaillons en famille.</blockquote>
-      <p class="rv">Votre charpentier à Boën-sur-Lignon vous offre son expertise pour la construction de charpente neuve, la couverture et la zinguerie. Notre expérience, votre projet sur mesure : nous intervenons dans les règles de l’art, en rénovation comme en construction.</p>
+      <p class="rv">Votre charpentier à Boën-sur-Lignon vous offre son expertise pour la construction de charpente neuve, la couverture et la zinguerie. Notre expérience, votre projet sur mesure&nbsp;: nous intervenons dans les règles de l’art, en rénovation comme en construction.</p>
       <p class="rv" style="margin-top:18px;font-weight:600">Nos zones d’intervention</p>
       <div class="zones rv"><span>Boën-sur-Lignon</span><span>Montbrison</span><span>Feurs</span><span>Noirétable</span><span>Andrézieux</span><span>Roanne</span><span>Toute la Loire</span></div>
     </div>
@@ -442,8 +488,8 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
       <p class="eyebrow rv" style="color:#ffb38f">Contact</p>
       <h2 class="title rv">Contactez Delaunay Toitures pour un devis personnalisé</h2>
       <div class="cards">
-        <a class="ccard rv" href="tel:+33477245880"><span class="ic">☎</span><span><small>Bureau</small><strong>04 77 24 58 80</strong></span></a>
-        <a class="ccard rv" href="tel:+33663408940"><span class="ic">✆</span><span><small>Portable</small><strong>06 63 40 89 40</strong></span></a>
+        <a class="ccard rv" href="tel:+33477245880"><span class="ic">☎</span><span><small>Bureau</small><strong>04&nbsp;77&nbsp;24&nbsp;58&nbsp;80</strong></span></a>
+        <a class="ccard rv" href="tel:+33663408940"><span class="ic">✆</span><span><small>Portable</small><strong>06&nbsp;63&nbsp;40&nbsp;89&nbsp;40</strong></span></a>
         <a class="ccard rv" href="mailto:contact@delaunay-toitures.com"><span class="ic">✉</span><span><small>E-mail</small><strong>contact@delaunay-toitures.com</strong></span></a>
         <a class="ccard rv" href="https://www.google.com/maps/search/?api=1&query=671+chemin+des+Rollands+42130+Saint-Sixte" target="_blank" rel="noopener"><span class="ic">⌂</span><span><small>Adresse</small><strong>671 chemin des Rollands, 42130 Saint-Sixte</strong></span></a>
       </div>
@@ -459,14 +505,14 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
       </label>
       <label>Votre projet<textarea name="msg" rows="4" id="msg" placeholder="Décrivez vos travaux, la commune du chantier…"></textarea></label>
       <button class="btn" type="submit" style="justify-content:center">Envoyer ma demande</button>
-      <p class="ok" id="ok">Démonstration : dans la version en ligne, ce message serait transmis directement à Delaunay Toitures.</p>
+      <p class="ok" id="ok">Démonstration&nbsp;: dans la version en ligne, ce message serait transmis directement à Delaunay Toitures.</p>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><strong style="color:#fff">DELAUNAY TOITURES</strong>, charpentier à Boën-sur-Lignon — 671 chemin des Rollands, 42130 Saint-Sixte — 04 77 24 58 80 — 06 63 40 89 40</p>
+    <p><strong style="color:#fff">DELAUNAY TOITURES</strong>, charpentier à Boën-sur-Lignon — 671 chemin des Rollands, 42130 Saint-Sixte — 04&nbsp;77&nbsp;24&nbsp;58&nbsp;80 — 06&nbsp;63&nbsp;40&nbsp;89&nbsp;40</p>
     <p class="demo-note">Maquette de démonstration réalisée à partir des informations publiques du site delaunay-toitures.com et de l’annuaire officiel des entreprises RGE. Toutes les photos proviennent du site actuel de l’entreprise. Couleurs reprises du logo et du site actuel, ajustables. Prix indicatifs issus de moyennes de marché, non contractuels. Horaires à compléter par l’entreprise.</p>
   </div>
 </footer>
@@ -519,19 +565,19 @@ footer p.demo-note{color:#9a9a9a;font-size:.76rem;border-top:1px solid #333;padd
     const d=P[k], s=+surf.value;
     $('stepSurf').style.display=d.surf?'':'none';
     $('surfLabel').textContent=d.lab||'Surface';
-    $('surfOut').textContent=s+' m²';
-    if(d.min){$('price').textContent=fmt(round(d.min*s))+' – '+fmt(round(d.max*s))+' €';$('unit').textContent=d.min+' à '+d.max+' € / m² (moyennes de marché)';}
+    $('surfOut').textContent=s+' m²';
+    if(d.min){$('price').textContent=fmt(round(d.min*s))+' – '+fmt(round(d.max*s))+' €';$('unit').textContent=d.min+' à '+d.max+' € / m² (moyennes de marché)';}
     else{$('price').innerHTML='Sur devis <small>après visite</small>';$('unit').textContent='Tarif établi par Delaunay Toitures selon votre chantier';}
     const b=$('rgeBadge');
     b.className='badge-rge'+(d.rge?'':' off');
     b.textContent=d.rge?'✓ Travaux couverts par la qualification RGE':'Travaux réalisés par une entreprise certifiée RGE';
-    $('rProj').textContent=d.l; $('rSurf').textContent=d.surf?s+' m²':'—'; $('rCom').textContent=com;
+    $('rProj').textContent=d.l; $('rSurf').textContent=d.surf?s+' m²':'—'; $('rCom').textContent=com;
     const roof=document.getElementById('roofPoly');
     roof.setAttribute('fill',k==='demoussage'?'#6f8a4a':(k==='isolation'||k==='combles')?'#c0643c':'#b5532f');
     document.getElementById('veluxRect').setAttribute('opacity',k==='velux'?1:0);
-    const body='Bonjour,%0D%0A%0D%0AJe souhaite un devis pour : '+encodeURIComponent(d.l)+(d.surf?' ('+s+' m²)':'')+'%0D%0ACommune du chantier : '+encodeURIComponent(com)+'%0D%0A%0D%0AMerci de me recontacter.';
+    const body='Bonjour,%0D%0A%0D%0AJe souhaite un devis pour : '+encodeURIComponent(d.l)+(d.surf?' ('+s+' m²)':'')+'%0D%0ACommune du chantier : '+encodeURIComponent(com)+'%0D%0A%0D%0AMerci de me recontacter.';
     $('sendReq').href='mailto:contact@delaunay-toitures.com?subject='+encodeURIComponent('Demande de devis — '+d.l)+'&body='+body;
-    $('msg').value='Projet : '+d.l+(d.surf?' — environ '+s+' m²':'')+' — Commune : '+com;
+    $('msg').value='Projet : '+d.l+(d.surf?' — environ '+s+' m²':'')+' — Commune : '+com;
   }
   function group(id,cb){const g=$(id);g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');cb(c);update()})}
   group('projets',c=>k=c.dataset.k);

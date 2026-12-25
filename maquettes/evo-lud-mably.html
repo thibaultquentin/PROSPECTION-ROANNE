@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>evo lud — Mobilier urbain design mmcité | Distributeur exclusif en France</title>
 <meta name="description" content="evo lud, distributeur officiel et exclusif du mobilier urbain mmcité en France depuis Mably (Loire) : bancs, corbeilles, abris vélos, abribus et projets sur mesure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,8 +245,8 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 
 @media (max-width:980px){
-  .menu{position:fixed;inset:66px 0 auto 0;background:#fff;flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid var(--ligne);transform:translateY(-130%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:66px 0 auto 0;background:#fff;flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid var(--ligne);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn-o{display:none}
   .hero-grid,.conf,.sm,.ct{grid-template-columns:1fr}
@@ -268,6 +269,19 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1279px){
+  .menu{position:fixed;inset:66px 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid var(--ligne);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn-o{display:none}
+}
+/* lisibilité : légendes posées sur les photos claires */
+.rea figcaption{padding-top:78px;background:linear-gradient(transparent,rgba(0,0,0,.74) 44%,rgba(0,0,0,.92))}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .fam small{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -287,6 +301,42 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
   ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div id="prog"></div>
@@ -296,7 +346,7 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
   <div class="wrap nav">
     <a href="#top" aria-label="evo lud — accueil"><img src="assets/evo-lud-mably/logo-site-web-evolud-partenaire-mmcite.png" alt="evo lud — partenaire exclusif mmcité"></a>
     <ul class="menu" id="menu">
-      <li><a href="#qui">Qui sommes-nous ?</a></li>
+      <li><a href="#qui">Qui sommes-nous&nbsp;?</a></li>
       <li><a href="#produits">Produits</a></li>
       <li><a href="#sur-mesure">Sur mesure</a></li>
       <li><a href="#realisations">Nos réalisations</a></li>
@@ -314,7 +364,7 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
     <div>
       <span class="kicker">Mobilier urbain moderne et design</span>
       <h1><span class="line"><span>Mobilier urbain</span></span><span class="line"><span>esthétique</span></span><span class="line"><span><em>et de qualité.</em></span></span></h1>
-      <p class="quote">« Qu’il fait bon vivre dans nos villes ! »</p>
+      <p class="quote">«&nbsp;Qu’il fait bon vivre dans nos villes&nbsp;!&nbsp;»</p>
       <p class="lead">Créée en 2002, evo lud est spécialisée dans l’aménagement extérieur. Depuis son siège de Mably, dans la Loire, elle fournit aux entreprises publiques et privées un mobilier urbain esthétique et durable, et développe des projets sur mesure, de l’étude à la réalisation.</p>
       <div class="cta-row">
         <a href="#composer" class="btn btn-o">Composer mon projet →</a>
@@ -343,7 +393,7 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
     <div class="head rv">
       <div class="filet"></div>
       <h2>Nos produits — mobilier urbain</h2>
-      <p>Des potelets en passant par des bancs ou des corbeilles, jusqu’aux abribus, abris vélos ou abris fumeurs : une gamme qui couvre tous les besoins des espaces extérieurs. Cliquez sur une famille pour l’ajouter à votre projet.</p>
+      <p>Des potelets en passant par des bancs ou des corbeilles, jusqu’aux abribus, abris vélos ou abris fumeurs&nbsp;: une gamme qui couvre tous les besoins des espaces extérieurs. Cliquez sur une famille pour l’ajouter à votre projet.</p>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
@@ -357,19 +407,19 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
     <div class="head rv">
       <div class="filet"></div>
       <h2>Composez votre projet, nous vous rappelons.</h2>
-      <p>Lieu, familles de mobilier, quantités, coloris et pose : préparez votre demande en deux minutes. Elle arrive chez evo lud déjà structurée, pour une réponse plus rapide et plus précise.</p>
+      <p>Lieu, familles de mobilier, quantités, coloris et pose&nbsp;: préparez votre demande en deux minutes. Elle arrive chez evo lud déjà structurée, pour une réponse plus rapide et plus précise.</p>
     </div>
     <div class="conf">
       <div class="panel rv">
         <div class="step">
-          <h3><i>1</i>Quel espace aménagez-vous ?</h3>
+          <h3><i>1</i>Quel espace aménagez-vous&nbsp;?</h3>
           <div class="chips" id="lieux"></div>
         </div>
         <div class="step">
           <h3><i>2</i>Familles de mobilier et quantités</h3>
           <div class="qty-grid" id="qtys"></div>
           <div class="models" id="models">
-            <p>Une gamme de banc en tête ? (facultatif)</p>
+            <p>Une gamme de banc en tête&nbsp;? (facultatif)</p>
             <div class="chips" id="bancs"></div>
           </div>
         </div>
@@ -413,10 +463,10 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
   <div class="wrap sm">
     <div class="rv">
       <div class="filet"></div>
-      <h2 style="font-size:clamp(1.9rem,1.4rem + 1.8vw,2.9rem);font-weight:800;margin:14px 0">Solutions sur-mesure : un bureau d’étude au service de votre projet</h2>
-      <p style="margin-bottom:16px"><b style="color:var(--noir)">De l’idée au produit — « Recherche, développement, innovation… »</b></p>
+      <h2 style="font-size:clamp(1.9rem,1.4rem + 1.8vw,2.9rem);font-weight:800;margin:14px 0">Solutions sur-mesure&nbsp;: un bureau d’étude au service de votre projet</h2>
+      <p style="margin-bottom:16px"><b style="color:var(--noir)">De l’idée au produit — «&nbsp;Recherche, développement, innovation…&nbsp;»</b></p>
       <p style="margin-bottom:16px">Il arrive que vous ne puissiez pas vous satisfaire de ce que vous trouvez dans nos catalogues. Des besoins particulièrement singuliers ou inhérents aux conditions d’installation conduisent à requérir du matériel sur mesure.</p>
-      <p style="margin-bottom:26px">Pour développer et fabriquer nos gammes sur mesure, nous faisons appel à un groupement de partenaires locaux : le choix de la proximité permet un contrôle constant de la qualité, de la conformité de fabrication et des finitions.</p>
+      <p style="margin-bottom:26px">Pour développer et fabriquer nos gammes sur mesure, nous faisons appel à un groupement de partenaires locaux&nbsp;: le choix de la proximité permet un contrôle constant de la qualité, de la conformité de fabrication et des finitions.</p>
       <a href="#contact" class="btn btn-o">Parler de mon projet</a>
     </div>
     <div class="chaine rv d1" id="chaine">
@@ -448,12 +498,12 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
     <div class="head rv">
       <div class="filet"></div>
       <h2>Écologie et durabilité</h2>
-      <p>evo lud s’engage pour le respect de l’environnement : partenaires français locaux pour le sur-mesure, ce qui réduit les émissions de CO2, et une équipe qui applique au quotidien la règle des 3R.</p>
+      <p>evo lud s’engage pour le respect de l’environnement&nbsp;: partenaires français locaux pour le sur-mesure, ce qui réduit les émissions de CO2, et une équipe qui applique au quotidien la règle des 3R.</p>
     </div>
     <div class="eco">
       <div class="r3 rv"><b>R</b><h3>Réduire</h3><p>Consommation de papier limitée dans les bureaux.</p></div>
       <div class="r3 rv d1"><b>R</b><h3>Réutiliser</h3><p>Des tasses plutôt que des gobelets plastiques.</p></div>
-      <div class="r3 rv d2"><b>R</b><h3>Recycler</h3><p>Une « éco-boîte » enlevée et recyclée par une entreprise locale.</p></div>
+      <div class="r3 rv d2"><b>R</b><h3>Recycler</h3><p>Une «&nbsp;éco-boîte&nbsp;» enlevée et recyclée par une entreprise locale.</p></div>
     </div>
     <div class="head rv" style="margin:0 auto 26px;text-align:center"><h3 style="font-size:22px">Les valeurs fortes de l’équipe</h3></div>
     <div class="valeurs rv"><span>L’écoute</span><span>La réactivité</span><span>Le dynamisme</span><span>La disponibilité</span><span>Une forte sensibilité à l’écologie</span></div>
@@ -466,7 +516,7 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
       <h2 style="font-size:clamp(1.9rem,1.4rem + 1.8vw,2.9rem);font-weight:800;margin-bottom:16px">Prenons le temps de parler et de concevoir votre projet.</h2>
       <p style="margin-bottom:28px;color:#fff">Toute l’équipe d’evo lud est à votre écoute.</p>
       <div class="cta-row">
-        <a href="tel:+33477603559" class="btn btn-w">04 77 60 35 59</a>
+        <a href="tel:+33477603559" class="btn btn-w">04&nbsp;77&nbsp;60&nbsp;35&nbsp;59</a>
         <a href="#composer" class="btn btn-l">Composer mon projet</a>
       </div>
     </div>
@@ -485,7 +535,7 @@ footer{background:var(--noir);color:#999;padding:50px 0 30px;font-size:13.5px}
   <div class="wrap">
     <div class="ft">
       <img src="assets/evo-lud-mably/logo-blanc-evolud-partenaire-exclusif-png.png" alt="evo lud partenaire exclusif mmcité" loading="lazy">
-      <ul><li><a href="#qui">Qui sommes-nous ?</a></li><li><a href="#produits">Produits</a></li><li><a href="#sur-mesure">Mobilier urbain sur mesure</a></li><li><a href="#realisations">Nos réalisations</a></li></ul>
+      <ul><li><a href="#qui">Qui sommes-nous&nbsp;?</a></li><li><a href="#produits">Produits</a></li><li><a href="#sur-mesure">Mobilier urbain sur mesure</a></li><li><a href="#realisations">Nos réalisations</a></li></ul>
       <ul><li>EVO LUD — SAS</li><li>405 route de Briennon, 42300 Mably</li><li><a href="tel:+33477603559">+33 (0)4 77 60 35 59</a></li><li><a href="mailto:contact@evo-lud.com">contact@evo-lud.com</a></li></ul>
     </div>
     <p class="disclaimer">Maquette de démonstration réalisée à partir des informations publiques du site evo-lud.com — non contractuelle, aucun tarif affiché. Toutes les photos (produits, réalisations, logos) sont celles publiées par evo lud sur son site actuel. Couleurs du nuancier données à titre indicatif. mmcité® est une marque de son propriétaire.</p>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Si le vin m'était conté — Caviste à Charlieu | Vins, spiritueux, dégustations</title>
 <meta name="description" content="Caviste à Charlieu près de Roanne : vins de toutes les régions, champagnes, whiskies, rhums, box mensuelles et soirées dégustation 2027 à réserver en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +27,8 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--font);color:var(--brun);background:var(--blanc);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--font);color:var(--brun);background:var(--blanc);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--vert);outline-offset:3px;border-radius:6px}
@@ -64,7 +65,7 @@ nav a:hover{background:var(--creme)}
 .btn-ghost:hover{background:var(--brun);color:#fff}
 .burger{display:none;background:none;border:0;font:inherit;font-size:1.6rem;cursor:pointer;color:var(--brun)}
 @media(max-width:960px){
-  nav{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;padding:80px 24px;box-shadow:-10px 0 40px rgba(0,0,0,.1)}
+  nav{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:#fff;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;padding:80px 24px;box-shadow:-10px 0 40px rgba(0,0,0,.1)}
   nav.open{transform:none;visibility:visible}
   nav ul{flex-direction:column}
   .burger{display:block;z-index:60}
@@ -249,6 +250,23 @@ footer .evin{color:#fff}
   footer{padding-bottom:90px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.agenda>*{min-width:0}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#box,#carte,#cdc,#contact,#degustations,#vins{scroll-margin-top:86px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:480px){.uni{aspect-ratio:3/5}.uni h3{font-size:1.25rem}.uni .chips{max-height:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  nav{position:fixed;inset:0px 0px 0px auto;height:100dvh;overflow-y:auto;width:min(320px, 85vw);background:rgb(255, 255, 255);transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;padding:80px 24px;box-shadow:rgba(0, 0, 0, 0.1) -10px 0px 40px}
+  nav.open{transform:none;visibility:visible}
+  nav ul{flex-direction:column}
+  .burger{display:block;z-index:60}
+  .nav-cta{display:none}
+}
+/* le prix et son € restent ensemble */
+.bottle .price{white-space:nowrap}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.uni .in{left:0;right:0;bottom:0;padding:0 18px 18px;padding-top:60px;background:linear-gradient(transparent,rgba(39,27,23,.5) 54px,rgba(39,27,23,.6))}
 </style>
 <script type="application/ld+json">
 {
@@ -273,6 +291,42 @@ footer .evin{color:#fff}
  "sameAs":["https://silevinmetaitconte.fr/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -280,7 +334,7 @@ footer .evin{color:#fff}
 
 <div class="topbar"><div class="wrap">
   <span class="open"><span class="dot" id="dot"></span><span id="openTxt">Ouvert du mardi au samedi et dimanche matin</span></span>
-  <span><a href="tel:+33967161718">09 67 16 17 18</a> · <a href="mailto:silevin.albert@orange.fr">silevin.albert@orange.fr</a></span>
+  <span><a href="tel:+33967161718">09&nbsp;67&nbsp;16&nbsp;17&nbsp;18</a> · <a href="mailto:silevin.albert@orange.fr">silevin.albert@orange.fr</a></span>
 </div></div>
 
 <header class="nav" id="top">
@@ -326,7 +380,7 @@ footer .evin{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="tag">Mes vins</span><h2>Ma cave, rayon par rayon</h2></div>
-      <p>Des crus de prestige, des grands classiques, des vins natures et des crus de nouveaux producteurs talentueux, classés comme en boutique : par couleur, puis par style.</p>
+      <p>Des crus de prestige, des grands classiques, des vins natures et des crus de nouveaux producteurs talentueux, classés comme en boutique&nbsp;: par couleur, puis par style.</p>
     </div>
     <div class="univers">
       <a class="uni reveal" href="#cdc" data-go="blanc"><img src="https://silevinmetaitconte.fr/wp-content/uploads/2020/09/vin-blanc.jpg" alt="Vins blancs"><div class="in"><h3>Vin Blanc</h3><div class="chips"><span>Sec et fruité</span><span>Fruité</span><span>Moelleux</span></div></div></a>
@@ -357,7 +411,7 @@ footer .evin{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="tag">Soirées découverte 2027</span><h2>Vignobles, spiritueux et approche à la dégustation</h2></div>
-      <p>Les 18 soirées de l'année, en un coup d'œil. Choisissez un thème, une date, le nombre de places : la demande part directement à la boutique, et la soirée s'ajoute à votre agenda.</p>
+      <p>Les 18 soirées de l'année, en un coup d'œil. Choisissez un thème, une date, le nombre de places&nbsp;: la demande part directement à la boutique, et la soirée s'ajoute à votre agenda.</p>
     </div>
     <div class="agenda">
       <div>
@@ -395,7 +449,7 @@ footer .evin{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="tag">La box d'Albert</span><h2>Un abonnement à offrir ou à s'offrir</h2></div>
-      <p>Chaque mois, une sélection accompagnée d'une fiche explicative : le domaine ou la distillerie, les notes de dégustation, les accords mets-vins.</p>
+      <p>Chaque mois, une sélection accompagnée d'une fiche explicative&nbsp;: le domaine ou la distillerie, les notes de dégustation, les accords mets-vins.</p>
     </div>
     <div class="config">
       <div class="boxes" id="boxes"></div>
@@ -403,7 +457,7 @@ footer .evin{color:#fff}
         <fieldset><legend>Durée</legend><div class="seg" id="dur"></div></fieldset>
         <fieldset><legend>Mode d'expédition</legend><div class="seg">
           <label><input type="radio" name="ship" value="0" checked><span>Retirer au magasin</span></label>
-          <label><input type="radio" name="ship" value="8"><span>Envoi à domicile (+8 €/mois)</span></label>
+          <label><input type="radio" name="ship" value="8"><span>Envoi à domicile (+8&nbsp;€/mois)</span></label>
         </div></fieldset>
         <fieldset id="tourbeF" hidden><legend>Tourbé</legend><div class="seg">
           <label><input type="radio" name="tourbe" value="oui" checked><span>oui</span></label>
@@ -420,17 +474,17 @@ footer .evin{color:#fff}
 <section class="carte" id="carte">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="tag">A la carte</span><h2>Faites que vos événements soient une réussite !</h2></div>
+      <div><span class="tag">A la carte</span><h2>Faites que vos événements soient une réussite&nbsp;!</h2></div>
     </div>
     <div class="cards2">
       <article class="c2 reveal">
         <div class="img"><img src="https://silevinmetaitconte.fr/wp-content/uploads/2020/10/mariage.jpg" alt="Mariage"></div>
         <div class="body">
           <h3>Mariages et grands événements</h3>
-          <p>Mariage, anniversaire, repas de famille, banquet : votre fête sera un moment unique.</p>
+          <p>Mariage, anniversaire, repas de famille, banquet&nbsp;: votre fête sera un moment unique.</p>
           <ul>
             <li>Une sélection de vins adaptée à votre menu et votre budget</li>
-            <li>La livraison gratuite sur le lieu de l'événement (45 km maximum)</li>
+            <li>La livraison gratuite sur le lieu de l'événement (45&nbsp;km maximum)</li>
             <li>Prêt de machine à bière (30 litres) avec achat de fûts</li>
             <li>Reprise des marchandises non consommées (carton complet et fût non ouvert)</li>
           </ul>
@@ -460,9 +514,9 @@ footer .evin{color:#fff}
     <div class="reveal">
       <span class="tag">Mon histoire</span>
       <h2 style="font-weight:normal;font-size:clamp(2rem,1.4rem + 2vw,3rem);line-height:1.1">Si l'histoire vous était contée…</h2>
-      <blockquote>Après 25 ans dans le commerce de produits agricoles, j'ai repris mes études à l'école des vins de Beaune pour devenir caviste et vous faire partager <mark>ma passion</mark>.</blockquote>
-      <p>Au 19 de la rue Charles de Gaulle, à Charlieu, à proximité du parking des Canuts : un endroit convivial, une large gamme de vins à un excellent rapport qualité/prix, et des produits régionaux pour les gourmands (terrines, tartinades, confitures…).</p>
-      <p>Pour amateurs de whisky, quelques flacons insolites ; pour ceux de rhum, de cognac et de champagne, de très beaux produits.</p>
+      <blockquote>Après 25&nbsp;ans dans le commerce de produits agricoles, j'ai repris mes études à l'école des vins de Beaune pour devenir caviste et vous faire partager <mark>ma passion</mark>.</blockquote>
+      <p>Au 19 de la rue Charles de Gaulle, à Charlieu, à proximité du parking des Canuts&nbsp;: un endroit convivial, une large gamme de vins à un excellent rapport qualité/prix, et des produits régionaux pour les gourmands (terrines, tartinades, confitures…).</p>
+      <p>Pour amateurs de whisky, quelques flacons insolites&nbsp;; pour ceux de rhum, de cognac et de champagne, de très beaux produits.</p>
       <a class="btn btn-ghost" href="#contact">Venir à la boutique</a>
     </div>
   </div>
@@ -476,17 +530,17 @@ footer .evin{color:#fff}
         <div class="status"><span class="dot" id="dot2"></span><span id="statusTxt">Horaires de la boutique</span></div>
         <table class="hours" id="hours">
           <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
-          <tr data-d="2"><td>Mardi</td><td>9h–12h · 15h–17h</td></tr>
-          <tr data-d="3"><td>Mercredi</td><td>9h–12h · 15h–19h</td></tr>
-          <tr data-d="4"><td>Jeudi</td><td>9h–12h · 15h–19h</td></tr>
-          <tr data-d="5"><td>Vendredi</td><td>9h–12h · 15h–19h</td></tr>
-          <tr data-d="6"><td>Samedi</td><td>9h–19h</td></tr>
-          <tr data-d="0"><td>Dimanche</td><td>9h30–12h <small>(fermé en janvier et février)</small></td></tr>
+          <tr data-d="2"><td>Mardi</td><td>9h–&#8288;12h · 15h–&#8288;17h</td></tr>
+          <tr data-d="3"><td>Mercredi</td><td>9h–&#8288;12h · 15h–&#8288;19h</td></tr>
+          <tr data-d="4"><td>Jeudi</td><td>9h–&#8288;12h · 15h–&#8288;19h</td></tr>
+          <tr data-d="5"><td>Vendredi</td><td>9h–&#8288;12h · 15h–&#8288;19h</td></tr>
+          <tr data-d="6"><td>Samedi</td><td>9h–&#8288;19h</td></tr>
+          <tr data-d="0"><td>Dimanche</td><td>9h30–&#8288;12h <small>(fermé en janvier et février)</small></td></tr>
         </table>
       </div>
       <div class="coord reveal">
         <span>19 rue Charles de Gaulle<br>42190 Charlieu<br><small style="color:#cfc8bf">à proximité du parking des Canuts</small></span>
-        <span><a href="tel:+33967161718">09 67 16 17 18</a> ou <a href="tel:+33646887337">06 46 88 73 37</a></span>
+        <span><a href="tel:+33967161718">09&nbsp;67&nbsp;16&nbsp;17&nbsp;18</a> ou <a href="tel:+33646887337">06&nbsp;46&nbsp;88&nbsp;73&nbsp;37</a></span>
         <span><a href="mailto:silevin.albert@orange.fr">silevin.albert@orange.fr</a></span>
         <span><a href="https://www.google.com/maps/search/?api=1&query=19+rue+Charles+de+Gaulle+42190+Charlieu" target="_blank" rel="noopener">Itinéraire →</a></span>
       </div>
@@ -524,7 +578,7 @@ const BOTTLES=[
  ['Vin mousseux','Bulles de Nages extra brut — Bio','14,00','bulles','Pétillant',0,'2021/03/DSCN1504-300x300.jpg']
 ];
 const bw=document.getElementById('bottles');
-bw.innerHTML=BOTTLES.map(b=>`<article class="bottle" data-c="${b[3]}" data-h="${b[5]}"><img loading="lazy" src="${U+b[6]}" alt="${b[0]} — ${b[1]}"><span class="reg">${b[0]}${b[5]?' <span class="heart">· coup de cœur</span>':''}</span><h3>${b[1]}</h3><div class="row"><span class="price">${b[2]} €</span><span class="style">${b[4]}</span></div></article>`).join('');
+bw.innerHTML=BOTTLES.map(b=>`<article class="bottle" data-c="${b[3]}" data-h="${b[5]}"><img loading="lazy" src="${U+b[6]}" alt="${b[0]} — ${b[1]}"><span class="reg">${b[0]}${b[5]?' <span class="heart">· coup de cœur</span>':''}</span><h3>${b[1]}</h3><div class="row"><span class="price">${b[2]} €</span><span class="style">${b[4]}</span></div></article>`).join('');
 const tabs=document.querySelectorAll('.tabs button');
 function filt(f){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.f===f));bw.querySelectorAll('.bottle').forEach(el=>{const ok=f==='all'||(f==='coeur'?el.dataset.h==='1':el.dataset.c===f);el.classList.toggle('hide',!ok)})}
 tabs.forEach(t=>t.onclick=()=>filt(t.dataset.f));
@@ -539,9 +593,9 @@ const EV=[
  ['2027-04-30','Voyagez avec le Rhum !','spiritueux',32],
  ['2027-05-14','La farandole des whiskies','spiritueux',32],
  ['2027-05-21','Un petit tour en Languedoc-Roussillon','vignoble',32],
- ['2027-06-04','Soirée Prestige : 1ers Crus et Grands Crus','prestige',75],
+ ['2027-06-04','Soirée Prestige : 1ers Crus et Grands Crus','prestige',75],
  ['2027-06-18','Vins et fromages : le bon mariage !','accord',32],
- ['2027-06-25','Les vins du Monde !','vignoble',32],
+ ['2027-06-25','Les vins du Monde !','vignoble',32],
  ['2027-07-02','Vins et fromages : le bon mariage !','accord',32],
  ['2027-07-23','Balade le long de la Loire','vignoble',32],
  ['2027-09-10','Bordeaux et sa région !','vignoble',32],
@@ -549,7 +603,7 @@ const EV=[
  ['2027-10-22','La farandole des whiskies','spiritueux',32],
  ['2027-10-29','Voyagez avec le Rhum !','spiritueux',32],
  ['2027-11-05','Promenade dans le Sud-Ouest','vignoble',32],
- ['2027-11-19','Soirée Prestige : 100% bulles !','prestige',75]
+ ['2027-11-19','Soirée Prestige : 100% bulles !','prestige',75]
 ];
 const CAT={vignoble:'Découverte de vignoble',accord:'Accords mets & vins',spiritueux:'Spiritueux',prestige:'Soirée Prestige'};
 const MO=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -557,7 +611,7 @@ const MOL=['janvier','février','mars','avril','mai','juin','juillet','août','s
 const d=s=>{const [y,m,da]=s.split('-').map(Number);return new Date(y,m-1,da)};
 const today=new Date();today.setHours(0,0,0,0);
 const list=document.getElementById('list');
-list.innerHTML=EV.map((e,i)=>{const dt=d(e[0]);return `<button class="ev ${e[2]}${dt<today?' past':''}" role="listitem" aria-pressed="false" data-i="${i}" data-c="${e[2]}"><span class="d"><small>vendredi</small><b>${String(dt.getDate()).padStart(2,'0')}</b><small>${MO[dt.getMonth()]}</small></span><span><span class="t">${e[1]}</span><br><span class="k">${CAT[e[2]]}</span></span><span class="p">${e[3]} €<small style="font-size:.7rem;color:#cfc8bf"> /pers.</small></span></button>`}).join('');
+list.innerHTML=EV.map((e,i)=>{const dt=d(e[0]);return `<button class="ev ${e[2]}${dt<today?' past':''}" role="listitem" aria-pressed="false" data-i="${i}" data-c="${e[2]}"><span class="d"><small>vendredi</small><b>${String(dt.getDate()).padStart(2,'0')}</b><small>${MO[dt.getMonth()]}</small></span><span><span class="t">${e[1]}</span><br><span class="k">${CAT[e[2]]}</span></span><span class="p">${e[3]} €<small style="font-size:.7rem;color:#cfc8bf"> /pers.</small></span></button>`}).join('');
 const months=document.getElementById('months');
 months.innerHTML=MO.map((m,i)=>`<span class="${EV.some(e=>d(e[0]).getMonth()===i)?'has':''}">${m}</span>`).join('');
 let sel=EV.findIndex(e=>d(e[0])>=today);if(sel<0)sel=0;let q=2;
@@ -566,12 +620,12 @@ function upd(){
   const e=EV[sel],dt=d(e[0]);
   list.querySelectorAll('.ev').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==sel));
   $('bTitle').textContent=e[1];
-  $('bWhen').textContent=`Vendredi ${dt.getDate()} ${MOL[dt.getMonth()]} 2027 · ${e[3]} € par personne`;
-  $('qty').textContent=q;$('bTotal').textContent=(e[3]*q)+' €';
+  $('bWhen').textContent=`Vendredi ${dt.getDate()} ${MOL[dt.getMonth()]} 2027 · ${e[3]} € par personne`;
+  $('qty').textContent=q;$('bTotal').textContent=(e[3]*q)+' €';
   const days=Math.max(0,Math.round((dt-today)/864e5));
   $('cd').innerHTML=`<div><b>${days}</b><small>jours</small></div><div><b>${Math.floor(days/7)}</b><small>semaines</small></div>`;
   const nm=$('bName').value.trim();
-  const body=`Bonjour Albert,\n\nJe souhaite réserver ${q} place${q>1?'s':''} pour la soirée « ${e[1]} » du vendredi ${dt.getDate()} ${MOL[dt.getMonth()]} 2027 (${e[3]} € par personne, soit ${e[3]*q} €).\n\nMerci de me confirmer l'horaire.\n\n${nm||''}`;
+  const body=`Bonjour Albert,\n\nJe souhaite réserver ${q} place${q>1?'s':''} pour la soirée « ${e[1]} » du vendredi ${dt.getDate()} ${MOL[dt.getMonth()]} 2027 (${e[3]} € par personne, soit ${e[3]*q} €).\n\nMerci de me confirmer l'horaire.\n\n${nm||''}`;
   $('bMail').href='mailto:silevin.albert@orange.fr?subject='+encodeURIComponent('Réservation soirée dégustation — '+dt.getDate()+' '+MOL[dt.getMonth()])+'&body='+encodeURIComponent(body);
 }
 list.addEventListener('click',ev=>{const b=ev.target.closest('.ev');if(b){sel=+b.dataset.i;upd()}});
@@ -584,11 +638,11 @@ document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
 $('bIcs').onclick=()=>{
   const e=EV[sel],s=e[0].replace(/-/g,''),n=d(e[0]);n.setDate(n.getDate()+1);
   const en=n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Si le vin m etait conte//FR','BEGIN:VEVENT','UID:degu-'+s+'@silevinmetaitconte.fr','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+s,'DTEND;VALUE=DATE:'+en,'SUMMARY:Soirée dégustation — '+e[1],'LOCATION:Si le vin m\'était conté\\, 19 rue Charles de Gaulle\\, 42190 Charlieu','DESCRIPTION:'+e[3]+' € par personne. Horaire confirmé par la boutique.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Si le vin m etait conte//FR','BEGIN:VEVENT','UID:degu-'+s+'@silevinmetaitconte.fr','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+s,'DTEND;VALUE=DATE:'+en,'SUMMARY:Soirée dégustation — '+e[1],'LOCATION:Si le vin m\'était conté\\, 19 rue Charles de Gaulle\\, 42190 Charlieu','DESCRIPTION:'+e[3]+' € par personne. Horaire confirmé par la boutique.','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='degustation-'+e[0]+'.ics';a.click();
 };
 const nx=EV.find(e=>d(e[0])>=today);
-if(nx){const dt=d(nx[0]);$('nextTitle').textContent=nx[1];$('nextDate').textContent=`vendredi ${dt.getDate()} ${MOL[dt.getMonth()]} 2027 · ${nx[3]} €/pers.`}
+if(nx){const dt=d(nx[0]);$('nextTitle').textContent=nx[1];$('nextDate').textContent=`vendredi ${dt.getDate()} ${MOL[dt.getMonth()]} 2027 · ${nx[3]} €/pers.`}
 upd();
 
 /* ---------- Box d'Albert (prix de la boutique en ligne) ---------- */
@@ -602,7 +656,7 @@ const BOX=[
 ];
 let bi=0,dur=3;
 const bxw=$('boxes');
-bxw.innerHTML=BOX.map((b,i)=>`<button class="bx" type="button" aria-pressed="${i===0}" data-i="${i}"><span class="pr">${b[1]} €<small>/mois</small></span><h3>${b[0]}</h3><p>${b[3]}</p></button>`).join('');
+bxw.innerHTML=BOX.map((b,i)=>`<button class="bx" type="button" aria-pressed="${i===0}" data-i="${i}"><span class="pr">${b[1]} €<small>/mois</small></span><h3>${b[0]}</h3><p>${b[3]}</p></button>`).join('');
 function boxUpd(){
   const b=BOX[bi];if(!b[2].includes(dur))dur=b[2][0];
   bxw.querySelectorAll('.bx').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==bi));
@@ -610,8 +664,8 @@ function boxUpd(){
   $('tourbeF').hidden=bi!==3;
   const ship=+document.querySelector('input[name=ship]:checked').value;
   const tot=(b[1]+ship)*dur;
-  $('recap').innerHTML=tot+' €<small> au total</small>';
-  $('recapTxt').textContent=`${b[0]} · ${dur} mois · ${(b[1]+ship)} € par mois${ship?' (envoi compris)':' (retrait au magasin)'}`+(bi===3?' · tourbé : '+document.querySelector('input[name=tourbe]:checked').value:'');
+  $('recap').innerHTML=tot+' €<small> au total</small>';
+  $('recapTxt').textContent=`${b[0]} · ${dur} mois · ${(b[1]+ship)} € par mois${ship?' (envoi compris)':' (retrait au magasin)'}`+(bi===3?' · tourbé : '+document.querySelector('input[name=tourbe]:checked').value:'');
 }
 bxw.addEventListener('click',e=>{const b=e.target.closest('.bx');if(b){bi=+b.dataset.i;boxUpd()}});
 document.querySelector('.opts').addEventListener('change',e=>{if(e.target.name==='dur')dur=+e.target.value;boxUpd()});

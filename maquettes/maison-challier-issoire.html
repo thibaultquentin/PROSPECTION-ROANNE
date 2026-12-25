@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Maison Challier — Boucherie charcuterie à Issoire | Traiteur, rôtisserie</title>
 <meta name="description" content="Maison Challier, « Mon grand-père était boucher » : boucherie, charcuterie, traiteur et rôtisserie rue de Brioude à Issoire. Préparez votre commande à retirer en boutique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,6 +174,8 @@ footer img{height:46px;width:auto}
 .toast.show{transform:translate(-50%,0)}
 :focus-visible{outline:2px solid var(--cuivre);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.ornament path{stroke-dashoffset:0}}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -191,6 +194,42 @@ footer img{height:46px;width:auto}
     {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"12:30"}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -220,10 +259,10 @@ footer img{height:46px;width:auto}
     <div class="status" id="status"><i></i><span>…</span></div>
     <div class="script">Mon grand-père était boucher</div>
     <h1>Maison Challier, boucherie à Issoire</h1>
-    <p class="lead">Boucherie, charcuterie, traiteur et rôtisserie, rue de Brioude. « La qualité de nos viandes est une de nos priorités. »</p>
+    <p class="lead">Boucherie, charcuterie, traiteur et rôtisserie, rue de Brioude. «&nbsp;La qualité de nos viandes est une de nos priorités.&nbsp;»</p>
     <div class="ctas">
       <a href="#commande" class="btn">Préparer ma commande</a>
-      <a href="tel:+33473892121" class="btn ghost">04 73 89 21 21</a>
+      <a href="tel:+33473892121" class="btn ghost">04&nbsp;73&nbsp;89&nbsp;21&nbsp;21</a>
     </div>
   </div>
 </section>
@@ -238,8 +277,8 @@ footer img{height:46px;width:auto}
     <div class="reveal">
       <div class="kicker">La maison</div>
       <h2>Un nom qui raconte une transmission</h2>
-      <p class="intro">« Mon grand-père était boucher » : l'enseigne dit l'essentiel. Au 1 rue de Brioude, Cédric Challier perpétue le métier au comptoir, du mardi au dimanche matin, avec un étal de viandes, de charcuterie et de préparations maison.</p>
-      <p class="quote">« La qualité de nos viandes est une de nos priorités. »</p>
+      <p class="intro">«&nbsp;Mon grand-père était boucher&nbsp;»&nbsp;: l'enseigne dit l'essentiel. Au 1 rue de Brioude, Cédric Challier perpétue le métier au comptoir, du mardi au dimanche matin, avec un étal de viandes, de charcuterie et de préparations maison.</p>
+      <p class="quote">«&nbsp;La qualité de nos viandes est une de nos priorités.&nbsp;»</p>
       <a href="#etal" class="btn" style="background:var(--anthracite);color:#fff">Découvrir l'étal</a>
     </div>
     <div class="placeholder reveal">Photo de la boutique ou de l'équipe<br><strong>à fournir par le client</strong></div>
@@ -251,7 +290,7 @@ footer img{height:46px;width:auto}
     <div class="reveal">
       <div class="kicker">L'étal</div>
       <h2>Nos viandes et préparations</h2>
-      <p class="intro">Ajoutez directement un produit à votre commande : il rejoint le récapitulatif ci-dessous.</p>
+      <p class="intro">Ajoutez directement un produit à votre commande&nbsp;: il rejoint le récapitulatif ci-dessous.</p>
     </div>
     <div class="tabs" role="tablist">
       <button class="on" data-f="all">Tout</button>
@@ -278,14 +317,14 @@ footer img{height:46px;width:auto}
     <div class="reveal">
       <div class="kicker">Commander</div>
       <h2>Préparez votre commande, on la prépare pour vous</h2>
-      <p class="intro">Indiquez le nombre de convives et l'occasion : l'outil calcule une quantité de viande indicative, puis vous choisissez votre créneau de retrait selon les horaires de la boutique. La demande part par mail ou se confirme par téléphone.</p>
+      <p class="intro">Indiquez le nombre de convives et l'occasion&nbsp;: l'outil calcule une quantité de viande indicative, puis vous choisissez votre créneau de retrait selon les horaires de la boutique. La demande part par mail ou se confirme par téléphone.</p>
     </div>
     <div class="box">
       <div class="panel reveal">
-        <div class="step"><h4><b>1</b>Combien de convives ?</h4>
+        <div class="step"><h4><b>1</b>Combien de convives&nbsp;?</h4>
           <div class="counter"><button type="button" id="minus" aria-label="Moins">−</button><output id="guests">4</output><button type="button" id="plus" aria-label="Plus">+</button><span style="color:var(--gris)">personnes</span></div>
         </div>
-        <div class="step"><h4><b>2</b>Pour quelle occasion ?</h4>
+        <div class="step"><h4><b>2</b>Pour quelle occasion&nbsp;?</h4>
           <div class="chips" id="occasion">
             <label><input type="radio" name="occ" value="160" data-l="Repas du quotidien" checked><span>Repas du quotidien</span></label>
             <label><input type="radio" name="occ" value="200" data-l="Rôti / repas de famille"><span>Rôti, repas de famille</span></label>
@@ -293,7 +332,7 @@ footer img{height:46px;width:auto}
             <label><input type="radio" name="occ" value="350" data-l="Pièce avec os (côte, gigot…)"><span>Pièce avec os</span></label>
           </div>
         </div>
-        <div class="step"><h4><b>3</b>Quels produits ?</h4>
+        <div class="step"><h4><b>3</b>Quels produits&nbsp;?</h4>
           <div class="chips" id="prods">
             <label><input type="checkbox" value="Bœuf"><span>Bœuf</span></label>
             <label><input type="checkbox" value="Veau"><span>Veau</span></label>
@@ -347,7 +386,7 @@ footer img{height:46px;width:auto}
       <div class="kicker">Accès</div>
       <h2>Rue de Brioude</h2>
       <p>1 rue de Brioude, 63500 Issoire</p>
-      <p>Tél. <a href="tel:+33473892121">04 73 89 21 21</a></p>
+      <p>Tél. <a href="tel:+33473892121">04&nbsp;73&nbsp;89&nbsp;21&nbsp;21</a></p>
       <p>Mail <a href="mailto:bienvenue@mgeb.fr">bienvenue@mgeb.fr</a></p>
       <div class="map"><iframe loading="lazy" title="Plan d'accès" src="https://www.openstreetmap.org/export/embed.html?bbox=3.2440%2C45.5380%2C3.2560%2C45.5445&amp;layer=mapnik&amp;marker=45.5412%2C3.2500"></iframe></div>
     </div>
@@ -358,8 +397,8 @@ footer img{height:46px;width:auto}
 <footer>
   <div class="wrap">
     <img src="https://www.mgeb.fr/img/mon-grand-pere-etait-boucher-logo-1686145935.jpg" alt="mgeB.fr">
-    <p>Maison Challier — Mon grand-père était boucher · 1 rue de Brioude, 63500 Issoire · 04 73 89 21 21</p>
-    <p>Maquette de démonstration, non contractuelle. Logo réel repris du site mgeb.fr ; couleurs relevées sur ce logo, approchées et ajustables. Les photos de viandes et de plats sont des photos d'illustration (Unsplash) ; photos de la boutique, de l'agneau, de la volaille, du gibier et de la charcuterie à fournir par le client. Liste des viandes et horaires repris de la fiche publique de l'établissement, à confirmer. Quantités du module de commande données à titre indicatif.</p>
+    <p>Maison Challier — Mon grand-père était boucher · 1 rue de Brioude, 63500 Issoire · 04&nbsp;73&nbsp;89&nbsp;21&nbsp;21</p>
+    <p>Maquette de démonstration, non contractuelle. Logo réel repris du site mgeb.fr&nbsp;; couleurs relevées sur ce logo, approchées et ajustables. Les photos de viandes et de plats sont des photos d'illustration (Unsplash)&nbsp;; photos de la boutique, de l'agneau, de la volaille, du gibier et de la charcuterie à fournir par le client. Liste des viandes et horaires repris de la fiche publique de l'établissement, à confirmer. Quantités du module de commande données à titre indicatif.</p>
   </div>
 </footer>
 
@@ -407,7 +446,7 @@ document.getElementById("occasion").onchange=render;
 
 // Jours / créneaux de retrait (horaires réels, à partir de demain)
 const daySel=document.getElementById("day"),slotSel=document.getElementById("slot");
-for(let i=1;daySel.options.length<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!H[d.getDay()])continue;const o=new Option(DAYS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1),d.getDay());daySel.add(o)}
+for(let i=1;daySel.options.length<7;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!H[d.getDay()]||[101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))continue;const o=new Option(DAYS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1),d.getDay());daySel.add(o)}
 function fillSlots(){slotSel.innerHTML="";const h=H[+daySel.value];for(let m=h[0]+60;m<=h[1]-30;m+=30)slotSel.add(new Option(fmt(m),fmt(m)));render()}
 daySel.onchange=fillSlots;slotSel.onchange=render;
 
@@ -418,7 +457,7 @@ function render(){
   const lines=document.getElementById("lines");lines.innerHTML="";
   const meats=sel.filter(s=>!(s in SPECIAL));
   if(!sel.length){lines.innerHTML='<p class="empty">Choisissez au moins un produit.</p>'}
-  meats.forEach(m=>{const tot=Math.round(guests*gpp/(meats.length||1)/50)*50;lines.insertAdjacentHTML("beforeend",`<div class="line"><span>${m}</span><em>≈ ${tot>=1000?(tot/1000).toFixed(2).replace(".",",")+" kg":tot+" g"}</em></div>`)});
+  meats.forEach(m=>{const tot=Math.round(guests*gpp/(meats.length||1)/50)*50;lines.insertAdjacentHTML("beforeend",`<div class="line"><span>${m}</span><em>≈ ${tot>=1000?(tot/1000).toFixed(2).replace(".",",")+" kg":tot+" g"}</em></div>`)});
   sel.filter(s=>s in SPECIAL).forEach(s=>{let q=s==="Rôtisserie"?(Math.ceil(guests/4)+" pièce(s)"):s==="Plat cuisiné"?guests+" part(s)":Math.round(guests*60/10)*10+" g";lines.insertAdjacentHTML("beforeend",`<div class="line"><span>${s}</span><em>${q}</em></div>`)});
   const dTxt=daySel.options[daySel.selectedIndex]?daySel.options[daySel.selectedIndex].text:"";
   document.getElementById("when").textContent=`${guests} convive(s) · ${occ.dataset.l} · retrait ${dTxt} à ${slotSel.value||"—"}`;

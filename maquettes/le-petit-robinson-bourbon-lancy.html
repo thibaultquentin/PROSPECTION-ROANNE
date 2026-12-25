@@ -143,6 +143,7 @@ h2{font-family:var(--f-titre);font-weight:800;text-transform:uppercase;font-size
 .grille{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:2.6rem}
 .carte{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;cursor:pointer;isolation:isolate;grid-column:span 2;outline:none}
 .carte.l{grid-column:span 3;min-height:360px}
+.carte.c{grid-column:2/span 4}
 .carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .carte::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75));z-index:1}
 .carte:hover img,.carte:focus img{transform:scale(1.07)}
@@ -154,7 +155,7 @@ h2{font-family:var(--f-titre);font-weight:800;text-transform:uppercase;font-size
 .carte.choisie{box-shadow:0 0 0 4px var(--jaune)}
 .carte.choisie .plus{background:var(--rouge);color:#fff}
 .astuce{margin-top:1.2rem;font-size:.95rem;color:rgba(255,255,255,.75)}
-@media(max-width:900px){.grille{grid-template-columns:1fr 1fr}.carte,.carte.l{grid-column:span 1;min-height:230px}}
+@media(max-width:900px){.grille{grid-template-columns:1fr 1fr}.carte,.carte.l,.carte.c{grid-column:span 1;min-height:230px}}
 @media(max-width:560px){.grille{grid-template-columns:1fr}}
 
 /* Outil sortie */
@@ -254,7 +255,53 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
 .rv.vu{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .menu{display:none;position:absolute;top:100%;left:0px;right:0px;background:var(--creme);flex-direction:column;padding:1rem 1.25rem;gap:0.9rem;border-bottom:1px solid rgb(221, 221, 221)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .tel-top .t{display:none}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(10,25,12,.45) 38%,rgba(10,25,12,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .in::before{background:rgba(10,25,12,.46)}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -270,7 +317,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
       <li><a href="#table">Notre table</a></li>
       <li><a href="#infos">Infos utiles</a></li>
     </ul>
-    <a class="btn btn-r tel-top" href="tel:+33385891197">☎ <span class="t">03 85 89 11 97</span></a>
+    <a class="btn btn-r tel-top" href="tel:+33385891197">☎ <span class="t">03&nbsp;85&nbsp;89&nbsp;11&nbsp;97</span></a>
     <button class="burger" aria-label="Ouvrir le menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </nav>
 </header>
@@ -301,8 +348,8 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
     <div>
       <div class="kicker rv">Découvrir</div>
       <h2 class="rv d1">Parc de loisirs le Petit Robinson</h2>
-      <p class="lead rv d2">Auto-tamponneuses, barques, pédalos, mini-golf, karting, mini-bateaux et bar-restaurant : tout se passe sous les arbres, au bord de l'eau, à Bourbon-Lancy.</p>
-      <blockquote class="rv d2">« Mini golf, karting, auto tamponneuse et bien d'autres activités. »</blockquote>
+      <p class="lead rv d2">Auto-tamponneuses, barques, pédalos, mini-golf, karting, mini-bateaux et bar-restaurant&nbsp;: tout se passe sous les arbres, au bord de l'eau, à Bourbon-Lancy.</p>
+      <blockquote class="rv d2">«&nbsp;Mini golf, karting, auto tamponneuse et bien d'autres activités.&nbsp;»</blockquote>
       <div class="horaires rv d3">
         <b>Horaires d'ouverture</b><br>
         Ouvert tous les week-ends de Pâques à la Toussaint, les jours fériés et toutes les vacances scolaires. Si vous souhaitez venir en dehors de ces périodes, n'hésitez pas à nous appeler.
@@ -320,7 +367,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
   <div class="wrap">
     <div class="kicker rv" style="color:var(--jaune)">Nos activités</div>
     <h2 class="rv d1">Six façons de passer l'après-midi</h2>
-    <p class="lead rv d2">Touchez une activité pour l'ajouter à votre sortie : elle sera reprise automatiquement dans votre demande plus bas.</p>
+    <p class="lead rv d2">Touchez une activité pour l'ajouter à votre sortie&nbsp;: elle sera reprise automatiquement dans votre demande plus bas.</p>
     <div class="grille">
       <div class="carte l rv" tabindex="0" data-act="Auto-tamponneuses">
         <img src="https://www.lepetitrobinson-bourbon.fr/website/image/bnb.image/42_3586ca6/image_large" alt="La piste couverte des auto-tamponneuses" loading="lazy">
@@ -342,12 +389,12 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
         <img src="https://www.lepetitrobinson-bourbon.fr/website/image/bnb.image/137_cb60537/image_large" alt="Une piste du mini-golf sous les arbres" loading="lazy">
         <span class="plus">+</span><div class="t"><div class="n">05</div><h3>Mini-golf</h3></div>
       </div>
-      <div class="carte l rv" tabindex="0" data-act="Mini-bateaux" style="grid-column:2 / span 4">
+      <div class="carte l c rv" tabindex="0" data-act="Mini-bateaux">
         <img src="https://www.lepetitrobinson-bourbon.fr/website/image/bnb.image/184_af6c084/image_large" alt="Les mini-bateaux sur le bassin" loading="lazy">
         <span class="plus">+</span><div class="t"><div class="n">06</div><h3>Mini-bateaux</h3></div>
       </div>
     </div>
-    <p class="astuce rv">Tarifs des activités : à afficher ici dès que vous nous les transmettez.</p>
+    <p class="astuce rv">Tarifs des activités&nbsp;: à afficher ici dès que vous nous les transmettez.</p>
   </div>
 </section>
 
@@ -355,8 +402,8 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
 <section class="outil" id="sortie">
   <div class="wrap">
     <div class="kicker rv">Préparer sa venue</div>
-    <h2 class="rv d1">Le parc est-il ouvert le jour où vous voulez venir ?</h2>
-    <p class="lead rv d2">Choisissez une date : le calendrier applique les périodes d'ouverture du parc. Composez ensuite votre sortie, puis envoyez votre demande ou appelez directement.</p>
+    <h2 class="rv d1">Le parc est-il ouvert le jour où vous voulez venir&nbsp;?</h2>
+    <p class="lead rv d2">Choisissez une date&nbsp;: le calendrier applique les périodes d'ouverture du parc. Composez ensuite votre sortie, puis envoyez votre demande ou appelez directement.</p>
 
     <div class="panneau">
       <div class="boite rv">
@@ -366,7 +413,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
           <button class="fl" id="next" aria-label="Mois suivant">→</button>
         </div>
         <div class="cal" id="cal"></div>
-        <div class="legende"><span class="a">Ouvert</span><span class="b">Hors période : sur appel</span></div>
+        <div class="legende"><span class="a">Ouvert</span><span class="b">Hors période&nbsp;: sur appel</span></div>
         <p class="note">Saison 2027 calculée d'après les horaires publiés (week-ends de Pâques à la Toussaint, jours fériés, vacances scolaires zone A de l'académie de Dijon). Dates d'été après la rentrée 2027 à confirmer.</p>
       </div>
 
@@ -388,7 +435,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
           <a class="btn btn-n" href="tel:+33385891197">☎ Appeler</a>
           <button class="btn btn-v" id="ics">📅 Ajouter à mon agenda</button>
         </div>
-        <p class="note">La demande s'ouvre dans votre messagerie, déjà rédigée : il ne reste qu'à l'envoyer.</p>
+        <p class="note">La demande s'ouvre dans votre messagerie, déjà rédigée&nbsp;: il ne reste qu'à l'envoyer.</p>
       </div>
     </div>
   </div>
@@ -422,7 +469,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
   <div class="in">
     <div class="kicker" style="color:var(--jaune)">Au fil de l'eau</div>
     <h2 class="rv">Les pieds dans l'herbe, à l'ombre des saules</h2>
-    <p class="rv d1">Un parc arboré en bord de Somme, à Bourbon-Lancy : de quoi prolonger une journée aux thermes ou une balade sur la Voie Verte par un après-midi au calme.</p>
+    <p class="rv d1">Un parc arboré en bord de Somme, à Bourbon-Lancy&nbsp;: de quoi prolonger une journée aux thermes ou une balade sur la Voie Verte par un après-midi au calme.</p>
   </div>
   <svg class="vagues" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 90 0 180 30 T 360 30 T 540 30 T 720 30 T 900 30 T 1080 30 T 1260 30 T 1440 30 T 1620 30 V60 H0Z" fill="#FBF8F1"/></svg>
 </section>
@@ -435,12 +482,12 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
       <h2 class="rv d1">Venir au Petit Robinson</h2>
       <div class="fiche">
         <div class="ligne rv"><span class="ic">📍</span><div><b>Adresse</b>88 rue du Champ Aubé<br>71140 Bourbon-Lancy</div></div>
-        <div class="ligne rv d1"><span class="ic">☎</span><div><b>Téléphone</b><a href="tel:+33385891197">03 85 89 11 97</a></div></div>
+        <div class="ligne rv d1"><span class="ic">☎</span><div><b>Téléphone</b><a href="tel:+33385891197">03&nbsp;85&nbsp;89&nbsp;11&nbsp;97</a></div></div>
         <div class="ligne rv d2"><span class="ic">✉</span><div><b>Mail</b><a href="mailto:denistheveniaud@gmail.com">denistheveniaud@gmail.com</a></div></div>
-        <div class="ligne rv d3"><span class="ic">🕑</span><div><b>Ouverture</b>Week-ends de Pâques à la Toussaint, jours fériés et vacances scolaires. Hors de ces périodes : sur appel.</div></div>
+        <div class="ligne rv d3"><span class="ic">🕑</span><div><b>Ouverture</b>Week-ends de Pâques à la Toussaint, jours fériés et vacances scolaires. Hors de ces périodes&nbsp;: sur appel.</div></div>
         <div class="ligne rv d3"><span class="ic">👤</span><div><b>Votre contact</b>Denis Theveniaud</div></div>
       </div>
-      <div class="facade">Photo de l'enseigne / de l'accueil : à fournir par le client</div>
+      <div class="facade">Photo de l'enseigne / de l'accueil&nbsp;: à fournir par le client</div>
     </div>
     <div class="carte-map rv d1">
       <iframe title="Plan d'accès au Petit Robinson" loading="lazy" src="https://maps.google.com/maps?q=46.64061,3.75253&z=15&output=embed"></iframe>
@@ -451,9 +498,9 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
 <section class="final">
   <div class="wrap">
     <h2 class="rv">On vous attend au bord de l'eau</h2>
-    <p class="rv d1">Une question sur les horaires, une sortie en famille ou une table à réserver : un appel suffit.</p>
+    <p class="rv d1">Une question sur les horaires, une sortie en famille ou une table à réserver&nbsp;: un appel suffit.</p>
     <div class="ctas rv d2">
-      <a class="btn btn-j" href="tel:+33385891197">☎ 03 85 89 11 97</a>
+      <a class="btn btn-j" href="tel:+33385891197">☎ 03&nbsp;85&nbsp;89&nbsp;11&nbsp;97</a>
       <a class="btn btn-o" href="#sortie">Préparer ma sortie</a>
     </div>
   </div>
@@ -462,9 +509,9 @@ footer .mention{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padd
 
 <footer>
   <div class="wrap">
-    <div><b>Le Petit Robinson</b><br>Parc de loisirs et guinguette<br>88 rue du Champ Aubé, 71140 Bourbon-Lancy<br>03 85 89 11 97</div>
+    <div><b>Le Petit Robinson</b><br>Parc de loisirs et guinguette<br>88 rue du Champ Aubé, 71140 Bourbon-Lancy<br>03&nbsp;85&nbsp;89&nbsp;11&nbsp;97</div>
     <div><b>Plan du site</b><br><a href="#parc">Le parc</a> · <a href="#activites">Activités</a> · <a href="#sortie">Préparer sa venue</a> · <a href="#table">Notre table</a> · <a href="#infos">Infos utiles</a></div>
-    <p class="mention">Maquette de démonstration, non officielle. Toutes les photos proviennent du site actuel du Petit Robinson (lepetitrobinson-bourbon.fr) ; la photo d'accueil / enseigne reste à fournir. Textes repris du site actuel et de l'Office de Tourisme de Bourbon-Lancy. Couleurs approchées à partir des éléments du parc (le site actuel utilise la charte de l'Office de Tourisme), ajustables en quelques lignes. Aucun tarif affiché : à compléter. Calendrier d'ouverture indicatif, calculé d'après les horaires publiés.</p>
+    <p class="mention">Maquette de démonstration, non officielle. Toutes les photos proviennent du site actuel du Petit Robinson (lepetitrobinson-bourbon.fr)&nbsp;; la photo d'accueil / enseigne reste à fournir. Textes repris du site actuel et de l'Office de Tourisme de Bourbon-Lancy. Couleurs approchées à partir des éléments du parc (le site actuel utilise la charte de l'Office de Tourisme), ajustables en quelques lignes. Aucun tarif affiché&nbsp;: à compléter. Calendrier d'ouverture indicatif, calculé d'après les horaires publiés.</p>
   </div>
 </footer>
 

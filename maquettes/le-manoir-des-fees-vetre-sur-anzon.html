@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Le Manoir des Fées — Chambres d'hôtes dans les Monts du Forez | Vêtre-sur-Anzon</title>
 <meta name="description" content="Maison d'hôtes en pleine nature à 640 m d'altitude, dans les Monts du Forez : 2 chambres, randonnées depuis la maison, animaux acceptés. À 5 km de l'A89.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,8 +247,8 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
 .barre .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
 
 @media (max-width:960px){
-  .menu{position:fixed;inset:64px 0 auto 0;background:var(--blanc);flex-direction:column;padding:20px 24px 28px;gap:16px;box-shadow:0 20px 40px rgba(0,0,0,.1);transform:translateY(-130%);transition:transform .45s var(--ease)}
-  .menu.ouvert{transform:none}
+  .menu{position:fixed;inset:64px 0 auto 0;background:var(--blanc);flex-direction:column;padding:20px 24px 28px;gap:16px;box-shadow:0 20px 40px rgba(0,0,0,.1);transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .menu.ouvert{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav>.btn{display:none}
   .maison,.outil,.acces .grid,footer .wrap{grid-template-columns:1fr}
@@ -275,6 +276,21 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.mots .m{opacity:1;transform:none}
 }
+.outil>*,.dates>*{min-width:0}
+@media(max-width:400px){.dates input{padding:12px 8px;font-size:15px}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#acces,#alentours,#chambres,#sejour{scroll-margin-top:76px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1099px){
+  .menu{position:fixed;inset:64px 0px auto;background:var(--blanc);flex-direction:column;padding:20px 24px 28px;gap:16px;box-shadow:rgba(0, 0, 0, 0.1) 0px 20px 40px;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .menu.ouvert{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav > .btn{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie button span{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -292,6 +308,42 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
   "checkinTime":"16:00",
   "image":"https://fichier0.cirkwi.com/image/photo/poi/800x500/2859078/fr/0.jpg"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -324,10 +376,10 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
   <div class="contenu">
     <span class="alt"><i></i>Monts du Forez · 640 m d'altitude</span>
     <h1 class="mots" aria-label="Une maison d'hôtes en pleine nature">Une maison d'hôtes <em>en pleine nature</em></h1>
-    <p class="lead">Stéphane vous ouvre les portes du Manoir des fées : deux chambres dans une ancienne bâtisse de pierre, des randonnées qui partent directement de la maison, et le calme des Monts du Forez.</p>
+    <p class="lead">Stéphane vous ouvre les portes du Manoir des fées&nbsp;: deux chambres dans une ancienne bâtisse de pierre, des randonnées qui partent directement de la maison, et le calme des Monts du Forez.</p>
     <div class="ctas">
       <a class="btn" href="#sejour">Calculer mon séjour</a>
-      <a class="btn ghost" href="tel:+33667927105">06 67 92 71 05</a>
+      <a class="btn ghost" href="tel:+33667927105">06&nbsp;67&nbsp;92&nbsp;71&nbsp;05</a>
     </div>
   </div>
   <div class="scroll" aria-hidden="true">Découvrir</div>
@@ -358,7 +410,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
       <p class="chapo rv d2">La maison d'hôtes se trouve en pleine nature, à 640 m d'altitude. De nombreuses randonnées, à pied ou à vélo, partent directement de la maison.</p>
       <ul class="points">
         <li class="rv d1"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></span><div><b>Espaces partagés</b><span>Une terrasse, une cuisine et un salon partagés entre les deux chambres (non chauffés en hiver).</span></div></li>
-        <li class="rv d2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M4 21l4-8 4 3 4-3 4 8M12 7v9"/></svg></span><div><b>Yoga et Pilates sur demande</b><span>Des séances peuvent être organisées pendant votre séjour : demandez-le au moment de réserver.</span></div></li>
+        <li class="rv d2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M4 21l4-8 4 3 4-3 4 8M12 7v9"/></svg></span><div><b>Yoga et Pilates sur demande</b><span>Des séances peuvent être organisées pendant votre séjour&nbsp;: demandez-le au moment de réserver.</span></div></li>
         <li class="rv d3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M5 5l2.5 2.5M19 5l-2.5 2.5"/><circle cx="12" cy="14" r="6"/></svg></span><div><b>Ouvert à la belle saison</b><span>Accueil du 1<sup>er</sup> avril au 4 octobre 2027.</span></div></li>
       </ul>
     </div>
@@ -369,7 +421,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
   <div class="wrap">
     <p class="sur rv">Les chambres</p>
     <h2 class="rv d1">Pierre, bois <em>et couleurs douces</em></h2>
-    <p class="chapo rv d2">Deux chambres, jusqu'à six personnes au total. Murs de pierre apparente, parquets et plafonds en bois : cliquez sur une photo pour l'agrandir.</p>
+    <p class="chapo rv d2">Deux chambres, jusqu'à six personnes au total. Murs de pierre apparente, parquets et plafonds en bois&nbsp;: cliquez sur une photo pour l'agrandir.</p>
     <div class="galerie rv d2" id="galerie">
       <button class="g1" data-i="3"><img src="https://fichier0.cirkwi.com/image/photo/poi/800x500/2859078/fr/3.jpg?1792460045" alt="Une chambre aux murs gris-bleu et parquet clair" loading="lazy"><span>Une des chambres</span></button>
       <button class="g2" data-i="5"><img src="https://fichier0.cirkwi.com/image/photo/poi/800x500/2859078/fr/5.jpg?1792460045" alt="Chambre avec mur en pierre et coussins orangés" loading="lazy"><span>Pierre apparente</span></button>
@@ -378,9 +430,9 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
       <button class="g5" data-i="1"><img src="https://fichier0.cirkwi.com/image/photo/poi/800x500/2859078/fr/1.jpg?1792460045" alt="Le jardin et la forêt autour de la maison" loading="lazy"><span>Le jardin</span></button>
     </div>
     <div class="cartes">
-      <div class="carte rv"><h3>Arrivée en fin de journée</h3><p>Les arrivées se font entre 16 h et 21 h. Prévenez simplement de votre heure approximative.</p></div>
-      <div class="carte rv d1"><h3>Votre animal est le bienvenu</h3><p>Les animaux sont acceptés : signalez-le au moment de la demande.</p></div>
-      <div class="carte rv d2"><h3>Taxe de séjour incluse</h3><p>Les prix affichés comprennent la taxe de séjour : pas de supplément au moment de régler.</p></div>
+      <div class="carte rv"><h3>Arrivée en fin de journée</h3><p>Les arrivées se font entre 16&nbsp;h et 21&nbsp;h. Prévenez simplement de votre heure approximative.</p></div>
+      <div class="carte rv d1"><h3>Votre animal est le bienvenu</h3><p>Les animaux sont acceptés&nbsp;: signalez-le au moment de la demande.</p></div>
+      <div class="carte rv d2"><h3>Taxe de séjour incluse</h3><p>Les prix affichés comprennent la taxe de séjour&nbsp;: pas de supplément au moment de régler.</p></div>
     </div>
   </div>
 </section>
@@ -389,7 +441,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
   <div class="wrap">
     <p class="sur rv" style="color:#7fe3ea">Tarifs &amp; séjour</p>
     <h2 class="rv d1">Votre séjour, <em>chiffré en direct</em></h2>
-    <p class="chapo rv d2">Choisissez vos dates dans la saison d'ouverture et le nombre de personnes : le prix total s'affiche tout de suite, puis votre demande part toute prête, par mail ou par téléphone.</p>
+    <p class="chapo rv d2">Choisissez vos dates dans la saison d'ouverture et le nombre de personnes&nbsp;: le prix total s'affiche tout de suite, puis votre demande part toute prête, par mail ou par téléphone.</p>
 
     <div class="outil">
       <div class="panneau rv">
@@ -406,10 +458,10 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
         <div class="champ">
           <span class="lab">Nombre de personnes</span>
           <div class="pers" id="pers">
-            <button type="button" data-p="1" aria-pressed="false">1<small>60 €</small></button>
-            <button type="button" data-p="2" aria-pressed="true">2<small>70 €</small></button>
-            <button type="button" data-p="3" aria-pressed="false">3<small>80 €</small></button>
-            <button type="button" data-p="4" aria-pressed="false">4<small>140 €</small></button>
+            <button type="button" data-p="1" aria-pressed="false">1<small>60&nbsp;€</small></button>
+            <button type="button" data-p="2" aria-pressed="true">2<small>70&nbsp;€</small></button>
+            <button type="button" data-p="3" aria-pressed="false">3<small>80&nbsp;€</small></button>
+            <button type="button" data-p="4" aria-pressed="false">4<small>140&nbsp;€</small></button>
           </div>
         </div>
         <div class="champ">
@@ -431,9 +483,9 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
         <a class="btn" id="mail" href="#">Envoyer ma demande par mail</a>
         <a class="btn ghost" id="ics" href="#" download="sejour-manoir-des-fees.ics">Ajouter à mon agenda</a>
         <div class="grille" id="grille">
-          <div data-p="1"><b>60 €</b>1 pers.</div><div data-p="2"><b>70 €</b>2 pers.</div><div data-p="3"><b>80 €</b>3 pers.</div><div data-p="4"><b>140 €</b>4 pers.</div>
+          <div data-p="1"><b>60&nbsp;€</b>1&nbsp;pers.</div><div data-p="2"><b>70&nbsp;€</b>2&nbsp;pers.</div><div data-p="3"><b>80&nbsp;€</b>3&nbsp;pers.</div><div data-p="4"><b>140&nbsp;€</b>4&nbsp;pers.</div>
         </div>
-        <p class="mini">Prix par nuit, taxe de séjour incluse. Estimation indicative et non contractuelle : la réservation n'est confirmée qu'après réponse de Stéphane.</p>
+        <p class="mini">Prix par nuit, taxe de séjour incluse. Estimation indicative et non contractuelle&nbsp;: la réservation n'est confirmée qu'après réponse de Stéphane.</p>
       </aside>
     </div>
   </div>
@@ -443,11 +495,11 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
   <div class="wrap">
     <p class="sur rv">Alentours</p>
     <h2 class="rv d1">Marcher, pédaler, <em>skier en hiver</em></h2>
-    <p class="chapo rv d2">Entre deux journées dehors, la maison reste le point de départ : beaucoup d'itinéraires commencent devant la porte.</p>
+    <p class="chapo rv d2">Entre deux journées dehors, la maison reste le point de départ&nbsp;: beaucoup d'itinéraires commencent devant la porte.</p>
     <div class="rangee">
       <article class="tuile rv"><img src="https://fichier0.cirkwi.com/image/photo/poi/800x500/2859078/fr/1.jpg?1792460045" alt="Le jardin et la forêt autour du manoir" loading="lazy"><div><h3>Randonnées depuis la maison</h3><p>À pied ou à vélo, de nombreux départs directement du Manoir.</p></div></article>
-      <article class="tuile rv d1"><div class="vide">Photo à fournir</div><div><h3>Col de la Loge · 18 km</h3><p>En hiver, ski de fond à une vingtaine de minutes de route.</p></div></article>
-      <article class="tuile rv d2"><div class="vide">Photo à fournir</div><div><h3>Lyon · Clermont-Ferrand</h3><p>Environ 1 h de Lyon et 50 min de Clermont-Ferrand par l'A89.</p></div></article>
+      <article class="tuile rv d1"><div class="vide">Photo à fournir</div><div><h3>Col de la Loge · 18&nbsp;km</h3><p>En hiver, ski de fond à une vingtaine de minutes de route.</p></div></article>
+      <article class="tuile rv d2"><div class="vide">Photo à fournir</div><div><h3>Lyon · Clermont-Ferrand</h3><p>Environ 1&nbsp;h de Lyon et 50&nbsp;min de Clermont-Ferrand par l'A89.</p></div></article>
     </div>
   </div>
 </section>
@@ -464,14 +516,14 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
           <button role="tab" aria-selected="false" data-t="2">Autoroute A89</button>
         </div>
         <div class="trajet" role="tabpanel">
-          <b class="temps" id="tTemps">≈ 1 h</b>
+          <b class="temps" id="tTemps">≈ 1&nbsp;h</b>
           <div class="route" id="route"><svg viewBox="0 0 400 60" aria-hidden="true"><path d="M8 48 C 90 10, 160 58, 230 26 S 350 12, 392 20" fill="none" stroke="#0e8a94" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="48" r="6" fill="#51606b"/><circle cx="392" cy="20" r="7" fill="#d4572a"/></svg></div>
           <p id="tTxt">Par l'A89 en direction de Clermont-Ferrand, la maison est à environ une heure de Lyon.</p>
         </div>
       </div>
       <ul class="coord rv d1">
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Adresse</small>4 Chemin du Manoir, La Valette Basse<br>Saint-Julien-la-Vêtre, 42440 Vêtre-sur-Anzon<br><a href="https://www.openstreetmap.org/search?query=La%20Valette%20Basse%20Saint-Julien-la-V%C3%AAtre" target="_blank" rel="noopener">Ouvrir la carte →</a></div></li>
-        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span><div><small>Téléphone</small><a href="tel:+33667927105">06 67 92 71 05</a></div></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span><div><small>Téléphone</small><a href="tel:+33667927105">06&nbsp;67&nbsp;92&nbsp;71&nbsp;05</a></div></li>
         <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span><div><small>Mail</small><a href="mailto:steph.soltani@free.fr">steph.soltani@free.fr</a></div></li>
       </ul>
     </div>
@@ -480,9 +532,9 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-
 
 <footer>
   <div class="wrap">
-    <div><h4>Le Manoir des Fées</h4><p>Chambres d'hôtes dans les Monts du Forez.<br>4 Chemin du Manoir, La Valette Basse — 42440 Vêtre-sur-Anzon<br>06 67 92 71 05 · steph.soltani@free.fr</p></div>
-    <div><h4>Saison 2027</h4><p>Ouvert du 1<sup>er</sup> avril au 4 octobre.<br>Arrivées entre 16 h et 21 h. Animaux acceptés.</p></div>
-    <p class="note">Maquette de démonstration réalisée sans engagement. Prix indicatifs non contractuels, repris des fiches publiques de l'établissement (taxe de séjour incluse). Le Manoir des Fées n'ayant pas encore de site propre, les couleurs ont été tirées des photos de la maison et restent ajustables. Photos : celles publiées par l'établissement sur sa fiche de l'office de tourisme ; les emplacements « Photo à fournir » attendent des visuels du propriétaire. Aucun avis ni chiffre n'a été ajouté.</p>
+    <div><h4>Le Manoir des Fées</h4><p>Chambres d'hôtes dans les Monts du Forez.<br>4 Chemin du Manoir, La Valette Basse — 42440 Vêtre-sur-Anzon<br>06&nbsp;67&nbsp;92&nbsp;71&nbsp;05 · steph.soltani@free.fr</p></div>
+    <div><h4>Saison 2027</h4><p>Ouvert du 1<sup>er</sup> avril au 4 octobre.<br>Arrivées entre 16&nbsp;h et 21&nbsp;h. Animaux acceptés.</p></div>
+    <p class="note">Maquette de démonstration réalisée sans engagement. Prix indicatifs non contractuels, repris des fiches publiques de l'établissement (taxe de séjour incluse). Le Manoir des Fées n'ayant pas encore de site propre, les couleurs ont été tirées des photos de la maison et restent ajustables. Photos&nbsp;: celles publiées par l'établissement sur sa fiche de l'office de tourisme&nbsp;; les emplacements «&nbsp;Photo à fournir&nbsp;» attendent des visuels du propriétaire. Aucun avis ni chiffre n'a été ajouté.</p>
   </div>
 </footer>
 
@@ -555,10 +607,10 @@ function sync(){
   if((arr&&(arr<OUV||arr>FER))||(dep&&dep>FER)){al.textContent='Ces dates sont en dehors de la saison d\'ouverture (1er avril – 4 octobre 2027).';al.classList.add('on')}
   const total=nuits*PRIX[pers];anim(total);
   $('#sous').textContent=nuits?`${nuits} nuit${nuits>1?'s':''} · ${pers} personne${pers>1?'s':''}`:(arr?'Choisissez maintenant le jour de départ':'Choisissez vos dates');
-  const L=[];if(arr)L.push(['Arrivée (16 h – 21 h)',fmt(arr)]);if(dep)L.push(['Départ',fmt(dep)]);if(nuits)L.push([`${nuits} × ${PRIX[pers]} € (${pers} pers.)`,total+' €']);
+  const L=[];if(arr)L.push(['Arrivée (16 h – 21 h)',fmt(arr)]);if(dep)L.push(['Départ',fmt(dep)]);if(nuits)L.push([`${nuits} × ${PRIX[pers]} € (${pers} pers.)`,total+' €']);
   if($('#animal').checked)L.push(['Animal','accepté']);if($('#yoga').checked)L.push(['Yoga / Pilates','sur demande']);
   $('#lignes').innerHTML=L.map(l=>`<li><span>${l[0]}</span><span>${l[1]}</span></li>`).join('');
-  const corps=`Bonjour Stéphane,\n\nJe souhaiterais séjourner au Manoir des Fées :\n- Arrivée : ${arr?fmt(arr):'à préciser'}\n- Départ : ${dep?fmt(dep):'à préciser'}\n- Personnes : ${pers}\n${nuits?`- Estimation : ${nuits} nuit(s), ${total} € (taxe de séjour incluse)\n`:''}${$('#animal').checked?'- Je viens avec mon animal\n':''}${$('#yoga').checked?'- Je serais intéressé(e) par une séance de yoga ou de Pilates\n':''}${$('#velo').checked?'- Nous venons randonner : vos idées de sorties sont les bienvenues\n':''}\nMerci de me dire si ces dates sont libres.\n\nBien cordialement,`;
+  const corps=`Bonjour Stéphane,\n\nJe souhaiterais séjourner au Manoir des Fées :\n- Arrivée : ${arr?fmt(arr):'à préciser'}\n- Départ : ${dep?fmt(dep):'à préciser'}\n- Personnes : ${pers}\n${nuits?`- Estimation : ${nuits} nuit(s), ${total} € (taxe de séjour incluse)\n`:''}${$('#animal').checked?'- Je viens avec mon animal\n':''}${$('#yoga').checked?'- Je serais intéressé(e) par une séance de yoga ou de Pilates\n':''}${$('#velo').checked?'- Nous venons randonner : vos idées de sorties sont les bienvenues\n':''}\nMerci de me dire si ces dates sont libres.\n\nBien cordialement,`;
   $('#mail').href=`mailto:steph.soltani@free.fr?subject=${encodeURIComponent('Demande de séjour au Manoir des Fées')}&body=${encodeURIComponent(corps)}`;
   if(arr&&dep){const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Manoir des Fees//FR','BEGIN:VEVENT',`UID:${Date.now()}@manoir-des-fees`,`DTSTART;VALUE=DATE:${iso(arr).replace(/-/g,'')}`,`DTEND;VALUE=DATE:${iso(dep).replace(/-/g,'')}`,'SUMMARY:Séjour au Manoir des Fées','LOCATION:4 Chemin du Manoir\\, La Valette Basse\\, 42440 Vêtre-sur-Anzon','DESCRIPTION:Arrivée entre 16 h et 21 h. Tél. 06 67 92 71 05','END:VEVENT','END:VCALENDAR'].join('\r\n');
     $('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);$('#ics').style.opacity=1}else{$('#ics').removeAttribute('href');$('#ics').style.opacity=.45}

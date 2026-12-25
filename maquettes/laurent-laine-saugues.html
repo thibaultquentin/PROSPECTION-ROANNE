@@ -134,7 +134,7 @@ section{padding:clamp(4rem,9vw,7.5rem) 0}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
 .fact{border-top:1px solid var(--mist);padding-top:1rem}
 .fact strong{display:block;font-family:var(--f-mark);font-size:2.3rem;color:var(--ink);line-height:1}
-.fact span{font-size:.86rem;color:#5d6a63}
+.fact>span{font-size:.86rem;color:#5d6a63}
 
 /* fabrication — fil de laine */
 .fab{background:var(--wool);position:relative}
@@ -273,8 +273,8 @@ footer ul{list-style:none;display:grid;gap:.35rem}
 .mobile-cta{display:none}
 
 @media (max-width:980px){
-  .menu{position:fixed;inset:110px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);padding:.5rem 16px 1.5rem;border-bottom:1px solid #e3e8e5;transform:translateY(-130%);transition:transform .45s var(--ease);z-index:-1}
-  .menu.open{transform:none}
+  .menu{position:absolute;inset:100% 0 auto 0;flex-direction:column;gap:0;background:var(--paper);padding:.5rem 16px 1.5rem;border-bottom:1px solid #e3e8e5;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .menu a{display:block;padding:.9rem 0;border-bottom:1px solid #eef1ee;font-size:1rem}
   .burger{display:block}
   .nav .btn{display:none}
@@ -289,7 +289,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
 @media (max-width:600px){
   .logo img{height:46px}
   .nav{height:66px}
-  .menu{inset:98px 0 auto 0}
+  
   .sizes{grid-template-columns:repeat(2,1fr)}
   .facts{grid-template-columns:1fr 1fr 1fr;gap:.6rem}
   .fact strong{font-size:1.8rem}
@@ -305,7 +305,55 @@ footer ul{list-style:none;display:grid;gap:.35rem}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  .menu{position:absolute;inset:100% 0px auto;flex-direction:column;gap:0px;background:var(--paper);padding:0.5rem 16px 1.5rem;border-bottom:1px solid rgb(227, 232, 229);transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .menu a{display:block;padding:0.9rem 0px;border-bottom:1px solid rgb(238, 241, 238);font-size:1rem}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* lisibilité : petit titre détaché de la photo */
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -350,7 +398,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
 
 <div class="atouts" aria-label="Nos atouts">
   <div class="track" id="track">
-    <div class="atout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-6h6v6"/></svg><b>Fabrication française</b><small>100 % artisanal</small></div>
+    <div class="atout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-6h6v6"/></svg><b>Fabrication française</b><small>100&nbsp;% artisanal</small></div>
     <div class="atout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z"/></svg><b>Laine naturelle et locale</b><small>Le naturel au service de votre confort</small></div>
     <div class="atout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Savoir-faire depuis 1898</b><small>5 générations de passion</small></div>
     <div class="atout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><b>Livraison France entière</b><small>Directement à votre domicile</small></div>
@@ -362,7 +410,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
     <div>
       <p class="eyebrow rv">Qui sommes-nous</p>
       <h2 class="h2 rv d1">Laurent Laine – Une histoire de famille depuis 1898</h2>
-      <p class="rv d2">Depuis 1898, 5 générations se succèdent pour faire vivre un savoir-faire familial unique : la transformation de la laine de mouton en literie naturelle, confortable et durable.</p>
+      <p class="rv d2">Depuis 1898, 5 générations se succèdent pour faire vivre un savoir-faire familial unique&nbsp;: la transformation de la laine de mouton en literie naturelle, confortable et durable.</p>
       <p class="rv d2">Notre histoire commence en Haute-Loire, au cœur du Gévaudan, avec la création de la Filature Laurent. Nous disposons de notre propre installation de lavage de laine et nous sommes aujourd’hui la dernière entreprise en France à maîtriser et à proposer ce savoir-faire industriel ancestral.</p>
       <p class="rv d3">Nous utilisons de la laine naturelle, lavée dans nos propres installations, ainsi que des tissus en coton biologique certifié GOTS.</p>
       <div class="facts rv d3">
@@ -392,7 +440,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
       <svg class="thread" id="thread" preserveAspectRatio="none" aria-hidden="true"><path id="threadPath"/></svg>
       <article class="step">
         <div class="ph rv"><img src="https://laurentlaine.fr/wp-content/uploads/stock-Copier.webp" alt="Balles de laine collectées auprès des éleveurs" loading="lazy"></div>
-        <div class="rv d1"><span class="num">01</span><h3>La récolte de laine</h3><p>Chaque printemps, nous collectons notre laine auprès d’éleveurs situés dans un rayon de 40 kilomètres autour de notre atelier. Cette proximité garantit une traçabilité totale et soutient l’économie locale.</p><span class="tag">Rayon de 40 km</span></div>
+        <div class="rv d1"><span class="num">01</span><h3>La récolte de laine</h3><p>Chaque printemps, nous collectons notre laine auprès d’éleveurs situés dans un rayon de 40 kilomètres autour de notre atelier. Cette proximité garantit une traçabilité totale et soutient l’économie locale.</p><span class="tag">Rayon de 40&nbsp;km</span></div>
         <span class="knot"></span>
       </article>
       <article class="step">
@@ -402,7 +450,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
       </article>
       <article class="step">
         <div class="ph rv"><img src="https://laurentlaine.fr/wp-content/uploads/2-Copier-1.webp" alt="La colonne industrielle de lavage de laine" loading="lazy"></div>
-        <div class="rv d1"><span class="num">03</span><h3>Le lavage</h3><p>Nous sommes la dernière entreprise en France à disposer d’une colonne industrielle de lavage de laine. Dans notre atelier de Saugues, la laine est lavée dans six bains d’eau chaude à 60 degrés avec un savon biodégradable, puis rincée à l’eau de la rivière.</p><span class="tag">6 bains à 60 °C</span></div>
+        <div class="rv d1"><span class="num">03</span><h3>Le lavage</h3><p>Nous sommes la dernière entreprise en France à disposer d’une colonne industrielle de lavage de laine. Dans notre atelier de Saugues, la laine est lavée dans six bains d’eau chaude à 60 degrés avec un savon biodégradable, puis rincée à l’eau de la rivière.</p><span class="tag">6 bains à 60&nbsp;°C</span></div>
         <span class="knot"></span>
       </article>
       <article class="step">
@@ -417,7 +465,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
       </article>
       <article class="step">
         <div class="ph rv"><img src="https://laurentlaine.fr/wp-content/uploads/Piqueuse-Copier.webp" alt="Piquage en carreaux des couettes et surmatelas" loading="lazy"></div>
-        <div class="rv d1"><span class="num">06</span><h3>La confection</h3><p>Nos matelas sont entièrement garnis à la main ; le capitonnage et les bourrelets sont réalisés à la main. Pour les couettes et surmatelas, une nappe de laine est placée entre deux tissus en 100 % coton bio, puis piquée en carreau.</p><span class="tag">Coton bio GOTS</span></div>
+        <div class="rv d1"><span class="num">06</span><h3>La confection</h3><p>Nos matelas sont entièrement garnis à la main&nbsp;; le capitonnage et les bourrelets sont réalisés à la main. Pour les couettes et surmatelas, une nappe de laine est placée entre deux tissus en 100&nbsp;% coton bio, puis piquée en carreau.</p><span class="tag">Coton bio GOTS</span></div>
         <span class="knot"></span>
       </article>
     </div>
@@ -431,7 +479,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
         <p class="eyebrow rv">Literie en laine</p>
         <h2 class="h2 rv d1">Nos produits</h2>
       </div>
-      <a href="#outil" class="btn ghost rv d2">Votre matelas a 10 ans ou plus ? <span class="arr">→</span></a>
+      <a href="#outil" class="btn ghost rv d2">Votre matelas a 10&nbsp;ans ou plus&nbsp;? <span class="arr">→</span></a>
     </div>
     <div class="filters" role="group" aria-label="Filtrer les produits">
       <button class="on" data-f="all">Tout</button>
@@ -442,13 +490,13 @@ footer ul{list-style:none;display:grid;gap:.35rem}
       <button data-f="sommier">Sommiers</button>
     </div>
     <div class="grid" id="grid">
-      <a class="card rv" data-c="matelas" href="https://laurentlaine.fr/produit/matelas-pure-laine/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Matelas-laine-LAURENT-LAINE-1.png" alt="Matelas pure laine" loading="lazy"></div><div class="bd"><h3>Matelas pure laine</h3><span class="meta">Couchage ferme · 18 cm · 7 tailles</span><span class="price">695 € – 1 465 €</span></div></a>
-      <a class="card rv d1" data-c="matelas" href="https://laurentlaine.fr/produit/matelas-futon/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Futon-laine-Laurent-Laine.png" alt="Matelas futon en laine" loading="lazy"></div><div class="bd"><h3>Matelas futon</h3><span class="meta">Inspiré de la tradition japonaise</span><span class="price">685 € – 1 455 €</span></div></a>
-      <a class="card rv d2" data-c="couette" href="https://laurentlaine.fr/produit/couette-laine/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Couette-laine-naturelle-Laurent-Laine.png" alt="Couette laine" loading="lazy"></div><div class="bd"><h3>Couette laine</h3><span class="meta">200, 300, 570 g/m² ou 4 saisons</span><span class="price">175 € – 655 €</span></div></a>
-      <a class="card rv d3" data-c="couette" href="https://laurentlaine.fr/produit/surmatelas-pur-laine/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Surmatelas-laine-laurent-Laine.png" alt="Surmatelas pure laine" loading="lazy"></div><div class="bd"><h3>Surmatelas pure laine</h3><span class="meta">Nappe de 800 g/m² · 4 à 5 cm</span><span class="price">195 € – 340 €</span></div></a>
-      <a class="card rv" data-c="oreiller" href="https://laurentlaine.fr/produit/oreiller/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Oreiller-laine-naturelle-laurent-laine.png" alt="Oreiller en laine" loading="lazy"></div><div class="bd"><h3>Oreiller</h3><span class="meta">Laine en nappe et en flocons</span><span class="price">45 € – 50 €</span></div></a>
-      <a class="card rv d1" data-c="matelas" href="https://laurentlaine.fr/produit/futon-pliable/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/futon-pliable-laine-Laurent-Laine.png" alt="Futon pliable" loading="lazy"></div><div class="bd"><h3>Futon pliable</h3><span class="meta">Lit d’appoint, facile à rouler</span><span class="price">290 € – 780 €</span></div></a>
-      <a class="card rv d2" data-c="bebe" href="https://laurentlaine.fr/produit/matelas-bebe/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Matelas-bebe-laurent-Laine.png" alt="Matelas bébé en laine" loading="lazy"></div><div class="bd"><h3>Matelas bébé</h3><span class="meta">Coin bébés</span><span class="price">200 € – 250 €</span></div></a>
+      <a class="card rv" data-c="matelas" href="https://laurentlaine.fr/produit/matelas-pure-laine/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Matelas-laine-LAURENT-LAINE-1.png" alt="Matelas pure laine" loading="lazy"></div><div class="bd"><h3>Matelas pure laine</h3><span class="meta">Couchage ferme · 18&nbsp;cm · 7 tailles</span><span class="price">695&nbsp;€ – 1&nbsp;465&nbsp;€</span></div></a>
+      <a class="card rv d1" data-c="matelas" href="https://laurentlaine.fr/produit/matelas-futon/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Futon-laine-Laurent-Laine.png" alt="Matelas futon en laine" loading="lazy"></div><div class="bd"><h3>Matelas futon</h3><span class="meta">Inspiré de la tradition japonaise</span><span class="price">685&nbsp;€ – 1&nbsp;455&nbsp;€</span></div></a>
+      <a class="card rv d2" data-c="couette" href="https://laurentlaine.fr/produit/couette-laine/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Couette-laine-naturelle-Laurent-Laine.png" alt="Couette laine" loading="lazy"></div><div class="bd"><h3>Couette laine</h3><span class="meta">200, 300, 570 g/m² ou 4 saisons</span><span class="price">175&nbsp;€ – 655&nbsp;€</span></div></a>
+      <a class="card rv d3" data-c="couette" href="https://laurentlaine.fr/produit/surmatelas-pur-laine/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Surmatelas-laine-laurent-Laine.png" alt="Surmatelas pure laine" loading="lazy"></div><div class="bd"><h3>Surmatelas pure laine</h3><span class="meta">Nappe de 800 g/m² · 4 à 5&nbsp;cm</span><span class="price">195&nbsp;€ – 340&nbsp;€</span></div></a>
+      <a class="card rv" data-c="oreiller" href="https://laurentlaine.fr/produit/oreiller/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Oreiller-laine-naturelle-laurent-laine.png" alt="Oreiller en laine" loading="lazy"></div><div class="bd"><h3>Oreiller</h3><span class="meta">Laine en nappe et en flocons</span><span class="price">45&nbsp;€ – 50&nbsp;€</span></div></a>
+      <a class="card rv d1" data-c="matelas" href="https://laurentlaine.fr/produit/futon-pliable/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/futon-pliable-laine-Laurent-Laine.png" alt="Futon pliable" loading="lazy"></div><div class="bd"><h3>Futon pliable</h3><span class="meta">Lit d’appoint, facile à rouler</span><span class="price">290&nbsp;€ – 780&nbsp;€</span></div></a>
+      <a class="card rv d2" data-c="bebe" href="https://laurentlaine.fr/produit/matelas-bebe/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/Matelas-bebe-laurent-Laine.png" alt="Matelas bébé en laine" loading="lazy"></div><div class="bd"><h3>Matelas bébé</h3><span class="meta">Coin bébés</span><span class="price">200&nbsp;€ – 250&nbsp;€</span></div></a>
       <a class="card rv d3" data-c="sommier" href="https://laurentlaine.fr/produit/sommier-tapissier-garnissage-crin-vegetal/"><div class="im"><img src="https://laurentlaine.fr/wp-content/uploads/sommier-laurent-laine.png" alt="Sommier" loading="lazy"></div><div class="bd"><h3>Sommiers</h3><span class="meta">À lattes recouvert · tapissier en crin végétal</span><span class="price"><small>Voir les tarifs</small></span></div></a>
     </div>
   </div>
@@ -457,13 +505,13 @@ footer ul{list-style:none;display:grid;gap:.35rem}
 <section class="tool" id="outil">
   <div class="wrap" style="position:relative">
     <p class="eyebrow rv">Offrez une nouvelle vie à votre matelas en laine</p>
-    <h2 class="h2 rv d1" style="max-width:24ch">Réfection de matelas : votre estimation en 30 secondes</h2>
-    <p class="lead rv d2" style="color:#c9d4ce">Tous les 10 à 15 ans environ, selon son utilisation et son état, une réfection permet de rendre à un matelas en laine son confort et son maintien d’origine.</p>
+    <h2 class="h2 rv d1" style="max-width:24ch">Réfection de matelas&nbsp;: votre estimation en 30 secondes</h2>
+    <p class="lead rv d2" style="color:#c9d4ce">Tous les 10 à 15&nbsp;ans environ, selon son utilisation et son état, une réfection permet de rendre à un matelas en laine son confort et son maintien d’origine.</p>
 
     <div class="tabs" role="tablist" id="tabs">
       <span class="pill" id="pill"></span>
       <button class="on" role="tab" aria-selected="true" data-p="p1">Réfection de matelas</button>
-      <button role="tab" aria-selected="false" data-p="p2">Quelle couette choisir ?</button>
+      <button role="tab" aria-selected="false" data-p="p2">Quelle couette choisir&nbsp;?</button>
     </div>
 
     <div class="panel on" id="p1" role="tabpanel">
@@ -471,8 +519,8 @@ footer ul{list-style:none;display:grid;gap:.35rem}
         <span class="lbl">1 · Dimensions de votre matelas</span>
         <div class="sizes" id="sizes"></div>
         <span class="lbl">2 · Laine supplémentaire (si nécessaire)</span>
-        <div class="range"><input type="range" id="kg" min="0" max="6" step="0.5" value="0" aria-label="Laine supplémentaire en kilos"><output id="kgOut">0 kg</output></div>
-        <p class="note">Facturée 13 €/kg, uniquement si l’atelier l’estime nécessaire à l’ouverture du matelas.</p>
+        <div class="range"><input type="range" id="kg" min="0" max="6" step="0.5" value="0" aria-label="Laine supplémentaire en kilos"><output id="kgOut">0&nbsp;kg</output></div>
+        <p class="note">Facturée 13&nbsp;€/kg, uniquement si l’atelier l’estime nécessaire à l’ouverture du matelas.</p>
         <span class="lbl">3 · Comment ça se passe</span>
         <div class="timeline">
           <div><i>1</i>Enlèvement à domicile</div>
@@ -480,14 +528,14 @@ footer ul{list-style:none;display:grid;gap:.35rem}
           <div><i>3</i>Toile coton bio neuve</div>
           <div><i>4</i>Réexpédition</div>
         </div>
-        <p class="note">Nous ouvrons le matelas, aérons, cardons et réajustons la laine, puis remplaçons la toile par un tissu en 100 % coton bio écru.</p>
+        <p class="note">Nous ouvrons le matelas, aérons, cardons et réajustons la laine, puis remplaçons la toile par un tissu en 100&nbsp;% coton bio écru.</p>
       </div>
       <div class="box sum">
-        <div class="row"><span>Réfection <b id="sName">140x190 cm</b></span><span id="sBase">615 €</span></div>
-        <div class="row"><span>Laine supplémentaire</span><span id="sKg">0 €</span></div>
-        <div class="row"><span>Transport aller-retour (France entière)</span><span>90 €</span></div>
-        <div class="total"><span>Estimation</span><span class="v" id="sTot">705 €</span></div>
-        <p class="note">Tarifs publiés sur laurentlaine.fr. Réalisation sur mesure possible : chaque réfection est unique, le devis final est établi par l’atelier.</p>
+        <div class="row"><span>Réfection <b id="sName">140x190&nbsp;cm</b></span><span id="sBase">615&nbsp;€</span></div>
+        <div class="row"><span>Laine supplémentaire</span><span id="sKg">0&nbsp;€</span></div>
+        <div class="row"><span>Transport aller-retour (France entière)</span><span>90&nbsp;€</span></div>
+        <div class="total"><span>Estimation</span><span class="v" id="sTot">705&nbsp;€</span></div>
+        <p class="note">Tarifs publiés sur laurentlaine.fr. Réalisation sur mesure possible&nbsp;: chaque réfection est unique, le devis final est établi par l’atelier.</p>
         <div class="compare" id="cmp"></div>
         <span class="lbl" style="margin-top:1.4rem">Recevoir mon devis personnalisé</span>
         <form id="devis" novalidate>
@@ -505,18 +553,18 @@ footer ul{list-style:none;display:grid;gap:.35rem}
       <div class="box">
         <span class="lbl">Température de votre chambre</span>
         <div class="thermo"><span class="t" id="tOut">18°</span><input type="range" id="temp" min="13" max="24" value="18" aria-label="Température de la chambre"></div>
-        <p class="note">La laine est naturellement thermorégulatrice : elle maintient une température agréable, ni trop chaud ni trop froid.</p>
+        <p class="note">La laine est naturellement thermorégulatrice&nbsp;: elle maintient une température agréable, ni trop chaud ni trop froid.</p>
         <span class="lbl">Taille de la couette</span>
         <div class="chips" id="qsize">
-          <button class="on">140x200 cm</button><button>200x200 cm</button><button>220x240 cm</button><button>240x260 cm</button>
+          <button class="on">140x200&nbsp;cm</button><button>200x200&nbsp;cm</button><button>220x240&nbsp;cm</button><button>240x260&nbsp;cm</button>
         </div>
         <div class="quilt" aria-hidden="true"><div class="base"></div><div class="layer" id="layer"></div></div>
       </div>
       <div class="box">
         <span class="lbl">Notre conseil</span>
         <div class="reco"><div class="g" id="gOut">300 g/m²</div><p id="gTxt" style="margin-top:.5rem"></p></div>
-        <div class="compare" style="margin-top:1.4rem"><b>Couette 4 saisons :</b> elle se compose de 2 couettes, une de 300 g/m² et une de 200 g/m². Selon la saison, utilisez-les séparément ou réunissez-les grâce à leurs liens.</div>
-        <p class="note" style="margin-top:1rem">Enveloppe 100 % coton biologique écru certifiée GOTS, piquage en carreaux, finition biais. Délai de fabrication : environ 10 jours.</p>
+        <div class="compare" style="margin-top:1.4rem"><b>Couette 4 saisons&nbsp;:</b> elle se compose de 2 couettes, une de 300 g/m² et une de 200 g/m². Selon la saison, utilisez-les séparément ou réunissez-les grâce à leurs liens.</div>
+        <p class="note" style="margin-top:1rem">Enveloppe 100&nbsp;% coton biologique écru certifiée GOTS, piquage en carreaux, finition biais. Délai de fabrication&nbsp;: environ 10 jours.</p>
         <a class="btn light" id="qLink" href="https://laurentlaine.fr/produit/couette-laine/" style="margin-top:1.4rem;align-self:start">Voir la couette laine <span class="arr">→</span></a>
       </div>
     </div>
@@ -527,7 +575,7 @@ footer ul{list-style:none;display:grid;gap:.35rem}
   <div class="wrap benefits">
     <div class="sticky">
       <p class="eyebrow rv">Literie en laine</p>
-      <h2 class="h2 rv d1">Pourquoi choisir une literie en laine naturelle ?</h2>
+      <h2 class="h2 rv d1">Pourquoi choisir une literie en laine naturelle&nbsp;?</h2>
       <p class="rv d2">La laine est une fibre naturelle aux propriétés exceptionnelles, particulièrement adaptée au sommeil. Utilisée depuis des générations dans la literie, elle offre un équilibre remarquable entre confort, douceur, respiration et régulation de la température.</p>
     </div>
     <div class="acc rv d1">
@@ -547,14 +595,14 @@ footer ul{list-style:none;display:grid;gap:.35rem}
     <h2 class="h2 rv d1">Rendez-vous sur nos salons</h2>
     <div class="salon rv d2">
       <div class="d">7–11<small>Nov. 2026</small></div>
-      <div><h3 style="font-size:1.1rem">Salon Bio à Paris « Marjolaine »</h3><p style="font-size:.92rem">Au Parc Floral de Vincennes.</p></div>
+      <div><h3 style="font-size:1.1rem">Salon Bio à Paris «&nbsp;Marjolaine&nbsp;»</h3><p style="font-size:.92rem">Au Parc Floral de Vincennes. Édition passée.</p></div>
       <span class="st" id="salonSt">Prochaines dates à venir</span>
     </div>
 
     <div class="contact" id="contact">
       <div class="cbox rv">
         <h3>Coordonnées</h3>
-        <a class="cline" href="tel:+33471778129"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>04 71 77 81 29</a>
+        <a class="cline" href="tel:+33471778129"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>04&nbsp;71&nbsp;77&nbsp;81&nbsp;29</a>
         <a class="cline" href="mailto:info@laurentlaine.fr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@laurentlaine.fr</a>
         <a class="cline" href="https://www.google.com/maps/search/?api=1&query=Laurent+Laine+Moulin+Neuf+43170+Saugues" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Moulin Neuf, 43170 Saugues</a>
         <a href="#outil" class="btn" style="margin-top:1.2rem">Demander un devis de réfection <span class="arr">→</span></a>
@@ -563,11 +611,11 @@ footer ul{list-style:none;display:grid;gap:.35rem}
         <h3>Horaires</h3>
         <span class="status" id="status"><i></i><span>—</span></span>
         <div class="hours" id="hours">
-          <div data-d="1"><span>Lundi</span><span>8 h – 12 h · 13 h 30 – 16 h</span></div>
-          <div data-d="2"><span>Mardi</span><span>8 h – 12 h · 13 h 30 – 16 h</span></div>
-          <div data-d="3"><span>Mercredi</span><span>8 h – 12 h · 13 h 30 – 16 h</span></div>
-          <div data-d="4"><span>Jeudi</span><span>8 h – 12 h · 13 h 30 – 16 h</span></div>
-          <div data-d="5"><span>Vendredi</span><span>8 h – 12 h · après-midi sur RDV</span></div>
+          <div data-d="1"><span>Lundi</span><span>8&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 13&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;16&nbsp;h</span></div>
+          <div data-d="2"><span>Mardi</span><span>8&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 13&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;16&nbsp;h</span></div>
+          <div data-d="3"><span>Mercredi</span><span>8&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 13&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;16&nbsp;h</span></div>
+          <div data-d="4"><span>Jeudi</span><span>8&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · 13&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;16&nbsp;h</span></div>
+          <div data-d="5"><span>Vendredi</span><span>8&nbsp;h&nbsp;–&#8288;&nbsp;12&nbsp;h · après-midi sur RDV</span></div>
           <div data-d="6"><span>Samedi</span><span>Matin sur rendez-vous</span></div>
           <div data-d="0"><span>Dimanche</span><span>Fermé</span></div>
         </div>
@@ -587,9 +635,9 @@ footer ul{list-style:none;display:grid;gap:.35rem}
         <p style="margin-top:.4rem">Laurent Laine – Depuis 1898, 5 générations au service de votre sommeil.</p>
       </div>
       <div><h4>Nos produits</h4><ul><li><a href="#produits">Matelas &amp; futons</a></li><li><a href="#produits">Couettes &amp; surmatelas</a></li><li><a href="#produits">Oreillers</a></li><li><a href="#outil">Réfection de matelas</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:+33471778129">04 71 77 81 29</a></li><li><a href="mailto:info@laurentlaine.fr">info@laurentlaine.fr</a></li><li>Moulin Neuf, 43170 Saugues</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+33471778129">04&nbsp;71&nbsp;77&nbsp;81&nbsp;29</a></li><li><a href="mailto:info@laurentlaine.fr">info@laurentlaine.fr</a></li><li>Moulin Neuf, 43170 Saugues</li></ul></div>
     </div>
-    <p class="disc">Maquette de démonstration réalisée à titre de proposition, non affiliée officiellement à Laurent Laine. Textes, tarifs, horaires et coordonnées repris du site laurentlaine.fr (décembre 2026) ; l’estimation de réfection reprend les tarifs publiés et reste indicative et non contractuelle, le devis final étant établi par l’atelier. Toutes les photos sont celles déjà publiées sur laurentlaine.fr. Couleurs reprises du logo et du site actuel, ajustables. Les avis clients du site actuel n’ont pas été repris faute d’accès à leur contenu exact.</p>
+    <p class="disc">Maquette de démonstration réalisée à titre de proposition, non affiliée officiellement à Laurent Laine. Textes, tarifs, horaires et coordonnées repris du site laurentlaine.fr (décembre 2026)&nbsp;; l’estimation de réfection reprend les tarifs publiés et reste indicative et non contractuelle, le devis final étant établi par l’atelier. Toutes les photos sont celles déjà publiées sur laurentlaine.fr. Couleurs reprises du logo et du site actuel, ajustables. Les avis clients du site actuel n’ont pas été repris faute d’accès à leur contenu exact.</p>
   </div>
 </footer>
 
@@ -676,24 +724,24 @@ SIZES.forEach(([s,p],i)=>{const [w,l]=s.split('x').map(Number);const b=document.
   b.innerHTML=`<span class="bed" style="width:${w/7}px;height:${l/12}px"></span>${s}`;b.onclick=()=>{sel=i;calc()};sz.appendChild(b)});
 const sm=document.createElement('button');sm.type='button';sm.innerHTML='<span class="bed" style="width:18px;height:14px;border-style:dashed"></span>Sur mesure';sm.onclick=()=>{sel=-1;calc()};sz.appendChild(sm);
 const kg=document.getElementById('kg');kg.oninput=calc;
-const eur=v=>v.toLocaleString('fr-FR')+' €';
+const eur=v=>v.toLocaleString('fr-FR')+' €';
 function calc(){
   [...sz.children].forEach((b,i)=>b.classList.toggle('on',i===(sel<0?SIZES.length:sel)));
-  const k=+kg.value;document.getElementById('kgOut').textContent=k.toLocaleString('fr-FR')+' kg';
+  const k=+kg.value;document.getElementById('kgOut').textContent=k.toLocaleString('fr-FR')+' kg';
   const kc=Math.round(k*13);document.getElementById('sKg').textContent=eur(kc);
   const cmp=document.getElementById('cmp');
   if(sel<0){document.getElementById('sName').textContent='sur mesure';document.getElementById('sBase').textContent='sur devis';document.getElementById('sTot').textContent='Sur devis';
     cmp.innerHTML='Indiquez vos dimensions dans le message : l’atelier vous prépare un <b>devis personnalisé</b>.';return}
-  const [s,p]=SIZES[sel];document.getElementById('sName').textContent=s+' cm';document.getElementById('sBase').textContent=eur(p);
+  const [s,p]=SIZES[sel];document.getElementById('sName').textContent=s+' cm';document.getElementById('sBase').textContent=eur(p);
   animate(p+kc+90);
-  cmp.innerHTML=`Pour comparaison, un <b>matelas pure laine neuf</b> se situe entre 695 € et 1 465 € selon la taille. La réfection : <b>un choix économique, écologique et responsable</b>.`;
+  cmp.innerHTML=`Pour comparaison, un <b>matelas pure laine neuf</b> se situe entre 695 € et 1 465 € selon la taille. La réfection : <b>un choix économique, écologique et responsable</b>.`;
 }
 let shown=0,raf;
 function animate(to){const el=document.getElementById('sTot');cancelAnimationFrame(raf);if(RM){el.textContent=eur(to);shown=to;return}
   const from=shown,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/450);shown=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=eur(shown);if(p<1)raf=requestAnimationFrame(f)})(t0)}
 calc();
 document.getElementById('devis').addEventListener('submit',e=>{e.preventDefault();
-  const s=sel<0?'sur mesure':SIZES[sel][0]+' cm',n=document.getElementById('dNom').value,t=document.getElementById('dTel').value,m=document.getElementById('dMsg').value;
+  const s=sel<0?'sur mesure':SIZES[sel][0]+' cm',n=document.getElementById('dNom').value,t=document.getElementById('dTel').value,m=document.getElementById('dMsg').value;
   const body=`Bonjour,\n\nJe souhaite un devis pour la réfection de mon matelas en laine.\nDimensions : ${s}\nEstimation affichée sur le site : ${document.getElementById('sTot').textContent}\n\n${m}\n\n${n}\n${t}`;
   location.href='mailto:info@laurentlaine.fr?subject='+encodeURIComponent('Demande de devis réfection matelas – '+s)+'&body='+encodeURIComponent(body)});
 

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Sébastien Planchet Photographie — Photographe près de Roanne</title>
 <meta name="description" content="Photographe à Lentigny, près de Roanne : portraits, familles, grossesse, mariages et shooting « Amazing Box ». Studio et reportages dans le Roannais depuis 2018.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,8 +70,8 @@ header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:1.5px;background:var(--encre);margin:6px auto;transition:transform .3s}
 @media(max-width:1020px){
-  .menu{position:fixed;inset:0 0 auto 0;top:70px;flex-direction:column;gap:0;background:#fff;padding:8px 16px 18px;border-bottom:1px solid var(--gris-2);transform:translateY(-130%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:0 0 auto 0;top:70px;flex-direction:column;gap:0;background:#fff;padding:8px 16px 18px;border-bottom:1px solid var(--gris-2);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .menu a{display:block;padding:12px 0;border-bottom:1px solid var(--gris-2)}
   .burger{display:block}
   .nav .btn.cta-top{display:none}
@@ -275,6 +276,16 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#a-propos,#contact,#galerie,#seance,#tarifs,#univers{scroll-margin-top:92px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:1021px) and (max-width:1099px){
+  .menu{position:fixed;inset:70px 0px auto;flex-direction:column;gap:0px;background:rgb(255, 255, 255);padding:8px 16px 18px;border-bottom:1px solid var(--gris-2);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .menu a{display:block;padding:12px 0px;border-bottom:1px solid var(--gris-2)}
+  .burger{display:block}
+  .nav .btn.cta-top{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -297,6 +308,42 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
     {"@type":"Offer","name":"Reportages (2 h)","price":"100","priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","minPrice":"100","priceCurrency":"EUR"}}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -328,15 +375,15 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
   <div>
     <div class="kick rv">Photographie événementielle · 42155 Lentigny</div>
     <h1 class="rv d1">Capturer les plus <em>beaux instants</em></h1>
-    <p class="lead rv d2">Portraits, familles, grossesse, mariages et le shooting « Amazing Box » : des séances en studio ou en extérieur, dans la région de Roanne depuis 2018.</p>
+    <p class="lead rv d2">Portraits, familles, grossesse, mariages et le shooting «&nbsp;Amazing Box&nbsp;»&nbsp;: des séances en studio ou en extérieur, dans la région de Roanne depuis 2018.</p>
     <div class="ctas rv d3">
       <a class="btn" href="#seance">Préparer ma séance</a>
       <a class="btn ghost" href="#galerie">Voir la galerie</a>
     </div>
     <div class="meta rv d3">
-      <div><b>Téléphone</b><a href="tel:+33688560139">06 88 56 01 39</a></div>
+      <div><b>Téléphone</b><a href="tel:+33688560139">06&nbsp;88&nbsp;56&nbsp;01&nbsp;39</a></div>
       <div><b>E-mail</b><a href="mailto:s.p.photographie@orange.fr">s.p.photographie@orange.fr</a></div>
-      <div><b>Séance portrait</b>à partir de 70 €</div>
+      <div><b>Séance portrait</b>à partir de 70&nbsp;€</div>
     </div>
   </div>
   <div class="frame rv d2" id="frame">
@@ -353,7 +400,7 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
 <section class="wrap">
   <div class="intro">
     <div class="q rv" aria-hidden="true">la vie<br>en images</div>
-    <p class="rv d1">« Mon service personnalisé me permet de m'adapter aux besoins spécifiques de chacun de mes clients. »
+    <p class="rv d1">«&nbsp;Mon service personnalisé me permet de m'adapter aux besoins spécifiques de chacun de mes clients.&nbsp;»
       <small>Sébastien Planchet Photographie fournit des services de studio et de photographie dans la région de Roanne depuis 2018. Pour un événement ou une séance photo, un e-mail ou un appel suffit.</small></p>
   </div>
 </section>
@@ -387,7 +434,7 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
     <div>
       <h2 class="rv"><span>Amazing Box</span>un shooting original</h2>
       <p class="rv d1">Un concept à venir expérimenter seul, en couple, en famille ou entre amis. Un cube, de la bonne humeur, une bonne dose d'originalité et le tour est joué pour une séance inoubliable dans la Box.</p>
-      <div class="chips rv d2"><span>Seul</span><span>En couple</span><span>En famille</span><span>Entre amis</span><span>45 min · dès 50 €</span></div>
+      <div class="chips rv d2"><span>Seul</span><span>En couple</span><span>En famille</span><span>Entre amis</span><span>45&nbsp;min · dès 50&nbsp;€</span></div>
       <button class="btn rv d3" data-pick="box">Réserver un shooting Box</button>
     </div>
   </div>
@@ -397,27 +444,27 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
   <div class="wrap">
     <div class="sh">
       <div><div class="k rv">Préparer ma séance</div><h2 class="rv d1">Votre demande,<br>prête en une minute</h2></div>
-      <p class="rv d2">Choisissez la séance, indiquez pour qui et quand : le récapitulatif s'affiche avec le tarif de départ, puis part directement par e-mail.</p>
+      <p class="rv d2">Choisissez la séance, indiquez pour qui et quand&nbsp;: le récapitulatif s'affiche avec le tarif de départ, puis part directement par e-mail.</p>
     </div>
     <div class="tool">
       <div class="panel">
         <div class="steps" aria-hidden="true"><i class="done"></i><i></i><i></i><i></i></div>
 
         <div class="step on" data-step="1">
-          <h3>1. Quelle séance ?</h3>
+          <h3>1. Quelle séance&nbsp;?</h3>
           <p class="hint">Les formules et tarifs de départ du site actuel.</p>
           <div class="opts" id="formules"></div>
         </div>
 
         <div class="step" data-step="2">
-          <h3>2. Pour qui ?</h3>
+          <h3>2. Pour qui&nbsp;?</h3>
           <p class="hint">Pour préparer la séance au mieux.</p>
           <div class="opts" id="qui"></div>
           <div class="field" style="margin-top:14px"><label for="nb">Nombre de personnes (environ)</label><input id="nb" type="number" min="1" max="300" value="1" inputmode="numeric"></div>
         </div>
 
         <div class="step" data-step="3">
-          <h3>3. Quand ?</h3>
+          <h3>3. Quand&nbsp;?</h3>
           <p class="hint">Une date souhaitée, à confirmer ensemble.</p>
           <div class="row2">
             <div class="field"><label for="date">Date souhaitée</label><input id="date" type="date"></div>
@@ -448,16 +495,16 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
         <div class="ph"><img id="rImg" alt="" src="https://static.wixstatic.com/media/b40368_dc1de426843f45d688b2e33571939373~mv2.jpg/v1/fit/w_800,h_800,q_80/b40368_dc1de426843f45d688b2e33571939373~mv2.jpg"><span id="rTitle">Portrait</span></div>
         <div class="in">
           <dl>
-            <dt>Séance</dt><dd id="rF">Portrait · 1 h</dd>
+            <dt>Séance</dt><dd id="rF">Portrait · 1&nbsp;h</dd>
             <dt>Pour</dt><dd id="rQ">—</dd>
             <dt>Quand</dt><dd id="rD">—</dd>
             <dt>Lieu</dt><dd id="rL">En studio</dd>
           </dl>
-          <div class="price"><small>Tarif de départ</small><span id="rP">70 €</span></div>
-          <p class="note">Tarif « à partir de » affiché sur le site actuel. Le montant exact est confirmé avec Sébastien selon votre projet.</p>
+          <div class="price"><small>Tarif de départ</small><span id="rP">70&nbsp;€</span></div>
+          <p class="note">Tarif «&nbsp;à partir de&nbsp;» affiché sur le site actuel. Le montant exact est confirmé avec Sébastien selon votre projet.</p>
           <div class="acts">
             <a class="btn light" id="send" href="#">Envoyer la demande par e-mail</a>
-            <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="tel:+33688560139">Appeler le 06 88 56 01 39</a>
+            <a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="tel:+33688560139">Appeler le 06&nbsp;88&nbsp;56&nbsp;01&nbsp;39</a>
           </div>
           <p class="ok" id="ok">Votre messagerie s'ouvre avec la demande déjà rédigée.</p>
         </div>
@@ -481,7 +528,7 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
       <img class="lens" loading="lazy" src="https://static.wixstatic.com/media/b40368_aa007cfc6a834048bc5a8eaf914e8296~mv2.jpg/v1/fit/w_500,h_500,q_85/b40368_aa007cfc6a834048bc5a8eaf914e8296~mv2.jpg" alt="">
     </div>
     <div>
-      <div class="hi rv">Bonjour et merci de votre visite !</div>
+      <div class="hi rv">Bonjour et merci de votre visite&nbsp;!</div>
       <h2 class="rv d1">La vie en images</h2>
       <p class="big rv d1">Je suis Sébastien. Passionné par l'image depuis des années, la volatilité de chaque instant me fascine et c'est donc naturellement que je me suis arrêté sur la photographie.</p>
       <p class="rv d2">J'aime par-dessus tout capturer de beaux moments et les partager. Accompagné de mon appareil photo, ma motivation et ma détermination, j'ai décidé de faire plaisir aux gens, aux clients en capturant des sourires, des éclats de rire, des larmes de joie… bref des émotions, la vie.</p>
@@ -496,12 +543,12 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
     <div class="k rv" style="font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:#9cc3de;margin-bottom:12px">Contact</div>
     <h2 class="rv d1">Vous êtes intéressés&nbsp;? <em>Parlons-en</em></h2>
     <div class="cgrid">
-      <a class="cc rv" href="tel:+33688560139"><b>Téléphone</b><span>06 88 56 01 39</span></a>
+      <a class="cc rv" href="tel:+33688560139"><b>Téléphone</b><span>06&nbsp;88&nbsp;56&nbsp;01&nbsp;39</span></a>
       <a class="cc rv d1" href="mailto:s.p.photographie@orange.fr"><b>E-mail</b><span>s.p.photographie@orange.fr</span></a>
       <a class="cc rv d2" href="https://www.google.com/maps/search/?api=1&query=139+impasse+des+Marguerites+42155+Lentigny" target="_blank" rel="noopener"><b>Adresse</b><span>139, impasse des Marguerites<br>42155 Lentigny</span></a>
     </div>
     <div class="client rv">
-      <span>Déjà client ? Retrouvez vos photos dans votre galerie privée, protégée par mot de passe.</span>
+      <span>Déjà client&nbsp;? Retrouvez vos photos dans votre galerie privée, protégée par mot de passe.</span>
       <a class="btn light" href="#contact">Accéder à mon espace client</a>
     </div>
   </div>
@@ -512,9 +559,9 @@ footer .sig{font-family:var(--f-script);font-size:2rem;color:#ddd}
   <div class="wrap">
     <div class="f">
       <span class="sig">Sébastien Planchet</span>
-      <span>Photographe à Lentigny, près de Roanne · 06 88 56 01 39 · s.p.photographie@orange.fr</span>
+      <span>Photographe à Lentigny, près de Roanne · 06&nbsp;88&nbsp;56&nbsp;01&nbsp;39 · s.p.photographie@orange.fr</span>
     </div>
-    <p class="disclaimer">Maquette de démonstration non officielle, réalisée à partir du site sp42photographie.wixsite.com. Textes, logo, tarifs « à partir de » et photographies sont ceux du site actuel (aucune image d'illustration ajoutée). L'outil « Préparer ma séance » est une démonstration : il prépare un e-mail récapitulatif et n'engage aucune réservation ; les tarifs affichés sont indicatifs et non contractuels. Couleurs et typographies relevées sur le site actuel, ajustables. Le lien « espace client » est à raccorder à la galerie privée existante.</p>
+    <p class="disclaimer">Maquette de démonstration non officielle, réalisée à partir du site sp42photographie.wixsite.com. Textes, logo, tarifs «&nbsp;à partir de&nbsp;» et photographies sont ceux du site actuel (aucune image d'illustration ajoutée). L'outil «&nbsp;Préparer ma séance&nbsp;» est une démonstration&nbsp;: il prépare un e-mail récapitulatif et n'engage aucune réservation&nbsp;; les tarifs affichés sont indicatifs et non contractuels. Couleurs et typographies relevées sur le site actuel, ajustables. Le lien «&nbsp;espace client&nbsp;» est à raccorder à la galerie privée existante.</p>
   </div>
 </footer>
 
@@ -599,7 +646,7 @@ const F=[
 ];
 const Q=['Seul(e)','En couple','En famille','Entre amis','Future maman / futurs parents','Mariés et invités'];
 const st={f:F[0],q:'',};
-document.getElementById('formules').innerHTML=F.map((f,i)=>`<button class="opt" data-k="${f.k}" aria-pressed="${i?'false':'true'}"><img src="${W(f.img,200)}" alt=""><b>${f.t}</b><small>${f.d}</small><span class="pr">à partir de ${f.p} €</span></button>`).join('');
+document.getElementById('formules').innerHTML=F.map((f,i)=>`<button class="opt" data-k="${f.k}" aria-pressed="${i?'false':'true'}"><img src="${W(f.img,200)}" alt=""><b>${f.t}</b><small>${f.d}</small><span class="pr">à partir de ${f.p} €</span></button>`).join('');
 document.getElementById('qui').innerHTML=Q.map(q=>`<button class="opt simple" data-q="${q}" aria-pressed="false">${q}</button>`).join('');
 function pickF(k){st.f=F.find(f=>f.k===k);document.querySelectorAll('#formules .opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));recap()}
 document.getElementById('formules').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pickF(b.dataset.k)});
@@ -611,10 +658,10 @@ function fdate(){const v=$('date').value;if(!v)return $('moment').value==='Peu i
 let lastImg='';
 function recap(){
   const f=st.f;$('rF').textContent=f.t+' · '+f.d;$('rTitle').textContent=f.t.replace(/[«»]/g,'').trim();
-  $('rQ').textContent=st.q?st.q+' · '+$('nb').value+' pers.':'—';$('rD').textContent=fdate();$('rL').textContent=$('lieu').value;
-  $('rP').textContent='à partir de '+f.p+' €';
+  $('rQ').textContent=st.q?st.q+' · '+$('nb').value+' pers.':'—';$('rD').textContent=fdate();$('rL').textContent=$('lieu').value;
+  $('rP').textContent='à partir de '+f.p+' €';
   if(lastImg!==f.img){const im=$('rImg');im.style.opacity=0;setTimeout(()=>{im.src=W(f.img,800);im.style.opacity=1},250);lastImg=f.img}
-  const body=`Bonjour Sébastien,\n\nJe souhaite réserver une séance :\n- Séance : ${f.t} (${f.d}, à partir de ${f.p} €)\n- Pour : ${st.q||'à préciser'} (${$('nb').value} pers.)\n- Date souhaitée : ${fdate()}\n- Lieu : ${$('lieu').value}\n\n${$('msg').value?'Message : '+$('msg').value+'\n\n':''}${$('nom').value||''}\n${$('tel').value||''}`;
+  const body=`Bonjour Sébastien,\n\nJe souhaite réserver une séance :\n- Séance : ${f.t} (${f.d}, à partir de ${f.p} €)\n- Pour : ${st.q||'à préciser'} (${$('nb').value} pers.)\n- Date souhaitée : ${fdate()}\n- Lieu : ${$('lieu').value}\n\n${$('msg').value?'Message : '+$('msg').value+'\n\n':''}${$('nom').value||''}\n${$('tel').value||''}`;
   $('send').href='mailto:s.p.photographie@orange.fr?subject='+encodeURIComponent('Demande de séance — '+f.t)+'&body='+encodeURIComponent(body);
 }
 $('send').addEventListener('click',()=>$('ok').classList.add('on'));
@@ -626,7 +673,7 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',(
 recap();
 
 /* ---- Tarifs ---- */
-$('tarifsGrid').innerHTML=F.map((f,i)=>`<div class="t rv ${['','d1','d2','d3'][i]}"><span class="d">${f.d}</span><h3>${f.t}</h3><div class="p"><small>à partir de</small>${f.p} €</div><button data-k="${f.k}">Réserver cette séance</button></div>`).join('');
+$('tarifsGrid').innerHTML=F.map((f,i)=>`<div class="t rv ${['','d1','d2','d3'][i]}"><span class="d">${f.d}</span><h3>${f.t}</h3><div class="p"><small>à partir de</small>${f.p} €</div><button data-k="${f.k}">Réserver cette séance</button></div>`).join('');
 $('tarifsGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pickF(b.dataset.k);go(2);$('seance').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ---- Menu, en-tête, révélations ---- */

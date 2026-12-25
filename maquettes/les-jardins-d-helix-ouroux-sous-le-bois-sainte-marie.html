@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Les Jardins d'Hélix — Élevage d'escargots, ferme-auberge et chambre d'hôtes en Brionnais</title>
 <meta name="description" content="Élevage d'escargots Gros Gris en plein air depuis 2015 à Ouroux-sous-le-Bois-Sainte-Marie : vente à la ferme sur rendez-vous, ferme-auberge La Grange d'Hélix et chambre d'hôtes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,8 +217,8 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
 .mobile-cta{display:none}
 
 @media (max-width:900px){
-  .nav ul{position:fixed;inset:96px 0 auto 0;background:var(--fond);flex-direction:column;padding:20px 24px 28px;gap:16px;transform:translateY(-130%);transition:transform .45s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)}
-  .nav ul.open{transform:none}
+  .nav ul{position:absolute;inset:100% 0 auto 0;background:var(--fond);flex-direction:column;padding:20px 24px 28px;gap:16px;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
   .doors,.ferme-life,.products{grid-template-columns:1fr}
@@ -237,6 +238,20 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+.planner-card>*,.field select{min-width:0}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .nav ul{position:absolute;inset:100% 0px auto;background:var(--fond);flex-direction:column;padding:20px 24px 28px;gap:16px;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 30px}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-120px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(20,28,22,.45) 38%,rgba(20,28,22,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 120px);mask-image:linear-gradient(180deg,transparent,#000 120px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(20,28,22,.5)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.line{overflow:visible;clip-path:inset(-.08em -.05em -.13em)}
 </style>
 <script type="application/ld+json">
 {
@@ -252,6 +267,42 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
   "sameAs":["https://www.facebook.com/les.jardins.d.helix/"],
   "foundingDate":"2015"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -289,7 +340,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
     <p class="lead fade-in">Une petite ferme du Brionnais où les Gros Gris naissent, grandissent et sont transformés sur place. Vente à la ferme, ferme-auberge aux beaux jours, et une chambre d'hôtes dans la maison.</p>
     <div class="ctas fade-in">
       <a href="#planifier" class="btn">Réserver une table ou commander</a>
-      <a href="tel:+33647122242" class="btn ghost">06 47 12 22 42</a>
+      <a href="tel:+33647122242" class="btn ghost">06&nbsp;47&nbsp;12&nbsp;22&nbsp;42</a>
     </div>
   </div>
 </section>
@@ -315,7 +366,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
         <span class="num">02</span>
         <span class="when">De mai à septembre</span>
         <h3>S'attabler à la Grange</h3>
-        <p>La ferme-auberge de 20 couverts, au cœur de l'élevage : nos escargots, des spécialités du terroir et des produits locaux.</p>
+        <p>La ferme-auberge de 20 couverts, au cœur de l'élevage&nbsp;: nos escargots, des spécialités du terroir et des produits locaux.</p>
         <a class="more" href="#planifier" data-tab="table">Voir les prochaines dates <span>→</span></a>
       </article>
       <article class="door rv d2">
@@ -339,7 +390,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
         <div class="fact"><b>2015</b><small>installation à Ouroux</small></div>
         <div class="fact"><b>≈ 80 000</b><small>escargots élevés chaque année</small></div>
         <div class="fact"><b>Plein air</b><small>élevage raisonné</small></div>
-        <div class="fact"><b>100 % sur place</b><small>naissance, élevage, transformation</small></div>
+        <div class="fact"><b>100&nbsp;% sur place</b><small>naissance, élevage, transformation</small></div>
       </div>
       <div class="engagements rv d3">
         <span>Sans OGM</span><span>Sans produits phytosanitaires</span><span>Sans antibiotiques</span><span>Bien-être animal</span>
@@ -363,7 +414,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
         <button aria-pressed="false" data-step="1">Grandir</button>
         <button aria-pressed="false" data-step="2">Transformer</button>
       </div>
-      <p class="cycle-text" id="cycleText" aria-live="polite">Nos escargots naissent ici, à la ferme : rien n'est acheté à l'extérieur.</p>
+      <p class="cycle-text" id="cycleText" aria-live="polite">Nos escargots naissent ici, à la ferme&nbsp;: rien n'est acheté à l'extérieur.</p>
     </div>
   </div>
 </section>
@@ -372,7 +423,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
   <div class="wrap">
     <span class="kicker rv">Nos escargots</span>
     <h2 class="rv d1">À emporter, à la ferme</h2>
-    <p class="rv d2" style="max-width:60ch">Vente à la ferme toute l'année, sur rendez-vous. Préparez votre commande en ligne : nous vous recontactons pour fixer le moment du retrait.</p>
+    <p class="rv d2" style="max-width:60ch">Vente à la ferme toute l'année, sur rendez-vous. Préparez votre commande en ligne&nbsp;: nous vous recontactons pour fixer le moment du retrait.</p>
     <div class="products">
       <article class="prod rv">
         <div class="tofill">Photo des verrines<br>à fournir par le client</div>
@@ -394,11 +445,11 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
       <h2 class="rv d1">La Grange d'Hélix</h2>
       <p class="rv d2">Au cœur de notre élevage d'escargots, notre ferme-auberge vous accueille pour ravir vos papilles. Découvrez dans vos assiettes nos escargots associés à des spécialités terroir et des produits locaux. Laissez-vous surprendre.</p>
       <div class="services rv d2">
-        <div class="service"><b>Vendredi soir</b><span>19h – 21h</span></div>
-        <div class="service"><b>Samedi soir</b><span>19h – 21h</span></div>
-        <div class="service"><b>Dimanche midi</b><span>11h30 – 13h30</span></div>
+        <div class="service"><b>Vendredi soir</b><span>19h&nbsp;–&#8288;&nbsp;21h</span></div>
+        <div class="service"><b>Samedi soir</b><span>19h&nbsp;–&#8288;&nbsp;21h</span></div>
+        <div class="service"><b>Dimanche midi</b><span>11h30&nbsp;–&#8288;&nbsp;13h30</span></div>
       </div>
-      <p class="rv d3" style="font-size:.95rem;opacity:.9">De mai à septembre, les deuxième et troisième week-ends de chaque mois. 20 couverts : réservation vivement recommandée.</p>
+      <p class="rv d3" style="font-size:.95rem;opacity:.9">De mai à septembre, les deuxième et troisième week-ends de chaque mois. 20 couverts&nbsp;: réservation vivement recommandée.</p>
       <div class="dates rv d3">
         <h3>Prochains services</h3>
         <div class="chips" id="nextDates"></div>
@@ -412,18 +463,18 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
     <div>
       <span class="kicker rv">Chambre d'hôtes</span>
       <h2 class="rv d1">Une nuit au calme, dans une ferme du XVIII<sup>e</sup></h2>
-      <p class="quote rv d2">« Calme et tranquillité en pleine douce campagne brionnaise préservée. »<small>Extrait de la fiche de la chambre, office de tourisme du Charolais-Brionnais</small></p>
-      <p class="rv d2">Une ferme traditionnelle restaurée avec soin, sur un domaine d'un hectare : dépendances réhabilitées autour d'une cour close végétalisée, terrasses, et une vue dégagée sur la campagne. Labellisée Gîtes de France.</p>
+      <p class="quote rv d2">«&nbsp;Calme et tranquillité en pleine douce campagne brionnaise préservée.&nbsp;»<small>Extrait de la fiche de la chambre, office de tourisme du Charolais-Brionnais</small></p>
+      <p class="rv d2">Une ferme traditionnelle restaurée avec soin, sur un domaine d'un hectare&nbsp;: dépendances réhabilitées autour d'une cour close végétalisée, terrasses, et une vue dégagée sur la campagne. Labellisée Gîtes de France.</p>
     </div>
     <div class="rv d2">
       <ul class="room-list">
         <li>Chambre au rez-de-chaussée de la maison des propriétaires</li>
-        <li>Lit double 160 × 200 cm, TV</li>
-        <li>Salle d'eau privée « ouverte » derrière une verrière (douche + WC)</li>
+        <li>Lit double 160 × 200&nbsp;cm, TV</li>
+        <li>Salle d'eau privée «&nbsp;ouverte&nbsp;» derrière une verrière (douche + WC)</li>
         <li>Terrasse privée sur cour</li>
         <li>Petit-déjeuner dans la pièce de vie ou en terrasse aux beaux jours</li>
         <li>Wifi (fibre), chauffage par pompe à chaleur, parking privé</li>
-        <li>Supérette à 6 km, restaurants et supermarchés à 11 km</li>
+        <li>Supérette à 6&nbsp;km, restaurants et supermarchés à 11&nbsp;km</li>
       </ul>
       <a href="#planifier" class="btn" data-tab="chambre" style="margin-top:26px">Demander mes dates</a>
     </div>
@@ -458,7 +509,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
           <a class="btn ghost" id="tSms" href="#">Par SMS</a>
           <button class="btn ghost" id="tIcs" type="button">Ajouter à mon agenda</button>
         </div>
-        <p class="note">Dates calculées selon le rythme annoncé (2<sup>e</sup> et 3<sup>e</sup> week-ends, mai à septembre) : la réservation n'est confirmée qu'après votre retour.</p>
+        <p class="note">Dates calculées selon le rythme annoncé (2<sup>e</sup> et 3<sup>e</sup> week-ends, mai à septembre)&nbsp;: la réservation n'est confirmée qu'après votre retour.</p>
       </div>
 
       <div class="panel" id="p-commande" role="tabpanel" aria-labelledby="t-commande">
@@ -515,8 +566,8 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
       <h2 class="rv d1">Contact</h2>
       <div class="coords rv d2">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>106 route de Chassagne<br>71800 Ouroux-sous-le-Bois-Sainte-Marie</span></div>
-        <a href="tel:+33647122242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>06 47 12 22 42<small>Élevage et ferme-auberge</small></span></a>
-        <a href="tel:+33770282200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>07 70 28 22 00<small>Chambre d'hôtes</small></span></a>
+        <a href="tel:+33647122242"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>06&nbsp;47&nbsp;12&nbsp;22&nbsp;42<small>Élevage et ferme-auberge</small></span></a>
+        <a href="tel:+33770282200"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>07&nbsp;70&nbsp;28&nbsp;22&nbsp;00<small>Chambre d'hôtes</small></span></a>
         <a href="mailto:val.tesch@orange.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>val.tesch@orange.fr</span></a>
         <a href="https://www.facebook.com/les.jardins.d.helix/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg><span>Suivre la ferme sur Facebook</span></a>
       </div>
@@ -535,7 +586,7 @@ footer .disclaimer{font-size:.8rem;color:#a29d90;border-top:1px solid rgba(255,2
   <div class="wrap">
     <div style="font-family:var(--font-titre);font-size:1.3rem;color:#fff">Les Jardins d'Hélix</div>
     <div>Élevage d'escargots · Ferme-auberge La Grange d'Hélix · Chambre d'hôtes — Ouroux-sous-le-Bois-Sainte-Marie (71)</div>
-    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les informations proviennent des fiches publiques de l'office de tourisme du Charolais-Brionnais et du Sud Brionnais. Les deux photos (ferme, cour) sont celles publiées pour l'établissement ; les photos des produits restent à fournir. L'entreprise n'ayant pas de site, les couleurs sont approchées à partir de la ferme elle-même et restent ajustables. Les dates de la ferme-auberge sont calculées à partir du rythme annoncé et doivent être confirmées.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les informations proviennent des fiches publiques de l'office de tourisme du Charolais-Brionnais et du Sud Brionnais. Les deux photos (ferme, cour) sont celles publiées pour l'établissement&nbsp;; les photos des produits restent à fournir. L'entreprise n'ayant pas de site, les couleurs sont approchées à partir de la ferme elle-même et restent ajustables. Les dates de la ferme-auberge sont calculées à partir du rythme annoncé et doivent être confirmées.</p>
   </div>
 </footer>
 

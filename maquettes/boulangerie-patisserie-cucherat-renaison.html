@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Pâtisserie Cucherat — Boulangerie-pâtisserie à Renaison | Commande à retirer</title>
 <meta name="description" content="Boulangerie-pâtisserie de Delphine et Pascal Cucherat à Renaison : choux, éclairs, tartelettes, bonbons chocolat maison. Réservez vos gâteaux et passez les retirer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -236,6 +237,8 @@ footer a{text-decoration:none}
   .reveal{opacity:1;transform:none}
   .quote blockquote .w{opacity:1}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#commander,#infos,#vitrine{scroll-margin-top:76px}
 </style>
 <script type="application/ld+json">
 {
@@ -250,6 +253,42 @@ footer a{text-decoration:none}
   "areaServed":"Renaison",
   "sameAs":["https://www.facebook.com/boulangeriepatisserie.cucherat"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -282,7 +321,7 @@ footer a{text-decoration:none}
       <p class="lead reveal d2">Choux, éclairs, tartelettes aux grosses framboises, bonbons chocolat maison… Réservez en ligne, et passez simplement les retirer en boutique.</p>
       <div class="hero-cta reveal d3">
         <a class="btn" href="#commander">Réserver mes gâteaux <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="tel:+33477642839">04 77 64 28 39</a>
+        <a class="btn ghost" href="tel:+33477642839">04&nbsp;77&nbsp;64&nbsp;28&nbsp;39</a>
       </div>
       <div class="badge reveal d3"><span class="dot">G&amp;M</span>Sélection Gault&amp;Millau 2020 — pâtissier, boulanger</div>
     </div>
@@ -290,7 +329,7 @@ footer a{text-decoration:none}
       <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1100&q=80&auto=format&fit=crop" alt="Croissants dorés saupoudrés de sucre" fetchpriority="high">
       <canvas id="sucre" aria-hidden="true"></canvas>
       <span class="ill">Photo d'illustration</span>
-      <div class="float-card"><strong>« La boutique ne désemplit pas »</strong>— Gault&amp;Millau</div>
+      <div class="float-card"><strong>«&nbsp;La boutique ne désemplit pas&nbsp;»</strong>— Gault&amp;Millau</div>
     </div>
   </div>
 </section>
@@ -355,7 +394,7 @@ footer a{text-decoration:none}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">Réservez, <em>passez prendre</em>.</h2>
-      <p class="reveal d1">Composez votre commande, choisissez le jour de retrait : la boutique reçoit le récapitulatif par mail et le prépare. Plus besoin d'appeler pendant le coup de feu.</p>
+      <p class="reveal d1">Composez votre commande, choisissez le jour de retrait&nbsp;: la boutique reçoit le récapitulatif par mail et le prépare. Plus besoin d'appeler pendant le coup de feu.</p>
     </div>
     <div class="order">
       <div class="panel reveal">
@@ -366,7 +405,7 @@ footer a{text-decoration:none}
         <div class="lines" id="lines"></div>
 
         <details class="event">
-          <summary>Un gâteau pour un repas de famille ou un anniversaire ?</summary>
+          <summary>Un gâteau pour un repas de famille ou un anniversaire&nbsp;?</summary>
           <div class="inner">
             <div class="two">
               <label class="field">Nombre de personnes<input type="number" id="parts" min="2" max="60" placeholder="Ex. 8"></label>
@@ -403,12 +442,12 @@ footer a{text-decoration:none}
         <p class="sub">Boulangerie Pâtisserie Cucherat — Renaison</p>
         <ul class="tlist" id="tlist"><li class="empty">Rien pour l'instant… la vitrine vous attend.</li></ul>
         <div class="tmeta">
-          <div><span>Retrait :</span> <b id="tday">à choisir</b></div>
-          <div><span>Au nom de :</span> <b id="tnom">—</b></div>
+          <div><span>Retrait&nbsp;:</span> <b id="tday">à choisir</b></div>
+          <div><span>Au nom de&nbsp;:</span> <b id="tnom">—</b></div>
         </div>
         <button class="btn" id="send">Envoyer la réservation</button>
         <button class="btn ghost" id="ics">Ajouter le retrait à mon agenda</button>
-        <p class="note">Démonstration : l'envoi ouvre votre messagerie avec le récapitulatif adressé à la boutique. Paiement en boutique, au retrait.</p>
+        <p class="note">Démonstration&nbsp;: l'envoi ouvre votre messagerie avec le récapitulatif adressé à la boutique. Paiement en boutique, au retrait.</p>
       </aside>
     </div>
   </div>
@@ -417,7 +456,7 @@ footer a{text-decoration:none}
 <section class="quote" id="avis">
   <div class="big" aria-hidden="true">”</div>
   <div class="wrap">
-    <blockquote id="q">Mieux vaut avoir un peu de temps pour aller dans cette superbe boutique d'artisan […] car la boutique ne désemplit pas ! Il faut dire que les pâtisseries donnent envie d'oublier le mot régime.</blockquote>
+    <blockquote id="q">Mieux vaut avoir un peu de temps pour aller dans cette superbe boutique d'artisan […] car la boutique ne désemplit pas&nbsp;! Il faut dire que les pâtisseries donnent envie d'oublier le mot régime.</blockquote>
     <cite>Gault&amp;Millau — Sélection 2020</cite>
   </div>
 </section>
@@ -441,7 +480,7 @@ footer a{text-decoration:none}
       <h2 style="font-size:clamp(28px,3vw,38px)">Nous trouver</h2>
       <dl>
         <div><dt>Adresse</dt><dd>18 rue du 10 Août 1944<br>42370 Renaison</dd></div>
-        <div><dt>Téléphone</dt><dd><a href="tel:+33477642839">04 77 64 28 39</a></dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33477642839">04&nbsp;77&nbsp;64&nbsp;28&nbsp;39</a></dd></div>
         <div><dt>Mail</dt><dd><a href="mailto:p.cucherat@wanadoo.fr">p.cucherat@wanadoo.fr</a></dd></div>
         <div><dt>Horaires</dt><dd>À compléter<br><span class="todo">Les annuaires en ligne affichent des horaires différents</span></dd></div>
         <div><dt>Suivre la boutique</dt><dd><a href="https://www.facebook.com/boulangeriepatisserie.cucherat" target="_blank" rel="noopener">Facebook</a></dd></div>
@@ -459,10 +498,10 @@ footer a{text-decoration:none}
   <div class="wrap">
     <div class="foot">
       <div><b>Cucherat</b><p style="margin-top:10px">Boulangerie · Pâtisserie<br>18 rue du 10 Août 1944, 42370 Renaison</p></div>
-      <div><p><a href="tel:+33477642839">04 77 64 28 39</a><br><a href="mailto:p.cucherat@wanadoo.fr">p.cucherat@wanadoo.fr</a></p></div>
+      <div><p><a href="tel:+33477642839">04&nbsp;77&nbsp;64&nbsp;28&nbsp;39</a><br><a href="mailto:p.cucherat@wanadoo.fr">p.cucherat@wanadoo.fr</a></p></div>
       <div><p><a href="#vitrine">La vitrine</a><br><a href="#commander">Commander</a><br><a href="#infos">Nous trouver</a></p></div>
     </div>
-    <p class="legal">Maquette de démonstration non contractuelle, réalisée sans site existant : les couleurs et la typographie sont une proposition, ajustables aux codes réels de la boutique (enseigne, emballages, logo à fournir). Les créations citées et la citation proviennent de la fiche Gault&amp;Millau de la maison (sélection 2020). Photos : toutes les photos sont des illustrations libres de droits (Unsplash) signalées comme telles ; les photos de la boutique et des créations réelles restent à fournir. Horaires, gamme, prix et modalités de commande à confirmer par la boutique.</p>
+    <p class="legal">Maquette de démonstration non contractuelle, réalisée sans site existant&nbsp;: les couleurs et la typographie sont une proposition, ajustables aux codes réels de la boutique (enseigne, emballages, logo à fournir). Les créations citées et la citation proviennent de la fiche Gault&amp;Millau de la maison (sélection 2020). Photos&nbsp;: toutes les photos sont des illustrations libres de droits (Unsplash) signalées comme telles&nbsp;; les photos de la boutique et des créations réelles restent à fournir. Horaires, gamme, prix et modalités de commande à confirmer par la boutique.</p>
   </div>
 </footer>
 

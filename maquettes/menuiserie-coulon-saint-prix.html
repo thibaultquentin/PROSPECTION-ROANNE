@@ -255,6 +255,14 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  nav.open ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0px;right:0px;background:var(--blanc);padding:20px 16px 26px;gap:16px;border-bottom:1px solid var(--ligne)}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.split-line{overflow:visible;clip-path:inset(-.08em -.05em -.14em)}
 </style>
 <script type="application/ld+json">
 {
@@ -270,6 +278,42 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
     "Lapalisse","Vichy","Cusset","Yzeure","Moulins","Roanne"
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -304,11 +348,11 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
         <span class="split-line"><span>Le TOP qualité</span></span>
         <span class="split-line"><span><em>à prix tout doux.</em></span></span>
       </h1>
-      <p class="lead">Fenêtres, portes d'entrée, volets roulants solaires et portails, fabriqués et posés chez vous, dans un rayon de 50 km autour de Saint-Prix. Bois, aluminium, PVC ou mixte : une petite entreprise locale qui fabrique et qui pose.</p>
+      <p class="lead">Fenêtres, portes d'entrée, volets roulants solaires et portails, fabriqués et posés chez vous, dans un rayon de 50&nbsp;km autour de Saint-Prix. Bois, aluminium, PVC ou mixte&nbsp;: une petite entreprise locale qui fabrique et qui pose.</p>
       <div class="hero-cta">
         <a href="#projet" class="btn btn-main">Estimer mon projet
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="tel:+33981340357" class="btn btn-ghost">09 81 34 03 57</a>
+        <a href="tel:+33981340357" class="btn btn-ghost">09&nbsp;81&nbsp;34&nbsp;03&nbsp;57</a>
       </div>
       <div class="hero-facts">
         <span class="tag">Bois · Alu · PVC · Mixte</span>
@@ -370,7 +414,7 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Menuiseries, fermetures et agencement, du sol au toit.</h2>
-      <p>Depuis 1997, notre savoir-faire dans la fermeture : nous fabriquons et posons des menuiseries en bois, aluminium, PVC ou mixtes, et nous réalisons du mobilier sur mesure en bois massif.</p>
+      <p>Depuis 1997, notre savoir-faire dans la fermeture&nbsp;: nous fabriquons et posons des menuiseries en bois, aluminium, PVC ou mixtes, et nous réalisons du mobilier sur mesure en bois massif.</p>
     </div>
     <div class="metiers">
       <article class="metier big reveal">
@@ -403,7 +447,7 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
       <article class="metier reveal wide">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9h18v3H3zM5 12v8M19 12v8M8 9V6h8v3"/></svg></div>
         <h3>Agencement sur mesure</h3>
-        <p>Mobilier en bois massif ou dérivés du bois : plateaux, tables de réunion, aménagements intérieurs.</p>
+        <p>Mobilier en bois massif ou dérivés du bois&nbsp;: plateaux, tables de réunion, aménagements intérieurs.</p>
       </article>
     </div>
   </div>
@@ -413,7 +457,7 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Estimez votre projet en trois clics.</h2>
-      <p>Choisissez l'ouvrage, le matériau et la quantité : une fourchette indicative s'affiche, et votre demande part directement à l'atelier, déjà détaillée. Le devis définitif se fait toujours après un passage chez vous.</p>
+      <p>Choisissez l'ouvrage, le matériau et la quantité&nbsp;: une fourchette indicative s'affiche, et votre demande part directement à l'atelier, déjà détaillée. Le devis définitif se fait toujours après un passage chez vous.</p>
     </div>
     <div class="config">
       <div class="panel reveal">
@@ -430,7 +474,7 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
           <div class="swatches" id="teintes"></div>
         </div>
         <div class="step">
-          <div class="step-t"><b>4</b>Combien ?</div>
+          <div class="step-t"><b>4</b>Combien&nbsp;?</div>
           <div class="qty">
             <button type="button" id="moins" aria-label="Retirer une unité">−</button>
             <output id="nb" aria-live="polite">3</output>
@@ -443,13 +487,13 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
       <aside class="result reveal" aria-live="polite">
         <h3>Votre estimation</h3>
         <p class="recap" id="recap">3 fenêtres PVC, blanc</p>
-        <div class="price" id="prix">1 350 – 3 000 € <small>TTC, pose comprise</small></div>
+        <div class="price" id="prix">1 350 – 3&nbsp;000&nbsp;€ <small>TTC, pose comprise</small></div>
         <div class="mini" id="mini"></div>
         <p class="note">Fourchette indicative et non contractuelle, établie sur des prix de marché constatés pour des dimensions courantes. Le prix réel dépend des dimensions, du vitrage, des options et de l'état de l'existant.</p>
         <a class="btn btn-chene" id="envoyer" href="#">Envoyer ma demande à l'atelier</a>
-        <a class="btn btn-ghost" style="border-color:#6b7279;color:#fff" href="tel:+33665339556">Appeler le 06 65 33 95 56</a>
+        <a class="btn btn-ghost" style="border-color:#6b7279;color:#fff" href="tel:+33665339556">Appeler le 06&nbsp;65&nbsp;33&nbsp;95&nbsp;56</a>
         <div class="zone-check">
-          <label for="ville">Intervenez-vous chez moi ?</label>
+          <label for="ville">Intervenez-vous chez moi&nbsp;?</label>
           <div class="zone-row">
             <input id="ville" placeholder="Votre commune, ex. Vichy" autocomplete="address-level2">
             <button type="button" id="checkVille">Vérifier</button>
@@ -466,8 +510,8 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
     <div class="reveal">
       <span class="eyebrow">Zone d'intervention</span>
       <div class="sec-head" style="grid-template-columns:1fr;margin:14px 0 0">
-        <h2>De Saint-Prix à 50 km alentour.</h2>
-        <p>Nous nous déplaçons chez vous dans un rayon d'environ 50 km autour de Saint-Prix, entre la Montagne bourbonnaise, le Val d'Allier et le Roannais.</p>
+        <h2>De Saint-Prix à 50&nbsp;km alentour.</h2>
+        <p>Nous nous déplaçons chez vous dans un rayon d'environ 50&nbsp;km autour de Saint-Prix, entre la Montagne bourbonnaise, le Val d'Allier et le Roannais.</p>
       </div>
       <div class="villes">
         <span>Saint-Prix</span><span>Lapalisse</span><span>Vichy</span><span>Cusset</span><span>Moulins</span><span>Yzeure</span><span>Roanne</span>
@@ -491,7 +535,7 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
           <circle cx="196" cy="72" r="4" fill="#5b6268"/><text x="206" y="86" font-weight="500" font-size="12">Yzeure</text>
           <circle cx="420" cy="338" r="5" fill="#5b6268"/><text x="372" y="362" font-weight="500">Roanne</text>
         </g>
-        <text x="240" y="470" text-anchor="middle" font-family="Archivo" font-size="11" fill="#5b6268">≈ 50 km · schéma indicatif, distances non à l'échelle exacte</text>
+        <text x="240" y="470" text-anchor="middle" font-family="Archivo" font-size="11" fill="#5b6268">≈ 50&nbsp;km · schéma indicatif, distances non à l'échelle exacte</text>
       </svg>
     </div>
   </div>
@@ -517,13 +561,13 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>Parlons de votre projet.</h2>
-      <p>Du lundi au vendredi. Appelez l'atelier, écrivez-nous, ou laissez votre demande ci-dessous : nous revenons vers vous pour convenir d'un passage.</p>
+      <p>Du lundi au vendredi. Appelez l'atelier, écrivez-nous, ou laissez votre demande ci-dessous&nbsp;: nous revenons vers vous pour convenir d'un passage.</p>
     </div>
     <div class="contact">
       <div class="cards reveal">
-        <a class="ccard" href="tel:+33981340357"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><b>Atelier</b><span>09 81 34 03 57</span></div></a>
-        <a class="ccard" href="tel:+33665339556"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Portable</b><span>06 65 33 95 56</span></div></a>
-        <a class="ccard" href="mailto:menuiserie_coulon@orange.fr"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>E-mail</b><span>menuiserie_coulon@orange.fr</span></div></a>
+        <a class="ccard" href="tel:+33981340357"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><div><b>Atelier</b><span>09&nbsp;81&nbsp;34&nbsp;03&nbsp;57</span></div></a>
+        <a class="ccard" href="tel:+33665339556"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Portable</b><span>06&nbsp;65&nbsp;33&nbsp;95&nbsp;56</span></div></a>
+        <a class="ccard" href="mailto:menuiserie_coulon@orange.fr"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>E-mail</b><span>menuiserie_coulon@<wbr>orange.fr</span></div></a>
         <div class="ccard"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Adresse</b><span>23 rue du Châtelier<br>03120 Saint-Prix</span></div></div>
       </div>
       <form class="devis reveal" id="form">
@@ -534,22 +578,22 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
           <select id="f-type"><option>Fenêtres</option><option>Porte d'entrée</option><option>Volets roulants</option><option>Portail / porte de garage</option><option>Pergola bioclimatique</option><option>Mobilier sur mesure</option><option>Autre</option></select></div>
         <div class="full"><label for="f-msg">Votre projet</label><textarea id="f-msg" placeholder="Dimensions approximatives, matériau souhaité, délai…"></textarea></div>
         <div class="full"><button class="btn btn-main" type="submit">Envoyer ma demande</button></div>
-        <p class="form-ok" id="formOk">Merci, votre demande est prête à partir : votre messagerie s'ouvre avec le message pré-rempli.</p>
+        <p class="form-ok" id="formOk">Merci, votre demande est prête à partir&nbsp;: votre messagerie s'ouvre avec le message pré-rempli.</p>
       </form>
     </div>
   </div>
 </section>
 </main>
 
-<a href="tel:+33981340357" class="btn btn-chene sticky-call">Appeler l'atelier · 09 81 34 03 57</a>
+<a href="tel:+33981340357" class="btn btn-chene sticky-call">Appeler l'atelier · 09&nbsp;81&nbsp;34&nbsp;03&nbsp;57</a>
 
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div><strong>Menuiserie Coulon</strong><br>23 rue du Châtelier, 03120 Saint-Prix<br>09 81 34 03 57 · 06 65 33 95 56</div>
+      <div><strong>Menuiserie Coulon</strong><br>23 rue du Châtelier, 03120 Saint-Prix<br>09&nbsp;81&nbsp;34&nbsp;03&nbsp;57 · 06&nbsp;65&nbsp;33&nbsp;95&nbsp;56</div>
       <div>Fenêtres · Portes · Volets · Portails<br>Pergolas · Garde-corps · Agencement</div>
     </div>
-    <p class="disclaimer">Maquette de démonstration réalisée pour Menuiserie Coulon, sans engagement. L'entreprise n'ayant pas de site internet, ses couleurs et son logo n'ont pas pu être récupérés : la palette (anthracite, blanc, chêne) est approchée et se modifie en quelques lignes. Aucune photo de l'entreprise n'était disponible en ligne : les visuels sont des illustrations dessinées, et la photo de l'atelier reste à fournir. Les prix du simulateur sont des fourchettes indicatives de marché, non contractuelles. Les informations (adresse, téléphones, e-mail, prestations, slogan) proviennent des annuaires publics de l'entreprise et sont à valider avec elle.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée pour Menuiserie Coulon, sans engagement. L'entreprise n'ayant pas de site internet, ses couleurs et son logo n'ont pas pu être récupérés&nbsp;: la palette (anthracite, blanc, chêne) est approchée et se modifie en quelques lignes. Aucune photo de l'entreprise n'était disponible en ligne&nbsp;: les visuels sont des illustrations dessinées, et la photo de l'atelier reste à fournir. Les prix du simulateur sont des fourchettes indicatives de marché, non contractuelles. Les informations (adresse, téléphones, e-mail, prestations, slogan) proviennent des annuaires publics de l'entreprise et sont à valider avec elle.</p>
   </div>
 </footer>
 
@@ -602,7 +646,7 @@ footer{background:#22272b;color:#a9aeb2;padding:44px 0 30px;font-size:14px}
     $('mats').innerHTML=Object.entries(MATS).map(([k,l])=>radio('mats','mat',k,l,av[k]?'':'non proposé ici','',k===st.mat,!av[k])).join('');
   }
   function renderTeintes(){$('teintes').innerHTML=Object.entries(TEINTES).map(([k,[l,c]])=>`<div class="sw"><input type="radio" name="teinte" id="t-${k}" value="${k}" ${k===st.teinte?'checked':''}><label for="t-${k}"><i style="background:${c}"></i>${l}</label></div>`).join('')}
-  const fmt=n=>Math.round(n/50)*50; const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+  const fmt=n=>Math.round(n/50)*50; const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
   function miniSvg(){
     const c=TEINTES[st.teinte][1], n=Math.min(st.n,8), t=st.type;
     let one='';

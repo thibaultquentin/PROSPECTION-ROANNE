@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Ferme de la Fleur de Lierre — Viande de porc et charcuterie à Chandon | Pays de Charlieu</title>
 <meta name="description" content="Ferme de la Fleur de Lierre à Chandon : viande de porc, charcuteries et viande bovine en caissette, sur les marchés de Charlieu et Mably ou à la ferme sur rendez-vous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,6 +235,18 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal,.word{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact{scroll-margin-top:78px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;flex-direction:column;gap:0px;background:var(--blanc);padding:8px 16px 16px;box-shadow:rgba(0, 0, 0, 0.3) 0px 14px 30px -18px}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0px}
+  .nav .btn.desk{display:none}
+  .burger{display:block}
+}
+/* la mention de la photo ne passe plus sous l’encart du prochain marché */
+@media(max-width:900px){.hero-visual .illu{top:24px;bottom:auto;right:50%;transform:translateX(50%);white-space:nowrap}}
 </style>
 <script type="application/ld+json">
 {
@@ -250,6 +263,42 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   "geo":{"@type":"GeoCoordinates","latitude":46.143998,"longitude":4.167898},
   "areaServed":["Chandon","Charlieu","Mably","Pays de Charlieu","Roannais"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -333,8 +382,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
     <div class="reveal">
       <span class="kicker">Marchés</span>
       <h2>Où nous trouver cette semaine</h2>
-      <p style="color:var(--gris)">Le calendrier se met à jour tout seul : le prochain rendez-vous est toujours en haut de la liste.</p>
-      <p class="note">Lundi 16 h – 19 h à Mably (Terre Nouvelle) · mercredi et samedi matin à Charlieu · à la ferme sur rendez-vous uniquement.</p>
+      <p style="color:var(--gris)">Le calendrier se met à jour tout seul&nbsp;: le prochain rendez-vous est toujours en haut de la liste.</p>
+      <p class="note">Lundi 16&nbsp;h&nbsp;–&#8288;&nbsp;19&nbsp;h à Mably (Terre Nouvelle) · mercredi et samedi matin à Charlieu · à la ferme sur rendez-vous uniquement.</p>
     </div>
     <div class="reveal">
       <div class="week" id="week" aria-label="Les sept prochains jours"></div>
@@ -354,7 +403,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
       <div class="panel reveal">
         <h3><i>1</i>Vos produits</h3>
         <div class="prods" id="prods"></div>
-        <h3><i>2</i>Où la récupérer ?</h3>
+        <h3><i>2</i>Où la récupérer&nbsp;?</h3>
         <div class="retraits" id="retraits"></div>
         <div class="field"><label for="nom">Votre nom</label><input id="nom" autocomplete="name" placeholder="Prénom Nom"></div>
         <div class="field"><label for="msg">Précisions (facultatif)</label><textarea id="msg" placeholder="Morceaux souhaités, quantité, question…"></textarea></div>
@@ -362,12 +411,12 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
       <aside class="ticket reveal" aria-live="polite">
         <h3>Ma commande</h3>
         <div id="ticketBody"><p class="empty">Ajoutez un produit pour commencer.</p></div>
-        <div class="when" id="when">Retrait : <b>à choisir</b></div>
+        <div class="when" id="when">Retrait&nbsp;: <b>à choisir</b></div>
         <div class="acts">
           <a class="btn" id="sendMail" href="#" aria-disabled="true">Envoyer par mail</a>
           <a class="btn ghost" id="sendSms" href="#" aria-disabled="true">Envoyer par SMS</a>
         </div>
-        <p class="fine">Rien n'est envoyé automatiquement : votre messagerie s'ouvre avec la demande pré-remplie. Prix et disponibilités confirmés par la ferme.</p>
+        <p class="fine">Rien n'est envoyé automatiquement&nbsp;: votre messagerie s'ouvre avec la demande pré-remplie. Prix et disponibilités confirmés par la ferme.</p>
       </aside>
     </div>
   </div>
@@ -379,8 +428,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
     <div class="reveal">
       <span class="kicker">La ferme</span>
       <h2>Un élevage du Pays de Charlieu, à Chandon</h2>
-      <p style="color:var(--gris)">Installée chemin de la Fleur de Lierre à Chandon, dans le Pays de Charlieu, l'EARL de la Fleur de Lierre élève des porcs et vend sa viande en direct : sur les marchés du secteur et à la ferme, sur rendez-vous.</p>
-      <p style="color:var(--gris);margin-top:10px">Ce texte est un point de départ : votre histoire, vos méthodes d'élevage et vos animaux viendront le compléter.</p>
+      <p style="color:var(--gris)">Installée chemin de la Fleur de Lierre à Chandon, dans le Pays de Charlieu, l'EARL de la Fleur de Lierre élève des porcs et vend sa viande en direct&nbsp;: sur les marchés du secteur et à la ferme, sur rendez-vous.</p>
+      <p style="color:var(--gris);margin-top:10px">Ce texte est un point de départ&nbsp;: votre histoire, vos méthodes d'élevage et vos animaux viendront le compléter.</p>
       <div class="facts">
         <div class="fact"><b>Depuis 2004</b><span>création de l'EARL</span></div>
         <div class="fact"><b>Vente directe</b><span>marchés et ferme sur rendez-vous</span></div>
@@ -394,7 +443,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
     <div class="coord reveal">
       <span class="kicker" style="color:var(--fleur)">Contact</span>
       <h2>Passer commande ou prendre rendez-vous</h2>
-      <div><small>Téléphone</small><a href="tel:+33608525194">06 08 52 51 94</a></div>
+      <div><small>Téléphone</small><a href="tel:+33608525194">06&nbsp;08&nbsp;52&nbsp;51&nbsp;94</a></div>
       <div><small>Mail</small><a href="mailto:contactferme@fleurdelierre.fr">contactferme@fleurdelierre.fr</a></div>
       <div><small>Adresse</small><a href="https://www.openstreetmap.org/?mlat=46.143998&mlon=4.167898#map=15/46.143998/4.167898" target="_blank" rel="noopener">287 chemin de la Fleur de Lierre<br>42190 Chandon</a></div>
       <div><small>Vente à la ferme</small><span style="color:#fff">Sur rendez-vous uniquement</span></div>
@@ -410,7 +459,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 <footer>
   <div class="wrap">
     <div class="row"><span>© Ferme de la Fleur de Lierre — EARL de la Fleur de Lierre, Chandon (42)</span><a href="#top" style="color:#c9ccbd">Haut de page ↑</a></div>
-    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non officielle. Coordonnées, produits, jours de marché et modalités de vente repris de la fiche « Manger local en Roannais » (Roannais Agglomération, édition novembre 2025) ; date de création de l'EARL issue des registres d'entreprises. Le site fleurdelierre.fr affichant une page « Site en construction », aucune charte n'a pu être relevée : couleurs et polices sont une proposition, ajustables en quelques lignes. Toutes les photos sont des illustrations libres de droits (Unsplash) ; les photos de la ferme restent à fournir. Aucun prix n'est affiché. Le formulaire prépare un mail ou un SMS : rien n'est envoyé sans action du visiteur.</p>
+    <p class="mention">Maquette de démonstration réalisée à titre de proposition, non officielle. Coordonnées, produits, jours de marché et modalités de vente repris de la fiche «&nbsp;Manger local en Roannais&nbsp;» (Roannais Agglomération, édition novembre 2025)&nbsp;; date de création de l'EARL issue des registres d'entreprises. Le site fleurdelierre.fr affichant une page «&nbsp;Site en construction&nbsp;», aucune charte n'a pu être relevée&nbsp;: couleurs et polices sont une proposition, ajustables en quelques lignes. Toutes les photos sont des illustrations libres de droits (Unsplash)&nbsp;; les photos de la ferme restent à fournir. Aucun prix n'est affiché. Le formulaire prépare un mail ou un SMS&nbsp;: rien n'est envoyé sans action du visiteur.</p>
   </div>
 </footer>
 
@@ -424,7 +473,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   var MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   /* Marchés publiés (fiche Manger local en Roannais, nov. 2025) */
   var MARCHES=[
-    {id:'mably',  jour:1, lieu:'Marché de Mably', detail:'Terre Nouvelle · 16 h – 19 h', fin:19},
+    {id:'mably',  jour:1, lieu:'Marché de Mably', detail:'Terre Nouvelle · 16 h\u00a0–\u2060\u00a019 h', fin:19},
     {id:'charlieu-mer', jour:3, lieu:'Marché de Charlieu', detail:'mercredi matin', fin:12},
     {id:'charlieu-sam', jour:6, lieu:'Marché de Charlieu', detail:'samedi matin', fin:12}
   ];
@@ -516,7 +565,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
     r.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){q[p.id]=Math.max(0,Math.min(9,q[p.id]+(+b.dataset.d)));maj()})});
     pr.appendChild(r);
   });
-  var rt=document.getElementById('retraits'), opts=prochains(3).map(function(r){return {id:r.m.id+r.date.getDate(),titre:r.m.lieu,sous:fmt(r.date)+(r.m.id==='mably'?', 16 h – 19 h':', le matin')}});
+  var rt=document.getElementById('retraits'), opts=prochains(3).map(function(r){return {id:r.m.id+r.date.getDate(),titre:r.m.lieu,sous:fmt(r.date)+(r.m.id==='mably'?', 16 h\u00a0–\u2060\u00a019 h':', le matin')}});
   opts.push({id:'ferme',titre:'À la ferme',sous:'sur rendez-vous, à convenir'});
   var choix=null;
   opts.forEach(function(o,i){

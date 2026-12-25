@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Élevage des Terres d'Amara — Malinois, Golden Retriever et pension canine dans la Loire</title>
 <meta name="description" content="Élevage familial de Malinois et Golden Retriever LOF à Bussières (Loire), entre Lyon, Saint-Étienne et Clermont-Ferrand. Pension canine sécurisée sur 5000 m².">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,8 +68,8 @@ header.ombre{box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:.3s}
 @media (max-width:1020px){
-  .nav ul{position:fixed;inset:74px 0 auto 0;flex-direction:column;background:var(--brun);padding:12px 16px 24px;transform:translateY(-120%);transition:transform .4s var(--ease);}
-  .nav ul.ouvert{transform:none}
+  .nav ul{position:absolute;inset:100% 0 auto 0;flex-direction:column;background:var(--brun);padding:12px 16px 24px;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;}
+  .nav ul.ouvert{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .tel span{display:none}
 }
@@ -304,7 +305,45 @@ footer ul{list-style:none;display:grid;gap:6px}
 @media (max-width:640px){.appel-mobile{display:flex;position:fixed;bottom:14px;right:14px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--orange);align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}.appel-mobile svg{fill:var(--brun);width:24px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero h1 .mot,.hero p.sous,.ctas{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#reserver{scroll-margin-top:74px}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -323,7 +362,7 @@ footer ul{list-style:none;display:grid;gap:6px}
     <nav aria-label="Navigation principale">
       <ul id="menu">
         <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#qui">Qui sommes-nous ?</a></li>
+        <li><a href="#qui">Qui sommes-nous&nbsp;?</a></li>
         <li><a href="#elevage">Élevage</a></li>
         <li><a href="#pension">Pension</a></li>
         <li><a href="#chiots">Chiots</a></li>
@@ -331,7 +370,7 @@ footer ul{list-style:none;display:grid;gap:6px}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="tel" href="tel:+33660354164"><svg width="18" height="18"><use href="#tel"/></svg><span>06 60 35 41 64</span></a>
+    <a class="tel" href="tel:+33660354164"><svg width="18" height="18"><use href="#tel"/></svg><span>06&nbsp;60&nbsp;35&nbsp;41&nbsp;64</span></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -350,7 +389,7 @@ footer ul{list-style:none;display:grid;gap:6px}
   </div>
   <svg class="patte-defile" viewBox="0 0 24 24" fill="#f6ab4a" aria-hidden="true"><use href="#patte"/></svg>
   <div class="pastilles" aria-hidden="true">
-    <span>Chiens inscrits au LOF</span><span>Accueil sur rendez-vous, tous les jours de la semaine</span><span>À 10 min de l'autoroute</span>
+    <span>Chiens inscrits au LOF</span><span>Accueil sur rendez-vous, tous les jours de la semaine</span><span>À 10&nbsp;min de l'autoroute</span>
   </div>
 </section>
 
@@ -363,14 +402,14 @@ footer ul{list-style:none;display:grid;gap:6px}
     </div>
     <div>
       <span class="surtitre reveal">Notre histoire</span>
-      <h2 class="reveal d1">Qui sommes-nous ?</h2>
+      <h2 class="reveal d1">Qui sommes-nous&nbsp;?</h2>
       <div class="separateur reveal d1"><svg viewBox="0 0 24 24"><use href="#patte"/></svg></div>
       <p class="reveal d2">Situé à 10 minutes de la sortie d'autoroute, entre <strong>Lyon, Saint-Étienne et Clermont-Ferrand</strong>, nous vous accueillons tous les jours de la semaine sur rendez-vous à <strong>Bussières</strong> dans <strong>la Loire</strong>.</p>
       <p class="reveal d2"><strong>Des chiens inscrits au Livre des origines français (LOF)</strong>, de lignées sélectionnées, pour la compagnie ou l'utilisation professionnelle (chien d'assistance, de sécurité…).</p>
-      <p class="reveal d3">Titulaire du BEPA et du Bac Pro « Conduite et gestion d'un élevage canin et félin », Caroline Kara s'est formée depuis au programme PECCRAM, aux premiers secours chiens/chats et à la naturopathie animale.</p>
+      <p class="reveal d3">Titulaire du BEPA et du Bac Pro «&nbsp;Conduite et gestion d'un élevage canin et félin&nbsp;», Caroline Kara s'est formée depuis au programme PECCRAM, aux premiers secours chiens/chats et à la naturopathie animale.</p>
       <div class="frise reveal d3">
         <div><b>2008</b>Arrivée de Diaz, une malinoise.</div>
-        <div><b>2010</b>Première portée « des Terres d'Amara » : la famille DTA démarre.</div>
+        <div><b>2010</b>Première portée «&nbsp;des Terres d'Amara&nbsp;»&nbsp;: la famille DTA démarre.</div>
         <div><b>2012</b>Arrivée d'Harwen du Mas de Valaurine, première Goldinette.</div>
         <div><b>2017</b>Passage en professionnelle, dans notre havre de paix de Bussières.</div>
       </div>
@@ -391,7 +430,7 @@ footer ul{list-style:none;display:grid;gap:6px}
         <div class="img"><img src="https://www.elevagedesterresdamara.fr/wp-content/uploads/2025/08/elevage_terres_damara_bussieres_loire_golden_retriever_4-scaled.jpg" alt="Golden Retriever de l'élevage" loading="lazy"></div>
         <div class="corps">
           <h3>Le Golden Retriever</h3>
-          <p>Le chien familial par excellence ! Joueur, très câlin, doux et affectueux, il est un membre à part entière de la famille. Ses activités préférées : les grandes balades en forêt, les baignades sans fin… et les bains de boue.</p>
+          <p>Le chien familial par excellence&nbsp;! Joueur, très câlin, doux et affectueux, il est un membre à part entière de la famille. Ses activités préférées&nbsp;: les grandes balades en forêt, les baignades sans fin… et les bains de boue.</p>
           <div class="traits"><span>Famille</span><span>Nageur</span><span>Rapport</span><span>Chien d'assistance</span></div>
           <p class="sante">Reproducteurs contrôlés hanches/coudes et yeux, bilan génétique complet, tous confirmés.</p>
         </div>
@@ -400,15 +439,15 @@ footer ul{list-style:none;display:grid;gap:6px}
         <div class="img"><img src="https://www.elevagedesterresdamara.fr/wp-content/uploads/2025/08/elevage_terres_damara_bussieres_loire_malinois_6-scaled.jpg" alt="Berger Belge Malinois de l'élevage" loading="lazy"></div>
         <div class="corps">
           <h3>Le Malinois</h3>
-          <p>Vigilant et actif, le Berger Belge Malinois apprend très vite et a envie de bien faire. Il a besoin d'être conduit avec psychologie et souplesse : « Vous lirez qu'il faut être ferme. Je préfère dire qu'il faut être stable et constant. »</p>
+          <p>Vigilant et actif, le Berger Belge Malinois apprend très vite et a envie de bien faire. Il a besoin d'être conduit avec psychologie et souplesse&nbsp;: «&nbsp;Vous lirez qu'il faut être ferme. Je préfère dire qu'il faut être stable et constant.&nbsp;»</p>
           <div class="traits"><span>Sport canin</span><span>Travail</span><span>Gardien</span><span>Famille</span></div>
-          <p class="sante">Reproducteurs contrôlés hanches et, depuis 2024, coudes ; bilan génétique complet, tous confirmés.</p>
+          <p class="sante">Reproducteurs contrôlés hanches et, depuis 2024, coudes&nbsp;; bilan génétique complet, tous confirmés.</p>
         </div>
       </article>
     </div>
     <div class="engagement reveal">
       <svg viewBox="0 0 24 24"><use href="#patte"/></svg>
-      <p><b>Nos chiots sont vendus uniquement à l'élevage</b> : pas de livraison, pas de vente dans les salons, les foires ou via les expositions canines. Pour rester transparents avec nos futures familles, nous vous accueillons sur rendez-vous pour en discuter.</p>
+      <p><b>Nos chiots sont vendus uniquement à l'élevage</b>&nbsp;: pas de livraison, pas de vente dans les salons, les foires ou via les expositions canines. Pour rester transparents avec nos futures familles, nous vous accueillons sur rendez-vous pour en discuter.</p>
     </div>
   </div>
 </section>
@@ -433,7 +472,7 @@ footer ul{list-style:none;display:grid;gap:6px}
           <span class="statut">Liste d'attente</span>
         </div>
       </div>
-      <div class="socialisation reveal">Nous attachons une grande importance à la socialisation du chiot dès son plus jeune âge : un programme d'éveil spécifique à l'élevage (programme « Bio Sensor » entre autres), et des conseils donnés toute la vie du chien — c'est un travail d'équipe.</div>
+      <div class="socialisation reveal">Nous attachons une grande importance à la socialisation du chiot dès son plus jeune âge&nbsp;: un programme d'éveil spécifique à l'élevage (programme «&nbsp;Bio Sensor&nbsp;» entre autres), et des conseils donnés toute la vie du chien — c'est un travail d'équipe.</div>
     </div>
     <form class="liste-attente reveal d2" id="formAttente">
       <h3>Rejoindre la liste d'attente</h3>
@@ -461,13 +500,13 @@ footer ul{list-style:none;display:grid;gap:6px}
         <span class="surtitre reveal">Pension canine</span>
         <h2 class="reveal d1">Laissez votre chien entre de bonnes mains</h2>
         <div class="separateur reveal d1" style="justify-content:flex-start"><svg viewBox="0 0 24 24"><use href="#patte"/></svg></div>
-        <p class="reveal d2">Toutes les races canines sont acceptées, à condition que les chiens soient sociables avec leurs congénères. Chien de compagnie, de travail, d'utilité ou de sécurité : il sera le bienvenu, dans une pension sécurisée (terrain entièrement clôturé) et dans un cadre convivial.</p>
+        <p class="reveal d2">Toutes les races canines sont acceptées, à condition que les chiens soient sociables avec leurs congénères. Chien de compagnie, de travail, d'utilité ou de sécurité&nbsp;: il sera le bienvenu, dans une pension sécurisée (terrain entièrement clôturé) et dans un cadre convivial.</p>
         <div class="chiffres reveal d2">
           <div class="chiffre"><b data-compte="10">0</b><small>parcs extérieurs</small></div>
           <div class="chiffre"><b data-compte="30" data-suffixe=" m²">0</b><small>minimum par parc</small></div>
           <div class="chiffre"><b data-compte="5000" data-suffixe=" m²">0</b><small>de terrain</small></div>
         </div>
-        <p class="reveal d3">Chaque parc dispose d'une niche isolée, hiver comme été ; parasols et piscines sont ajoutés lors des fortes chaleurs. Les chiens sortent de leur parc une fois par jour pour profiter du terrain, et ne sont groupés que sur accord du propriétaire.</p>
+        <p class="reveal d3">Chaque parc dispose d'une niche isolée, hiver comme été&nbsp;; parasols et piscines sont ajoutés lors des fortes chaleurs. Les chiens sortent de leur parc une fois par jour pour profiter du terrain, et ne sont groupés que sur accord du propriétaire.</p>
       </div>
       <img class="reveal d2" src="https://www.elevagedesterresdamara.fr/wp-content/uploads/2025/08/elevage_terres_damara_bussieres_loire_pension_box-1.png" alt="Un parc extérieur de la pension, avec niche et parasol" loading="lazy">
     </div>
@@ -481,7 +520,7 @@ footer ul{list-style:none;display:grid;gap:6px}
 
         <div class="etape active" data-etape="1">
           <h4>1. Vos dates</h4>
-          <p class="aide">Indiquez l'arrivée et le départ souhaités : la durée se calcule toute seule, et les périodes de fermeture sont signalées.</p>
+          <p class="aide">Indiquez l'arrivée et le départ souhaités&nbsp;: la durée se calcule toute seule, et les périodes de fermeture sont signalées.</p>
           <div class="ligne">
             <div><label for="arrivee">Arrivée</label><input type="date" id="arrivee"></div>
             <div><label for="depart">Départ</label><input type="date" id="depart"></div>
@@ -492,7 +531,7 @@ footer ul{list-style:none;display:grid;gap:6px}
 
         <div class="etape" data-etape="2">
           <h4>2. Vos chiens</h4>
-          <p class="aide">Combien de chiens viennent en pension ?</p>
+          <p class="aide">Combien de chiens viennent en pension&nbsp;?</p>
           <div class="compteur"><button type="button" id="moins" aria-label="Un chien de moins">−</button><output id="nbChiens">1</output><button type="button" id="plus" aria-label="Un chien de plus">+</button></div>
           <div id="listeChiens"></div>
           <div class="alerte" id="alerteSociable"></div>
@@ -511,7 +550,7 @@ footer ul{list-style:none;display:grid;gap:6px}
           </div>
           <label for="alim">Alimentation</label>
           <select id="alim"><option>Croquettes Proplan fournies par la pension</option><option>J'apporte sa propre alimentation</option></select>
-          <label for="groupe">Peut-il être groupé avec d'autres chiens ?</label>
+          <label for="groupe">Peut-il être groupé avec d'autres chiens&nbsp;?</label>
           <select id="groupe"><option>Non, parc individuel</option><option>Oui, j'en donne l'accord</option><option>Uniquement avec mes propres chiens</option></select>
           <div class="ligne">
             <div><label for="p-nom">Votre nom</label><input id="p-nom" autocomplete="name"></div>
@@ -548,8 +587,9 @@ footer ul{list-style:none;display:grid;gap:6px}
 
     <div class="fermeture reveal" style="margin-top:30px">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="#f6ab4a" style="flex:none"><use href="#patte"/></svg>
-      <p><b>Fermeture de fin d'année :</b> l'élevage et la pension sont fermés du 29 décembre 2026 au 3 janvier 2027 inclus. Réouverture le 4 janvier 2027 — pensez à anticiper vos dates de garde pour les fêtes.</p>
+      <p><b>Fermeture de fin d'année&nbsp;:</b> l'élevage et la pension sont fermés du 29 décembre 2026 au 3 janvier 2027 inclus. Réouverture le 4 janvier 2027 — pensez à anticiper vos dates de garde pour les fêtes.</p>
     </div>
+    <script>if(new Date()>new Date('2027-01-03T23:59:59'))document.querySelector('.fermeture').remove()</script>
   </div>
 </section>
 
@@ -564,8 +604,8 @@ footer ul{list-style:none;display:grid;gap:6px}
     <div class="carrousel reveal d2">
       <div class="temoin actif"><blockquote>Notre choix s'est porté sur l'élevage des Terres d'Amara pour notre malinois. Un élevage sérieux, où les chiots évoluent dans un cadre professionnel et familial. Caroline met tout en place pour que ses chiots soient des chiens très équilibrés et totalement adaptés à la vie de famille.</blockquote><cite>Florine H.</cite></div>
       <div class="temoin"><blockquote>Après avoir échangé avec plusieurs élevages, j'ai choisi DTA pour avoir un golden. Caroline est passionnée et cela se ressent dès le premier entretien téléphonique.</blockquote><cite>Sarah G.</cite></div>
-      <div class="temoin"><blockquote>Ce qui m'a convaincue, c'est la qualité de son travail : ses mariages sont soigneusement réfléchis pour garantir des chiots équilibrés, bien dans leurs pattes et en bonne santé.</blockquote><cite>Camille G.</cite></div>
-      <div class="temoin"><blockquote>Dès la première visite à l'accueil de notre boule de poils à la maison (et même après !), Caroline a toujours été de très bons conseils. Une oreille attentive de professionnelle, qui nous a énormément rassurés.</blockquote><cite>Manon N.</cite></div>
+      <div class="temoin"><blockquote>Ce qui m'a convaincue, c'est la qualité de son travail&nbsp;: ses mariages sont soigneusement réfléchis pour garantir des chiots équilibrés, bien dans leurs pattes et en bonne santé.</blockquote><cite>Camille G.</cite></div>
+      <div class="temoin"><blockquote>Dès la première visite à l'accueil de notre boule de poils à la maison (et même après&nbsp;!), Caroline a toujours été de très bons conseils. Une oreille attentive de professionnelle, qui nous a énormément rassurés.</blockquote><cite>Manon N.</cite></div>
       <div class="points" role="tablist" aria-label="Choisir un témoignage"></div>
       <p class="source">Témoignages repris du site actuel de l'élevage.</p>
     </div>
@@ -602,8 +642,8 @@ footer ul{list-style:none;display:grid;gap:6px}
     </div>
     <div class="contact-grid">
       <div class="infos">
-        <a class="info reveal" href="tel:+33660354164"><span class="ico"><svg viewBox="0 0 24 24"><use href="#tel"/></svg></span><span><b>06 60 35 41 64</b>Appeler l'élevage</span></a>
-        <a class="info reveal d1" href="mailto:contact@elevagedesterresdamara.fr"><span class="ico"><svg viewBox="0 0 24 24"><use href="#mail"/></svg></span><span><b>contact@elevagedesterresdamara.fr</b>Écrire un message</span></a>
+        <a class="info reveal" href="tel:+33660354164"><span class="ico"><svg viewBox="0 0 24 24"><use href="#tel"/></svg></span><span><b>06&nbsp;60&nbsp;35&nbsp;41&nbsp;64</b>Appeler l'élevage</span></a>
+        <a class="info reveal d1" href="mailto:contact@elevagedesterresdamara.fr"><span class="ico"><svg viewBox="0 0 24 24"><use href="#mail"/></svg></span><span><b>contact@<wbr>elevagedesterresdamara.fr</b>Écrire un message</span></a>
         <a class="info reveal d2" href="https://www.google.com/maps/search/?api=1&query=201+Les+Bruy%C3%A8res+42510+Bussi%C3%A8res" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><use href="#pin"/></svg></span><span><b>201 Les Bruyères, 42510 Bussières</b>À 10 minutes de la sortie d'autoroute — itinéraire</span></a>
       </div>
       <div class="carte reveal d2"><iframe title="Plan d'accès à l'Élevage des Terres d'Amara" loading="lazy" src="https://www.google.com/maps?q=201+Les+Bruy%C3%A8res,+42510+Bussi%C3%A8res&output=embed"></iframe></div>
@@ -621,14 +661,14 @@ footer ul{list-style:none;display:grid;gap:6px}
       </div>
       <div>
         <h4>Contactez-nous</h4>
-        <ul><li><a href="mailto:contact@elevagedesterresdamara.fr">contact@elevagedesterresdamara.fr</a></li><li><a href="tel:+33660354164">06 60 35 41 64</a></li><li>201 Les Bruyères 42510 Bussières</li></ul>
+        <ul><li><a href="mailto:contact@elevagedesterresdamara.fr">contact@elevagedesterresdamara.fr</a></li><li><a href="tel:+33660354164">06&nbsp;60&nbsp;35&nbsp;41&nbsp;64</a></li><li>201 Les Bruyères 42510 Bussières</li></ul>
       </div>
       <div>
         <h4>Liens</h4>
         <ul><li><a href="#pension">Pension canine</a></li><li><a href="#chiots">Chiots disponibles</a></li><li><a href="https://www.elevagedesterresdamara.fr/mentions-legales/">Mentions légales</a></li></ul>
       </div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à partir du site actuel de l'Élevage des Terres d'Amara — non contractuelle. Textes, photos (crédit photo : Caroline Kara) et témoignages proviennent du site en ligne ; couleurs (brun et orange) et polices (Comfortaa, Lato) reprises de la charte actuelle. L'outil de demande de séjour ne réserve rien automatiquement : il prépare un mail à l'élevage, qui confirme les disponibilités. Aucun tarif n'est affiché, l'élevage n'en publiant pas.</p>
+    <p class="mention">Maquette de démonstration réalisée à partir du site actuel de l'Élevage des Terres d'Amara — non contractuelle. Textes, photos (crédit photo&nbsp;: Caroline Kara) et témoignages proviennent du site en ligne&nbsp;; couleurs (brun et orange) et polices (Comfortaa, Lato) reprises de la charte actuelle. L'outil de demande de séjour ne réserve rien automatiquement&nbsp;: il prépare un mail à l'élevage, qui confirme les disponibilités. Aucun tarif n'est affiché, l'élevage n'en publiant pas.</p>
   </div>
 </footer>
 

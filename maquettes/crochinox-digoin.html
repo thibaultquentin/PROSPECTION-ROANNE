@@ -247,7 +247,51 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
 .mobile-call{display:none}
 @media (max-width:700px){.mobile-call{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:60;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.reveal-line>span{transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#devis,#prestations,#realisations{scroll-margin-top:78px}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.05em -.09em)}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(3,50,62,.5) 38%,rgba(3,50,62,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(3,50,62,.42)}}
+.hero .kicker{color:#f0b795;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -255,8 +299,8 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
 
 <div class="util">
   <div class="wrap">
-    <ul><li>Devis gratuit !</li><li>Showroom</li><li>Dépannage</li></ul>
-    <a href="tel:+33385530543">03 85 53 05 43</a>
+    <ul><li>Devis gratuit&nbsp;!</li><li>Showroom</li><li>Dépannage</li></ul>
+    <a href="tel:+33385530543">03&nbsp;85&nbsp;53&nbsp;05&nbsp;43</a>
   </div>
 </div>
 
@@ -284,7 +328,7 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
   <div class="wrap">
     <div class="kicker">Crochinox Digoin · depuis 2000</div>
     <h1><span class="reveal-line"><span>Serrurerie, métallerie,</span></span><span class="reveal-line"><span>automatisme et <span class="o">menuiserie</span> à Digoin (71)</span></span></h1>
-    <p class="lead">Située à Digoin, la société Crochinox est spécialisée en métallerie et menuiserie d’extérieur et d’intérieur. Votre menuisier intervient dans un rayon de 60 km en Saône-et-Loire, notamment à Paray-le-Monial, Montceau-les-Mines, Gueugnon…</p>
+    <p class="lead">Située à Digoin, la société Crochinox est spécialisée en métallerie et menuiserie d’extérieur et d’intérieur. Votre menuisier intervient dans un rayon de 60&nbsp;km en Saône-et-Loire, notamment à Paray-le-Monial, Montceau-les-Mines, Gueugnon…</p>
     <div class="ctas">
       <a class="btn" href="#devis">Préparer mon devis gratuit</a>
       <a class="btn light" href="#realisations">Voir nos réalisations</a>
@@ -295,8 +339,8 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
 <div class="facts">
   <div class="wrap">
     <div class="fact"><b>Depuis 2000</b><small>conception et pose de vos métalleries et menuiseries</small></div>
-    <div class="fact"><b>550 m²</b><small>d’atelier de fabrication sur mesure à Digoin</small></div>
-    <div class="fact"><b>60 km</b><small>de rayon d’intervention en Saône-et-Loire</small></div>
+    <div class="fact"><b>550&nbsp;m²</b><small>d’atelier de fabrication sur mesure à Digoin</small></div>
+    <div class="fact"><b>60&nbsp;km</b><small>de rayon d’intervention en Saône-et-Loire</small></div>
     <div class="fact"><b>RGE</b><small>entreprise certifiée, neuf et rénovation</small></div>
   </div>
 </div>
@@ -305,9 +349,9 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
   <div class="wrap intro">
     <div class="rv">
       <h2 class="h2"><small>Qui sommes-nous</small>Votre expert en menuiserie et métallerie près de Paray-le-Monial</h2>
-      <p>Depuis 2000, notre entreprise est à votre disposition pour la <strong>conception et la pose</strong> de vos différentes métalleries et menuiseries. Toujours à l’écoute et professionnelle, notre équipe est en mesure de répondre à tous vos projets avec sérieux et réactivité !</p>
-      <p>Nous disposons d’un <strong>atelier de 550 m²</strong> (créé en 2015) qui nous permet de vous assurer une fabrication sur-mesure et qualitative pour vos métalleries en <strong>acier, inox et aluminium</strong>. Nous vous accueillons aussi dans notre <strong>showroom</strong> pour découvrir toutes nos créations !</p>
-      <p>Nous travaillons exclusivement avec des fournisseurs reconnus et expérimentés :</p>
+      <p>Depuis 2000, notre entreprise est à votre disposition pour la <strong>conception et la pose</strong> de vos différentes métalleries et menuiseries. Toujours à l’écoute et professionnelle, notre équipe est en mesure de répondre à tous vos projets avec sérieux et réactivité&nbsp;!</p>
+      <p>Nous disposons d’un <strong>atelier de 550&nbsp;m²</strong> (créé en 2015) qui nous permet de vous assurer une fabrication sur-mesure et qualitative pour vos métalleries en <strong>acier, inox et aluminium</strong>. Nous vous accueillons aussi dans notre <strong>showroom</strong> pour découvrir toutes nos créations&nbsp;!</p>
+      <p>Nous travaillons exclusivement avec des fournisseurs reconnus et expérimentés&nbsp;:</p>
       <div class="suppliers"><span>Les Menuiseries Françaises</span><span>Volets Thiebaut</span><span>La Toulousaine</span><span>Cosywee</span><span>Faac</span><span>Lakal</span><span>KSM</span><span>Solisysteme</span></div>
     </div>
     <div class="img rv">
@@ -325,7 +369,7 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
       <a class="card rv" href="#devis" data-pick="portes"><img src="https://www.crochinox.com/images/bt-02.webp" alt="" loading="lazy"><div class="in"><h3>Portes</h3><p>Portes d’entrée isolantes et sécurisantes, portes de garage sectionnelles, enroulables, battantes ou basculantes.</p><span class="go">Préparer mon devis →</span></div></a>
       <a class="card rv" href="#devis" data-pick="volets"><img src="https://www.crochinox.com/images/bt-03.webp" alt="" loading="lazy"><div class="in"><h3>Volets</h3><p>Volets battants Volets Thiebaut, volets roulants Lakal pilotables par télécommande ou domotique.</p><span class="go">Préparer mon devis →</span></div></a>
       <a class="card rv" href="#devis" data-pick="portail"><img src="https://www.crochinox.com/images/bt-04.webp" alt="" loading="lazy"><div class="in"><h3>Portail &amp; Automatismes</h3><p>Portails battants ou coulissants, motorisation KSM et dépannage de vos menuiseries motorisées.</p><span class="go">Préparer mon devis →</span></div></a>
-      <a class="card rv" href="#devis" data-pick="stores"><img src="https://www.crochinox.com/images/bt-05.webp" alt="" loading="lazy"><div class="in"><h3>Stores &amp; Pergolas</h3><p>Stores intérieurs, stores bannes, pergolas et moustiquaires Solisysteme 100 % sur-mesure.</p><span class="go">Préparer mon devis →</span></div></a>
+      <a class="card rv" href="#devis" data-pick="stores"><img src="https://www.crochinox.com/images/bt-05.webp" alt="" loading="lazy"><div class="in"><h3>Stores &amp; Pergolas</h3><p>Stores intérieurs, stores bannes, pergolas et moustiquaires Solisysteme 100&nbsp;% sur-mesure.</p><span class="go">Préparer mon devis →</span></div></a>
       <a class="card rv" href="#devis" data-pick="metallerie"><img src="https://www.crochinox.com/images/bt-06.webp" alt="" loading="lazy"><div class="in"><h3>Métallerie</h3><p>Escaliers, garde-corps, portails et portes métalliques en acier, inox ou aluminium, fabriqués à Digoin.</p><span class="go">Préparer mon devis →</span></div></a>
     </div>
   </div>
@@ -335,7 +379,7 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
 <section class="tool" id="devis">
   <div class="wrap">
     <h2 class="h2 rv"><small>Devis gratuit</small>Préparez votre demande de devis en 2 minutes</h2>
-    <p class="sub rv">Choisissez votre projet, répondez à quelques questions simples et vérifiez que votre commune est dans notre zone : votre demande arrive complète, et notre équipe peut vous rappeler avec les bonnes questions… ou directement une proposition de rendez-vous de métré.</p>
+    <p class="sub rv">Choisissez votre projet, répondez à quelques questions simples et vérifiez que votre commune est dans notre zone&nbsp;: votre demande arrive complète, et notre équipe peut vous rappeler avec les bonnes questions… ou directement une proposition de rendez-vous de métré.</p>
 
     <div class="wizard rv" aria-live="polite">
       <div class="progress" id="prog" style="width:25%"></div>
@@ -348,20 +392,20 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
       <div class="panel">
         <!-- 1 -->
         <div class="pane on" data-step="0">
-          <h3>Quel est votre projet ?</h3>
+          <h3>Quel est votre projet&nbsp;?</h3>
           <p class="hint">Un seul choix pour commencer — vous pourrez préciser d’autres besoins dans votre message.</p>
           <div class="choices" id="products"></div>
         </div>
         <!-- 2 -->
         <div class="pane" data-step="1">
           <h3 id="qTitle">Quelques précisions</h3>
-          <p class="hint">Pas besoin d’être précis au centimètre : le métré est fait chez vous avant le devis définitif.</p>
+          <p class="hint">Pas besoin d’être précis au centimètre&nbsp;: le métré est fait chez vous avant le devis définitif.</p>
           <div id="questions"></div>
         </div>
         <!-- 3 -->
         <div class="pane" data-step="2">
-          <h3>Où se situe le chantier ?</h3>
-          <p class="hint">Crochinox intervient dans un rayon de 60 km autour de Digoin.</p>
+          <h3>Où se situe le chantier&nbsp;?</h3>
+          <p class="hint">Crochinox intervient dans un rayon de 60&nbsp;km autour de Digoin.</p>
           <div class="zone">
             <div>
               <label for="commune" style="font-weight:700;display:block;margin-bottom:8px">Votre commune</label>
@@ -375,7 +419,7 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
                 <circle cx="110" cy="110" r="50" fill="none" stroke="#e4e4e4"/>
                 <circle cx="110" cy="110" r="6" fill="#046074"/>
                 <text x="110" y="132" text-anchor="middle" font-size="11" fill="#046074" font-family="Roboto">Digoin</text>
-                <text x="110" y="22" text-anchor="middle" font-size="10" fill="hsl(19,100%,38%)" font-family="Roboto">60 km</text>
+                <text x="110" y="22" text-anchor="middle" font-size="10" fill="hsl(19,100%,38%)" font-family="Roboto">60&nbsp;km</text>
                 <g id="pin" style="transition:transform .6s cubic-bezier(.22,.8,.24,1)" transform="translate(110 110)"><circle r="7" fill="hsl(19,100%,48%)" opacity="0"/></g>
               </svg>
             </div>
@@ -390,7 +434,7 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
             <input type="tel" id="tel" placeholder="Téléphone" aria-label="Téléphone">
           </div>
           <div class="recap" id="recap"></div>
-          <p style="font-weight:700;margin-top:14px;font-size:.92rem">À préparer pour le rendez-vous :</p>
+          <p style="font-weight:700;margin-top:14px;font-size:.92rem">À préparer pour le rendez-vous&nbsp;:</p>
           <ul class="checklist" id="todo"></ul>
         </div>
 
@@ -398,7 +442,7 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
           <button class="btn ghost" id="prev" disabled>← Retour</button>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn petrole" id="mail" href="#" style="display:none">Envoyer par mail</a>
-            <a class="btn ghost" id="call" href="tel:+33385530543" style="display:none">03 85 53 05 43</a>
+            <a class="btn ghost" id="call" href="tel:+33385530543" style="display:none">03&nbsp;85&nbsp;53&nbsp;05&nbsp;43</a>
             <button class="btn" id="next" disabled>Continuer →</button>
           </div>
         </div>
@@ -425,10 +469,10 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
 <div class="sos">
   <div class="wrap">
     <div>
-      <h2>Une panne de portail ou de volet motorisé ?</h2>
+      <h2>Une panne de portail ou de volet motorisé&nbsp;?</h2>
       <p>Comme une panne n’est jamais à exclure, nous intervenons dans les plus brefs délais pour le dépannage de vos menuiseries motorisées.</p>
     </div>
-    <a class="btn light" href="tel:+33385530543">Appeler le 03 85 53 05 43</a>
+    <a class="btn light" href="tel:+33385530543">Appeler le 03&nbsp;85&nbsp;53&nbsp;05&nbsp;43</a>
   </div>
 </div>
 
@@ -439,9 +483,9 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
       <div class="info rv">
         <dl>
           <div><dt>Adresse</dt><dd>Crochinox<br>8, Rue des Charmes<br>71160 Digoin</dd></div>
-          <div><dt>Téléphone</dt><dd><a href="tel:+33385530543">03 85 53 05 43</a></dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+33385530543">03&nbsp;85&nbsp;53&nbsp;05&nbsp;43</a></dd></div>
           <div><dt>E-mail</dt><dd><a href="mailto:crochinox@orange.fr">crochinox@orange.fr</a></dd></div>
-          <div><dt>Zone d’intervention</dt><dd>Rayon de 60 km en Saône-et-Loire : Digoin, Paray-le-Monial, Gueugnon, Montceau-les-Mines…</dd></div>
+          <div><dt>Zone d’intervention</dt><dd>Rayon de 60&nbsp;km en Saône-et-Loire&nbsp;: Digoin, Paray-le-Monial, Gueugnon, Montceau-les-Mines…</dd></div>
           <div><dt>Suivez-nous</dt><dd><a href="https://www.facebook.com/crochinox/" target="_blank" rel="noopener">Notre page Facebook</a></dd></div>
         </dl>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
@@ -461,8 +505,8 @@ footer .note{border-top:1px solid #33373a;padding-top:14px;font-size:.8rem;color
 
 <footer>
   <div class="wrap">
-    <div><strong>Crochinox</strong> — Métallerie · Serrurerie · Menuiserie — 8, Rue des Charmes, 71160 Digoin — 03 85 53 05 43 — crochinox@orange.fr</div>
-    <div class="note">Maquette de démonstration réalisée à partir des informations publiques du site crochinox.com. Toutes les photos sont celles publiées par Crochinox sur son site actuel (façade, réalisations, vignettes de rubriques) ; aucune photo d’illustration n’a été ajoutée. Couleurs et polices reprises de la feuille de style du site actuel, ajustables. Les distances de l’outil « zone d’intervention » sont calculées à vol d’oiseau depuis Digoin, à titre indicatif. Le formulaire de démonstration n’envoie rien automatiquement : il prépare un mail. Mentions légales à reprendre du site actuel.</div>
+    <div><strong>Crochinox</strong> — Métallerie · Serrurerie · Menuiserie — 8, Rue des Charmes, 71160 Digoin — 03&nbsp;85&nbsp;53&nbsp;05&nbsp;43 — crochinox@orange.fr</div>
+    <div class="note">Maquette de démonstration réalisée à partir des informations publiques du site crochinox.com. Toutes les photos sont celles publiées par Crochinox sur son site actuel (façade, réalisations, vignettes de rubriques)&nbsp;; aucune photo d’illustration n’a été ajoutée. Couleurs et polices reprises de la feuille de style du site actuel, ajustables. Les distances de l’outil «&nbsp;zone d’intervention&nbsp;» sont calculées à vol d’oiseau depuis Digoin, à titre indicatif. Le formulaire de démonstration n’envoie rien automatiquement&nbsp;: il prépare un mail. Mentions légales à reprendre du site actuel.</div>
   </div>
 </footer>
 
@@ -530,12 +574,12 @@ $('#commune').addEventListener('input',e=>{const v=e.target.value.trim();const k
  const km=Math.round(dist(D0,C[key]));state.commune=key;state.km=km;
  const dx=(C[key][1]-D0[1])*Math.cos(D0[0]*Math.PI/180)*111,dy=(C[key][0]-D0[0])*111;const s=100/60;let px=dx*s,py=-dy*s;const L=Math.hypot(px,py);if(L>104){px*=104/L;py*=104/L;}
  pin.setAttribute('transform',`translate(${110+px} ${110+py})`);pin.firstElementChild.setAttribute('opacity',1);
- if(km<=60){z.className='zres ok';z.innerHTML=`<b>${key}</b> est à environ ${km} km de Digoin (à vol d’oiseau) : vous êtes dans notre zone d’intervention.`;}
- else{z.className='zres far';z.innerHTML=`<b>${key}</b> est à environ ${km} km de Digoin : au-delà de notre rayon habituel de 60 km. Envoyez quand même votre demande, nous vous dirons si nous pouvons intervenir.`;}
+ if(km<=60){z.className='zres ok';z.innerHTML=`<b>${key}</b> est à environ ${km} km de Digoin (à vol d’oiseau) : vous êtes dans notre zone d’intervention.`;}
+ else{z.className='zres far';z.innerHTML=`<b>${key}</b> est à environ ${km} km de Digoin : au-delà de notre rayon habituel de 60 km. Envoyez quand même votre demande, nous vous dirons si nous pouvons intervenir.`;}
  update();});
 
 function ready(){if(state.step===0)return!!state.prod;if(state.step===1)return P[state.prod].qs.every(d=>state.ans[d.k]!==undefined);if(state.step===2)return!!state.commune;return true;}
-function recapText(){const v=P[state.prod];let t=`Projet : ${v.label}\n`;v.qs.forEach(d=>t+=`${d.k} : ${state.ans[d.k]}\n`);const m=($('#msg')||{}).value;if(m)t+=`Précision : ${m}\n`;t+=`Commune : ${state.commune}${state.km!=null?` (≈ ${state.km} km de Digoin)`:''}\n`;const n=$('#nom').value,p=$('#tel').value;if(n)t+=`Nom : ${n}\n`;if(p)t+=`Téléphone : ${p}\n`;return t;}
+function recapText(){const v=P[state.prod];let t=`Projet : ${v.label}\n`;v.qs.forEach(d=>t+=`${d.k} : ${state.ans[d.k]}\n`);const m=($('#msg')||{}).value;if(m)t+=`Précision : ${m}\n`;t+=`Commune : ${state.commune}${state.km!=null?` (≈ ${state.km} km de Digoin)`:''}\n`;const n=$('#nom').value,p=$('#tel').value;if(n)t+=`Nom : ${n}\n`;if(p)t+=`Téléphone : ${p}\n`;return t;}
 function update(){
  $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.step===state.step));
  $$('#steps li').forEach((l,i)=>{l.classList.toggle('on',i===state.step);l.classList.toggle('done',i<state.step);});

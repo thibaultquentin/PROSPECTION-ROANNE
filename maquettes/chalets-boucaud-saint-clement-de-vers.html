@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Chalets Boucaud — Fabricant de chalets et maisons en bois en madriers</title>
 <meta name="description" content="Entreprise familiale depuis 1952 dans le Haut-Beaujolais : chalets et maisons en bois en madriers à isolation incorporée, charpentes, toitures et planchers, partout en France.">
 <meta name="theme-color" content="#af8946">
@@ -53,8 +54,8 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--font);background:var(--creme);color:var(--brun);line-height:1.65;font-weight:300;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--font);background:var(--creme);color:var(--brun);line-height:1.65;font-weight:300;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--or);color:var(--creme)}
@@ -97,10 +98,10 @@ nav a{text-decoration:none;font-size:.88rem;font-weight:500;padding:.6em .9em;bo
 nav a:hover{background:var(--or);color:var(--brun)}
 nav .cta-nav{background:var(--or);color:var(--creme);margin-left:.4rem}
 nav .cta-nav:hover{background:var(--or-clair);color:var(--creme)}
-.burger{display:none;background:none;border:0;color:var(--creme);font-size:1.6rem;cursor:pointer;width:44px;height:44px}
+.burger{display:none;position:relative;z-index:1;background:none;border:0;color:var(--creme);font-size:1.6rem;cursor:pointer;width:44px;height:44px}
 @media (max-width:900px){
   .burger{display:block}
-  nav{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:var(--brun);transform:translateX(100%);transition:transform .4s var(--ease);padding:90px 24px 24px;box-shadow:0 0 0 100vmax rgba(0,0,0,0);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  nav{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:var(--brun);transform:translateX(100%);transition:transform .4s var(--ease);padding:90px 24px 24px;box-shadow:0 0 0 100vmax rgba(0,0,0,0);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
   nav.open{transform:none;visibility:visible;transition:transform .4s var(--ease);box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
   nav ul{flex-direction:column;align-items:stretch}
   nav a{display:block;padding:.9em 1em}
@@ -280,7 +281,51 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
   .hero h1 .l span{transform:none}
   .hero p.lead,.hero .ctas{opacity:1}
 }
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.08em -.05em -.13em)}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(29,24,18,.5) 38%,rgba(29,24,18,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(29,24,18,.46)}}
+.hero .sub{color:#f0cf95;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{max-width:12.7em}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -290,7 +335,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
   <div class="topbar">
     <div class="wrap">
       <span><i>⌂</i>Fabricant de chalets et maisons en bois en Auvergne-Rhône-Alpes</span>
-      <span><a href="tel:+33474045390"><i>☏</i>04 74 04 53 90</a> &nbsp;·&nbsp; <a href="mailto:boucaud2@wanadoo.fr"><i>✉</i>boucaud2@wanadoo.fr</a> <span class="addr">&nbsp;·&nbsp; <i>⌖</i>Croix des planches, 69790 Saint-Clément-de-Vers</span></span>
+      <span><a href="tel:+33474045390"><i>☏</i>04&nbsp;74&nbsp;04&nbsp;53&nbsp;90</a> &nbsp;·&nbsp; <a href="mailto:boucaud2@wanadoo.fr"><i>✉</i>boucaud2@wanadoo.fr</a> <span class="addr">&nbsp;·&nbsp; <i>⌖</i>Croix des planches, 69790 Saint-Clément-de-Vers</span></span>
     </div>
   </div>
   <div class="navbar">
@@ -331,22 +376,22 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
     <ul>
       <li class="rv"><a href="#realisations" data-f="chalet"><div class="ph" style="background-image:url('https://www.chaletsboucaud.fr/uploads/1000003832.jpg')"></div>
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16 16 5l13 11M7 13v14h18V13M13 27v-7h6v7"/></svg>
-        <b>Chalets | Maisons en bois</b><small>Voir les réalisations →</small></a></li>
+        <b>Chalets | Maisons en bois</b><small>Voir les réalisations&nbsp;→</small></a></li>
       <li class="rv d1"><a href="#realisations" data-f="maison"><div class="ph" style="background-image:url('https://www.chaletsboucaud.fr/uploads/maison.jpg')"></div>
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 27V14l12-8 12 8v13H4Z"/><path d="M4 18h24M4 22h24M10 27v-5M22 27v-5"/></svg>
-        <b>Maison en bois</b><small>Voir les réalisations →</small></a></li>
+        <b>Maison en bois</b><small>Voir les réalisations&nbsp;→</small></a></li>
       <li class="rv d2"><a href="#realisations" data-f="charpente"><div class="ph" style="background-image:url('https://www.chaletsboucaud.fr/uploads/4_pans.jpg')"></div>
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 24 16 8l14 16M6 24h20M16 8v16M9 24l7-8 7 8"/></svg>
-        <b>Charpentes</b><small>Voir les réalisations →</small></a></li>
+        <b>Charpentes</b><small>Voir les réalisations&nbsp;→</small></a></li>
       <li class="rv d3"><a href="#realisations" data-f="charpente"><div class="ph" style="background-image:url('https://www.chaletsboucaud.fr/uploads/construction-chalet.jpg')"></div>
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18 16 7l13 11M7 15l9-7 9 7M11 12l5-4 5 4"/></svg>
-        <b>Toitures</b><small>Voir les réalisations →</small></a></li>
+        <b>Toitures</b><small>Voir les réalisations&nbsp;→</small></a></li>
       <li class="rv d2"><a href="#secret"><div class="ph" style="background-image:url('https://www.chaletsboucaud.fr/uploads/CLOISON.jpg')"></div>
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="24" height="5" rx="1"/><rect x="4" y="14" width="24" height="5" rx="1"/><rect x="4" y="21" width="24" height="5" rx="1"/></svg>
-        <b>Madrier</b><small>Le secret de fabrication →</small></a></li>
+        <b>Madrier</b><small>Le secret de fabrication&nbsp;→</small></a></li>
       <li class="rv d3"><a href="#realisations" data-f="plancher"><div class="ph" style="background-image:url('https://www.chaletsboucaud.fr/uploads/P%20100%20marc%206.jpg')"></div>
         <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h26M3 17h26M6 12v13M26 12v13M3 22h26"/></svg>
-        <b>Planchers</b><small>Voir les réalisations →</small></a></li>
+        <b>Planchers</b><small>Voir les réalisations&nbsp;→</small></a></li>
     </ul>
   </div>
 </div>
@@ -379,7 +424,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
     <div class="track" id="track">
       <div class="line"><i></i></div>
       <div class="step"><span class="dot"></span><div class="y">1952</div><h3>Maurice Boucaud</h3><p>Création de l'entreprise familiale, d'abord une entreprise de charpente.</p></div>
-      <div class="step"><span class="dot"></span><div class="y">1960</div><h3>Les premiers chalets</h3><p>Évolution vers la construction de chalets en bois : une trentaine sur la commune, en panneaux ossature.</p></div>
+      <div class="step"><span class="dot"></span><div class="y">1960</div><h3>Les premiers chalets</h3><p>Évolution vers la construction de chalets en bois&nbsp;: une trentaine sur la commune, en panneaux ossature.</p></div>
       <div class="step"><span class="dot"></span><div class="y">1980</div><h3>La presse haute fréquence</h3><p>Les chalets sont désormais réalisés avec des madriers à isolation incorporée.</p></div>
       <div class="step"><span class="dot"></span><div class="y">1993</div><h3>Gilles Boucaud</h3><p>Le fils du fondateur assure la continuité de l'entreprise.</p></div>
       <div class="step"><span class="dot"></span><div class="y">2019</div><h3>Sébastien Boucaud</h3><p>Le petit-fils perpétue la tradition des chalets et maisons bois en madriers.</p></div>
@@ -420,7 +465,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
     <div class="intro">
       <span class="sub rv">Préparer mon projet</span>
       <h2 id="cfg-t" class="rv">Décrivez votre projet en une minute</h2>
-      <p class="rv">Type de construction, lieu du terrain, surface, avancement : la fiche se remplit à mesure et part directement chez nous, avec tout ce qu'il faut pour vous rappeler et préparer une première estimation.</p>
+      <p class="rv">Type de construction, lieu du terrain, surface, avancement&nbsp;: la fiche se remplit à mesure et part directement chez nous, avec tout ce qu'il faut pour vous rappeler et préparer une première estimation.</p>
     </div>
     <div class="cfg">
       <form class="panel" id="cfgForm" onsubmit="return false">
@@ -445,10 +490,10 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
         </fieldset>
         <div class="q">
           <label class="t" for="surf"><b>3</b>Surface approximative</label>
-          <div class="range"><input type="range" id="surf" min="20" max="250" step="5" value="100" aria-describedby="surfOut"><output id="surfOut">100 m²</output></div>
+          <div class="range"><input type="range" id="surf" min="20" max="250" step="5" value="100" aria-describedby="surfOut"><output id="surfOut">100&nbsp;m²</output></div>
         </div>
         <fieldset class="q">
-          <legend><b>4</b>Où se trouve le terrain ?</legend>
+          <legend><b>4</b>Où se trouve le terrain&nbsp;?</legend>
           <div class="chips" id="qZone">
             <input type="radio" name="zone" id="z1" value="Savoie / Haute-Savoie" checked><label for="z1">Savoie · Haute-Savoie</label>
             <input type="radio" name="zone" id="z2" value="Alpes du Sud"><label for="z2">Alpes du Sud</label>
@@ -460,7 +505,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
           <div class="field" style="margin-top:.7rem"><input type="text" id="commune" placeholder="Commune ou code postal du terrain" aria-label="Commune ou code postal du terrain"></div>
         </fieldset>
         <fieldset class="q">
-          <legend><b>5</b>Où en êtes-vous ?</legend>
+          <legend><b>5</b>Où en êtes-vous&nbsp;?</legend>
           <div class="chips">
             <input type="radio" name="av" id="a1" value="Première réflexion" checked><label for="a1">Première réflexion</label>
             <input type="radio" name="av" id="a2" value="Terrain trouvé"><label for="a2">Terrain trouvé</label>
@@ -506,7 +551,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
         <dl>
           <dt>Projet</dt><dd id="fType">Chalet en madriers</dd>
           <dt>Volume</dt><dd id="fNiv">Plain-pied</dd>
-          <dt>Surface</dt><dd id="fSurf">≈ 100 m²</dd>
+          <dt>Surface</dt><dd id="fSurf">≈ 100&nbsp;m²</dd>
           <dt>Terrain</dt><dd id="fZone">Savoie / Haute-Savoie</dd>
           <dt>Avancement</dt><dd id="fAv">Première réflexion</dd>
         </dl>
@@ -514,7 +559,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
           <button class="btn" id="send" type="button">Envoyer ma fiche <span class="arr">→</span></button>
           <button class="btn ghost" id="dl" type="button">Télécharger la fiche</button>
         </div>
-        <p class="note">Aucun prix affiché : chaque chalet est étudié sur mesure. La fiche sert à préparer le premier échange.</p>
+        <p class="note">Aucun prix affiché&nbsp;: chaque chalet est étudié sur mesure. La fiche sert à préparer le premier échange.</p>
       </aside>
     </div>
   </div>
@@ -554,7 +599,7 @@ footer .disc{border-top:1px solid rgba(252,248,243,.1);margin-top:2rem;padding-t
       <div style="margin-top:1.6rem" class="rv"><a href="#projet" class="btn">Préparer mon projet <span class="arr">→</span></a></div>
     </div>
     <div class="cards">
-      <a class="card rv" href="tel:+33474045390"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Téléphone</small><b>04 74 04 53 90</b></span></a>
+      <a class="card rv" href="tel:+33474045390"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Téléphone</small><b>04&nbsp;74&nbsp;04&nbsp;53&nbsp;90</b></span></a>
       <a class="card rv d1" href="mailto:boucaud2@wanadoo.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>Mail</small><b>boucaud2@wanadoo.fr</b></span></a>
       <a class="card rv d2" href="https://www.google.com/maps/search/?api=1&query=Croix+des+planches+69790+Saint-Cl%C3%A9ment-de-Vers" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Atelier</small><b>Croix des planches, 69790 Saint-Clément-de-Vers</b></span></a>
     </div>
@@ -628,13 +673,13 @@ const house=$('#house'),etage=$('#etage'),soub=$('#soub'),roof=$('#roof'),roofl=
 function set(id,v){const d=$(id);if(d.textContent!==v){d.textContent=v;d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')}}
 function upd(){
   const t=val('type'),n=val('niv'),s=+surf.value,z=val('zone'),c=$('#commune').value.trim();
-  out.textContent=s+' m²';
+  out.textContent=s+' m²';
   $('#fTitle').textContent=t;
   set('#fType',t);
   const bat=!['Charpente','Toiture','Plancher porteur','Madriers seuls'].includes(t);
   $('#qNiv').style.opacity=bat?1:.45;
   set('#fNiv',bat?n:'—');
-  set('#fSurf','≈ '+s+' m²');
+  set('#fSurf','≈ '+s+' m²');
   set('#fZone',c?`${c} (${z})`:z);
   set('#fAv',val('av'));
   /* dessin */
@@ -656,7 +701,7 @@ function texte(){
     '',
     'Projet : '+val('type'),
     'Volume : '+(($('#fNiv').textContent)),
-    'Surface approximative : '+surf.value+' m²',
+    'Surface approximative : '+surf.value+' m²',
     'Terrain : '+$('#fZone').textContent,
     'Avancement : '+val('av'),
     '',
@@ -668,7 +713,7 @@ function texte(){
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
 $('#send').addEventListener('click',()=>{
   if(!$('#tel').value.trim()&&!$('#nom').value.trim()){toast('Ajoutez au moins votre nom ou votre téléphone');$('#nom').focus();return}
-  location.href='mailto:boucaud2@wanadoo.fr?subject='+encodeURIComponent('Projet '+val('type')+' — '+surf.value+' m²')+'&body='+encodeURIComponent(texte());
+  location.href='mailto:boucaud2@wanadoo.fr?subject='+encodeURIComponent('Projet '+val('type')+' — '+surf.value+' m²')+'&body='+encodeURIComponent(texte());
   toast('Votre messagerie s\'ouvre avec la fiche prête à envoyer');
 });
 $('#dl').addEventListener('click',()=>{

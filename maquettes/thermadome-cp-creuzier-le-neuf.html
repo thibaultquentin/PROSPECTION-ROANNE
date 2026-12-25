@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Thermadome CP — Menuisier et vitrier près de Vichy | Creuzier-le-Neuf</title>
 <meta name="description" content="Menuiseries PVC, alu et bois, vitrerie, miroiterie, volets, portes et pergolas sur mesure dans le bassin vichyssois. Artisan à Creuzier-le-Neuf depuis 1990.">
 <link rel="icon" type="image/png" href="assets/thermadome-cp-creuzier-le-neuf/logo.png">
@@ -72,8 +73,8 @@ header.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(0,0,20
 .burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
 .burger i{display:block;height:2px;background:var(--navy);margin:7px 8px;transition:.3s}
 @media (max-width:980px){
-  .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;gap:0;padding:8px 16px 18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;gap:0;padding:8px 16px 18px;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .menu a{display:block;padding:12px 0}
   .burger{display:block}
   .nav-cta .btn{display:none}
@@ -271,6 +272,26 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
 
 .float-call{position:fixed;right:16px;bottom:16px;z-index:60;display:none;background:var(--brick);color:#fff;border-radius:999px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 12px 30px -10px rgba(199,51,21,.8)}
 @media (max-width:760px){.float-call{display:inline-flex}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#avis,#contact,#devis,#entreprise,#realisations,#services{scroll-margin-top:78px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:480px){.svc.empty{padding:8px}.svc.empty .cap{padding:8px}.svc.empty p{font-size:.76rem}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  .menu{position:fixed;inset:76px 0px auto;background:rgb(255, 255, 255);flex-direction:column;gap:0px;padding:8px 16px 18px;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform 0.35s, visibility 0.35s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .menu a{display:block;padding:12px 0px}
+  .burger{display:block}
+  .nav-cta .btn{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .svc p{max-height:none}
+}
+/* écran tactile : cartes assez hautes pour leur description */
+@media (hover:none) and (max-width:480px){.svc:not(.empty){aspect-ratio:auto;min-height:278px}.svc:not(.empty) img{position:absolute;inset:0}.svc:not(.empty) .cap{background:linear-gradient(transparent,rgba(0,0,20,.76) 24%,rgba(0,0,20,.94))}}
+/* lisibilité : légendes de la galerie sur les photos claires */
+.gal figcaption{padding-top:34px;background:linear-gradient(transparent,rgba(0,0,20,.62) 45%,rgba(0,0,20,.88))}
 </style>
 <script type="application/ld+json">
 {
@@ -288,6 +309,42 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
   "description":"Menuiserie (PVC, aluminium, bois), vitrerie, miroiterie, volets, stores, portes, portails, garde-corps, vérandas et pergolas, batardeaux anti-inondation dans le bassin vichyssois.",
   "sameAs":["https://www.facebook.com/profile.php?id=61576106819435","https://www.instagram.com/thermadome_cp/","https://www.linkedin.com/company/thermadome-cp-diverdier/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -308,7 +365,7 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a class="tel" href="tel:+33470581850"><span>☏</span> 04 70 58 18 50</a>
+      <a class="tel" href="tel:+33470581850"><span>☏</span> 04&nbsp;70&nbsp;58&nbsp;18&nbsp;50</a>
       <a class="btn btn-brick" href="#devis">Préparer mon devis</a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
     </div>
@@ -328,12 +385,12 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
     <p class="lead rv d2">Menuiseries, vitrerie et miroiterie, vérandas et pergolas… Fenêtres, portes et volets sur mesure en aluminium, PVC, bois ou mixtes, posés par notre équipe.</p>
     <div class="hero-actions rv d3">
       <a class="btn btn-brick" href="#devis">Estimer mon projet en 1 minute →</a>
-      <a class="btn btn-ghost" href="tel:+33470581850">Vitre cassée ? 04 70 58 18 50</a>
+      <a class="btn btn-ghost" href="tel:+33470581850">Vitre cassée&nbsp;? 04&nbsp;70&nbsp;58&nbsp;18&nbsp;50</a>
     </div>
     <div class="hero-facts rv d3">
       <div class="fact"><b>Depuis 1990</b> à Vichy puis Creuzier-le-Neuf</div>
       <div class="fact"><b>Certifié RGE Qualibat</b></div>
-      <div class="fact">Bris de glace : <b>sécurisation sous 24 h</b> en général</div>
+      <div class="fact">Bris de glace&nbsp;: <b>sécurisation sous 24&nbsp;h</b> en général</div>
     </div>
   </div>
 </section>
@@ -359,18 +416,18 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
     <div class="head rv">
       <span class="eyebrow" style="color:#ffb39f">Préparer mon devis</span>
       <h2>Votre projet, une première fourchette, puis on vient prendre les cotes</h2>
-      <p>Trois questions pour situer votre budget. Votre demande arrive ensuite chez Thermadome CP déjà détaillée : moins d'allers-retours, un devis plus rapide.</p>
+      <p>Trois questions pour situer votre budget. Votre demande arrive ensuite chez Thermadome CP déjà détaillée&nbsp;: moins d'allers-retours, un devis plus rapide.</p>
     </div>
     <div class="cfg">
       <div class="panel rv">
         <div class="steps"><span class="on"></span><span></span><span></span></div>
 
         <div class="stp" data-s="1">
-          <p class="q">1. Quel est votre projet ?</p>
+          <p class="q">1. Quel est votre projet&nbsp;?</p>
           <div class="choices" id="c-type"></div>
           <div class="urgent">
             <span style="font-size:1.4rem">⚠️</span>
-            <div><b>Vitre cassée, vitrine brisée ?</b> Ne passez pas par le simulateur : appelez directement le <a href="tel:+33470581850">04 70 58 18 50</a>. En cas d'urgence, l'ouverture est généralement sécurisée sous 24 h. Pensez à photographier les dégâts pour votre assurance.</div>
+            <div><b>Vitre cassée, vitrine brisée&nbsp;?</b> Ne passez pas par le simulateur&nbsp;: appelez directement le <a href="tel:+33470581850">04&nbsp;70&nbsp;58&nbsp;18&nbsp;50</a>. En cas d'urgence, l'ouverture est généralement sécurisée sous 24&nbsp;h. Pensez à photographier les dégâts pour votre assurance.</div>
           </div>
         </div>
 
@@ -416,7 +473,7 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
         <ul class="recap" id="recap"></ul>
         <div class="note" id="note">Fourchettes indicatives fourni-posé TTC, établies à partir des prix de marché constatés. Le prix réel est fixé par Thermadome CP après prise de cotes.</div>
         <a class="btn btn-brick" id="send" href="#contact" style="justify-content:center">Envoyer ma demande détaillée</a>
-        <a class="btn btn-ghost" href="tel:+33470581850" style="justify-content:center">Ou appeler le 04 70 58 18 50</a>
+        <a class="btn btn-ghost" href="tel:+33470581850" style="justify-content:center">Ou appeler le 04&nbsp;70&nbsp;58&nbsp;18&nbsp;50</a>
       </aside>
     </div>
   </div>
@@ -487,7 +544,7 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
       <ul>
         <li>Barrière amovible, jusqu'à 1,50 m environ par panneau</li>
         <li>Pose en tunnel, invisible au quotidien, ou en applique sur la façade</li>
-        <li>Étude préalable systématique sur site : un équipement dimensionné pour votre bâtiment, pas un standard</li>
+        <li>Étude préalable systématique sur site&nbsp;: un équipement dimensionné pour votre bâtiment, pas un standard</li>
       </ul>
       <a class="btn btn-navy" href="#contact" data-pick-contact="Batardeau anti-inondation">Demander une étude de faisabilité</a>
     </div>
@@ -504,7 +561,7 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
         <div class="tl"><div class="y">1990</div><p>Naissance de l'entreprise à Vichy.</p></div>
         <div class="tl"><div class="y">1994</div><p>Installation à Creuzier-le-Neuf, ZAC Les Ancises.</p></div>
         <div class="tl"><div class="y">2012</div><p>Reprise par Richard Lafond, qui bâtit la réputation de la maison en vitrerie, miroiterie et menuiserie extérieure.</p></div>
-        <div class="tl"><div class="y">2025</div><p>Nicolas Didier reprend les rênes : pérenniser ce savoir-faire tout en relevant les défis énergétiques de demain.</p></div>
+        <div class="tl"><div class="y">2025</div><p>Nicolas Didier reprend les rênes&nbsp;: pérenniser ce savoir-faire tout en relevant les défis énergétiques de demain.</p></div>
       </div>
     </div>
     <div class="ph rv d1">
@@ -523,7 +580,7 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
     </div>
     <div class="reviews">
       <article class="rev rv"><q>Un travail propre, soigné et de grande qualité, réalisé avec beaucoup de sérieux et de professionnalisme.</q><div class="who"><b>Michael B.</b><span>Fenêtres et volets roulants</span></div></article>
-      <article class="rev rv d1"><q>C'est une entreprise très sérieuse à l'écoute des demandes du client ; les délais sont respectés et le travail est soigné. Le chantier est rendu très propre.</q><div class="who"><b>Jean Pierre D.</b><span>Global</span></div></article>
+      <article class="rev rv d1"><q>C'est une entreprise très sérieuse à l'écoute des demandes du client&nbsp;; les délais sont respectés et le travail est soigné. Le chantier est rendu très propre.</q><div class="who"><b>Jean Pierre D.</b><span>Global</span></div></article>
       <article class="rev rv d2"><q>Nous sommes très satisfaits de la rapidité et de la gentillesse de toute l'équipe, qui a remplacé notre vitrine de magasin dans les meilleurs délais.</q><div class="who"><b>Valérie D.</b><span>Vitrage magasin</span></div></article>
     </div>
     <div class="rv" style="margin-top:40px">
@@ -539,13 +596,13 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
   <div class="wrap">
     <div class="head rv">
       <span class="eyebrow">Contact</span>
-      <h2>Un projet de menuiserie ou de vitrerie près de Vichy ? Parlons-en !</h2>
+      <h2>Un projet de menuiserie ou de vitrerie près de Vichy&nbsp;? Parlons-en&nbsp;!</h2>
     </div>
     <div class="contact">
       <div class="card rv">
         <h3>Thermadome CP</h3>
         <div class="line"><div class="ic">⌂</div><div><small>Adresse</small>1 rue des Ancises, ZAC Les Ancises<br>03300 Creuzier-le-Neuf<br><a href="https://www.google.com/maps/search/?api=1&query=1+rue+des+Ancises+03300+Creuzier-le-Neuf" target="_blank" rel="noopener" style="color:#ffb39f;font-size:.9rem">Voir l'itinéraire →</a></div></div>
-        <div class="line"><div class="ic">☏</div><div><small>Téléphone</small><a href="tel:+33470581850">04 70 58 18 50</a></div></div>
+        <div class="line"><div class="ic">☏</div><div><small>Téléphone</small><a href="tel:+33470581850">04&nbsp;70&nbsp;58&nbsp;18&nbsp;50</a></div></div>
         <div class="line"><div class="ic">@</div><div><small>E-mail</small><a href="mailto:contact@thermadomecp.fr">contact@thermadomecp.fr</a></div></div>
         <div class="line"><div class="ic">◎</div><div><small>Réseaux</small><a href="https://www.facebook.com/profile.php?id=61576106819435" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/thermadome_cp/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/thermadome-cp-diverdier/" target="_blank" rel="noopener">LinkedIn</a></div></div>
       </div>
@@ -574,10 +631,10 @@ footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li>1 rue des Ancises, 03300 Creuzier-le-Neuf</li><li><a href="tel:+33470581850">04 70 58 18 50</a></li><li><a href="mailto:contact@thermadomecp.fr">contact@thermadomecp.fr</a></li></ul>
+        <ul><li>1 rue des Ancises, 03300 Creuzier-le-Neuf</li><li><a href="tel:+33470581850">04&nbsp;70&nbsp;58&nbsp;18&nbsp;50</a></li><li><a href="mailto:contact@thermadomecp.fr">contact@thermadomecp.fr</a></li></ul>
       </div>
     </div>
-    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Thermadome CP. Textes, logo, couleurs (#000014, #c73315) et polices repris du site actuel thermadome-cp.fr ; toutes les photos sont des photos réelles publiées par l'entreprise sur son site, aucune image d'illustration n'a été ajoutée. Photo de paroi de douche à fournir. Les fourchettes de prix du simulateur sont des ordres de grandeur de marché (fourni-posé TTC), indicatifs et non contractuels : elles sont à ajuster par Thermadome CP selon ses propres tarifs. Les avis cités sont ceux déjà publiés sur le site de l'entreprise.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Thermadome CP. Textes, logo, couleurs (#000014, #c73315) et polices repris du site actuel thermadome-cp.fr&nbsp;; toutes les photos sont des photos réelles publiées par l'entreprise sur son site, aucune image d'illustration n'a été ajoutée. Photo de paroi de douche à fournir. Les fourchettes de prix du simulateur sont des ordres de grandeur de marché (fourni-posé TTC), indicatifs et non contractuels&nbsp;: elles sont à ajuster par Thermadome CP selon ses propres tarifs. Les avis cités sont ceux déjà publiés sur le site de l'entreprise.</p>
   </div>
 </footer>
 
@@ -654,7 +711,7 @@ const P={
 const S={type:null,opt:null,size:null,extra:false,qty:1,step:1};
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n/10)*10;
-const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
 
 function mk(container,entries,cb,selected){
   container.innerHTML='';
@@ -719,7 +776,7 @@ function render(){
     lo*=S.qty;hi*=S.qty;
     if($('patri').checked){hi*=1.12}
     $('price').innerHTML=`${eur(lo)} – ${eur(hi)}<small>Estimation indicative, pose comprise</small>`;
-    if(p.rge)note='Thermadome CP est certifiée RGE Qualibat : selon votre situation, le remplacement de menuiseries peut ouvrir droit à des aides à la rénovation énergétique (MaPrimeRénov’, CEE). '+note;
+    if(p.rge)note='Thermadome CP est certifiée RGE Qualibat : selon votre situation, le remplacement de menuiseries peut ouvrir droit à des aides : prime CEE, TVA réduite, et MaPrimeRénov’ pour une rénovation d’ampleur. '+note;
     if($('patri').checked)note='Bâti ancien ou secteur protégé : l’équipe connaît les contraintes locales et travaille avec les Architectes des Bâtiments de France. '+note;
   }
   $('note').textContent=note;

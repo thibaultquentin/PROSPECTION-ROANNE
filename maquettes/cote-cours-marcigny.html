@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Côté Cours — Crêperie, pizzeria et restaurant à Marcigny | Galettes, pizzas, réservation</title>
 <meta name="description" content="Côté Cours, crêperie, pizzeria et restaurant place du Cours à Marcigny (71) depuis 2007 : galettes 100 % sarrasin, pizzas sur place ou à emporter, entrecôte charolaise, terrasse. Horaires et réservation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,7 +127,7 @@ h2{font-family:var(--font-titre);font-size:clamp(2rem,1.4rem + 2.6vw,3.3rem);col
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.5rem}
 .fact{background:#fff;border-radius:14px;padding:1rem;border:1px solid rgba(21,70,136,.1);text-align:center}
 .fact strong{display:block;font-family:var(--font-titre);font-size:2rem;color:var(--brique);line-height:1}
-.fact span{font-size:.82rem;color:var(--gris)}
+.fact>span{font-size:.82rem;color:var(--gris)}
 
 /* Carte */
 .carte{background:linear-gradient(180deg,var(--jaune-pale),var(--fond))}
@@ -257,7 +258,47 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+.nav .btn{white-space:nowrap;padding:.75rem 1.1rem;font-size:.9rem}
+@media (min-width:1181px){.menu{gap:1.05rem}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#carte,#contact,#horaires,#marcigny,#reserver{scroll-margin-top:72px}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -293,9 +334,9 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
       <div class="ctas">
         <a class="btn btn-brique" href="#reserver">Réserver ma table</a>
         <a class="btn btn-ghost" href="#reserver" data-mode="emporter">Pizzas à emporter</a>
-        <a class="btn btn-ghost" href="tel:+33385254656">03 85 25 46 56</a>
+        <a class="btn btn-ghost" href="tel:+33385254656">03&nbsp;85&nbsp;25&nbsp;46&nbsp;56</a>
       </div>
-      <div class="tags"><span>Depuis 2007</span><span>Fait maison</span><span>Galettes 100 % sarrasin</span><span>Terrasse ensoleillée</span></div>
+      <div class="tags"><span>Depuis 2007</span><span>Fait maison</span><span>Galettes 100&nbsp;% sarrasin</span><span>Terrasse ensoleillée</span></div>
     </div>
     <div class="hero-visual" aria-hidden="true">
       <div class="p p1"><img src="assets/cote-cours-marcigny/galette.jpg" alt=""></div>
@@ -318,7 +359,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
       <span class="kicker">Côté Cours à Marcigny</span>
       <h2>Un restaurant, mais pas seulement… une crêperie et une pizzeria à Marcigny</h2>
       <p class="sub">Bienvenue dans votre crêperie et pizzeria située en plein cœur de Marcigny, une ville fleurie. Côté Cours est un restaurant de campagne qui propose de bons plats et offre une terrasse ensoleillée.</p>
-      <p class="sub" style="margin-top:.8rem">Depuis 2007, David et Christelle mettent tout en œuvre pour satisfaire un grand nombre de demandes. Tout est artisanal, frais et fait maison : les plats suivent ce que la nature peut donner, au fil des 4 saisons.</p>
+      <p class="sub" style="margin-top:.8rem">Depuis 2007, David et Christelle mettent tout en œuvre pour satisfaire un grand nombre de demandes. Tout est artisanal, frais et fait maison&nbsp;: les plats suivent ce que la nature peut donner, au fil des 4 saisons.</p>
       <div class="facts">
         <div class="fact"><strong data-count="2007">2007</strong><span>année d'ouverture</span></div>
         <div class="fact"><strong>~<span data-count="40">40</span></strong><span>couverts en terrasse</span></div>
@@ -350,9 +391,9 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
         <h3>Douze galettes</h3>
         <p><span class="badge">Sur place</span><span class="badge b">À emporter</span></p>
         <ul>
-          <li>Farine 100 % sarrasin, sans gluten</li>
+          <li>Farine 100&nbsp;% sarrasin, sans gluten</li>
           <li>Garnitures qui changent avec les saisons</li>
-          <li>Pâte à crêpes : farine pure froment moulue au moulin de la Charbonnière</li>
+          <li>Pâte à crêpes&nbsp;: farine pure froment moulue au moulin de la Charbonnière</li>
         </ul>
         <p class="note">Détail des douze galettes et prix à intégrer avec la carte du restaurant.</p>
       </div>
@@ -366,7 +407,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
         <ul>
           <li>Base crème ou base sauce tomate</li>
           <li>Pâtes, sur place ou à emporter</li>
-          <li>Carte de fidélité à emporter : la 11e pizza offerte</li>
+          <li>Carte de fidélité à emporter&nbsp;: la 11e pizza offerte</li>
         </ul>
         <p class="note">Liste des pizzas et prix à intégrer avec la carte du restaurant.</p>
       </div>
@@ -379,7 +420,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
         <p><span class="badge">Sur place uniquement</span></p>
         <ul>
           <li>Trois salades fraîches, à base de produits de saison</li>
-          <li>Entrecôte charolaise : pâtes fraîches, gratin de pommes de terre (Charlotte), champignons à la crème ou salade</li>
+          <li>Entrecôte charolaise&nbsp;: pâtes fraîches, gratin de pommes de terre (Charlotte), champignons à la crème ou salade</li>
           <li>Plats du jour, uniquement le midi</li>
         </ul>
       </div>
@@ -391,7 +432,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
         <h3>Crêpes sucrées &amp; glaces</h3>
         <ul>
           <li>Une déclinaison de crêpes sucrées et croustillantes</li>
-          <li>Le petit plus : la crêpe Côté Cours, noix de coco, chocolat chaud et chantilly</li>
+          <li>Le petit plus&nbsp;: la crêpe Côté Cours, noix de coco, chocolat chaud et chantilly</li>
           <li>Glaces La Laitière, dix-huit saveurs différentes</li>
         </ul>
       </div>
@@ -404,7 +445,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
   <div class="wrap">
     <span class="kicker" style="color:var(--jaune)">Réserver ou commander</span>
     <h2>Votre table, ou vos pizzas à emporter, en trente secondes</h2>
-    <p class="sub">Choisissez un jour : l'outil applique automatiquement vos horaires de saison (été 7j/7, jours de fermeture en mi-saison et en hiver) et ne propose que des créneaux où le restaurant est ouvert.</p>
+    <p class="sub">Choisissez un jour&nbsp;: l'outil applique automatiquement vos horaires de saison (été 7j/7, jours de fermeture en mi-saison et en hiver) et ne propose que des créneaux où le restaurant est ouvert.</p>
 
     <div class="tool">
       <div class="card">
@@ -427,7 +468,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
             <div class="counter"><button type="button" id="minus" aria-label="Moins">−</button><output id="couv">2</output><button type="button" id="plus" aria-label="Plus">+</button></div>
           </div>
           <div class="field" id="fPlace">
-            <span class="lbl">Où ?</span>
+            <span class="lbl">Où&nbsp;?</span>
             <div class="chips" role="group" aria-label="Emplacement">
               <button type="button" class="chip" data-place="Salle" aria-pressed="true">Salle</button>
               <button type="button" class="chip" data-place="Terrasse" aria-pressed="false">Terrasse</button>
@@ -463,7 +504,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
         <div class="actions">
           <a class="btn btn-brique" id="send" href="#" aria-disabled="true">Envoyer la demande au restaurant</a>
           <button class="btn btn-ghost" style="color:#fff;border-color:#fff" id="ics" disabled>Ajouter à mon agenda (.ics)</button>
-          <a class="btn btn-bleu" href="tel:+33385254656" style="background:#fff;color:var(--bleu)">Ou appeler le 03 85 25 46 56</a>
+          <a class="btn btn-bleu" href="tel:+33385254656" style="background:#fff;color:var(--bleu)">Ou appeler le 03&nbsp;85&nbsp;25&nbsp;46&nbsp;56</a>
         </div>
         <p class="small">Dans la maquette, la demande part par mail vers cote.cours71@orange.fr, déjà rédigée. Sur le vrai site, elle peut arriver par SMS ou dans un petit tableau de bord.</p>
       </div>
@@ -477,7 +518,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
     <div class="reveal">
       <span class="kicker">Carte de fidélité</span>
       <h2>Au bout de 10 pizzas achetées, la 11e vous est offerte</h2>
-      <p class="sub">Valable uniquement pour les plats à emporter, et sans date de péremption. Touchez les cases pour voir comment la carte peut vivre sur le site : chaque client suit ses tampons d'une commande à l'autre.</p>
+      <p class="sub">Valable uniquement pour les plats à emporter, et sans date de péremption. Touchez les cases pour voir comment la carte peut vivre sur le site&nbsp;: chaque client suit ses tampons d'une commande à l'autre.</p>
       <p style="margin-top:1.2rem"><a class="btn btn-brique" href="#reserver" data-mode="emporter">Commander à emporter</a></p>
     </div>
     <div class="loyalty reveal">
@@ -513,7 +554,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
     <div class="infos">
       <div class="info"><h3>Moyens de paiement</h3><ul><li>CB</li><li>Espèces</li><li>Chèque bancaire</li><li>Ticket Restaurant</li><li>Chèque-vacances</li><li>Chèque-déjeuner</li></ul></div>
       <div class="info"><h3>Langues parlées</h3><ul><li>Français</li><li>Anglais</li></ul></div>
-      <div class="info"><h3>Où trouver Côté Cours ?</h3><p style="font-size:.92rem">Place du Cours, au cœur de Marcigny, près de Roanne, de Charlieu, de Digoin et de Paray-le-Monial.</p></div>
+      <div class="info"><h3>Où trouver Côté Cours&nbsp;?</h3><p style="font-size:.92rem">Place du Cours, au cœur de Marcigny, près de Roanne, de Charlieu, de Digoin et de Paray-le-Monial.</p></div>
     </div>
   </div>
 </section>
@@ -528,7 +569,7 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
       <p style="margin-top:1rem"><a href="https://www.google.com/maps/search/?api=1&query=C%C3%B4t%C3%A9+Cours+18+Place+du+Cours+71110+Marcigny" target="_blank" rel="noopener" style="color:var(--jaune);font-weight:700">Itinéraire →</a> &nbsp; <a href="http://www.facebook.com/cote.cours.restaurant" target="_blank" rel="noopener" style="color:var(--jaune);font-weight:700">Retrouvez-nous sur Facebook →</a></p>
     </div>
     <div>
-      <a class="big" href="tel:+33385254656">03 85 25 46 56</a>
+      <a class="big" href="tel:+33385254656">03&nbsp;85&nbsp;25&nbsp;46&nbsp;56</a>
       <a class="big" style="font-size:clamp(1.2rem,1rem + 1vw,1.7rem)" href="mailto:cote.cours71@orange.fr">cote.cours71@orange.fr</a>
       <p style="margin-top:1rem"><a class="btn btn-brique" href="#reserver">Réserver une table</a></p>
     </div>
@@ -538,8 +579,8 @@ footer .legal{margin-top:.8rem;font-size:.78rem;line-height:1.55;color:#93a4c2}
 
 <footer>
   <div class="wrap">
-    <p>© Côté Cours — 18 Place du Cours, 71110 Marcigny — 03 85 25 46 56</p>
-    <p class="legal">Maquette de démonstration réalisée à partir du site actuel cote-cours.fr : textes, horaires, moyens de paiement et coordonnées repris de ce site. Toutes les photos (plats, logo, devanture) sont celles publiées par le restaurant, aucune photo d'illustration. Couleurs reprises du logo et de la devanture, ajustables. Le détail des douze galettes et des douze pizzas et les prix ne figurent pas sur le site actuel : à fournir. Horaires du 16 au 31 août non indiqués sur le site actuel, à confirmer. L'outil de réservation est une démonstration : aucune demande n'est enregistrée, elle prépare simplement un mail.</p>
+    <p>© Côté Cours — 18 Place du Cours, 71110 Marcigny — 03&nbsp;85&nbsp;25&nbsp;46&nbsp;56</p>
+    <p class="legal">Maquette de démonstration réalisée à partir du site actuel cote-cours.fr&nbsp;: textes, horaires, moyens de paiement et coordonnées repris de ce site. Toutes les photos (plats, logo, devanture) sont celles publiées par le restaurant, aucune photo d'illustration. Couleurs reprises du logo et de la devanture, ajustables. Le détail des douze galettes et des douze pizzas et les prix ne figurent pas sur le site actuel&nbsp;: à fournir. Horaires du 16 au 31 août non indiqués sur le site actuel, à confirmer. L'outil de réservation est une démonstration&nbsp;: aucune demande n'est enregistrée, elle prépare simplement un mail.</p>
   </div>
 </footer>
 
@@ -604,7 +645,7 @@ function render(){
   if(sv===null){box.classList.add("unknown");box.innerHTML="<b>"+label+"</b> : les horaires de la deuxième quinzaine d'août ne sont pas encore précisés. Un coup de fil au 03 85 25 46 56 et c'est réglé.";st.time=null;update();return}
   const keys=Object.keys(sv);
   if(!keys.length){box.classList.add("closed");box.innerHTML="<b>"+label+"</b> : le restaurant est fermé ce jour-là. Essayez le jour suivant.";st.time=null;update();return}
-  box.innerHTML="<b>"+label+"</b> : "+keys.map(k=>(k==="midi"?"midi ":"soir ")+fmt(toMin(sv[k][0]))+" – "+fmt(toMin(sv[k][1]))).join(" · ")+(sv.midi?"<br>Plat du jour servi ce midi, sur place.":"")+(!sv.soir?"<br>Fermé ce soir-là.":"");
+  box.innerHTML="<b>"+label+"</b> : "+keys.map(k=>(k==="midi"?"midi ":"soir ")+fmt(toMin(sv[k][0]))+"\u00a0–\u2060\u00a0"+fmt(toMin(sv[k][1]))).join(" · ")+(sv.midi?"<br>Plat du jour servi ce midi, sur place.":"")+(!sv.soir?"<br>Fermé ce soir-là.":"");
   keys.forEach(k=>{const g=document.createElement("div");g.className="slot-group";g.textContent=k==="midi"?"Midi":"Soir";slots.appendChild(g);
     const w=document.createElement("div");w.className="slots";
     const a=toMin(sv[k][0]),b=toMin(sv[k][1])-(st.mode==="sur"?45:15);

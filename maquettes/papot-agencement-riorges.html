@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Papot Agencement — Menuiserie d'agencement sur mesure | Atelier à Riorges (Roanne)</title>
 <meta name="description" content="Papot Agencement (ex Papot-Libéral, depuis 2000) : conception, fabrication dans notre atelier de Riorges et pose d'agencements sur mesure pour boutiques, bureaux, établissements de santé et particuliers.">
 <link rel="icon" href="https://papot.eu/wp-content/uploads/2024/04/logo-papot-agencement-150x150.png">
@@ -279,7 +280,65 @@ footer a{color:#fff}
   .reveal{opacity:1;transform:none}
   .hero h1 .line>span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#chantiers,#contact,#methode,#prestations,#projet{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  .menu{position:fixed;inset:78px 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:1.5rem 16px;gap:1rem;border-bottom:1px solid var(--line);transform:translateY(-10px);opacity:0;visibility:hidden;transition:transform .4s var(--ease),opacity .3s,visibility .3s}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* la mention verticale reste sur une colonne */
+.hero-side{white-space:nowrap}
+@media(max-width:900px){.hero-side{font-size:.75rem}}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .line{overflow:visible;clip-path:inset(-.08em -.05em -.11em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .tile .cap{transform:none;opacity:1}
+}
+/* lisibilité : légendes sur les photos claires */
+.tile .cap{padding-top:3rem;background:linear-gradient(transparent,rgba(30,28,25,.62) 45%,rgba(30,28,25,.9))}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(2.6rem, 6.2vw, 5.6rem),8.3vh)}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo">Maquette de démonstration — proposition de site pour Papot Agencement, non officielle</div>
@@ -340,10 +399,10 @@ footer a{color:#fff}
     <div class="prest">
       <article class="card reveal"><span class="n">01</span><h3>Boutiques &amp; commerces</h3><p>Comptoirs, linéaires, vitrines et mobilier de vente pensés pour votre activité, du commerce de bouche à la bijouterie.</p><ul><li>Comptoirs</li><li>Présentoirs</li><li>Devantures</li></ul></article>
       <article class="card reveal"><span class="n">02</span><h3>Bureaux &amp; tertiaire</h3><p>Aménagements de bureaux et d'espaces d'accueil, en lien avec les architectes et maîtres d'œuvre.</p><ul><li>Accueil</li><li>Rangements</li><li>Cloisonnements bois</li></ul></article>
-      <article class="card reveal"><span class="n">03</span><h3>Santé &amp; établissements</h3><p>Cliniques, maisons médicales, structures recevant du public : chantiers phasés, respect du planning de l'architecte.</p><ul><li>Marchés publics</li><li>Appels d'offres</li></ul></article>
+      <article class="card reveal"><span class="n">03</span><h3>Santé &amp; établissements</h3><p>Cliniques, maisons médicales, structures recevant du public&nbsp;: chantiers phasés, respect du planning de l'architecte.</p><ul><li>Marchés publics</li><li>Appels d'offres</li></ul></article>
       <article class="card reveal"><span class="n">04</span><h3>Stands de salons</h3><p>Création d'aménagements pour stands de salons professionnels, fabriqués et préparés à l'atelier.</p><ul><li>Stands</li><li>Mobilier d'exposition</li></ul></article>
-      <article class="card reveal"><span class="n">05</span><h3>Cuisines &amp; salles de bain</h3><p>Pour les particuliers : cuisines, salles de bain et meubles sur mesure, conçus par notre bureau d'études.</p><ul><li>Cuisines</li><li>Salles de bain</li></ul></article>
-      <article class="card reveal"><span class="n">06</span><h3>Dressings, placards, escaliers</h3><p>Dressings, aménagements de placards, escaliers « et bien plus encore » : chaque ouvrage est fait pour la pièce qui l'accueille.</p><ul><li>Dressings</li><li>Placards</li><li>Escaliers</li></ul></article>
+      <article class="card reveal"><span class="n">05</span><h3>Cuisines &amp; salles de bain</h3><p>Pour les particuliers&nbsp;: cuisines, salles de bain et meubles sur mesure, conçus par notre bureau d'études.</p><ul><li>Cuisines</li><li>Salles de bain</li></ul></article>
+      <article class="card reveal"><span class="n">06</span><h3>Dressings, placards, escaliers</h3><p>Dressings, aménagements de placards, escaliers «&nbsp;et bien plus encore&nbsp;»&nbsp;: chaque ouvrage est fait pour la pièce qui l'accueille.</p><ul><li>Dressings</li><li>Placards</li><li>Escaliers</li></ul></article>
     </div>
   </div>
 </section>
@@ -372,14 +431,14 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Votre projet</p><h2>Décrivez votre agencement <em>en 1 minute</em></h2></div>
-      <p>Quatre questions pour que le bureau d'études reçoive une demande claire dès le premier contact : type de lieu, ouvrages, surface, échéance. Votre demande part par mail, prête à être étudiée.</p>
+      <p>Quatre questions pour que le bureau d'études reçoive une demande claire dès le premier contact&nbsp;: type de lieu, ouvrages, surface, échéance. Votre demande part par mail, prête à être étudiée.</p>
     </div>
     <div class="cfg">
       <div class="cfg-panel">
         <div class="cfg-progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 
         <div class="q on" data-q="1">
-          <h3>Pour quel lieu ?</h3><p class="hint">Choisissez le type de projet.</p>
+          <h3>Pour quel lieu&nbsp;?</h3><p class="hint">Choisissez le type de projet.</p>
           <div class="opts" data-key="lieu" data-single>
             <button class="opt" type="button" data-v="Commerce / boutique"><b>Commerce</b><small>Boutique, boulangerie, bijouterie…</small></button>
             <button class="opt" type="button" data-v="Bureaux"><b>Bureaux</b><small>Accueil, espaces de travail</small></button>
@@ -391,7 +450,7 @@ footer a{color:#fff}
         </div>
 
         <div class="q" data-q="2">
-          <h3>Quels ouvrages ?</h3><p class="hint">Plusieurs choix possibles.</p>
+          <h3>Quels ouvrages&nbsp;?</h3><p class="hint">Plusieurs choix possibles.</p>
           <div class="opts" data-key="ouvrages">
             <button class="opt" type="button" data-v="Comptoir / banque d'accueil"><b>Comptoir</b><small>Banque d'accueil, caisse</small></button>
             <button class="opt" type="button" data-v="Linéaires et présentoirs"><b>Présentoirs</b><small>Linéaires, étagères</small></button>
@@ -406,9 +465,9 @@ footer a{color:#fff}
         </div>
 
         <div class="q" data-q="3">
-          <h3>Quelle surface environ ?</h3><p class="hint">Une estimation suffit, elle aide à préparer la visite.</p>
-          <div class="range"><input type="range" id="surf" min="5" max="400" step="5" value="40" aria-label="Surface en mètres carrés"><output id="surfOut">40 m²</output></div>
-          <h3 style="margin-top:1.6rem">Une échéance ?</h3>
+          <h3>Quelle surface environ&nbsp;?</h3><p class="hint">Une estimation suffit, elle aide à préparer la visite.</p>
+          <div class="range"><input type="range" id="surf" min="5" max="400" step="5" value="40" aria-label="Surface en mètres carrés"><output id="surfOut">40&nbsp;m²</output></div>
+          <h3 style="margin-top:1.6rem">Une échéance&nbsp;?</h3>
           <div class="opts" data-key="delai" data-single>
             <button class="opt" type="button" data-v="Dès que possible"><b>Rapidement</b><small>Dès que possible</small></button>
             <button class="opt" type="button" data-v="Dans les 3 à 6 mois"><b>3 à 6 mois</b><small>Projet planifié</small></button>
@@ -417,7 +476,7 @@ footer a{color:#fff}
         </div>
 
         <div class="q" data-q="4">
-          <h3>Un architecte sur le projet ?</h3><p class="hint">Nous respectons le planning et le phasage proposés par l'architecte.</p>
+          <h3>Un architecte sur le projet&nbsp;?</h3><p class="hint">Nous respectons le planning et le phasage proposés par l'architecte.</p>
           <div class="opts" data-key="archi" data-single>
             <button class="opt" type="button" data-v="Oui, un architecte / maître d'œuvre suit le projet"><b>Oui</b><small>Plans existants</small></button>
             <button class="opt" type="button" data-v="Non, projet en direct"><b>Non</b><small>Conception avec Papot</small></button>
@@ -448,11 +507,11 @@ footer a{color:#fff}
         <dl>
           <dt>Lieu</dt><dd id="r-lieu" class="empty">—</dd>
           <dt>Ouvrages</dt><dd id="r-ouvrages" class="empty">—</dd>
-          <dt>Surface</dt><dd id="r-surf">40 m²</dd>
+          <dt>Surface</dt><dd id="r-surf">40&nbsp;m²</dd>
           <dt>Échéance</dt><dd id="r-delai" class="empty">—</dd>
           <dt>Architecte</dt><dd id="r-archi" class="empty">—</dd>
         </dl>
-        <p class="next"><b>Et ensuite ?</b> Le bureau d'études reprend votre demande, vous rappelle pour une visite ou l'étude des plans, puis vous transmet un devis. Fabrication à Riorges, pose par nos équipes.</p>
+        <p class="next"><b>Et ensuite&nbsp;?</b> Le bureau d'études reprend votre demande, vous rappelle pour une visite ou l'étude des plans, puis vous transmet un devis. Fabrication à Riorges, pose par nos équipes.</p>
       </aside>
     </div>
   </div>
@@ -473,7 +532,7 @@ footer a{color:#fff}
     <div class="grid" id="grid">
       <button class="tile big" data-c="commerce"><img src="assets/papot-agencement-riorges/pralus-boulangerie.jpg" alt="Façade et intérieur de Pralus la Boulangerie" loading="lazy"><span class="cap"><b>Boulangerie Pralus</b><small>Commerce · 2024</small></span></button>
       <button class="tile tall" data-c="commerce"><img src="assets/papot-agencement-riorges/comptoir-bois.jpg" alt="Comptoir en bois massif avec rangements" loading="lazy"><span class="cap"><b>Comptoir bois</b><small>Commerce</small></span></button>
-      <button class="tile" data-c="commerce"><img src="assets/papot-agencement-riorges/boutique-pralus.jpg" alt="Intérieur d'une boutique Pralus" loading="lazy"><span class="cap"><b>Boutiques Pralus</b><small>Commerce · 2020-2024</small></span></button>
+      <button class="tile" data-c="commerce"><img src="assets/papot-agencement-riorges/boutique-pralus.jpg" alt="Intérieur d'une boutique Pralus" loading="lazy"><span class="cap"><b>Boutiques Pralus</b><small>Commerce · 2020-&#8288;2024</small></span></button>
       <button class="tile" data-c="atelier"><img src="assets/papot-agencement-riorges/atelier-planche.jpg" alt="Menuisier portant une planche dans l'atelier" loading="lazy"><span class="cap"><b>L'atelier</b><small>Riorges</small></span></button>
       <button class="tile big" data-c="commerce"><img src="assets/papot-agencement-riorges/any-concept.jpg" alt="Devanture vert sapin de l'agence Any Concept" loading="lazy"><span class="cap"><b>Any Concept</b><small>Devanture · 2024</small></span></button>
       <button class="tile" data-c="commerce"><img src="assets/papot-agencement-riorges/comptoir-frene.jpg" alt="Plan de travail en bois clair sur meuble blanc" loading="lazy"><span class="cap"><b>Comptoir et rangements</b><small>Commerce</small></span></button>
@@ -485,17 +544,17 @@ footer a{color:#fff}
 
     <div class="refs reveal" aria-label="Liste des chantiers réalisés">
       <div class="ref"><span>Boulangerie Pralus</span><span>2024</span></div>
-      <div class="ref"><span>Boutiques Pralus : Lyon, Valence, Roanne, Tassin…</span><span>2020-2024</span></div>
+      <div class="ref"><span>Boutiques Pralus&nbsp;: Lyon, Valence, Roanne, Tassin…</span><span>2020-&#8288;2024</span></div>
       <div class="ref"><span>Any Concept</span><span>2024</span></div>
       <div class="ref"><span>Maman M'a Dit</span><span>2024</span></div>
       <div class="ref"><span>Maison des Métiers d'Art</span><span>2024</span></div>
-      <div class="ref"><span>Foncière Vivalto</span><span>2023-2024</span></div>
+      <div class="ref"><span>Foncière Vivalto</span><span>2023-&#8288;2024</span></div>
       <div class="ref"><span>AREA Aix Nord</span><span>2024</span></div>
       <div class="ref"><span>Oxygen Architecture (bureaux), Lyon</span><span>2023</span></div>
       <div class="ref"><span>Maison médicale St-Romain-la-Motte</span><span>2023</span></div>
-      <div class="ref"><span>Clinique du Parc, Autun</span><span>2022-2023</span></div>
-      <div class="ref"><span>AREA PC César Nances</span><span>2021-2023</span></div>
-      <div class="ref"><span>STLRS Roanne</span><span>2021-2022</span></div>
+      <div class="ref"><span>Clinique du Parc, Autun</span><span>2022-&#8288;2023</span></div>
+      <div class="ref"><span>AREA PC César Nances</span><span>2021-&#8288;2023</span></div>
+      <div class="ref"><span>STLRS Roanne</span><span>2021-&#8288;2022</span></div>
       <div class="ref"><span>JMS1 – Le Terroir (restaurant), Roanne</span><span>2020</span></div>
       <div class="ref"><span>SLC Pitance (bureaux d'architecte), Lyon</span><span>2020</span></div>
       <div class="ref"><span>FRAISSE / Clip Story (bijouterie), Lyon</span><span>2019</span></div>
@@ -513,8 +572,8 @@ footer a{color:#fff}
     <div class="reveal">
       <p class="eyebrow">L'entreprise</p>
       <h2>Papot-Libéral, devenue Papot Agencement Roanne</h2>
-      <p>La société PAPOT-LIBERAL a été créée en 2000 par Bernard Papot-Libéral. Après plus de 23 ans d'activité, M. Papot-Libéral profite d'une retraite bien méritée : Lucien Vaginay et Stéphane Laurency ont repris la direction de l'entreprise le 28 avril 2023.</p>
-      <p>Au fil des années, la structure s'est progressivement développée. Les nouveaux dirigeants gardent ce qui a fait sa réputation : un accompagnement au plus près de chaque projet.</p>
+      <p>La société PAPOT-LIBERAL a été créée en 2000 par Bernard Papot-Libéral. Après plus de 23&nbsp;ans d'activité, M. Papot-Libéral profite d'une retraite bien méritée&nbsp;: Lucien Vaginay et Stéphane Laurency ont repris la direction de l'entreprise le 28 avril 2023.</p>
+      <p>Au fil des années, la structure s'est progressivement développée. Les nouveaux dirigeants gardent ce qui a fait sa réputation&nbsp;: un accompagnement au plus près de chaque projet.</p>
       <div class="facts">
         <div class="fact"><b data-count="12">12</b><small>personnes dans l'équipe</small></div>
         <div class="fact"><b data-count="2">2</b><small>apprentis formés à l'atelier</small></div>
@@ -532,14 +591,14 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Mise en œuvre des chantiers</p><h2>Un atelier <em>équipé</em></h2></div>
-      <p>Commande numérique, scie à plat numérique, plaqueuse de chants, cabine à vernis : l'atelier de Riorges réunit tout ce qu'il faut pour fabriquer en interne.</p>
+      <p>Commande numérique, scie à plat numérique, plaqueuse de chants, cabine à vernis&nbsp;: l'atelier de Riorges réunit tout ce qu'il faut pour fabriquer en interne.</p>
     </div>
     <div class="machines reveal">
       <span>Scie à format</span><span>Scie à plat numérique</span><span>Commande numérique</span><span>Scie radiale</span><span>Toupie</span><span>Dégauchisseuse</span><span>Raboteuse</span><span>Plaqueuse de chants</span><span>2 ponceuses</span><span>Mortaiseuse</span><span>Perceuse à commande numérique</span><span>Perceuse à colonne</span><span>Perceuse à charnières</span><span>Chariot élévateur</span><span>Cabine à vernis</span>
     </div>
     <div class="engage">
       <div class="reveal"><h3>Hygiène &amp; sécurité</h3><p>Contrôle annuel du matériel, évaluation des risques avec le coordinateur SPS, rédaction d'un PPSPS, port des EPI appropriés.</p></div>
-      <div class="reveal"><h3>Démarche environnementale</h3><p>L'ensemble des déchets de chantier est ramené à l'atelier et trié : benne pour chutes de bois, déchets inertes en décharge contrôlée, emballages en déchetterie.</p></div>
+      <div class="reveal"><h3>Démarche environnementale</h3><p>L'ensemble des déchets de chantier est ramené à l'atelier et trié&nbsp;: benne pour chutes de bois, déchets inertes en décharge contrôlée, emballages en déchetterie.</p></div>
       <div class="reveal"><h3>Particuliers, pros &amp; marchés publics</h3><p>La SAS répond aux demandes des particuliers comme des professionnels, et aux appels d'offres publics.</p></div>
     </div>
   </div>
@@ -551,7 +610,7 @@ footer a{color:#fff}
       <p class="eyebrow">Contact</p>
       <h2 style="font-size:clamp(2rem,4vw,3.2rem);color:var(--taupe);margin-top:1rem">Parlons de <span style="color:var(--anthracite)">votre agencement</span></h2>
       <div class="coords">
-        <a class="coord" href="tel:+33477713556"><span class="ic">☏</span><span><small>Téléphone</small>04 77 71 35 56</span></a>
+        <a class="coord" href="tel:+33477713556"><span class="ic">☏</span><span><small>Téléphone</small>04&nbsp;77&nbsp;71&nbsp;35&nbsp;56</span></a>
         <a class="coord" href="mailto:contact@papot.eu"><span class="ic">✉</span><span><small>E-mail</small>contact@papot.eu</span></a>
         <div class="coord"><span class="ic">⌂</span><span><small>Atelier &amp; siège</small>196 Chemin de la Petite Beluze<br>42153 Riorges</span></div>
       </div>
@@ -576,10 +635,10 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="row">
       <div><img src="https://papot.eu/wp-content/uploads/2024/04/logo-papot-agencement.png" alt="Papot Agencement"><p style="margin-top:.8rem">SAS PAPOT LIBERAL — Papot Agencement Roanne<br>196 Chemin de la Petite Beluze, 42153 Riorges</p></div>
-      <div><p>04 77 71 35 56<br><a href="mailto:contact@papot.eu">contact@papot.eu</a></p></div>
+      <div><p>04&nbsp;77&nbsp;71&nbsp;35&nbsp;56<br><a href="mailto:contact@papot.eu">contact@papot.eu</a></p></div>
       <div><p><a href="https://www.instagram.com/papot_agencement_roanne/">Instagram</a> · <a href="https://www.linkedin.com/company/papot-agencement-roanne/">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=100092607483741">Facebook</a></p></div>
     </div>
-    <p class="demo-note">Maquette de démonstration non contractuelle, réalisée à partir des informations publiques de Papot Agencement (site papot.eu et plaquette de présentation). Toutes les photos sont des photos réelles de l'entreprise, issues de sa plaquette et de son site ; les légendes génériques (« comptoir bois », « boutique de créateurs »…) sont à confirmer par l'entreprise. Couleurs et typographies approchées d'après le logo et la plaquette, ajustables. Le formulaire « Votre projet » prépare un e-mail : il n'envoie rien automatiquement.</p>
+    <p class="demo-note">Maquette de démonstration non contractuelle, réalisée à partir des informations publiques de Papot Agencement (site papot.eu et plaquette de présentation). Toutes les photos sont des photos réelles de l'entreprise, issues de sa plaquette et de son site&nbsp;; les légendes génériques («&nbsp;comptoir bois&nbsp;», «&nbsp;boutique de créateurs&nbsp;»…) sont à confirmer par l'entreprise. Couleurs et typographies approchées d'après le logo et la plaquette, ajustables. Le formulaire «&nbsp;Votre projet&nbsp;» prépare un e-mail&nbsp;: il n'envoie rien automatiquement.</p>
   </div>
 </footer>
 
@@ -624,7 +683,7 @@ footer a{color:#fff}
       else{const on=o.getAttribute('aria-pressed')!=='true';o.setAttribute('aria-pressed',on);state[key]=[...g.querySelectorAll('[aria-pressed="true"]')].map(x=>x.dataset.v);setR(key,state[key].join(', '))}
     }})});
   const surf=document.getElementById('surf'),so=document.getElementById('surfOut');
-  surf.oninput=()=>{state.surf=+surf.value;const v=surf.value>=400?'400 m² et plus':surf.value+' m²';so.textContent=v;setR('surf',v)};
+  surf.oninput=()=>{state.surf=+surf.value;const v=surf.value>=400?'400 m² et plus':surf.value+' m²';so.textContent=v;setR('surf',v)};
   function go(n){step=n;qs.forEach(q=>q.classList.toggle('on',+q.dataset.q===n));bars.forEach((b,i)=>b.classList.toggle('on',i<n));
     prev.style.visibility=n>1?'visible':'hidden';next.textContent=n===max?'Préparer ma demande ✉':'Suivant →'}
   prev.onclick=()=>go(Math.max(1,step-1));

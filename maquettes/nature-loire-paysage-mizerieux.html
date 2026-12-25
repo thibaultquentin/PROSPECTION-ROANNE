@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Nature Loire Paysage — Créateur de jardins Feng Shui dans la Loire</title>
 <meta name="description" content="Sylvain Rocle, créateur de jardins à Mizérieux (Loire) : jardins Feng Shui, taille en nuage Niwaki, patios, jardins aromatiques, clôtures et entretien.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,6 +275,25 @@ footer a{color:#cfd8e0;text-decoration:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .r{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#metier,#projet,#realisations{scroll-margin-top:96px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:911px){
+  nav ul{display:none;position:absolute;top:74px;left:0px;right:0px;background:rgb(255, 255, 255);flex-direction:column;padding:20px;gap:16px;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 30px}
+  nav ul.ouvert{display:flex}
+  .burger{display:block}
+  header .btn.cta-nav{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.05em -.13em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie figure figcaption{transform:none}
+}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.galerie figcaption{padding-top:46px;background:linear-gradient(transparent,rgba(13,23,36,.6) 40px,rgba(13,23,36,.86))}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.carte .contenu{left:0;right:0;bottom:0;padding:0 24px 22px;padding-top:64px;background:linear-gradient(transparent,rgba(13,23,36,.5) 58px,rgba(13,23,36,.6))}
 </style>
 <script type="application/ld+json">
 {
@@ -291,6 +311,42 @@ footer a{color:#cfd8e0;text-decoration:none}
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"17:00"}],
   "sameAs":["https://www.facebook.com/sylvain.rocle","https://www.pinterest.fr/sylvainrocle/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -310,7 +366,7 @@ footer a{color:#cfd8e0;text-decoration:none}
         <li><a href="#accueil">Accueil</a></li>
         <li><a href="#metier">Mon métier</a></li>
         <li><a href="#realisations">Mes réalisations</a></li>
-        <li><a href="#qui">Qui suis-je ?</a></li>
+        <li><a href="#qui">Qui suis-je&nbsp;?</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -329,7 +385,7 @@ footer a{color:#cfd8e0;text-decoration:none}
     <p class="lead fade-in">Nous créons votre jardin à votre image.</p>
     <div class="ctas fade-in">
       <a href="#projet" class="btn orange">Préparer mon projet de jardin</a>
-      <a href="tel:+33607244239" class="btn ghost">06 07 24 42 39</a>
+      <a href="tel:+33607244239" class="btn ghost">06&nbsp;07&nbsp;24&nbsp;42&nbsp;39</a>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">Découvrir<i></i></div>
@@ -353,7 +409,7 @@ footer a{color:#cfd8e0;text-decoration:none}
       </article>
       <article class="carte r" tabindex="0">
         <img src="https://www.natureloirepaysage.com/templates/yootheme/cache/46/patio-interieu-zen-01-46524590.jpeg" alt="Patio intérieur zen" loading="lazy">
-        <div class="contenu"><span class="num">03</span><h3>Patio intérieur &amp; création de cour</h3><p>Cours et patios aménagés : terrasse, point d'eau, accessoires, massifs.</p></div>
+        <div class="contenu"><span class="num">03</span><h3>Patio intérieur &amp; création de cour</h3><p>Cours et patios aménagés&nbsp;: terrasse, point d'eau, accessoires, massifs.</p></div>
       </article>
       <article class="carte r" tabindex="0">
         <img src="https://www.natureloirepaysage.com/templates/yootheme/cache/b8/le-romarin-b8a800d6.jpeg" alt="Romarin, plante aromatique" loading="lazy">
@@ -381,7 +437,7 @@ footer a{color:#cfd8e0;text-decoration:none}
     <div class="r">
       <span class="eyebrow">Taille en nuage</span>
       <h2>Le <em>Niwaki</em>, avant et après</h2>
-      <p class="intro">La taille japonaise est ce que l'on nomme couramment la taille en nuage ou niwaki. Elle s'inspire des jardins orientaux de l'époque d'Edo (17ème au 19ème siècle). Elle s'effectue en 3 grandes étapes :</p>
+      <p class="intro">La taille japonaise est ce que l'on nomme couramment la taille en nuage ou niwaki. Elle s'inspire des jardins orientaux de l'époque d'Edo (17ème au 19ème siècle). Elle s'effectue en 3 grandes étapes&nbsp;:</p>
       <ol class="etapes">
         <li>Dégagement du tronc et des branches maîtresses</li>
         <li>Formation des nuages en bout de branches</li>
@@ -415,12 +471,12 @@ footer a{color:#cfd8e0;text-decoration:none}
           <li><b>3</b><em>Vos coordonnées</em></li>
           <li><b>4</b><em>Récapitulatif</em></li>
         </ol>
-        <p class="note">Je travaille sur la région Auvergne-Rhône-Alpes. Première étape : un rendez-vous pour définir vos besoins.</p>
+        <p class="note">Je travaille sur la région Auvergne-Rhône-Alpes. Première étape&nbsp;: un rendez-vous pour définir vos besoins.</p>
       </aside>
       <div class="outil-main">
         <form id="form" onsubmit="return false">
         <div class="etape on" data-e="1">
-          <h4>Que souhaitez-vous créer ?</h4>
+          <h4>Que souhaitez-vous créer&nbsp;?</h4>
           <p class="aide">Plusieurs choix possibles.</p>
           <div class="choix">
             <label><input type="checkbox" name="type" value="Jardin Feng Shui"><span class="c"><img src="https://www.natureloirepaysage.com/templates/yootheme/cache/68/jardin-feng-shui-04-68efa18d.jpeg" alt="" loading="lazy"><span>Jardin Feng Shui</span></span></label>
@@ -443,13 +499,13 @@ footer a{color:#cfd8e0;text-decoration:none}
           <p class="aide">De février à avril et de septembre à novembre, les arbustes et les arbres s'enracinent dans de meilleures conditions, avec une meilleure gestion de l'eau.</p>
           <div class="champ"><label for="surface">Surface approximative</label>
             <div class="pills" id="surface">
-              <label><input type="radio" name="surface" value="Moins de 50 m²"><span>&lt; 50 m²</span></label>
-              <label><input type="radio" name="surface" value="50 à 200 m²" checked><span>50 – 200 m²</span></label>
-              <label><input type="radio" name="surface" value="200 à 500 m²"><span>200 – 500 m²</span></label>
-              <label><input type="radio" name="surface" value="Plus de 500 m²"><span>&gt; 500 m²</span></label>
+              <label><input type="radio" name="surface" value="Moins de 50 m²"><span>&lt; 50&nbsp;m²</span></label>
+              <label><input type="radio" name="surface" value="50 à 200 m²" checked><span>50 – 200&nbsp;m²</span></label>
+              <label><input type="radio" name="surface" value="200 à 500 m²"><span>200 – 500&nbsp;m²</span></label>
+              <label><input type="radio" name="surface" value="Plus de 500 m²"><span>&gt; 500&nbsp;m²</span></label>
             </div>
           </div>
-          <div class="champ"><label>Quand aimeriez-vous lancer les travaux ? <span style="font-weight:400;color:var(--gris)">(cliquez sur un mois)</span></label>
+          <div class="champ"><label>Quand aimeriez-vous lancer les travaux&nbsp;? <span style="font-weight:400;color:var(--gris)">(cliquez sur un mois)</span></label>
             <div class="calendrier" id="cal" role="group" aria-label="Choix du mois"></div>
             <div class="legende"><span><i style="background:rgba(14,83,109,.25)"></i>Période propice</span><span><i style="background:var(--orange)"></i>Votre choix</span><span>● Aujourd'hui</span></div>
             <div class="avis-saison" id="avis" aria-live="polite">Choisissez un mois pour voir si la période convient.</div>
@@ -459,7 +515,7 @@ footer a{color:#cfd8e0;text-decoration:none}
 
         <div class="etape" data-e="3">
           <h4>Vos coordonnées</h4>
-          <p class="aide">Des vidéos ou des photos des lieux à aménager peuvent m'être transmises par mail : vous pourrez les joindre au message préparé à l'étape suivante.</p>
+          <p class="aide">Des vidéos ou des photos des lieux à aménager peuvent m'être transmises par mail&nbsp;: vous pourrez les joindre au message préparé à l'étape suivante.</p>
           <div class="champ"><label for="nom">Nom</label><input type="text" id="nom" autocomplete="name"></div>
           <div class="champ"><label for="tel">Téléphone</label><input type="tel" id="tel" autocomplete="tel"></div>
           <div class="champ"><label for="msg">Votre projet en quelques mots</label><textarea id="msg" placeholder="Ambiance souhaitée, contraintes, envies…"></textarea></div>
@@ -467,7 +523,7 @@ footer a{color:#cfd8e0;text-decoration:none}
 
         <div class="etape" data-e="4">
           <h4>Votre demande est prête</h4>
-          <p class="aide">Voici comment se déroulera la suite :</p>
+          <p class="aide">Voici comment se déroulera la suite&nbsp;:</p>
           <ol class="chrono">
             <li><b>Premier rendez-vous</b> pour définir vos besoins, et étude des lieux par la géobiologie.</li>
             <li><b>Réalisation du projet</b>, croquis à l'appui si nécessaire.</li>
@@ -477,7 +533,7 @@ footer a{color:#cfd8e0;text-decoration:none}
           <div class="recap" id="recap"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
             <a class="btn orange" id="envoyer" href="#">Envoyer par mail (joindre vos photos)</a>
-            <a class="btn sec" href="tel:+33607244239">Ou appeler le 06 07 24 42 39</a>
+            <a class="btn sec" href="tel:+33607244239">Ou appeler le 06&nbsp;07&nbsp;24&nbsp;42&nbsp;39</a>
           </div>
         </div>
         </form>
@@ -494,20 +550,20 @@ footer a{color:#cfd8e0;text-decoration:none}
   <div class="wrap entretien">
     <div class="r">
       <span class="eyebrow">Entretien des espaces verts</span>
-      <h2>Profitez de la <em>déduction fiscale de 50 %</em></h2>
+      <h2>Profitez de la <em>déduction fiscale de 50&nbsp;%</em></h2>
       <p class="intro">Après la création d'un jardin, je peux proposer sur devis un contrat d'entretien de vos espaces verts, ou vous accompagner sur les bons gestes de taille, avec une facturation permettant une réduction d'impôt.</p>
       <p style="margin-top:26px"><a href="#projet" class="btn">Demander un devis d'entretien</a></p>
     </div>
     <div class="simu r">
       <label for="montant">Montant annuel de la prestation (TTC)</label>
-      <div class="montant" id="mAff">800 €</div>
+      <div class="montant" id="mAff">800&nbsp;€</div>
       <input type="range" id="montant" min="100" max="5000" step="50" value="800">
       <div class="lignes">
-        <div><span>Prestation TTC</span><span id="l1">800 €</span></div>
-        <div><span>Déduction fiscale (50 %)</span><span id="l2">− 400 €</span></div>
-        <div class="total"><span>Coût réel pour vous</span><span id="l3">400 €</span></div>
+        <div><span>Prestation TTC</span><span id="l1">800&nbsp;€</span></div>
+        <div><span>Déduction fiscale (50&nbsp;%)</span><span id="l2">− 400&nbsp;€</span></div>
+        <div class="total"><span>Coût réel pour vous</span><span id="l3">400&nbsp;€</span></div>
       </div>
-      <small>Calcul indicatif à partir du taux de 50 % annoncé sur le site actuel. Le montant exact dépend de votre devis et de votre situation fiscale.</small>
+      <small>Calcul indicatif à partir du taux de 50&nbsp;% annoncé sur le site actuel. Le montant exact dépend de votre devis et de votre situation fiscale.</small>
     </div>
   </div>
 </section>
@@ -537,11 +593,11 @@ footer a{color:#cfd8e0;text-decoration:none}
       <div class="depuis"><span>Depuis<br>2009</span></div>
     </div>
     <div class="r">
-      <span class="eyebrow">Qui suis-je ?</span>
+      <span class="eyebrow">Qui suis-je&nbsp;?</span>
       <h2>Créateur de <em>Jardins Feng Shui</em></h2>
-      <p class="intro">Tout a commencé en 2009. Ma philosophie : le lâcher prise, la convivialité, l'ancrage.</p>
-      <blockquote>« Un jardin que l'on crée soi-même est lié à notre histoire personnelle […] il constitue une sorte d'autobiographie non écrite mais néanmoins réelle. »<cite>Alfred Austin (1835-1913)</cite></blockquote>
-      <p>Appropriez-vous votre jardin ! Nous créons votre jardin à votre image.</p>
+      <p class="intro">Tout a commencé en 2009. Ma philosophie&nbsp;: le lâcher prise, la convivialité, l'ancrage.</p>
+      <blockquote>«&nbsp;Un jardin que l'on crée soi-même est lié à notre histoire personnelle […] il constitue une sorte d'autobiographie non écrite mais néanmoins réelle.&nbsp;»<cite>Alfred Austin (1835-1913)</cite></blockquote>
+      <p>Appropriez-vous votre jardin&nbsp;! Nous créons votre jardin à votre image.</p>
       <p class="signature">Montrez-moi votre jardin et je vous dirai qui vous êtes.</p>
     </div>
   </div>
@@ -554,11 +610,11 @@ footer a{color:#cfd8e0;text-decoration:none}
       <h2>Questions <em>fréquemment posées</em></h2>
     </div>
     <div class="faq r">
-      <details><summary>Quelle zone géographique couvrez-vous ?</summary><p>Je travaille sur la région Auvergne-Rhône-Alpes.</p></details>
-      <details><summary>Peut-on avoir un suivi de mon jardin avec le paysagiste ?</summary><ul><li>Je peux proposer sur devis un contrat d'entretien de vos espaces verts avec déduction fiscale.</li><li>Je peux vous accompagner avec une offre personnalisée aux bons gestes de taille et à une meilleure gestion de l'entretien de votre jardin, avec une facturation permettant une réduction d'impôt.</li></ul></details>
-      <details><summary>Comment puis-je vous envoyer des photos ou vidéos de mon jardin ?</summary><p>Par mail, à <a href="mailto:contact@natureloirepaysage.com">contact@natureloirepaysage.com</a> — ou directement depuis l'outil « Préparer mon projet » ci-dessus.</p></details>
-      <details><summary>Comment se déroule un projet de jardin ?</summary><p>Un premier rendez-vous pour définir vos besoins, une étude des lieux par la géobiologie, la réalisation du projet (croquis à l'appui si nécessaire), un deuxième rendez-vous pour étudier le projet définitif, puis la réalisation.</p></details>
-      <details><summary>Quelles sont les périodes les plus propices pour réaliser un jardin ?</summary><p>De février à avril et de septembre à novembre : les arbustes et les arbres s'enracinent dans de meilleures conditions, et la gestion de l'eau est plus simple.</p></details>
+      <details><summary>Quelle zone géographique couvrez-vous&nbsp;?</summary><p>Je travaille sur la région Auvergne-Rhône-Alpes.</p></details>
+      <details><summary>Peut-on avoir un suivi de mon jardin avec le paysagiste&nbsp;?</summary><ul><li>Je peux proposer sur devis un contrat d'entretien de vos espaces verts avec déduction fiscale.</li><li>Je peux vous accompagner avec une offre personnalisée aux bons gestes de taille et à une meilleure gestion de l'entretien de votre jardin, avec une facturation permettant une réduction d'impôt.</li></ul></details>
+      <details><summary>Comment puis-je vous envoyer des photos ou vidéos de mon jardin&nbsp;?</summary><p>Par mail, à <a href="mailto:contact@natureloirepaysage.com">contact@natureloirepaysage.com</a> — ou directement depuis l'outil «&nbsp;Préparer mon projet&nbsp;» ci-dessus.</p></details>
+      <details><summary>Comment se déroule un projet de jardin&nbsp;?</summary><p>Un premier rendez-vous pour définir vos besoins, une étude des lieux par la géobiologie, la réalisation du projet (croquis à l'appui si nécessaire), un deuxième rendez-vous pour étudier le projet définitif, puis la réalisation.</p></details>
+      <details><summary>Quelles sont les périodes les plus propices pour réaliser un jardin&nbsp;?</summary><p>De février à avril et de septembre à novembre&nbsp;: les arbustes et les arbres s'enracinent dans de meilleures conditions, et la gestion de l'eau est plus simple.</p></details>
     </div>
   </div>
 </section>
@@ -570,8 +626,8 @@ footer a{color:#cfd8e0;text-decoration:none}
       <h2>Je me ferai un plaisir de répondre à toutes vos questions</h2>
     </div>
     <div class="contact-grid">
-      <div class="bloc r"><h3>Appelez-moi</h3><p><a href="tel:+33607244239">+33 (0)6 07 24 42 39</a></p><p style="margin-top:10px">Lundi au vendredi<br>7h30 à 12h30 – 14h00 à 17h00<br>Samedi - Dimanche : fermé</p></div>
-      <div class="bloc r"><h3>Écrivez-moi</h3><p><a href="mailto:contact@natureloirepaysage.com">contact@natureloirepaysage.com</a></p><p style="margin-top:10px">Photos et vidéos de vos extérieurs bienvenues.</p></div>
+      <div class="bloc r"><h3>Appelez-moi</h3><p><a href="tel:+33607244239">+33 (0)6 07 24 42 39</a></p><p style="margin-top:10px">Lundi au vendredi<br>7h30 à 12h30&nbsp;–&#8288;&nbsp;14h00 à 17h00<br>Samedi - Dimanche&nbsp;: fermé</p></div>
+      <div class="bloc r"><h3>Écrivez-moi</h3><p><a href="mailto:contact@natureloirepaysage.com">contact@<wbr>natureloirepaysage.com</a></p><p style="margin-top:10px">Photos et vidéos de vos extérieurs bienvenues.</p></div>
       <div class="bloc r"><h3>Adresse</h3><p>Chemin des étangs<br>42110 Mizérieux<br>Auvergne-Rhône-Alpes</p><p style="margin-top:10px"><a href="https://www.google.com/maps/place/42110+Miz%C3%A9rieux/@45.7909991,4.1558022,15z" target="_blank" rel="noopener">Voir sur la carte →</a></p></div>
     </div>
   </div>
@@ -585,7 +641,7 @@ footer a{color:#cfd8e0;text-decoration:none}
       <div><h4>Création de Jardins</h4><ul><li>Jardins Feng Shui</li><li>Patios et cours intérieures</li><li>Pose de clôture Bois &amp; Métal</li><li>Plantation, taille Niwaki, …</li></ul></div>
       <div><h4>Suivez-moi</h4><ul><li><a href="https://www.facebook.com/sylvain.rocle" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.pinterest.fr/sylvainrocle/" target="_blank" rel="noopener">Pinterest</a></li><li><a href="https://www.linkedin.com/in/sylvain-rocle-178046134/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
     </div>
-    <p class="mention"><strong>Maquette de démonstration</strong>, non contractuelle. Textes, couleurs, polices et toutes les photos sont repris du site actuel natureloirepaysage.com (aucune photo d'illustration extérieure). Le calcul de déduction fiscale est indicatif et reprend le taux de 50 % annoncé sur le site actuel. L'outil « Préparer mon projet » prépare un mail dans la messagerie du visiteur, rien n'est enregistré ni envoyé par cette maquette.</p>
+    <p class="mention"><strong>Maquette de démonstration</strong>, non contractuelle. Textes, couleurs, polices et toutes les photos sont repris du site actuel natureloirepaysage.com (aucune photo d'illustration extérieure). Le calcul de déduction fiscale est indicatif et reprend le taux de 50&nbsp;% annoncé sur le site actuel. L'outil «&nbsp;Préparer mon projet&nbsp;» prépare un mail dans la messagerie du visiteur, rien n'est enregistré ni envoyé par cette maquette.</p>
   </div>
 </footer>
 
@@ -626,7 +682,7 @@ footer a{color:#cfd8e0;text-decoration:none}
   if(!reduit){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){let t=0;const anim=()=>{t+=.02;const v=50+Math.sin(t*2.2)*28*Math.max(0,1-t/2.6);setBA(v);rng.value=v;if(t<2.6)requestAnimationFrame(anim);else{setBA(50);rng.value=50}};anim();io2.disconnect()}},{threshold:.6});io2.observe(ba)}
 
   // Simulateur 50 %
-  const m=document.getElementById('montant'),fmt=n=>n.toLocaleString('fr-FR')+' €';
+  const m=document.getElementById('montant'),fmt=n=>n.toLocaleString('fr-FR')+' €';
   const maj=()=>{const v=+m.value;document.getElementById('mAff').textContent=fmt(v);document.getElementById('l1').textContent=fmt(v);document.getElementById('l2').textContent='− '+fmt(v/2);document.getElementById('l3').textContent=fmt(v/2)};
   m.addEventListener('input',maj);maj();
 

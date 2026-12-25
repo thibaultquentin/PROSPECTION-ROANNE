@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Pépinières de L'Aumance — Pépiniériste dans l'Allier | Cosne-d'Allier</title>
 <meta name="description" content="Pépiniériste producteur à Cosne-d'Allier, près de Montluçon : arbres et arbustes d'ornement, haies, fruitiers, graminées et rosiers Décorosiers, en vente directe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,7 +251,7 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
   .nav ul li a{display:block;padding:.7rem 0}
   .burger{display:block}
   .nav .liste-pill{display:none}
-  .saison{position:static;margin:1rem 0 0;max-width:none}
+  .saison{position:static;margin:1rem 0;max-width:none}
   .hero{min-height:82vh}
   .cards,.plus-grid{grid-template-columns:1fr}
   .foires{grid-template-columns:1fr}
@@ -260,6 +261,16 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
+}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#catalogue,#plus,#productions,#realisations{scroll-margin-top:66px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:911px){
+  .nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;background:rgb(255, 255, 255);flex-direction:column;gap:0px;padding:0.5rem 16px 1rem;border-bottom:1px solid rgb(230, 236, 216)}
+  .nav ul.open{display:flex}
+  .nav ul li a{display:block;padding:0.7rem 0px}
+  .burger{display:block}
+  .nav .liste-pill{display:none}
 }
 </style>
 <script type="application/ld+json">
@@ -279,6 +290,42 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
   "paymentAccepted":"Chèque, espèces, virement",
   "sameAs":["https://www.facebook.com/Pepinieresdelaumance/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -312,7 +359,7 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
     <h1>Pépinières de L'Aumance<small>Pépiniériste dans l'Allier — vente aux particuliers et aux professionnels</small></h1>
     <div class="ctas">
       <a href="#catalogue" class="btn btn-anis">Parcourir le catalogue</a>
-      <a href="tel:+33670021355" class="btn btn-ghost">06 70 02 13 55</a>
+      <a href="tel:+33670021355" class="btn btn-ghost">06&nbsp;70&nbsp;02&nbsp;13&nbsp;55</a>
     </div>
   </div>
   <div class="dots" id="dots" aria-label="Choisir une photo"></div>
@@ -332,14 +379,14 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
     <div class="reveal">
       <h2 class="titre">Les pépinières de L'Aumance</h2>
       <p>Après 10 années d'expérience en tant que responsable de production dans des pépinières de l'Allier et de Touraine, je me suis installé à Cosne-d'Allier en janvier 2014. Après la construction de deux tunnels et la préparation des aires de cultures (hors sol et pleine terre), j'ai débuté la production au printemps 2014.</p>
-      <p>Stéphane Male, votre pépiniériste situé à Cosne-d'Allier, à 50 minutes de Clermont-Ferrand et 20 minutes de Montluçon : 6 000 m² de production en pleine terre, 2 500 m² d'aire de culture hors sol et 1 400 m² de production sous tunnels.</p>
+      <p>Stéphane Male, votre pépiniériste situé à Cosne-d'Allier, à 50 minutes de Clermont-Ferrand et 20 minutes de Montluçon&nbsp;: 6 000&nbsp;m² de production en pleine terre, 2 500&nbsp;m² d'aire de culture hors sol et 1 400&nbsp;m² de production sous tunnels.</p>
       <div class="engagements">
         <span>Sans traitements chimiques</span><span>Arrosages limités grâce au paillage</span><span>Traçabilité des intrants</span><span>Vente directe</span>
       </div>
     </div>
     <div class="photo reveal">
       <img src="https://www.pepinieres-de-laumance.fr/images/home/2.jpg" alt="Aires de culture et tunnel des Pépinières de L'Aumance" loading="lazy">
-      <span class="badge">1 400 m² sous tunnels</span>
+      <span class="badge">1 400&nbsp;m² sous tunnels</span>
     </div>
   </div>
 </section>
@@ -347,7 +394,7 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
 <section class="prods" id="productions">
   <div class="wrap">
     <h2 class="titre reveal">Nos productions</h2>
-    <p class="sous reveal">Les productions sont réparties en deux parties : la pleine terre (arbres d'ornement et plantes de haies en racines nues ou en mottes, de novembre à mars) et le hors sol, environ 15 000 conteneurs pour plus de 300 variétés.</p>
+    <p class="sous reveal">Les productions sont réparties en deux parties&nbsp;: la pleine terre (arbres d'ornement et plantes de haies en racines nues ou en mottes, de novembre à mars) et le hors sol, environ 15 000 conteneurs pour plus de 300 variétés.</p>
     <div class="cards">
       <a class="card reveal" href="#catalogue" data-go="Petits fruits">
         <div class="im"><img src="https://www.pepinieres-de-laumance.fr/images/home/3.jpg" alt="Arbustes fruitiers en conteneurs" loading="lazy"></div>
@@ -400,7 +447,7 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
         </div>
         <p class="resultat" id="res" aria-live="polite"></p>
         <div class="plantes" id="plantes"></div>
-        <p class="legende">C3L, C4L… : conteneur de 3, 4… litres. Hauteurs en centimètres (ex. 60/80). Liste extraite des documents « Arbres et arbustes d'ornements » et « Petits fruits » publiés sur le site, à mettre à jour par la pépinière.</p>
+        <p class="legende">C3L, C4L…&nbsp;: conteneur de 3, 4… litres. Hauteurs en centimètres (ex. 60/80). Liste extraite des documents «&nbsp;Arbres et arbustes d'ornements&nbsp;» et «&nbsp;Petits fruits&nbsp;» publiés sur le site, à mettre à jour par la pépinière.</p>
       </div>
 
       <aside class="panier" id="panier" aria-label="Ma liste de plantes">
@@ -423,7 +470,7 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
 
 <section class="calendrier" id="saisons">
   <div class="wrap">
-    <h2 class="titre reveal">Quand acheter quoi ?</h2>
+    <h2 class="titre reveal">Quand acheter quoi&nbsp;?</h2>
     <p class="sous reveal">Les arbres d'ornement et les plantes de haies de pleine terre sont conditionnés en racines nues ou en mottes pour une commercialisation de novembre à mars. Les conteneurs se plantent toute l'année, hors périodes de gel et de forte chaleur.</p>
     <div class="mois reveal" id="mois"></div>
     <div class="leg"><span><i style="background:var(--vert-logo)"></i>Racines nues & mottes</span><span><i style="background:var(--orange)"></i>Conteneurs</span><span><i style="outline:2px solid #fff;background:transparent"></i>Mois en cours</span></div>
@@ -434,12 +481,12 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
   <div class="wrap">
     <h2 class="titre reveal">Nos petits plus</h2>
     <div class="plus-grid">
-      <div class="plus reveal"><div class="ic">🌱</div><h3>Terreau et poterie décorative</h3><ul><li>Terreau professionnel en sacs de 50 et 70 litres</li><li>Terre de bruyère en sacs de 50 litres</li><li>Corne broyée en 5 kg</li></ul></div>
-      <div class="plus reveal"><div class="ic">🍂</div><h3>Paillage en sacs ou en vrac</h3><ul><li>Paillage de chanvre en 20 kg</li><li>Plaquettes de peuplier, miscanthus, pouzzolane en vrac</li><li>Tuteurs en pin (2 et 2,50 m), toile hors sol et agrafes</li></ul></div>
+      <div class="plus reveal"><div class="ic">🌱</div><h3>Terreau et poterie décorative</h3><ul><li>Terreau professionnel en sacs de 50 et 70 litres</li><li>Terre de bruyère en sacs de 50 litres</li><li>Corne broyée en 5&nbsp;kg</li></ul></div>
+      <div class="plus reveal"><div class="ic">🍂</div><h3>Paillage en sacs ou en vrac</h3><ul><li>Paillage de chanvre en 20&nbsp;kg</li><li>Plaquettes de peuplier, miscanthus, pouzzolane en vrac</li><li>Tuteurs en pin (2 et 2,50 m), toile hors sol et agrafes</li></ul></div>
       <div class="plus reveal"><div class="ic">📋</div><h3>Conseils & devis gratuits</h3><p>Conseils de plantation et devis gratuits, pour les particuliers comme pour les professionnels.</p></div>
       <div class="plus reveal"><div class="ic">🚚</div><h3>Livraison</h3><p>Livraison gratuite à partir d'un certain montant.</p></div>
       <div class="plus reveal"><div class="ic">🎪</div><h3>Location de plantes</h3><p>Pour l'organisation de vos événements, location de plantes possible à la journée ou sur le week-end.</p></div>
-      <div class="plus reveal"><div class="ic">🌹</div><h3>Rosiers Décorosiers®</h3><p>Producteur agréé depuis 2017 : rosiers rustiques, floraison de mai aux premières gelées.</p></div>
+      <div class="plus reveal"><div class="ic">🌹</div><h3>Rosiers Décorosiers®</h3><p>Producteur agréé depuis 2017&nbsp;: rosiers rustiques, floraison de mai aux premières gelées.</p></div>
     </div>
 
     <div class="foires reveal">
@@ -447,7 +494,7 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
       <ul>
         <li>Jenzat</li><li>Les jardins de la Croze — Billom (63)</li><li>Château d'Ainay-le-Vieil (18)</li><li>Rocles (03) — Fête des Bisons</li><li>Souvigny</li>
       </ul>
-      <p class="note">Les dates affichées sur le site actuel datent de 2023-2024 : ce bloc est prévu pour annoncer les prochaines dates, mises à jour en quelques secondes.</p>
+      <p class="note">Les dates affichées sur le site actuel datent de 2023-&#8288;2024&nbsp;: ce bloc est prévu pour annoncer les prochaines dates, mises à jour en quelques secondes.</p>
     </div>
   </div>
 </section>
@@ -457,8 +504,8 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
     <div class="photo reveal"><img src="https://www.pepinieres-de-laumance.fr/images/home/4.jpg" alt="Massif de rosiers Décorosiers" loading="lazy"></div>
     <div class="reveal">
       <h2 class="titre">Producteur de rosiers agréé DECOROSIERS®</h2>
-      <p>Producteur agréé depuis 2017, les Pépinières de L'Aumance sont spécialisées dans la production de rosiers DECOROSIERS®. Rustiques et adaptables à tout type de sol, ils ont une floraison abondante de mai jusqu'aux premières gelées : le choix idéal pour vos talus, massifs et bordures.</p>
-      <p><b>Les rosiers Voluptia</b> : rosier remontant arbustif, fleurs doubles parfumées, résistance naturelle aux maladies, entretien minimum et floraison longue durée. Production française.</p>
+      <p>Producteur agréé depuis 2017, les Pépinières de L'Aumance sont spécialisées dans la production de rosiers DECOROSIERS®. Rustiques et adaptables à tout type de sol, ils ont une floraison abondante de mai jusqu'aux premières gelées&nbsp;: le choix idéal pour vos talus, massifs et bordures.</p>
+      <p><b>Les rosiers Voluptia</b>&nbsp;: rosier remontant arbustif, fleurs doubles parfumées, résistance naturelle aux maladies, entretien minimum et floraison longue durée. Production française.</p>
       <div class="logos"><img src="https://www.pepinieres-de-laumance.fr/images/logo/decorosiers.jpg" alt="Décorosiers" loading="lazy"><img src="https://www.pepinieres-de-laumance.fr/images/logo/voluptia.jpg" alt="Voluptia" loading="lazy"></div>
       <a href="#contact" class="btn btn-vert" style="margin-top:1.4rem">Demander les variétés disponibles</a>
     </div>
@@ -481,12 +528,12 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
       <h3>Venir à la pépinière</h3>
       <dl>
         <dt>Adresse</dt><dd>Rue du Colombier<br>03430 Cosne-d'Allier</dd>
-        <dt>Téléphone</dt><dd><a href="tel:+33670021355">06 70 02 13 55</a></dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33670021355">06&nbsp;70&nbsp;02&nbsp;13&nbsp;55</a></dd>
         <dt>E-mail</dt><dd><a href="mailto:stephanemale@club-internet.fr">stephanemale@club-internet.fr</a></dd>
-        <dt>Horaires</dt><dd>Du mardi au samedi : 9h à 12h et 14h à 18h.<br><small>Les horaires sont variables selon la saison.</small></dd>
+        <dt>Horaires</dt><dd>Du mardi au samedi&nbsp;: 9h à 12h et 14h à 18h.<br><small>Les horaires sont variables selon la saison.</small></dd>
       </dl>
       <span class="ouvert" id="ouvert"><i></i><span>…</span></span>
-      <p class="paiement">Moyens de paiement : chèque, espèces, virement.</p>
+      <p class="paiement">Moyens de paiement&nbsp;: chèque, espèces, virement.</p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem">
         <a class="btn btn-anis" href="https://www.google.com/maps/search/?api=1&query=Rue+du+Colombier+03430+Cosne-d'Allier" target="_blank" rel="noopener">Itinéraire</a>
         <a class="btn btn-ghost" href="https://www.facebook.com/Pepinieresdelaumance/" target="_blank" rel="noopener">Facebook</a>
@@ -503,9 +550,9 @@ footer .mention{margin-top:1.2rem;font-size:.78rem;color:#9fb08a;max-width:90ch}
   <div class="wrap">
     <div class="row">
       <span><b>Pépinières de L'Aumance</b> — Stéphane Male, pépiniériste à Cosne-d'Allier (03)</span>
-      <span>© 2026 · Mentions légales · Données personnelles</span>
+      <span>Mentions légales · Données personnelles</span>
     </div>
-    <p class="mention">Maquette de démonstration, non contractuelle. Textes, chiffres, horaires, services et variétés repris du site actuel pepinieres-de-laumance.fr et de ses listes PDF (sélection non exhaustive ; disponibilités à confirmer par la pépinière). Toutes les photos et logos sont ceux déjà publiés sur le site actuel ; aucune photo d'illustration n'est utilisée. Couleurs et polices reprises du site actuel (verts du logo, police Courgette), ajustables en quelques lignes. Aucun tarif n'est affiché : les prix restent sur demande. Les dates des prochaines foires sont à fournir.</p>
+    <p class="mention">Maquette de démonstration, non contractuelle. Textes, chiffres, horaires, services et variétés repris du site actuel pepinieres-de-laumance.fr et de ses listes PDF (sélection non exhaustive&nbsp;; disponibilités à confirmer par la pépinière). Toutes les photos et logos sont ceux déjà publiés sur le site actuel&nbsp;; aucune photo d'illustration n'est utilisée. Couleurs et polices reprises du site actuel (verts du logo, police Courgette), ajustables en quelques lignes. Aucun tarif n'est affiché&nbsp;: les prix restent sur demande. Les dates des prochaines foires sont à fournir.</p>
   </div>
 </footer>
 

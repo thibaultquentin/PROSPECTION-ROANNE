@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Cache-Cache — Lingerie et mode enfant à La Clayette | Sud Brionnais</title>
 <meta name="description" content="Boutique Cache-Cache à La Clayette depuis 1994 : lingerie féminine, lingerie de nuit, sous-vêtements hommes et vêtements enfants 0-12 ans. Conseil personnalisé.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,8 @@
   --ease:cubic-bezier(.22,.8,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--corail);outline-offset:3px;border-radius:4px}
@@ -233,7 +234,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
 @media (max-width:1250px){.status{display:none}}
 @media (max-width:1100px){.menu{gap:14px;font-size:.74rem}}
 @media (max-width:960px){
-  .menu{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:#fff;flex-direction:column;padding:90px 30px;gap:20px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-20px 0 40px rgba(0,0,0,.1)}
+  .menu{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:#fff;flex-direction:column;padding:90px 30px;gap:20px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-20px 0 40px rgba(0,0,0,.1)}
   .menu.open{transform:none;visibility:visible}
   .burger{display:block;z-index:70}
   .status{display:none}
@@ -258,6 +259,10 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(42,24,41,.4) 38%,rgba(42,24,41,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(42,24,41,.44)}}
+.hero .since{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -279,6 +284,42 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
  "paymentAccepted":"Carte cadeau, tickets Cadhoc, Kadéos"
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -298,7 +339,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
     </ul>
     <div class="nav-right">
       <span class="status" id="status"><i></i><span>…</span></span>
-      <a class="tel" href="tel:+33385268190">03 85 26 81 90</a>
+      <a class="tel" href="tel:+33385268190">03&nbsp;85&nbsp;26&nbsp;81&nbsp;90</a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -326,7 +367,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
 <div class="strip">
   <div class="wrap">
     <div><b>1994</b>Boutique ouverte à La Clayette</div>
-    <div><b>0 – 12 ans</b>Petit Bateau &amp; Mayoral</div>
+    <div><b>0 – 12&nbsp;ans</b>Petit Bateau &amp; Mayoral</div>
     <div><b>Carte</b>de fidélité proposée</div>
     <div><b>Cadeau</b>Carte du montant de votre choix</div>
   </div>
@@ -340,7 +381,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
     </div>
     <div class="reveal">
       <span class="kicker">Cache-Cache</span>
-      <h2 class="h2">Séverine Bonin vous accueille dans sa boutique à La Clayette !</h2>
+      <h2 class="h2">Séverine Bonin vous accueille dans sa boutique à La Clayette&nbsp;!</h2>
       <p class="lead">Depuis 1994, Séverine Bonin vous propose un large choix en lingerie et lingerie de nuit, dans une sélection de marques renommées. Durant toutes ces années, elle a acquis une solide expérience lui permettant de vous conseiller pour le choix le mieux adapté à votre morphologie.</p>
       <ul>
         <li>Écoute client</li>
@@ -367,7 +408,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
       <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/images/btn1.jpg" alt="Lingerie féminine"></div>
       <div class="panel-tx">
         <h3>Lingerie</h3>
-        <p><strong>Le confort et la beauté, à tout prix !</strong> Un large choix de lingerie de marque pour vous embellir, de jour comme de nuit. Vous pouvez bien évidemment essayer divers articles pour trouver le modèle et la taille qui s'adaptent à votre morphologie et à votre style.</p>
+        <p><strong>Le confort et la beauté, à tout prix&nbsp;!</strong> Un large choix de lingerie de marque pour vous embellir, de jour comme de nuit. Vous pouvez bien évidemment essayer divers articles pour trouver le modèle et la taille qui s'adaptent à votre morphologie et à votre style.</p>
         <div class="chips"><span>Soutiens-gorge avec ou sans armatures</span><span>Culottes</span><span>Bas</span><span>Porte-jarretelles</span><span>Gainants</span></div>
         <p class="panel-brands">Simone Pérèle, Chantelle, Empreinte, Triumph, Playtex, Sloggi, Rosepomme…</p>
         <a href="#taille" class="btn btn-corail" style="margin-top:18px">Calculer ma taille</a>
@@ -377,8 +418,8 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
       <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/galerie/crop/img_0229-3ef815416f77.jpeg" alt="Vêtements enfants en boutique"></div>
       <div class="panel-tx">
         <h3>Vêtements enfants</h3>
-        <p>Un large choix de vêtements enfants, garçons et filles, de 0 à 12 ans. Les marques Petit Bateau &amp; Mayoral habillent les enfants avec des articles de qualité, solides et confortables.</p>
-        <div class="chips"><span>Vêtements 0-12 ans</span><span>Sous-vêtements enfants</span><span>Pyjamas</span><span>Doudous</span><span>Chaussettes &amp; collants</span></div>
+        <p>Un large choix de vêtements enfants, garçons et filles, de 0 à 12&nbsp;ans. Les marques Petit Bateau &amp; Mayoral habillent les enfants avec des articles de qualité, solides et confortables.</p>
+        <div class="chips"><span>Vêtements 0-12&nbsp;ans</span><span>Sous-vêtements enfants</span><span>Pyjamas</span><span>Doudous</span><span>Chaussettes &amp; collants</span></div>
         <p class="panel-brands">Petit Bateau, Mayoral</p>
       </div>
     </div>
@@ -386,7 +427,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
       <div class="panel-img"><img src="https://www.lingerie-laclayette.fr/images/btn3.jpg" alt="Lingerie de nuit"></div>
       <div class="panel-tx">
         <h3>Lingerie de nuit</h3>
-        <p>Pour passer une bonne nuit, il est essentiel de se sentir bien à l'aise dans ses vêtements ! Plus ou moins légère en fonction des saisons, la lingerie de nuit est avant tout confortable, douce et agréable à porter.</p>
+        <p>Pour passer une bonne nuit, il est essentiel de se sentir bien à l'aise dans ses vêtements&nbsp;! Plus ou moins légère en fonction des saisons, la lingerie de nuit est avant tout confortable, douce et agréable à porter.</p>
         <div class="chips"><span>Pyjamas</span><span>Chemises de nuit</span><span>Nuisettes</span><span>Déshabillés</span><span>Liquettes</span></div>
       </div>
     </div>
@@ -406,17 +447,17 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
   <div class="wrap">
     <span class="kicker reveal">Avant de venir</span>
     <h2 class="h2 reveal">Trouver ma taille, préparer mon essayage</h2>
-    <p class="lead reveal" style="margin-bottom:40px">Deux mesures au mètre ruban suffisent pour avoir une idée de votre taille. Ensuite, choisissez un moment pour venir essayer : Séverine prépare quelques modèles adaptés avant votre arrivée.</p>
+    <p class="lead reveal" style="margin-bottom:40px">Deux mesures au mètre ruban suffisent pour avoir une idée de votre taille. Ensuite, choisissez un moment pour venir essayer&nbsp;: Séverine prépare quelques modèles adaptés avant votre arrivée.</p>
     <div class="outil-grid">
       <div class="card reveal" id="calc">
         <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
         <div class="field">
-          <label for="tdp">Tour de dessous de poitrine <output id="o-tdp">75 cm</output></label>
+          <label for="tdp">Tour de dessous de poitrine <output id="o-tdp">75&nbsp;cm</output></label>
           <input type="range" id="tdp" min="60" max="120" value="75">
           <small>Mètre ruban bien à plat, juste sous la poitrine, sans serrer.</small>
         </div>
         <div class="field">
-          <label for="tp">Tour de poitrine <output id="o-tp">91 cm</output></label>
+          <label for="tp">Tour de poitrine <output id="o-tp">91&nbsp;cm</output></label>
           <input type="range" id="tp" min="70" max="150" value="91">
           <small>Au niveau de la pointe des seins, sans comprimer.</small>
         </div>
@@ -431,7 +472,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
         <div class="result" aria-live="polite">
           <div class="size" id="size">75C<small>taille indicative</small></div>
           <p id="size-tx">Bonnet C sur un tour de dos 75.</p>
-          <div class="tip" id="tip">La taille varie d'une marque à l'autre : l'essayage en boutique reste la meilleure façon de valider.</div>
+          <div class="tip" id="tip">La taille varie d'une marque à l'autre&nbsp;: l'essayage en boutique reste la meilleure façon de valider.</div>
         </div>
       </div>
 
@@ -449,7 +490,7 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
           <a class="btn btn-corail" id="send" href="#">Envoyer ma demande</a>
           <button class="btn btn-ghost" id="ics" type="button">Ajouter à mon agenda</button>
         </div>
-        <p class="note">La demande part par mail à la boutique avec votre taille calculée ; Séverine confirme le créneau. Vous pouvez aussi appeler au 03 85 26 81 90.</p>
+        <p class="note">La demande part par mail à la boutique avec votre taille calculée&nbsp;; Séverine confirme le créneau. Vous pouvez aussi appeler au 03&nbsp;85&nbsp;26&nbsp;81&nbsp;90.</p>
       </div>
     </div>
   </div>
@@ -462,13 +503,13 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
     <div class="promo-grid">
       <article class="offer reveal">
         <img src="https://www.lingerie-laclayette.fr/galerie/crop/48501vno-48530vno-0494-ah26-l-full-bd-9fe8593a8a33.jpg" alt="Ensemble grand maintien dentelle">
-        <div><span class="tag">– 10 %</span>
-          <p>Soutien-gorge armatures grand maintien, disponible du D à G : <s>96 €</s> <strong>86,40 €</strong><br>Tanga : <s>52,80 €</s> <strong>47,50 €</strong></p></div>
+        <div><span class="tag">– 10&nbsp;%</span>
+          <p>Soutien-gorge armatures grand maintien, disponible du D à G&nbsp;: <s>96&nbsp;€</s> <strong>86,40&nbsp;€</strong><br>Tanga&nbsp;: <s>52,80&nbsp;€</s> <strong>47,50&nbsp;€</strong></p></div>
       </article>
       <article class="offer reveal">
         <img src="https://www.lingerie-laclayette.fr/galerie/crop/48507vno-48540vno-1-0156-e-lb-web-fa83a11a198d.jpg" alt="Ensemble sans armatures dentelle">
-        <div><span class="tag">– 10 %</span>
-          <p>Soutien-gorge sans armatures T.1 à T.5 : <s>91,20 €</s> <strong>82,10 €</strong><br>Shorty : <s>59,50 €</s> <strong>53,55 €</strong></p></div>
+        <div><span class="tag">– 10&nbsp;%</span>
+          <p>Soutien-gorge sans armatures T.1 à T.5&nbsp;: <s>91,20&nbsp;€</s> <strong>82,10&nbsp;€</strong><br>Shorty&nbsp;: <s>59,50&nbsp;€</s> <strong>53,55&nbsp;€</strong></p></div>
       </article>
     </div>
     <div class="services">
@@ -516,13 +557,13 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
 <section id="contact">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <span class="kicker">Où nous trouver ?</span>
+      <span class="kicker">Où nous trouver&nbsp;?</span>
       <h2 class="h2">Venez nous rendre visite</h2>
       <p>Nous sommes à votre écoute et là pour vous conseiller dans votre choix.</p>
       <p style="margin-top:16px"><strong>Cache-Cache</strong><br>2, rue du Château<br>71800 La Clayette</p>
       <ul class="hours" id="hours"></ul>
       <div class="hero-ctas">
-        <a href="tel:+33385268190" class="btn btn-corail">03 85 26 81 90</a>
+        <a href="tel:+33385268190" class="btn btn-corail">03&nbsp;85&nbsp;26&nbsp;81&nbsp;90</a>
         <a href="mailto:sev.cache-cache@orange.fr" class="btn btn-ghost">sev.cache-cache@orange.fr</a>
       </div>
       <p class="paiements">Carte de fidélité · Carte cadeau · Tickets Cadhoc et Kadéos acceptés</p>
@@ -536,10 +577,10 @@ footer{background:var(--aubergine-dk);color:#d9c6d7;padding:44px 0 30px;font-siz
   <div class="wrap">
     <div class="foot">
       <img src="https://www.lingerie-laclayette.fr/images/logo.png" alt="Cache-Cache">
-      <span>Lingerie · Lingerie de nuit · Hommes · Vêtements enfants 0-12 ans</span>
-      <a href="tel:+33385268190" style="color:#fff;font-weight:700;text-decoration:none">03 85 26 81 90</a>
+      <span>Lingerie · Lingerie de nuit · Hommes · Vêtements enfants 0-12&nbsp;ans</span>
+      <a href="tel:+33385268190" style="color:#fff;font-weight:700;text-decoration:none">03&nbsp;85&nbsp;26&nbsp;81&nbsp;90</a>
     </div>
-    <p class="mention">Maquette de démonstration non contractuelle réalisée pour la boutique Cache-Cache (EI, La Clayette). Textes, horaires, prix et marques repris du site actuel lingerie-laclayette.fr ; prix des bonnes affaires à mettre à jour selon les offres en cours. Toutes les photos et logos proviennent du site actuel de la boutique (aucune photo d'illustration ajoutée). Couleurs relevées à l'écran et ajustables. Le calcul de taille est indicatif (grille française courante) et ne remplace pas l'essayage ; la demande d'essayage est une démonstration (envoi par mail, sans réservation automatique).</p>
+    <p class="mention">Maquette de démonstration non contractuelle réalisée pour la boutique Cache-Cache (EI, La Clayette). Textes, horaires, prix et marques repris du site actuel lingerie-laclayette.fr&nbsp;; prix des bonnes affaires à mettre à jour selon les offres en cours. Toutes les photos et logos proviennent du site actuel de la boutique (aucune photo d'illustration ajoutée). Couleurs relevées à l'écran et ajustables. Le calcul de taille est indicatif (grille française courante) et ne remplace pas l'essayage&nbsp;; la demande d'essayage est une démonstration (envoi par mail, sans réservation automatique).</p>
   </div>
 </footer>
 
@@ -583,7 +624,7 @@ function paint(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+
 function calc(){
   paint(tdp);paint(tp);
   const a=+tdp.value,b=+tp.value;
-  $('#o-tdp').textContent=a+' cm';$('#o-tp').textContent=b+' cm';
+  $('#o-tdp').textContent=a+' cm';$('#o-tp').textContent=b+' cm';
   const tour=Math.min(120,Math.max(70,Math.round(a/5)*5));
   const diff=b-a;let i=Math.round((diff-10)/2);i=Math.max(0,Math.min(cups.length-1,i));
   const cup=cups[i];const nt=tour+cup;
@@ -605,7 +646,7 @@ $$('#envie .pill').forEach(p=>p.onclick=()=>{$$('#envie .pill').forEach(x=>x.set
 /* essayage : 5 prochains jours d'ouverture */
 const days=$('#days'),slots=$('#slots');let selDay=null,selSlot=null;
 const list=[];let t=new Date();t.setHours(0,0,0,0);
-while(list.length<5){t=new Date(t.getTime()+864e5);if(H[t.getDay()])list.push(new Date(t))}
+while(list.length<5){t=new Date(t.getTime()+864e5);if(H[t.getDay()]&&![101,501,1225].includes((t.getMonth()+1)*100+t.getDate()))list.push(new Date(t))}
 const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 list.forEach((dt,i)=>{const b=document.createElement('button');b.className='day';b.setAttribute('aria-pressed','false');
   b.innerHTML=`<small>${J[dt.getDay()].slice(0,3)}</small><b>${dt.getDate()}</b><small>${MO[dt.getMonth()]}</small>`;

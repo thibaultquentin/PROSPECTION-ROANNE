@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Cornand — Pâtes artisanales et épicerie fine à Saint-Étienne | Depuis 1919</title>
 <meta name="description" content="Cornand, créateur de pâtes haute couture à Saint-Étienne depuis 1919 : 35 saveurs naturelles, pâtes laminées, pâtes en or et épicerie fine rue Pointe Cadet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,8 +55,8 @@ header.scrolled{border-color:var(--gris-clair);box-shadow:0 6px 24px rgba(0,0,0,
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:2px;background:#000;margin:5px auto;transition:.3s}
 @media (max-width:900px){
-  .menu{position:fixed;inset:74px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);transition:transform .4s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:74px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -208,6 +209,23 @@ footer img{height:70px;width:auto}
   .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#atelier,#boutique,#lignes,#or{scroll-margin-top:76px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .menu{position:fixed;inset:74px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 30px}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.05em -.10em)}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-content::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.36) 38%,rgba(0,0,0,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-content::before{background:rgba(0,0,0,.42)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:40px;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -228,6 +246,42 @@ footer img{height:70px;width:auto}
   ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo">Maquette de démonstration — proposition de refonte du site cornand.fr</div>
@@ -240,7 +294,7 @@ footer img{height:70px;width:auto}
         <li><a href="#maison">La maison</a></li>
         <li><a href="#lignes">Les pâtes haute couture</a></li>
         <li><a href="#atelier">Les recettes</a></li>
-        <li><a href="#or">Les fêtes</a></li>
+        <li><a href="#or">Pâtes en or</a></li>
         <li><a href="#boutique">Les points de vente</a></li>
       </ul>
     </nav>
@@ -267,8 +321,8 @@ footer img{height:70px;width:auto}
 <div class="ribbon">
   <div class="wrap">
     <span class="status"><span class="dot" id="dot"></span><span id="statusTxt">Horaires de la boutique</span></span>
-    <span>Boutique & atelier : <b>5 rue Pointe Cadet, Saint-Étienne</b></span>
-    <span><a href="tel:+33477329045" style="text-decoration:none">04 77 32 90 45</a></span>
+    <span>Boutique & atelier&nbsp;: <b>5 rue Pointe Cadet, Saint-Étienne</b></span>
+    <span><a href="tel:+33477329045" style="text-decoration:none">04&nbsp;77&nbsp;32&nbsp;90&nbsp;45</a></span>
   </div>
 </div>
 
@@ -303,7 +357,7 @@ footer img{height:70px;width:auto}
       </article>
       <article class="card rv d1">
         <div class="ph"><img src="https://www.cornand.fr/data/blocs/img_50_9.jpg" alt="Coffrets de pâtes de la ligne design" loading="lazy"></div>
-        <div class="bd"><h3><small>Ligne design</small>Formats d’exception</h3><p>Obtenues par filage dans des filières en bronze ou en téflon : corolles, gros coudes, ou formats décomplexés. Salades, gâteaux et gratins sont leurs domaines privilégiés.</p></div>
+        <div class="bd"><h3><small>Ligne design</small>Formats d’exception</h3><p>Obtenues par filage dans des filières en bronze ou en téflon&nbsp;: corolles, gros coudes, ou formats décomplexés. Salades, gâteaux et gratins sont leurs domaines privilégiés.</p></div>
       </article>
       <article class="card rv d2">
         <div class="ph"><img src="https://www.cornand.fr/data/blocs/img_47_9.jpg" alt="Pâtes en or 24 carats" loading="lazy"></div>
@@ -316,8 +370,8 @@ footer img{height:70px;width:auto}
 <section class="atelier" id="atelier">
   <div class="wrap">
     <p class="kicker rv">L’atelier des saveurs</p>
-    <h2 class="h2 rv">Quelle pâte <b>êtes-vous ?</b></h2>
-    <p class="lead rv">Choisissez une saison ou une envie de voyage, survolez une saveur pour voir la pâte et son ingrédient, retrouvez les recettes associées, puis composez votre sélection à préparer en boutique.</p>
+    <h2 class="h2 rv">Quelle pâte <b>êtes-vous&nbsp;?</b></h2>
+    <p class="lead rv">Choisissez une saison ou une envie de voyage, survolez ou touchez une saveur pour voir la pâte et son ingrédient, retrouvez les recettes associées, puis composez votre sélection à préparer en boutique.</p>
 
     <div class="filters" role="group" aria-label="Filtrer les saveurs">
       <button class="chip" data-f="all" aria-pressed="true">Les 35 saveurs</button>
@@ -337,9 +391,9 @@ footer img{height:70px;width:auto}
           <img class="pate" id="imgP" alt="">
           <img class="saveur" id="imgG" alt="">
         </div>
-        <p class="duo-hint">Survoler ou toucher l’image : la pâte, puis son ingrédient</p>
+        <p class="duo-hint">Survoler ou toucher l’image&nbsp;: la pâte, puis son ingrédient</p>
         <h3 id="dNom">cèpe</h3>
-        <h4>Pourquoi cette saveur ?</h4>
+        <h4>Pourquoi cette saveur&nbsp;?</h4>
         <p id="dDesc"></p>
         <h4>Recettes associées</h4>
         <ul id="dRec"></ul>
@@ -353,7 +407,7 @@ footer img{height:70px;width:auto}
       <div>
         <h3>Mon coffret de saveurs <span id="count" style="color:var(--jaune)">0/6</span></h3>
         <div class="slots" id="slots"></div>
-        <p class="note">Sélection indicative : la composition et le conditionnement se confirment directement avec la boutique.</p>
+        <p class="note">Sélection indicative&nbsp;: la composition et le conditionnement se confirment directement avec la boutique.</p>
       </div>
       <a class="btn jaune" id="sendBtn" href="#">Demander ce coffret</a>
     </div>
@@ -364,16 +418,16 @@ footer img{height:70px;width:auto}
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <p class="kicker rv">Pour les fêtes</p>
+      <p class="kicker rv">Pour les grandes occasions</p>
       <h2 class="h2 rv">Nous avons osé<br><b>les pâtes en or</b></h2>
-      <p class="rv d1">Fettucine laminées aux œufs, encre de seiche et feuilles d’or alimentaire déposées à la main, pliées en nids plats. Coffret cristal de 8 nids, 175 g. Suggestions pour des plats de fêtes inoubliables :</p>
+      <p class="rv d1">Fettucine laminées aux œufs, encre de seiche et feuilles d’or alimentaire déposées à la main, pliées en nids plats. Coffret cristal de 8 nids, 175 g. Suggestions pour des plats de fêtes inoubliables&nbsp;:</p>
       <div class="recipes rv d2">
         <span>Noix de Saint-Jacques sur nids de fettucine</span>
         <span>Fricassée de volaille de Bresse aux morilles et trompettes de mort</span>
         <span>Huîtres chaudes à la nori</span>
         <span>Médaillons de lotte sauce ciboulette</span>
       </div>
-      <p class="rv d2" style="margin-top:1.6rem"><a class="btn jaune" href="#boutique">Réserver pour les fêtes</a></p>
+      <p class="rv d2" style="margin-top:1.6rem"><a class="btn jaune" href="#boutique">Réserver un coffret</a></p>
     </div>
     <img class="box rv" src="https://www.cornand.fr/data/photos/coffrets/coffret_150_g.png" alt="Coffret cristal de pâtes en or" loading="lazy">
   </div>
@@ -384,7 +438,7 @@ footer img{height:70px;width:auto}
     <p class="kicker rv" style="color:var(--brique)">Entreprise responsable</p>
     <h2 class="h2 rv">Une production <b>artisanale française</b></h2>
     <div class="engage">
-      <div class="rv"><h3>Fabriqué en France</h3><p>Notre production est entièrement réalisée en France ; matières premières et emballages sont à 99 % français. Seuls le safran, les épices et l’encre de seiche viennent d’ailleurs.</p></div>
+      <div class="rv"><h3>Fabriqué en France</h3><p>Notre production est entièrement réalisée en France&nbsp;; matières premières et emballages sont à 99&nbsp;% français. Seuls le safran, les épices et l’encre de seiche viennent d’ailleurs.</p></div>
       <div class="rv d1"><h3>Des saveurs naturelles</h3><p>Le laminage permet l’emploi d’ingrédients de saveurs naturels non micronisés, impossibles à utiliser dans les filières d’extrusion.</p></div>
       <div class="rv d2"><h3>Un acteur de la cité</h3><p>Implantée depuis 1919 en plein centre historique de Saint-Étienne, la boutique participe à l’animation du quartier.</p></div>
     </div>
@@ -398,20 +452,20 @@ footer img{height:70px;width:auto}
       <h2 class="h2 rv">Épicerie fine,<br><b>rue Pointe Cadet</b></h2>
       <p class="lead rv">Nos pâtes, nos coffrets et notre sélection d’épicerie fine vous attendent au cœur du centre historique.</p>
       <table class="horaires rv" id="horaires" aria-label="Horaires d’ouverture">
-        <tr data-d="1"><td>Lundi</td><td>14h30 – 19h00</td></tr>
-        <tr data-d="2"><td>Mardi</td><td>8h30 – 12h30 · 14h30 – 19h30</td></tr>
-        <tr data-d="3"><td>Mercredi</td><td>8h30 – 12h30 · 14h30 – 19h30</td></tr>
-        <tr data-d="4"><td>Jeudi</td><td>8h30 – 12h30 · 14h30 – 19h30</td></tr>
-        <tr data-d="5"><td>Vendredi</td><td>8h30 – 12h30 · 14h30 – 19h30</td></tr>
-        <tr data-d="6"><td>Samedi</td><td>8h30 – 12h30 · 14h30 – 19h30</td></tr>
+        <tr data-d="1"><td>Lundi</td><td>14h30&nbsp;–&#8288;&nbsp;19h00</td></tr>
+        <tr data-d="2"><td>Mardi</td><td>8h30&nbsp;–&#8288;&nbsp;12h30 · 14h30&nbsp;–&#8288;&nbsp;19h30</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>8h30&nbsp;–&#8288;&nbsp;12h30 · 14h30&nbsp;–&#8288;&nbsp;19h30</td></tr>
+        <tr data-d="4"><td>Jeudi</td><td>8h30&nbsp;–&#8288;&nbsp;12h30 · 14h30&nbsp;–&#8288;&nbsp;19h30</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>8h30&nbsp;–&#8288;&nbsp;12h30 · 14h30&nbsp;–&#8288;&nbsp;19h30</td></tr>
+        <tr data-d="6"><td>Samedi</td><td>8h30&nbsp;–&#8288;&nbsp;12h30 · 14h30&nbsp;–&#8288;&nbsp;19h30</td></tr>
         <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
       </table>
       <p class="note" style="color:#666">Fermé les jours fériés. Horaires à confirmer par la maison.</p>
     </div>
     <div class="contact-box rv">
       <p><b>Cornand</b><br>5 rue Pointe Cadet<br>42000 Saint-Étienne</p>
-      <p>Téléphone : <a href="tel:+33477329045">04 77 32 90 45</a></p>
-      <p>Courriel : <a href="mailto:contact@cornand.fr">contact@cornand.fr</a></p>
+      <p>Téléphone&nbsp;: <a href="tel:+33477329045">04&nbsp;77&nbsp;32&nbsp;90&nbsp;45</a></p>
+      <p>Courriel&nbsp;: <a href="mailto:contact@cornand.fr">contact@cornand.fr</a></p>
       <p style="margin-top:1.2rem"><a class="btn jaune" href="tel:+33477329045">Appeler la boutique</a></p>
       <p><a href="https://www.openstreetmap.org/search?query=5%20rue%20Pointe%20Cadet%2042000%20Saint-%C3%89tienne" target="_blank" rel="noopener">Voir l’itinéraire →</a></p>
     </div>
@@ -422,8 +476,8 @@ footer img{height:70px;width:auto}
 <footer>
   <div class="wrap">
     <img src="https://www.cornand.fr/commun/modeles/commun/structure/img/cornand.png" alt="Cornand, Saint-Étienne depuis 1919">
-    <p>Cornand — 5 rue Pointe Cadet, 42000 Saint-Étienne — 04 77 32 90 45</p>
-    <p>Maquette de démonstration, non contractuelle. Textes, logo et photos repris du site cornand.fr (propriété de la maison Cornand) ; couleurs et typographies relevées sur la feuille de style du site actuel, ajustables. Horaires issus de la fiche de l’office de tourisme de Saint-Étienne, à confirmer. Aucune vente en ligne ni aucun prix ne sont affichés : la demande de coffret prépare simplement un e-mail à la boutique.</p>
+    <p>Cornand — 5 rue Pointe Cadet, 42000 Saint-Étienne — 04&nbsp;77&nbsp;32&nbsp;90&nbsp;45</p>
+    <p>Maquette de démonstration, non contractuelle. Textes, logo et photos repris du site cornand.fr (propriété de la maison Cornand)&nbsp;; couleurs et typographies relevées sur la feuille de style du site actuel, ajustables. Horaires issus de la fiche de l’office de tourisme de Saint-Étienne, à confirmer. Aucune vente en ligne ni aucun prix ne sont affichés&nbsp;: la demande de coffret prépare simplement un e-mail à la boutique.</p>
   </div>
 </footer>
 

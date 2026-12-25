@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Decocarreau — Carreleur à Tarare et dans le Rhône | Carrelage, faïence, terrasses</title>
 <meta name="description" content="Decocarreau, artisan carreleur à Tarare depuis 2010 : carrelage, faïence, mosaïque, douches à l'italienne, terrasses et sols. Visite et devis gratuits dans le Rhône.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,8 @@
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--f-texte);color:var(--texte);background:var(--taupe-3);line-height:1.6;font-size:17px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--taupe-3);line-height:1.6;font-size:17px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,h4,.f-titre{font-family:var(--f-titre);line-height:1.15;color:var(--anthracite)}
@@ -69,7 +70,7 @@ nav.menu a:hover::after,nav.menu a.actif::after{transform:scaleX(1)}
 .burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:3px;background:var(--anthracite);margin:6px 8px;border-radius:2px;transition:.3s}
 @media(max-width:980px){
-  nav.menu{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);flex-direction:column;background:#fff;padding:90px 24px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+  nav.menu{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);flex-direction:column;background:#fff;padding:90px 24px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
   nav.menu.ouvert{transform:none;visibility:visible}
   nav.menu a{font-size:20px;padding:12px}
   .burger{display:block;z-index:60}
@@ -233,6 +234,20 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
 @media(max-width:760px){.appel-mobile{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:center}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  nav.menu{position:fixed;inset:0px 0px 0px auto;height:100dvh;overflow-y:auto;width:min(320px, 85vw);flex-direction:column;background:rgb(255, 255, 255);padding:90px 24px;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;box-shadow:rgba(0, 0, 0, 0.15) -10px 0px 30px}
+  nav.menu.ouvert{transform:none;visibility:visible}
+  nav.menu a{font-size:20px;padding:12px}
+  .burger{display:block;z-index:60}
+  header .btn-rouge.head-cta{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie figure figcaption{transform:none}
+}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.cale .leg{gap:4px 16px}.cale .leg>span:last-child{text-align:right}
 </style>
 <script type="application/ld+json">
 {
@@ -249,6 +264,42 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
  "url":"https://decocarreau.wixsite.com/decocarreau-1"
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -256,7 +307,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
 
 <div class="topbar"><div class="wrap">
   <span class="baseline">Artisan carreleur à Tarare — carrelage, faïence, revêtements de sols et muraux</span>
-  <a href="tel:+33601796174"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06 01 79 61 74</a>
+  <a href="tel:+33601796174"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06&nbsp;01&nbsp;79&nbsp;61&nbsp;74</a>
   <a href="mailto:decocarreau@gmx.fr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>decocarreau@gmx.fr</a>
 </div></div>
 
@@ -284,18 +335,18 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
     <div class="tiles" aria-hidden="true" id="tiles"></div>
     <div class="hero-txt">
       <span class="kicker">Artisan carreleur à Tarare depuis 2010</span>
-      <h1>Mettre en œuvre <em>vos envies</em> !</h1>
-      <p class="lead">Decocarreau répond de manière créative à toutes les envies d'aménagement de revêtements de sols et muraux : carrelage, parquets, sol vinyle/PVC.</p>
+      <h1>Mettre en œuvre <em>vos envies</em>&nbsp;!</h1>
+      <p class="lead">Decocarreau répond de manière créative à toutes les envies d'aménagement de revêtements de sols et muraux&nbsp;: carrelage, parquets, sol vinyle/PVC.</p>
       <div class="ctas">
         <a class="btn btn-rouge" href="#simulateur">Estimer mon chantier en 1 minute</a>
-        <a class="btn btn-ligne" href="tel:+33601796174">06 01 79 61 74</a>
+        <a class="btn btn-ligne" href="tel:+33601796174">06&nbsp;01&nbsp;79&nbsp;61&nbsp;74</a>
       </div>
     </div>
   </div>
   <div class="wrap hero-bas">
     <div class="c reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><h3>Visite à domicile</h3><p>Sur rendez-vous, pour étudier votre projet et relever les mesures.</p></div>
     <div class="c reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Devis précis et gratuit</h3><p>Gratuit et sans engagement, établi après la visite.</p></div>
-    <div class="c reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Travaux de A à Z</h3><p>Plomberie, peinture, électricité : gérés avec notre réseau de pros.</p></div>
+    <div class="c reveal"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h3>Travaux de A à Z</h3><p>Plomberie, peinture, électricité&nbsp;: gérés avec notre réseau de pros.</p></div>
   </div>
 </section>
 
@@ -304,13 +355,13 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
     <div class="titre-sec reveal">
       <span class="kicker">Notre savoir-faire</span>
       <h2>Sols et murs, intérieur comme extérieur</h2>
-      <p>Pose et vente, avec nos partenaires, de produits de qualité : sols carrelés, dallage, pierre, faïence, mosaïque, sol PVC, moquette, sol stratifié.</p>
+      <p>Pose et vente, avec nos partenaires, de produits de qualité&nbsp;: sols carrelés, dallage, pierre, faïence, mosaïque, sol PVC, moquette, sol stratifié.</p>
     </div>
     <div class="sf-grid">
       <article class="sf reveal"><div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/595781_89f7d2076ba04decbba05114a609ae2b.jpg/v1/fill/w_700,h_525,q_80/douche.jpg" alt="Douche à l'italienne réalisée par Decocarreau"></div><div class="corps"><h3>Salles de bains</h3><p>Douches à l'italienne, faïence, mosaïque, niches de douche, imitation carreaux de ciment.</p></div></article>
       <article class="sf reveal"><div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/595781_829184c3c0ee4ee6b57b90264e8e84eb.jpg/v1/fill/w_700,h_525,q_80/credence.jpg" alt="Crédence de cuisine en faïence métro"></div><div class="corps"><h3>Cuisines</h3><p>Crédences en faïence métro, noires ou rustiques, sols de cuisine et imitation parquet.</p></div></article>
       <article class="sf reveal"><div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/595781_5ac09721089248b7ac2a41158629d193~mv2.jpg/v1/fill/w_700,h_525,q_80/terrasse.jpg" alt="Terrasse en pose décalée"></div><div class="corps"><h3>Extérieurs</h3><p>Terrasses en pose décalée, dalles en opus, terrasses sur plots, balcons et escaliers.</p></div></article>
-      <article class="sf large reveal"><div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/595781_04b794f3644943d099a0e0fb3d8dc3db~mv2.jpg/v1/fill/w_900,h_600,q_80/sol.jpg" alt="Salon en pose droite 60 x 60"></div><div class="corps"><h3>Salons, salles à manger et pièces de vie</h3><p>Pose droite, diagonale ou décalée, du 34 x 34 au 60 x 60, carrelage imitation parquet, parquet, stratifié et sols PVC. Notre équipe est à l'écoute des tendances et des nouveautés, avec une priorité : une prestation de qualité qui s'adapte au mieux à votre budget.</p><p style="margin-top:18px"><a class="btn btn-rouge" href="#realisations">Voir les réalisations</a></p></div></article>
+      <article class="sf large reveal"><div class="ph"><img loading="lazy" src="https://static.wixstatic.com/media/595781_04b794f3644943d099a0e0fb3d8dc3db~mv2.jpg/v1/fill/w_900,h_600,q_80/sol.jpg" alt="Salon en pose droite 60 x 60"></div><div class="corps"><h3>Salons, salles à manger et pièces de vie</h3><p>Pose droite, diagonale ou décalée, du 34 x 34 au 60 x 60, carrelage imitation parquet, parquet, stratifié et sols PVC. Notre équipe est à l'écoute des tendances et des nouveautés, avec une priorité&nbsp;: une prestation de qualité qui s'adapte au mieux à votre budget.</p><p style="margin-top:18px"><a class="btn btn-rouge" href="#realisations">Voir les réalisations</a></p></div></article>
     </div>
   </div>
 </section>
@@ -319,7 +370,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
   <div class="wrap">
     <div class="reveal">
       <span class="kicker" style="color:var(--rouge-fonce)">Le mot de Michael Colomb</span>
-      <h2 style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);margin:12px 0 22px">« Vous restez maître de votre projet. »</h2>
+      <h2 style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);margin:12px 0 22px">«&nbsp;Vous restez maître de votre projet.&nbsp;»</h2>
       <blockquote>
         <p>Decocarreau est une société que j'ai créée en 2010 afin de mettre à votre disposition mon savoir-faire dans tous les travaux associés au carrelage et autres revêtements.</p>
         <p>Lorsqu'il lance son projet, la principale crainte d'un client est que le résultat final ne corresponde pas à ce qu'il attend. C'est pourquoi je vous accompagne étape par étape, de l'idée principale à la finalisation de la prestation.</p>
@@ -342,7 +393,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
     <div class="titre-sec reveal">
       <span class="kicker">Nouveau · Estimer mon chantier</span>
       <h2>Votre projet, posé sous vos yeux</h2>
-      <p>Choisissez la pièce, la surface, le format et la pose : le calepinage se dessine en direct et une fourchette de prix s'affiche. Michael Colomb confirme ensuite le tout lors de la visite gratuite.</p>
+      <p>Choisissez la pièce, la surface, le format et la pose&nbsp;: le calepinage se dessine en direct et une fourchette de prix s'affiche. Michael Colomb confirme ensuite le tout lors de la visite gratuite.</p>
     </div>
     <div class="simu-grid">
       <div class="panneau reveal">
@@ -386,7 +437,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
       <div class="resultat reveal">
         <div class="cale"><canvas id="cv" width="800" height="600" aria-label="Aperçu du calepinage choisi" role="img"></canvas><div class="leg"><span id="legPose">Pose droite · 60 x 60</span><span id="legNb">≈ 70 carreaux</span></div></div>
         <div class="prix" aria-live="polite">
-          <span class="tva" id="tvaBadge">TVA réduite à 10 %</span>
+          <span class="tva" id="tvaBadge">TVA réduite à 10&nbsp;%</span>
           <div class="fourchette" id="fourchette">— <small>TTC, pose</small></div>
           <p class="detail" id="detail"></p>
           <a class="btn btn-rouge" id="btnVisite" href="#contact">Demander la visite gratuite</a>
@@ -428,18 +479,18 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
   <div class="wrap">
     <div class="reveal">
       <span class="kicker" style="color:var(--rouge)">Infos</span>
-      <h2 style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);margin:12px 0 16px">TVA réduite à 10 %</h2>
-      <p>Le taux réduit concerne les locaux d'habitation (maisons individuelles ou logements en immeuble collectif) et leurs dépendances habituelles : cave, garage, loggias…</p>
+      <h2 style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);margin:12px 0 16px">TVA réduite à 10&nbsp;%</h2>
+      <p>Le taux réduit concerne les locaux d'habitation (maisons individuelles ou logements en immeuble collectif) et leurs dépendances habituelles&nbsp;: cave, garage, loggias…</p>
       <p style="margin-top:12px">L'habitation doit être achevée depuis plus de deux ans à la date de début des travaux. Le local peut être occupé ou vacant, par le propriétaire ou un locataire, en résidence principale ou secondaire. Le taux s'applique à la main-d'œuvre et aux fournitures facturées par l'entreprise (carrelage, parquet, équipements sanitaires…).</p>
     </div>
     <div class="test reveal">
-      <h3>Mon chantier est-il concerné ?</h3>
-      <p class="q">Le logement est-il à usage d'habitation (ou une dépendance) ?</p>
+      <h3>Mon chantier est-il concerné&nbsp;?</h3>
+      <p class="q">Le logement est-il à usage d'habitation (ou une dépendance)&nbsp;?</p>
       <div class="choix" data-groupe="t1" style="--x:0">
         <button aria-pressed="false" data-v="oui" style="background:#fff;color:var(--texte);border-color:var(--taupe-2)">Oui</button>
         <button aria-pressed="false" data-v="non" style="background:#fff;color:var(--texte);border-color:var(--taupe-2)">Non</button>
       </div>
-      <p class="q">Est-il achevé depuis plus de deux ans ?</p>
+      <p class="q">Est-il achevé depuis plus de deux ans&nbsp;?</p>
       <div class="choix" data-groupe="t2">
         <button aria-pressed="false" data-v="oui" style="background:#fff;color:var(--texte);border-color:var(--taupe-2)">Oui</button>
         <button aria-pressed="false" data-v="non" style="background:#fff;color:var(--texte);border-color:var(--taupe-2)">Non</button>
@@ -456,7 +507,7 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
       <h2 style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);margin:12px 0 12px">Une question, un renseignement, un devis</h2>
       <p>Nous nous déplaçons à votre domicile, sur rendez-vous, pour étudier ensemble votre projet et relever les mesures nécessaires pour établir un devis précis, gratuit et sans engagement.</p>
       <div class="coord">
-        <a href="tel:+33601796174"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06 01 79 61 74</a>
+        <a href="tel:+33601796174"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>06&nbsp;01&nbsp;79&nbsp;61&nbsp;74</a>
         <a href="mailto:decocarreau@gmx.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>decocarreau@gmx.fr</a>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Route de Feurs, 69170 Tarare</div>
       </div>
@@ -481,9 +532,9 @@ footer .mention{grid-column:1/-1;border-top:1px solid #444;padding-top:18px;font
 
 <footer>
   <div class="wrap">
-    <div><h4>DECOCARREAU</h4><p>Michael Colomb, artisan carreleur<br>Route de Feurs, 69170 Tarare<br>06 01 79 61 74 · decocarreau@gmx.fr</p></div>
+    <div><h4>DECOCARREAU</h4><p>Michael Colomb, artisan carreleur<br>Route de Feurs, 69170 Tarare<br>06&nbsp;01&nbsp;79&nbsp;61&nbsp;74 · decocarreau@gmx.fr</p></div>
     <div><h4>Savoir-faire</h4><p>Carrelage · Faïence · Mosaïque · Dallage · Pierre · Parquet · Sol PVC · Stratifié · Moquette</p></div>
-    <p class="mention">Maquette de démonstration réalisée pour Decocarreau, non contractuelle. Textes repris du site actuel. Toutes les photos sont celles des réalisations publiées par Decocarreau sur son site actuel ; aucune photo d'illustration n'a été ajoutée. Couleurs reprises du logo (rouge, anthracite) et du fond taupe du site actuel, ajustables. Les prix du simulateur sont des fourchettes indicatives de marché, à remplacer par les tarifs de l'entreprise.</p>
+    <p class="mention">Maquette de démonstration réalisée pour Decocarreau, non contractuelle. Textes repris du site actuel. Toutes les photos sont celles des réalisations publiées par Decocarreau sur son site actuel&nbsp;; aucune photo d'illustration n'a été ajoutée. Couleurs reprises du logo (rouge, anthracite) et du fond taupe du site actuel, ajustables. Les prix du simulateur sont des fourchettes indicatives de marché, à remplacer par les tarifs de l'entreprise.</p>
   </div>
 </footer>
 
@@ -537,10 +588,10 @@ groupe('pose',v=>{S.pose=v;calc()});
 ['optDepose','optRagreage','optDouche','optAncien'].forEach(id=>document.getElementById(id).onchange=calc);
 document.getElementById('lblDouche').style.display='none';
 const eur=n=>Math.round(n/10)*10;
-const fmtE=n=>eur(n).toLocaleString('fr-FR')+' €';
+const fmtE=n=>eur(n).toLocaleString('fr-FR')+' €';
 function calc(){
   const [a,b]=BASE[S.piece];const k=COEF_POSE[S.pose]*COEF_FMT[S.format];
-  let lo=a*k*S.surface,hi=b*k*S.surface;const det=[`${S.surface} m² · ${LIB[S.format]} · ${POSE[S.pose].toLowerCase()}`];
+  let lo=a*k*S.surface,hi=b*k*S.surface;const det=[`${S.surface} m² · ${LIB[S.format]} · ${POSE[S.pose].toLowerCase()}`];
   if(document.getElementById('optDepose').checked){lo+=10*S.surface;hi+=20*S.surface;det.push('dépose')}
   if(document.getElementById('optRagreage').checked&&S.piece!=='credence'){lo+=10*S.surface;hi+=20*S.surface;det.push('ragréage')}
   if(S.piece==='sdb'&&document.getElementById('optDouche').checked){lo+=1500;hi+=3000;det.push("douche à l'italienne")}

@@ -94,8 +94,8 @@ header.nav.scrolled{background:rgba(239,232,220,.92);backdrop-filter:blur(10px);
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:1.5px;background:var(--sicile);margin:6px auto;transition:transform .3s}
 @media (max-width:900px){
-  .nav ul{position:fixed;inset:74px 0 auto 0;flex-direction:column;gap:0;background:var(--opale);padding:10px 20px 24px;transform:translateY(-130%);transition:transform .45s var(--ease);box-shadow:0 20px 40px rgba(0,0,0,.08)}
-  .nav ul.open{transform:none}
+  .nav ul{position:absolute;inset:100% 0 auto 0;flex-direction:column;gap:0;background:var(--opale);padding:10px 20px 24px;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .nav ul li a{display:block;padding:14px 0;border-bottom:1px solid rgba(110,76,58,.12)}
   .burger{display:block}
   .nav .btn{display:none}
@@ -270,7 +270,57 @@ footer p{max-width:90ch}
   footer{padding-bottom:100px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.row>*{min-width:0}
+@media(max-width:400px){.field[type=date]{padding-inline:8px;font-size:.92rem}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .nav ul{position:absolute;inset:100% 0px auto;flex-direction:column;gap:0px;background:var(--opale);padding:10px 20px 24px;transform:translateY(-130%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 40px}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
+  .nav ul li a{display:block;padding:14px 0px;border-bottom:1px solid rgba(110, 76, 58, 0.12)}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .line{overflow:visible;clip-path:inset(-.08em -.11em -.12em)}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.place figcaption{padding-top:60px;background:linear-gradient(transparent,rgba(0,0,0,.6) 52px,rgba(0,0,0,.86))}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo">Maquette de démonstration — proposition non officielle préparée pour Bel Aujourd'hui</div>
@@ -310,8 +360,8 @@ footer p{max-width:90ch}
 </div>
 
 <div class="marquee" aria-hidden="true"><div class="track">
-  <span>Jacuzzi &amp; sauna</span><span>Petit-déjeuner maison</span><span>Vue sur la nature</span><span>Lac de Villerest à 7 km</span><span>Salon bibliothèque &amp; poêle à bois</span><span>Cour fermée pour les motos</span>
-  <span>Jacuzzi &amp; sauna</span><span>Petit-déjeuner maison</span><span>Vue sur la nature</span><span>Lac de Villerest à 7 km</span><span>Salon bibliothèque &amp; poêle à bois</span><span>Cour fermée pour les motos</span>
+  <span>Jacuzzi &amp; sauna</span><span>Petit-déjeuner maison</span><span>Vue sur la nature</span><span>Lac de Villerest à 7&nbsp;km</span><span>Salon bibliothèque &amp; poêle à bois</span><span>Cour fermée pour les motos</span>
+  <span>Jacuzzi &amp; sauna</span><span>Petit-déjeuner maison</span><span>Vue sur la nature</span><span>Lac de Villerest à 7&nbsp;km</span><span>Salon bibliothèque &amp; poêle à bois</span><span>Cour fermée pour les motos</span>
 </div></div>
 
 <section id="maison">
@@ -358,7 +408,7 @@ footer p{max-width:90ch}
       <div>
         <h3>Chambre Léa</h3>
         <div class="swatch" aria-label="Teintes de la chambre"><i style="background:#ece3d6"></i><i style="background:var(--rose)"></i><i style="background:var(--sicile)"></i></div>
-        <p>Décorée dans des teintes soyeuses, beige opale, rosé et brun Sicile, reposante et lumineuse : quelques papillons s'envoleront à vos côtés vers vos rêves.</p>
+        <p>Décorée dans des teintes soyeuses, beige opale, rosé et brun Sicile, reposante et lumineuse&nbsp;: quelques papillons s'envoleront à vos côtés vers vos rêves.</p>
         <ul><li><span>Literie</span><span>160 × 200</span></li><li><span>Capacité</span><span>2 personnes</span></li><li><span>Confort</span><span>Salle d'eau, TV, climatisation</span></li></ul>
         <a href="#sejour" class="btn" data-pick="lea">Choisir Léa</a>
       </div>
@@ -394,7 +444,7 @@ footer p{max-width:90ch}
       <div>
         <h3>Suite Julia</h3>
         <div class="swatch" aria-label="Teintes de la chambre"><i style="background:var(--orage)"></i><i style="background:var(--tourterelle)"></i><i style="background:#efe8dc"></i></div>
-        <p>Elle se pare de bleu orage et gris tourterelle ; son petit salon cocooning vous offre un moment de paresse. La salle d'eau, au milieu de la chambre, sépare la partie nuit du coin salon et préserve votre intimité.</p>
+        <p>Elle se pare de bleu orage et gris tourterelle&nbsp;; son petit salon cocooning vous offre un moment de paresse. La salle d'eau, au milieu de la chambre, sépare la partie nuit du coin salon et préserve votre intimité.</p>
         <ul><li><span>Literie</span><span>160 × 200 + canapé-lit 140 × 200</span></li><li><span>Capacité</span><span>jusqu'à 4 personnes</span></li><li><span>Confort</span><span>Petit salon, salle d'eau, TV, climatisation</span></li></ul>
         <a href="#sejour" class="btn" data-pick="julia">Choisir Julia</a>
       </div>
@@ -414,10 +464,10 @@ footer p{max-width:90ch}
       <h2>Jacuzzi &amp; sauna, <em>vue nature</em></h2>
       <p class="lead" style="margin-top:22px">Un bel espace bien-être cocooning, grand jacuzzi et sauna à l'abri d'une grande véranda. L'accès est inclus pendant une heure lors de votre séjour.</p>
       <div class="spa-list">
-        <div><b>14 h – 22 h</b>accessible toute l'année</div>
+        <div><b>14&nbsp;h&nbsp;–&#8288;&nbsp;22&nbsp;h</b>accessible toute l'année</div>
         <div><b>4 places</b>jacuzzi et sauna</div>
-        <div><b>1 h incluse</b>réservée aux adultes à partir de 16 ans</div>
-        <div><b>Massages</b>sur réservation 48 h à l'avance, masseuse diplômée, selon disponibilités</div>
+        <div><b>1&nbsp;h incluse</b>réservée aux adultes à partir de 16&nbsp;ans</div>
+        <div><b>Massages</b>sur réservation 48&nbsp;h à l'avance, masseuse diplômée, selon disponibilités</div>
       </div>
       <p style="margin-top:30px"><a href="#sejour" class="btn light">Réserver mon créneau spa</a></p>
     </div>
@@ -452,16 +502,16 @@ footer p{max-width:90ch}
     <div class="reveal" style="max-width:780px;margin-bottom:40px">
       <p class="kicker">Préparer votre séjour</p>
       <h2>Votre séjour, <em>chiffré en direct</em></h2>
-      <p class="lead" style="margin-top:18px">Choisissez votre chambre, vos dates et votre créneau au spa : le tarif s'affiche aussitôt, et votre demande part directement chez Marie-Christine, sans intermédiaire.</p>
+      <p class="lead" style="margin-top:18px">Choisissez votre chambre, vos dates et votre créneau au spa&nbsp;: le tarif s'affiche aussitôt, et votre demande part directement chez Marie-Christine, sans intermédiaire.</p>
     </div>
     <div class="sim-box reveal">
       <form class="sim-form" id="simForm" onsubmit="return false">
         <div class="step">
           <span class="lbl">1 · La chambre</span>
           <div class="rooms">
-            <label><input type="radio" name="room" value="lea" checked><b>Léa</b><small>2 pers. · lit 160</small></label>
-            <label><input type="radio" name="room" value="paul"><b>Paul</b><small>2 pers. · 180 ou 2 × 90</small></label>
-            <label><input type="radio" name="room" value="julia"><b>Julia</b><small>jusqu'à 4 pers.</small></label>
+            <label><input type="radio" name="room" value="lea" checked><b>Léa</b><small>2&nbsp;pers. · lit 160</small></label>
+            <label><input type="radio" name="room" value="paul"><b>Paul</b><small>2&nbsp;pers. · 180 ou 2 × 90</small></label>
+            <label><input type="radio" name="room" value="julia"><b>Julia</b><small>jusqu'à 4&nbsp;pers.</small></label>
           </div>
         </div>
         <div class="step row">
@@ -473,12 +523,12 @@ footer p{max-width:90ch}
           <div class="stepper" style="max-width:220px"><button type="button" data-p="-1" aria-label="Une personne de moins">−</button><output id="pers">2</output><button type="button" data-p="1" aria-label="Une personne de plus">+</button></div>
         </div>
         <div class="step">
-          <span class="lbl">4 · Créneau spa souhaité (1 h incluse)</span>
+          <span class="lbl">4 · Créneau spa souhaité (1&nbsp;h incluse)</span>
           <div class="chips" id="slots"></div>
         </div>
         <div class="step">
           <span class="lbl">5 · Sur demande</span>
-          <label class="opt"><input type="checkbox" id="massage"><span>Massage individuel<small>Masseuse diplômée, sur réservation 48 h à l'avance, selon disponibilités</small></span></label>
+          <label class="opt"><input type="checkbox" id="massage"><span>Massage individuel<small>Masseuse diplômée, sur réservation 48&nbsp;h à l'avance, selon disponibilités</small></span></label>
           <label class="opt"><input type="checkbox" id="plateau"><span>Plateau repas pour le dîner<small>Préparé par Marie-Christine, sur demande</small></span></label>
           <label class="opt"><input type="checkbox" id="moto"><span>J'arrive à moto ou à vélo<small>Cour fermée pour les motos, abri pour les vélos</small></span></label>
         </div>
@@ -512,8 +562,8 @@ footer p{max-width:90ch}
       <p class="lead" style="margin-top:18px">Cordelle domine les gorges de la Loire, à quelques minutes de Roanne. Base idéale pour la randonnée, les sports nautiques ou une simple pause.</p>
     </div>
     <div class="around">
-      <figure class="place reveal"><img src="https://www.auvergnerhonealpes-tourisme.com/app/uploads/external/482e1d88c204d4747010755502e0bc70-41426443-1000x710.jpg" alt="Lac de Villerest" loading="lazy"><figcaption><b>Lac de Villerest</b>à 7 km de la maison</figcaption></figure>
-      <figure class="place reveal d1"><img src="https://www.auvergnerhonealpes-tourisme.com/app/uploads/external/577b1799f7a656351aa33b3d7ca07617-41426435-1000x710.jpg" alt="Château de la Roche" loading="lazy"><figcaption><b>Château de la Roche</b>à visiter, à 12 km</figcaption></figure>
+      <figure class="place reveal"><img src="https://www.auvergnerhonealpes-tourisme.com/app/uploads/external/482e1d88c204d4747010755502e0bc70-41426443-1000x710.jpg" alt="Lac de Villerest" loading="lazy"><figcaption><b>Lac de Villerest</b>à 7&nbsp;km de la maison</figcaption></figure>
+      <figure class="place reveal d1"><img src="https://www.auvergnerhonealpes-tourisme.com/app/uploads/external/577b1799f7a656351aa33b3d7ca07617-41426435-1000x710.jpg" alt="Château de la Roche" loading="lazy"><figcaption><b>Château de la Roche</b>à visiter, à 12&nbsp;km</figcaption></figure>
     </div>
   </div>
 </section>
@@ -548,8 +598,8 @@ footer p{max-width:90ch}
       <h2>À bientôt <em>à Chevenet</em></h2>
       <div class="coord">
         <div><span>Adresse</span><b>1 chemin de la Croix de Cheven<br>Chevenet, 42123 Cordelle</b></div>
-        <div><span>Téléphone</span><b><a href="tel:+33678535553">06 78 53 55 53</a> · <a href="tel:+33477626911">04 77 62 69 11</a></b></div>
-        <div><span>E-mail</span><b><a href="mailto:belaujourdhui.cordelle@gmail.com">belaujourdhui.cordelle@gmail.com</a></b></div>
+        <div><span>Téléphone</span><b><a href="tel:+33678535553">06&nbsp;78&nbsp;53&nbsp;55&nbsp;53</a> · <a href="tel:+33477626911">04&nbsp;77&nbsp;62&nbsp;69&nbsp;11</a></b></div>
+        <div><span>E-mail</span><b><a href="mailto:belaujourdhui.cordelle@gmail.com">belaujourdhui.cordelle@<wbr>gmail.com</a></b></div>
       </div>
       <p style="margin-top:28px"><a href="#sejour" class="btn light">Préparer mon séjour</a></p>
     </div>
@@ -560,7 +610,7 @@ footer p{max-width:90ch}
 
 <footer>
   <div class="wrap">
-    <p>Maquette de démonstration réalisée pour présenter une proposition de site à Bel Aujourd'hui — non officielle, non mise en ligne par l'établissement. Textes, tarifs et équipements repris de la fiche publique de la maison (Gîtes de France / Auvergne-Rhône-Alpes Tourisme) ; tarifs indicatifs non contractuels. Toutes les photos sont celles publiées par la maison sur ses fiches d'hébergement. La maison n'ayant pas de site propre, les couleurs s'inspirent des teintes décrites pour chaque chambre : elles sont approchées et ajustables. Le formulaire ne transmet rien automatiquement : il prépare un e-mail.</p>
+    <p>Maquette de démonstration réalisée pour présenter une proposition de site à Bel Aujourd'hui — non officielle, non mise en ligne par l'établissement. Textes, tarifs et équipements repris de la fiche publique de la maison (Gîtes de France / Auvergne-Rhône-Alpes Tourisme)&nbsp;; tarifs indicatifs non contractuels. Toutes les photos sont celles publiées par la maison sur ses fiches d'hébergement. La maison n'ayant pas de site propre, les couleurs s'inspirent des teintes décrites pour chaque chambre&nbsp;: elles sont approchées et ajustables. Le formulaire ne transmet rien automatiquement&nbsp;: il prépare un e-mail.</p>
   </div>
 </footer>
 
@@ -638,8 +688,8 @@ footer p{max-width:90ch}
     for(let i=0;i<st.nights;i++){const d=new Date(a);d.setDate(d.getDate()+i);const p=nightPrice(d,st.pers);total+=p;groups[p]=(groups[p]||0)+1}
     $('#outRoom').textContent=room.name;
     animateTotal(total);
-    $('#outDates').textContent=`Du ${fmt(a)} au ${fmt(dep)} · ${st.pers} pers.`;
-    const lines=Object.entries(groups).map(([p,n])=>`<li><span>${n} nuit${n>1?'s':''} × ${p} €</span><span>${p*n} €</span></li>`);
+    $('#outDates').textContent=`Du ${fmt(a)} au ${fmt(dep)} · ${st.pers} pers.`;
+    const lines=Object.entries(groups).map(([p,n])=>`<li><span>${n} nuit${n>1?'s':''} × ${p} €</span><span>${p*n} €</span></li>`);
     lines.push(`<li><span>Petit-déjeuner maison</span><span>servi chaque matin</span></li>`);
     lines.push(`<li><span>Spa &amp; sauna · 1 h</span><span>inclus · ${st.slot}</span></li>`);
     if($('#massage').checked) lines.push(`<li><span>Massage individuel</span><span>sur devis</span></li>`);
@@ -657,7 +707,7 @@ footer p{max-width:90ch}
       ($('#massage').checked?'- je souhaiterais un massage individuel\n':'')+
       ($('#plateau').checked?'- je souhaiterais un plateau repas pour le dîner\n':'')+
       ($('#moto').checked?'- j\'arrive à moto / à vélo\n':'')+
-      `\nEstimation affichée sur le site : ${total} € (hors taxe de séjour).\nMerci de me confirmer vos disponibilités.\n\n${nom||''}${tel?'\n'+tel:''}`;
+      `\nEstimation affichée sur le site : ${total} € (hors taxe de séjour).\nMerci de me confirmer vos disponibilités.\n\n${nom||''}${tel?'\n'+tel:''}`;
     $('#send').href='mailto:belaujourdhui.cordelle@gmail.com?subject='+encodeURIComponent('Demande de séjour – '+room.name)+'&body='+encodeURIComponent(mailText);
   }
   let shown=0,raf;

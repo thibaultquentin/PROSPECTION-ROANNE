@@ -233,6 +233,7 @@ section{padding:clamp(70px,10vw,120px) 0}
 
 /* à propos */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:center}
+#a-propos{overflow:hidden}
 .portrait{position:relative}
 .portrait img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%}
 .portrait::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--encre);animation:spin 30s linear infinite;border-right-color:transparent}
@@ -275,14 +276,14 @@ footer p{max-width:820px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.tl-i{opacity:1;transform:none}.hero-ring circle{stroke-dashoffset:0}.hero .script,.hero h1,.hero p.lead,.hero .ctas{opacity:1}}
 
 @media (max-width:980px){
-  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#fff;padding:24px;gap:18px;transform:translateY(-130%);transition:transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#fff;padding:24px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn.call{display:none}
   .events{grid-template-columns:repeat(2,1fr)}
   .space,.space.rev,.about,.pl-grid{grid-template-columns:1fr}
   .space.rev .ph{order:0}
-  .summary{position:static}
+  .summary{position:relative;top:auto}
   .tl{grid-template-columns:1fr 1fr;row-gap:10px}
   .tl::before,.tl .bar{display:none}
   .ct-grid{grid-template-columns:1fr 1fr}
@@ -295,6 +296,24 @@ footer p{max-width:820px}
   .tl,.ct-grid{grid-template-columns:1fr}
   .logo span{font-size:.78rem}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#a-propos,#contact,#reserver{scroll-margin-top:80px}
+/* petits téléphones : le texte tient dans sa carte */
+@media(max-width:480px){.ev .lbl{padding:18px 12px}.ev .lbl h3{font-size:.8rem}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1179px){
+  .menu{position:fixed;inset:78px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:24px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s;box-shadow:rgba(0, 0, 0, 0.3) 0px 20px 40px -20px}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn.call{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .gal figure figcaption{opacity:1;transform:none}
+}
+/* lisibilité : voile plus dense derrière le texte */
+.hero::after{background:linear-gradient(180deg,rgba(20,28,20,.42),rgba(20,28,20,.62) 70%,rgba(20,28,20,.72))}
+.hero h1,.hero p.lead{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -313,6 +332,42 @@ footer p{max-width:820px}
   "maximumAttendeeCapacity":130
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -329,7 +384,7 @@ footer p{max-width:820px}
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">CONTACT</a></li>
     </ul>
-    <a class="btn call" href="tel:+33662440070">06 62 44 00 70</a>
+    <a class="btn call" href="tel:+33662440070">06&nbsp;62&nbsp;44&nbsp;00&nbsp;70</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -354,7 +409,7 @@ footer p{max-width:820px}
     <div class="fact rv"><b>XVI<sup>e</sup></b><span>ancien donjon restauré</span></div>
     <div class="fact rv d1"><b>≈ 130</b><span>convives en dîner assis</span></div>
     <div class="fact rv d2"><b>14 lits</b><span>+ une suite nuptiale</span></div>
-    <div class="fact rv d3"><b>0 €</b><span>de droit de bouchon</span></div>
+    <div class="fact rv d3"><b>0&nbsp;€</b><span>de droit de bouchon</span></div>
   </div>
 </div>
 
@@ -364,7 +419,7 @@ footer p{max-width:820px}
     <div class="head rv">
       <span class="script">Nous vous invitons</span>
       <h2>à découvrir le lieu parfait</h2>
-      <p>Pour vos mariages, baptêmes, anniversaires ou vos séminaires professionnels. Choisissez votre évènement : le simulateur se prépare pour vous.</p>
+      <p>Pour vos mariages, baptêmes, anniversaires ou vos séminaires professionnels. Choisissez votre évènement&nbsp;: le simulateur se prépare pour vous.</p>
     </div>
     <div class="events">
       <button class="ev rv" data-event="mariage"><img src="https://ledomainedevilleroy.fr/wp-content/uploads/2021/03/IMG_0006.png" alt="Illustration bouquet"><div class="lbl"><h3>Mariages</h3><small>Composer mon week-end</small></div></button>
@@ -380,8 +435,8 @@ footer p{max-width:820px}
   <div class="wrap">
     <div class="head rv">
       <span class="kicker">Services</span>
-      <h2 style="margin-top:.5em">Le lieu idéal pour vos réceptions !</h2>
-      <p>Un ancien donjon du XVI<sup>e</sup> siècle entièrement restauré, au cœur de la campagne des Monts du Forez : salles, jardin arboré et paysagé, fontaines et bassins, et une maison d'hôtes pour prolonger la fête.</p>
+      <h2 style="margin-top:.5em">Le lieu idéal pour vos réceptions&nbsp;!</h2>
+      <p>Un ancien donjon du XVI<sup>e</sup> siècle entièrement restauré, au cœur de la campagne des Monts du Forez&nbsp;: salles, jardin arboré et paysagé, fontaines et bassins, et une maison d'hôtes pour prolonger la fête.</p>
     </div>
 
     <div class="space">
@@ -391,7 +446,7 @@ footer p{max-width:820px}
         <h3>Salle Villeroy</h3>
         <p>Une grande salle de réception avec scène et vidéoprojecteur, pour environ 130 convives en dîner assis tout en gardant un espace de danse. Elle se divise en deux pour une réception plus intime. Entièrement repeinte fin 2025, aux couleurs claires et décorée sobrement, elle laisse place à votre imagination.</p>
         <ul class="chips"><li>Scène</li><li>Vidéoprojecteur</li><li>Divisible en 2</li><li>Accès terrasses</li><li>Chaises Napoléon III</li></ul>
-        <div class="price-line"><div><small>Soirée</small><b>à partir de 750 €</b></div><div><small>Week-end</small><b>2 500 à 3 800 €</b></div></div>
+        <div class="price-line"><div><small>Soirée</small><b>à partir de 750&nbsp;€</b></div><div><small>Week-end</small><b>2 500 à 3&nbsp;800&nbsp;€</b></div></div>
         <a class="btn ghost" href="#reserver" data-preset="weekend">Simuler ma réception</a>
       </div>
     </div>
@@ -401,9 +456,9 @@ footer p{max-width:820px}
       <div class="txt rv d1">
         <span class="script">Petit comité</span>
         <h3>Salle Saint Pierre</h3>
-        <p>Une salle voûtée avec cheminée, pour les réunions en petit comité de 15 personnes, ou comme salle de garde pour les enfants lors de vos évènements. Une salle de repos de 30 m² accueille aussi les plus petits — et les anciens qui apprécient de venir s'y reposer.</p>
+        <p>Une salle voûtée avec cheminée, pour les réunions en petit comité de 15 personnes, ou comme salle de garde pour les enfants lors de vos évènements. Une salle de repos de 30&nbsp;m² accueille aussi les plus petits — et les anciens qui apprécient de venir s'y reposer.</p>
         <ul class="chips"><li>Voûtes</li><li>Cheminée</li><li>15 personnes</li><li>Espace enfants</li></ul>
-        <div class="price-line"><div><small>Location</small><b>à partir de 300 €</b></div><div><small>Séminaire</small><b>500 à 1 250 € / jour</b></div></div>
+        <div class="price-line"><div><small>Location</small><b>à partir de 300&nbsp;€</b></div><div><small>Séminaire</small><b>500 à 1&nbsp;250&nbsp;€ / jour</b></div></div>
         <a class="btn ghost" href="#reserver" data-preset="seminaire">Simuler un séminaire</a>
       </div>
     </div>
@@ -413,7 +468,7 @@ footer p{max-width:820px}
       <div class="txt rv d1">
         <span class="script">Restez dormir</span>
         <h3>La Chambrée &amp; la Suite nuptiale</h3>
-        <p>La « Chambrée », avec salle de bain privée, accueille adultes comme enfants. La Suite nuptiale, au dernier étage de la maison d'hôtes, offre un lit rond, une salle de bain privée et un espace pour préparer la mariée, avec une vue panoramique sur tout le domaine, en toute intimité.</p>
+        <p>La «&nbsp;Chambrée&nbsp;», avec salle de bain privée, accueille adultes comme enfants. La Suite nuptiale, au dernier étage de la maison d'hôtes, offre un lit rond, une salle de bain privée et un espace pour préparer la mariée, avec une vue panoramique sur tout le domaine, en toute intimité.</p>
         <ul class="chips"><li>14 lits</li><li>Suite nuptiale</li><li>Salle de bain privée</li><li>Vue sur le domaine</li></ul>
         <div class="price-line"><div><small>Hébergement</small><b>tarif sur demande</b></div></div>
         <a class="btn ghost" href="#reserver" data-preset="weekend">Ajouter l'hébergement</a>
@@ -428,7 +483,7 @@ footer p{max-width:820px}
     <div class="head rv">
       <span class="script">Votre date</span>
       <h2>Composez votre réception</h2>
-      <p>Choisissez l'évènement, la formule et la date : l'estimation se calcule à partir des tarifs du domaine, et votre demande part prête à l'emploi.</p>
+      <p>Choisissez l'évènement, la formule et la date&nbsp;: l'estimation se calcule à partir des tarifs du domaine, et votre demande part prête à l'emploi.</p>
     </div>
     <div class="pl-grid">
       <div class="card rv">
@@ -445,14 +500,14 @@ footer p{max-width:820px}
           <div class="step-t"><em>2</em><h3>La formule</h3></div>
           <div class="opts three" id="fmOpts">
             <button class="opt" data-v="weekend" aria-pressed="true"><b>Week-end · Salle Villeroy</b><small>du vendredi 14h au dimanche 18h</small></button>
-            <button class="opt" data-v="soiree" aria-pressed="false"><b>Soirée · Salle Villeroy</b><small>à partir de 750 €</small></button>
-            <button class="opt" data-v="seminaire" aria-pressed="false"><b>Journée séminaire</b><small>de 500 à 1 250 €</small></button>
-            <button class="opt" data-v="stpierre" aria-pressed="false"><b>Salle Saint Pierre seule</b><small>petit comité · dès 300 €</small></button>
+            <button class="opt" data-v="soiree" aria-pressed="false"><b>Soirée · Salle Villeroy</b><small>à partir de 750&nbsp;€</small></button>
+            <button class="opt" data-v="seminaire" aria-pressed="false"><b>Journée séminaire</b><small>de 500 à 1&nbsp;250&nbsp;€</small></button>
+            <button class="opt" data-v="stpierre" aria-pressed="false"><b>Salle Saint Pierre seule</b><small>petit comité · dès 300&nbsp;€</small></button>
           </div>
         </div>
         <div class="step">
           <div class="step-t"><em>3</em><h3>Nombre d'invités</h3></div>
-          <div class="range"><input type="range" id="guests" min="10" max="200" step="5" value="100" aria-label="Nombre d'invités"><output id="gOut">100 pers.</output></div>
+          <div class="range"><input type="range" id="guests" min="10" max="200" step="5" value="100" aria-label="Nombre d'invités"><output id="gOut">100&nbsp;pers.</output></div>
           <p class="warn" id="gWarn"></p>
         </div>
         <div class="step">
@@ -470,7 +525,7 @@ footer p{max-width:820px}
             <div class="cal-h"><button id="prevM" aria-label="Mois précédent">‹</button><b id="calT"></b><button id="nextM" aria-label="Mois suivant">›</button></div>
             <div class="cal-g" id="calG"></div>
           </div>
-          <p class="cal-note" id="calNote">Le domaine est ouvert toute l'année. Pour un week-end, choisissez le samedi : le vendredi et le dimanche se sélectionnent seuls.</p>
+          <p class="cal-note" id="calNote">Le domaine est ouvert toute l'année. Pour un week-end, choisissez le samedi&nbsp;: le vendredi et le dimanche se sélectionnent seuls.</p>
         </div>
       </div>
 
@@ -497,11 +552,11 @@ footer p{max-width:820px}
     <div class="head rv">
       <span class="script">Le déroulé</span>
       <h2>Votre week-end au domaine</h2>
-      <p>Le domaine de Villeroy est le lieu de toutes les émotions !</p>
+      <p>Le domaine de Villeroy est le lieu de toutes les émotions&nbsp;!</p>
     </div>
     <div class="tl" id="tl">
       <div class="bar" id="tlBar"></div>
-      <div class="tl-i"><b>Vendredi · 14h</b><h3>Installation</h3><p>La salle est à vous : vous pouvez commencer la décoration dès le vendredi après-midi.</p></div>
+      <div class="tl-i"><b>Vendredi · 14h</b><h3>Installation</h3><p>La salle est à vous&nbsp;: vous pouvez commencer la décoration dès le vendredi après-midi.</p></div>
       <div class="tl-i"><b>Samedi</b><h3>Cérémonie</h3><p>Cérémonie laïque possible dans le jardin, sous l'arche en fer forgé, avec des bancs en bois.</p></div>
       <div class="tl-i"><b>Samedi soir</b><h3>La fête</h3><p>Traiteur de votre choix, salle de réchauffe à disposition, et pas d'horaire limité le samedi soir.</p></div>
       <div class="tl-i"><b>Dimanche · 18h</b><h3>Le brunch</h3><p>On prolonge en douceur jusqu'au dimanche 18 heures, après une nuit sur place.</p></div>
@@ -548,7 +603,7 @@ footer p{max-width:820px}
     <div class="rv d1">
       <span class="kicker">A propos</span>
       <h2 style="margin:.4em 0 .6em">Bonjour, je m'appelle<br>Anne Giroudon Tournaire</h2>
-      <p>Issue d'une famille d'entrepreneurs, toujours indépendante, j'ai ouvert le Domaine de Villeroy en 2017 pour en faire un lieu où les gens viennent se réunir : réceptions autour d'évènements familiaux, professionnels et culturels.</p>
+      <p>Issue d'une famille d'entrepreneurs, toujours indépendante, j'ai ouvert le Domaine de Villeroy en 2017 pour en faire un lieu où les gens viennent se réunir&nbsp;: réceptions autour d'évènements familiaux, professionnels et culturels.</p>
       <blockquote>Se réunir, recevoir,<br>se re-unir, re-se-voir…</blockquote>
       <p>Le domaine est situé à Champdieu, dans la Loire, sur le superbe territoire des Monts du Forez, dans un cadre verdoyant au cœur de la campagne.</p>
       <p style="margin-top:24px"><a class="btn" href="#contact">Nous vous attendons</a></p>
@@ -562,10 +617,10 @@ footer p{max-width:820px}
     <div class="head rv">
       <span class="script">Carnet d'adresses</span>
       <h2>Mise en contact gratuite</h2>
-      <p>Tous les prestataires restent à votre convenance : le domaine vous met en relation, sans obligation.</p>
+      <p>Tous les prestataires restent à votre convenance&nbsp;: le domaine vous met en relation, sans obligation.</p>
     </div>
     <div class="net rv">
-      <span>Traiteur</span><span>DJ</span><span>Caviste œnologue</span><span>Fleuriste</span><span>Décoratrice</span><span>Coiffeuse à domicile</span><span>Esthéticienne</span><span>Chambres d'hôtes &amp; hôtels à 3 km</span>
+      <span>Traiteur</span><span>DJ</span><span>Caviste œnologue</span><span>Fleuriste</span><span>Décoratrice</span><span>Coiffeuse à domicile</span><span>Esthéticienne</span><span>Chambres d'hôtes &amp; hôtels à 3&nbsp;km</span>
     </div>
   </div>
 </section>
@@ -575,14 +630,14 @@ footer p{max-width:820px}
   <div class="wrap">
     <div class="head rv"><span class="kicker">Questions récurrentes</span><h2 style="margin-top:.5em">Foire aux questions</h2></div>
     <div class="faq rv">
-      <details open><summary>Combien y a-t-il de couchages ?</summary><p>Il y a 14 lits et une suite pour les mariés.</p></details>
-      <details><summary>Le traiteur est-il imposé ?</summary><p>Non, il est totalement libre : tous les prestataires sont à votre convenance. Une salle de réchauffe est à la disposition du traiteur de votre choix.</p></details>
-      <details><summary>Y a-t-il des coûts supplémentaires à prévoir ?</summary><p>Non, aucun droit de bouchon.</p></details>
-      <details><summary>Y a-t-il des horaires à respecter en fin de soirée ?</summary><p>Non, il n'y a pas d'horaire limité le samedi soir.</p></details>
-      <details><summary>Quels sont les horaires de location ?</summary><p>Pour un week-end, la location commence le vendredi après-midi pour votre décoration, jusqu'au dimanche 18 heures pour le brunch.</p></details>
-      <details><summary>Peut-on mettre des tentes à l'extérieur ?</summary><p>Oui, sur le parking uniquement, ainsi que des camping-cars sur le parking privé.</p></details>
-      <details><summary>Peut-on organiser une cérémonie laïque ?</summary><p>Oui, dans le jardin, avec une arche en fer forgé et des bancs en bois.</p></details>
-      <details><summary>Y a-t-il un lieu pour les enfants ?</summary><p>Oui, une salle de repos de 30 m² permet de recevoir les enfants avec un buffet. C'est un lieu calme pour le change de bébé et les biberons, et pour les anciens qui apprécient de venir s'y reposer.</p></details>
+      <details open><summary>Combien y a-t-il de couchages&nbsp;?</summary><p>Il y a 14 lits et une suite pour les mariés.</p></details>
+      <details><summary>Le traiteur est-il imposé&nbsp;?</summary><p>Non, il est totalement libre&nbsp;: tous les prestataires sont à votre convenance. Une salle de réchauffe est à la disposition du traiteur de votre choix.</p></details>
+      <details><summary>Y a-t-il des coûts supplémentaires à prévoir&nbsp;?</summary><p>Non, aucun droit de bouchon.</p></details>
+      <details><summary>Y a-t-il des horaires à respecter en fin de soirée&nbsp;?</summary><p>Non, il n'y a pas d'horaire limité le samedi soir.</p></details>
+      <details><summary>Quels sont les horaires de location&nbsp;?</summary><p>Pour un week-end, la location commence le vendredi après-midi pour votre décoration, jusqu'au dimanche 18 heures pour le brunch.</p></details>
+      <details><summary>Peut-on mettre des tentes à l'extérieur&nbsp;?</summary><p>Oui, sur le parking uniquement, ainsi que des camping-cars sur le parking privé.</p></details>
+      <details><summary>Peut-on organiser une cérémonie laïque&nbsp;?</summary><p>Oui, dans le jardin, avec une arche en fer forgé et des bancs en bois.</p></details>
+      <details><summary>Y a-t-il un lieu pour les enfants&nbsp;?</summary><p>Oui, une salle de repos de 30&nbsp;m² permet de recevoir les enfants avec un buffet. C'est un lieu calme pour le change de bébé et les biberons, et pour les anciens qui apprécient de venir s'y reposer.</p></details>
     </div>
   </div>
 </section>
@@ -595,17 +650,17 @@ footer p{max-width:820px}
       <h2>Le Domaine de Villeroy vous attend impatiemment</h2>
     </div>
     <div class="ct-grid">
-      <a class="ct rv" href="tel:+33662440070"><small>Par téléphone</small><b>06 62 44 00 70</b></a>
-      <a class="ct rv d1" href="mailto:domainedevilleroy@gmail.com"><small>Par mail</small><b>domainedevilleroy@gmail.com</b></a>
+      <a class="ct rv" href="tel:+33662440070"><small>Par téléphone</small><b>06&nbsp;62&nbsp;44&nbsp;00&nbsp;70</b></a>
+      <a class="ct rv d1" href="mailto:domainedevilleroy@gmail.com"><small>Par mail</small><b>domainedevilleroy<wbr>@gmail.com</b></a>
       <a class="ct rv d2" href="https://www.google.com/maps/search/?api=1&query=Domaine+de+Villeroy+Champdieu" target="_blank" rel="noopener"><small>Adresse · itinéraire</small><b>Lieu-dit Villeroi<br>42600 Champdieu</b></a>
-      <div class="ct rv d3"><small>Horaires d'ouverture</small><b>Lundi – Samedi<br>9h – 20h</b></div>
+      <div class="ct rv d3"><small>Horaires d'ouverture</small><b>Lundi – Samedi<br>9h&nbsp;–&#8288;&nbsp;20h</b></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><strong>Maquette de démonstration</strong> réalisée pour le Domaine de Villeroy. Textes, tarifs et photos repris du site actuel ledomainedevilleroy.fr (toutes les photos et illustrations sont celles du domaine). Tarifs indicatifs et non contractuels ; le tarif de l'hébergement est à confirmer par le domaine. Couleurs et typographies reprises du site existant, ajustables.</p>
+    <p><strong>Maquette de démonstration</strong> réalisée pour le Domaine de Villeroy. Textes, tarifs et photos repris du site actuel ledomainedevilleroy.fr (toutes les photos et illustrations sont celles du domaine). Tarifs indicatifs et non contractuels&nbsp;; le tarif de l'hébergement est à confirmer par le domaine. Couleurs et typographies reprises du site existant, ajustables.</p>
     <p>© Domaine de Villeroy · Champdieu</p>
   </div>
 </footer>
@@ -641,7 +696,7 @@ footer p{max-width:820px}
     seminaire:{t:'Journée séminaire',min:500,max:1250,cap:130,inc:['Vidéoprojecteur','Salles modulables','Cadre au calme en pleine campagne','Traiteur de votre choix']},
     stpierre:{t:'Salle Saint Pierre',min:300,max:null,cap:15,inc:['Salle voûtée avec cheminée','Idéale en petit comité','Tables et chaises fournies']}
   };
-  const fmtE=n=>n.toLocaleString('fr-FR')+' €';
+  const fmtE=n=>n.toLocaleString('fr-FR')+' €';
   const $=id=>document.getElementById(id);
   function press(group,v){group.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
   $('evOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;setEvent(b.dataset.v)});
@@ -694,7 +749,7 @@ footer p{max-width:820px}
     const f=FM[S.fm];
     $('sTitle').textContent=EV[S.ev].t;
     $('sForm').textContent=f.t;
-    $('gOut').textContent=S.guests+' pers.';
+    $('gOut').textContent=S.guests+' pers.';
     $('sGuests').textContent=S.guests+' personnes';
     $('sDate').textContent=dateLabel();
     const opts=[];if(S.heb)opts.push('hébergement');if(S.cer)opts.push('cérémonie laïque');if(S.deco)opts.push('décoration');if(S.presta)opts.push('prestataires');
