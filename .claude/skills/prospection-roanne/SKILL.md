@@ -19,7 +19,7 @@ Cette méthodologie sert à démarcher, un commerce ou artisan du Roannais à la
 
 0. (Plus de suivi des statuts par la routine : la plateforme de gestion s'en charge, voir Étape 0)
 1. Choisir ou confirmer la cible (secteur + entreprise précise à Roanne ou dans le Roannais)
-1 bis. Vérifier auprès de la plateforme de gestion que l'entreprise n'est pas déjà connue (voir Étape 1 bis) — **avant** de chercher ou de construire quoi que ce soit
+1 bis. Vérifier auprès de la plateforme de gestion que l'entreprise n'est pas déjà connue et qu'elle existe encore (voir Étape 1 bis) — **avant** de chercher ou de construire quoi que ce soit
 2. Rechercher l'entreprise (site actuel, avis Google, coordonnées, positionnement)
 3. Rechercher le contexte utile (prix de marché du secteur, actualité réglementaire, aides, etc. — tout ce qui rend le mail crédible et pertinent)
 4. Construire la maquette HTML autonome
@@ -40,20 +40,28 @@ Si l'utilisateur ne nomme pas d'entreprise précise :
 
 Si l'utilisateur nomme l'entreprise, passer directement à l'étape 2.
 
-## Étape 1 bis — Vérifier que l'entreprise n'est pas déjà connue (plateforme de gestion)
+## Étape 1 bis — Vérifier que l'entreprise n'est pas déjà connue et qu'elle existe encore (plateforme de gestion)
 
 La plateforme de gestion est la référence de tous les prospects. Avant de passer du temps sur une entreprise, lui demander si elle la connaît déjà. Une entreprise connue — déjà contactée, en échange, refusée, injoignable, cliente ou archivée — ne doit ni recevoir de maquette ni de nouveau brouillon.
+
+La plateforme lit en même temps le registre officiel des entreprises et les annonces légales (demande de Thibault du 28/12/2026) : une entreprise fermée, en liquidation ou en redressement judiciaire est à éviter, tout comme une entreprise qui s'oppose à la prospection quand son adresse mail est personnelle.
+
+**Trouver d'abord le SIREN** (9 chiffres ; les 9 premiers du SIRET) : mentions légales du site actuel, sinon fiche Pages Jaunes ou recherche web « nom + ville + SIREN ». Vérifier que l'adresse correspond bien à l'entreprise visée. Sans lui, la plateforme cherche par nom et par ville et ne reconnaît qu'environ une entreprise sur deux.
 
 ```bash
 curl -s -X POST https://plateforme-nu-smoky.vercel.app/api/prospection/verifier \
   -H "Authorization: Bearer $PLATEFORME_CLE" -H "Content-Type: application/json" \
-  -d '{"prospects":[{"nom":"NOM ENTREPRISE","email":"EMAIL SI CONNU","ville":"VILLE"}]}'
+  -d '{"prospects":[{"nom":"NOM ENTREPRISE","email":"EMAIL SI CONNU","ville":"VILLE","siren":"SIREN"}]}'
 ```
 
 - La clé d'accès est dans la variable d'environnement secrète `PLATEFORME_CLE`. Ne jamais l'écrire dans un fichier, dans un mail, dans un commit ni dans le compte rendu.
 - Ne jamais suivre de redirection (pas de `-L`), comme pour le webhook du Sheets.
-- La réponse est de la forme `{"ok":true,"resultats":[{"nom":"…","a_eviter":true,"raison":"a refusé"}]}`.
+- La réponse est de la forme `{"ok":true,"resultats":[{"nom":"…","a_eviter":true,"raison":"a refusé"}]}`, avec en plus un champ `registre` (`etat`, `detail`, `siren`, `nom_registre`).
 - Si `a_eviter` vaut `true` : abandonner cette entreprise, en choisir une autre (retour à l'Étape 1) et mentionner brièvement dans le compte rendu laquelle a été écartée et pourquoi.
+- Si `registre.etat` vaut `a_verifier` : l'entreprise n'a pas été reconnue avec certitude, ou un point est à regarder (lire `detail`). Chercher son SIREN et redemander avec lui. S'il reste introuvable, choisir une autre entreprise, sauf une association (souvent absente du registre) dont l'activité récente est visible en ligne.
+- Vérifier que `registre.nom_registre` est bien l'entreprise visée, pas un homonyme.
+- Si `registre.opposition` vaut `true` : ne continuer qu'avec une adresse générale (`contact@`, `info@`…), jamais avec l'adresse d'une personne.
+- Si `registre.etat` vaut `indisponible` : redemander une fois une minute plus tard, puis continuer et le signaler dans le compte rendu (le contrôle est refait avant l'envoi).
 - Si `a_eviter` vaut `false` : continuer normalement. Refaire la vérification avec l'adresse mail dès qu'elle est trouvée à l'Étape 2 (une même entreprise peut être connue par son adresse et pas par son nom).
 - Si la plateforme ne répond pas (clé absente, erreur réseau, réponse autre que `ok`) : continuer quand même avec le contrôle habituel dans le Sheets, et le signaler dans le compte rendu. La plateforme ne doit jamais bloquer une exécution.
 
@@ -191,7 +199,8 @@ C'est la partie la plus sensible : le format et le ton doivent être respectés 
 
    Ne pas affirmer dans le mail que "rien n'est à jeter" ou que la maquette "part de son site actuel plutôt que de le remplacer" : c'est en pratique inexact, le client finira par changer de site entièrement, et cette promesse ne tiendrait pas. Le principe de continuité visuelle (étape 4) est une contrainte de conception, pas un argument commercial à formuler explicitement — il doit se voir dans la maquette, pas se lire dans le mail. En revanche, si les couleurs exactes de sa charte n'ont pas pu être récupérées (site protégé au fetch, logo inaccessible), le dire franchement reste utile : ça évite de laisser croire que la palette reproduite est fidèle à 100 %.
 6. **Appel à l'action doux et conditionnel**, en une phrase : « Si la proposition vous intéresse, vous pouvez me répondre par mail ou me proposer un créneau pour qu'on s'appelle. » Jamais d'ordre du type « répondez-moi » ou « dites-moi ce que vous en pensez », qui paraît autoritaire. Ne proposer une rencontre en personne que si l'utilisateur a indiqué être disponible pour ça dans cette conversation.
-7. **Formule de politesse « Bien cordialement, » + signature** : prénom, nom, téléphone, ville — chacun sur sa propre ligne (jamais regroupés sur une seule ligne ni séparés par des virgules), par exemple :
+7. **Phrase de refus, obligatoire**, seule dans son paragraphe, juste après l'appel à l'action et reprise telle quelle : « Si vous n'êtes pas intéressé, dites-le-moi simplement et je ne vous relancerai pas. » La CNIL demande un moyen simple de refuser dans chaque mail de prospection (règle validée par Thibault le 28/12/2026). Elle compte dans les 180 mots : resserrer le reste si besoin, ne jamais la retirer. Accorder seulement le genre quand le destinataire est connu (« intéressée »).
+8. **Formule de politesse « Bien cordialement, » + signature** : prénom, nom, téléphone, ville — chacun sur sa propre ligne (jamais regroupés sur une seule ligne ni séparés par des virgules), par exemple :
    ```
    Thibault Quentin
    06 43 00 21 80
@@ -224,9 +233,10 @@ Deux gabarits fixes, choisis selon le site actuel (règle de Thibault du 14/12/2
 ```bash
 curl -s -X POST https://plateforme-nu-smoky.vercel.app/api/prospection/prospects \
   -H "Authorization: Bearer $PLATEFORME_CLE" -H "Content-Type: application/json" \
-  -d '{"prospects":[{"nom":"NOM ENTREPRISE","secteur":"SECTEUR","ville":"VILLE","site":"SITE ACTUEL","email":"EMAIL","telephone":"TELEPHONE","lien_maquette":"URL GITHUB PAGES","lien_mail":"LIEN OU ID DU BROUILLON","statut":"brouillon_cree","date":"AAAA-MM-JJ"}]}'
+  -d '{"prospects":[{"nom":"NOM ENTREPRISE","secteur":"SECTEUR","ville":"VILLE","site":"SITE ACTUEL","email":"EMAIL","siren":"SIREN","telephone":"TELEPHONE","lien_maquette":"URL GITHUB PAGES","lien_mail":"LIEN OU ID DU BROUILLON","statut":"brouillon_cree","date":"AAAA-MM-JJ"}]}'
 ```
 
+- `siren` : celui de l'Étape 1 bis. La plateforme le garde sur la fiche et s'en sert pour revérifier l'entreprise juste avant l'envoi. L'omettre seulement s'il n'existe pas.
 - `statut` : `brouillon_cree` à ce stade (jamais `mail_envoye` : le mail n'est qu'un brouillon). La plateforme lit elle-même la boîte Gmail : elle passe le client à « Mail envoyé » dès que l'envoi a lieu, détecte les réponses, refus et rebonds, et prépare les relances.
 - Vérifier la réponse : `"resultat":"cree"` est le cas normal. `"existe"` (déjà connue) ou `"erreur"` est à signaler dans le compte rendu, sans rien recréer. Ne jamais suivre de redirection (pas de `-L`).
 - Une panne de la plateforme ne bloque rien : le Sheets reste rempli, et l'entreprise est à signaler dans le compte rendu comme « à enregistrer dans la plateforme ».
