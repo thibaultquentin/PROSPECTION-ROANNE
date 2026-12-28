@@ -34,8 +34,8 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--texte);font-weight:400;color:var(--noir);background:var(--blanc);line-height:1.65;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--texte);font-weight:400;color:var(--noir);background:var(--blanc);line-height:1.65;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--petrole-clair);outline-offset:3px;border-radius:4px}
@@ -262,6 +262,10 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
 .appel{position:fixed;right:16px;bottom:16px;z-index:40;display:none}
 @media (max-width:700px){.appel{display:inline-flex;box-shadow:0 10px 24px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.stitch .draw{stroke-dashoffset:0}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#outil,#realisations,#services{scroll-margin-top:116px}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -278,13 +282,49 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
   "image":"https://static.wixstatic.com/media/e755c5_798fc73c5f7745fea60cc66882b4a00a~mv2.png"
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
 <div class="demo-bar">Maquette de démonstration — <b>MB Tapissier Ébéniste</b>, proposition de site sur mesure</div>
 
 <div class="topbar"><div class="wrap">
-  <a href="tel:+33695130888">06 95 13 08 88</a>
+  <a href="tel:+33695130888">06&nbsp;95&nbsp;13&nbsp;08&nbsp;88</a>
   <a class="devis" href="#outil">Demander un devis</a>
 </div></div>
 
@@ -318,7 +358,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
       <p class="lead rv d2">Vos fauteuils, canapés, meubles réalisés avec passion dans nos ateliers.</p>
       <div class="ctas rv d3">
         <a class="btn btn-or" href="#outil">Préparer ma demande de devis →</a>
-        <a class="btn btn-ligne" href="tel:+33695130888">06 95 13 08 88</a>
+        <a class="btn btn-ligne" href="tel:+33695130888">06&nbsp;95&nbsp;13&nbsp;08&nbsp;88</a>
       </div>
     </div>
     <div class="hero-visu" aria-hidden="true">
@@ -348,7 +388,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
     <div>
       <div class="titre-sec rv"><span class="petit">Notre</span><h2 id="sf-t">savoir-faire</h2></div>
       <blockquote class="rv">Restaurer, relooker, sublimer vos plus belles pièces.</blockquote>
-      <p class="rv">Depuis plus de 15 ans l'atelier <b>MB Tapissier Ébéniste</b> vous conseille et réalise tous les travaux de décoration et de tapissier à Montbrison et dans toute la région de la Loire, Rhône-Alpes et Puy de Dôme.</p>
+      <p class="rv">Depuis plus de 15&nbsp;ans l'atelier <b>MB Tapissier Ébéniste</b> vous conseille et réalise tous les travaux de décoration et de tapissier à Montbrison et dans toute la région de la Loire, Rhône-Alpes et Puy de Dôme.</p>
       <p class="rv">Un atelier artisanal contemporain et d'inspiration, dédié à l'embellissement de votre intérieur. Ensemble, nous prenons le temps de choisir des tissus qui s'intègrent parfaitement dans votre intérieur.</p>
       <ul class="rv">
         <li>Restaurer vos sièges anciens et modernes</li>
@@ -368,7 +408,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
     <div class="cartes">
       <a class="carte rv" href="#outil" data-preset="tissu">
         <div class="img"><img src="https://static.wixstatic.com/media/4932de_988e80a1d51f4f9aaf6ba1a76cc9d287~mv2.png/v1/fill/w_520,h_460,al_c,q_85/fauteuil.jpg" alt="Réfection totale d'un fauteuil à Lyon" loading="lazy"></div>
-        <div class="txt"><h3>Atelier de Tapissier</h3><p>Garnitures traditionnelles (ressorts, crin, garniture végétale) ou mousse, tissus, clous, galons : de la simple recouverture à la réfection totale.</p><span class="plus">Préparer ma demande →</span></div>
+        <div class="txt"><h3>Atelier de Tapissier</h3><p>Garnitures traditionnelles (ressorts, crin, garniture végétale) ou mousse, tissus, clous, galons&nbsp;: de la simple recouverture à la réfection totale.</p><span class="plus">Préparer ma demande →</span></div>
       </a>
       <a class="carte rv d1" href="#outil" data-preset="bois">
         <div class="img"><img src="https://static.wixstatic.com/media/e755c5_b9ebf733af7d4cc4bd6cfa406f90d728~mv2.jpeg/v1/fill/w_520,h_460,al_c,q_85/aerogommage.jpg" alt="Armoire et table décapées par aérogommage" loading="lazy"></div>
@@ -390,7 +430,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
 <section class="outil" id="outil" aria-labelledby="ou-t">
   <div class="wrap">
     <div class="titre-sec rv"><span class="petit">Devis gratuit</span><h2 id="ou-t">préparez votre demande en 1 minute</h2>
-      <p>Quelques clics pour décrire votre pièce : l'atelier sait tout de suite de quoi il s'agit, vérifie que vous êtes dans la zone de déplacement gratuit, et vous rappelle pour fixer la visite à domicile.</p></div>
+      <p>Quelques clics pour décrire votre pièce&nbsp;: l'atelier sait tout de suite de quoi il s'agit, vérifie que vous êtes dans la zone de déplacement gratuit, et vous rappelle pour fixer la visite à domicile.</p></div>
 
     <div class="outil-grid">
       <div class="panneau">
@@ -398,7 +438,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
 
         <div class="etape active" data-e="0">
           <h3>1. Votre pièce</h3>
-          <p class="aide">Quel meuble souhaitez-vous confier à l'atelier ?</p>
+          <p class="aide">Quel meuble souhaitez-vous confier à l'atelier&nbsp;?</p>
           <div class="choix" data-champ="piece">
             <button type="button" data-v="Chaise">Chaise</button>
             <button type="button" data-v="Fauteuil cabriolet / médaillon">Cabriolet<small>ou médaillon</small></button>
@@ -421,7 +461,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
 
         <div class="etape" data-e="1">
           <h3>2. Ce qui ne va plus</h3>
-          <p class="aide">Choisissez ce qui ressemble le plus à votre situation : on vous indique le travail correspondant.</p>
+          <p class="aide">Choisissez ce qui ressemble le plus à votre situation&nbsp;: on vous indique le travail correspondant.</p>
           <div class="choix large" data-champ="souci">
             <button type="button" data-v="tissu" data-t="Recouverture (changement de tissu)">Le tissu est usé, taché ou démodé <em>Recouverture</em></button>
             <button type="button" data-v="garniture" data-t="Réfection de la garniture">L'assise s'affaisse, les ressorts se sentent <em>Réfection totale</em></button>
@@ -434,7 +474,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
         </div>
 
         <div class="etape" data-e="2">
-          <h3>3. Où êtes-vous ?</h3>
+          <h3>3. Où êtes-vous&nbsp;?</h3>
           <p class="aide">L'artisan se rend chez vous pour voir la pièce, l'ambiance de la pièce, et estimer le coût.</p>
           <label class="l" for="commune">Votre commune</label>
           <input type="text" id="commune" list="liste-communes" placeholder="Ex. : Saint-Galmier" autocomplete="address-level2">
@@ -474,7 +514,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
           <a class="btn btn-petrole" id="envoyer" href="mailto:mb.tapissier.ebeniste@gmail.com">Envoyer ma demande par mail</a>
           <a class="btn btn-or" href="tel:+33695130888">Appeler l'atelier</a>
         </div>
-        <p class="note">Devis gratuit après visite à domicile. Aucun prix n'est affiché : chaque pièce est unique.</p>
+        <p class="note">Devis gratuit après visite à domicile. Aucun prix n'est affiché&nbsp;: chaque pièce est unique.</p>
       </aside>
     </div>
   </div>
@@ -497,7 +537,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
     <div class="rv d1">
       <div class="titre-sec" style="margin-bottom:18px"><span class="petit">Ébénisterie</span><h2 id="aa-t">l'aérogommage</h2></div>
       <p>L'aérogommage est une technique de décapage dérivée du sablage, mais qui cherche avant tout à préserver les surfaces à traiter.</p>
-      <p>Projection d'abrasif naturel, méthode à sec : le support est décapé tout en respectant l'aspect d'origine de votre meuble en bois. Armoires, bibliothèques, tables, commodes, chaises…</p>
+      <p>Projection d'abrasif naturel, méthode à sec&nbsp;: le support est décapé tout en respectant l'aspect d'origine de votre meuble en bois. Armoires, bibliothèques, tables, commodes, chaises…</p>
       <a class="btn btn-petrole" href="#outil" data-preset="bois" style="margin-top:10px">Faire décaper un meuble</a>
     </div>
   </div>
@@ -522,7 +562,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
     <div class="rv">
       <div class="titre-sec"><span class="petit">Zones de déplacement gratuit</span><h2 id="zo-t">Loire, Rhône et Puy-de-Dôme</h2>
       <p>Tapissier et ébéniste pour la restauration et la décoration sur mesure de votre mobilier dans la Loire (42), la région Rhône-Alpes (69) et le Puy-de-Dôme (63).</p></div>
-      <label class="l" for="cherche-zone" style="color:var(--gris)">Votre commune y est-elle ?</label>
+      <label class="l" for="cherche-zone" style="color:var(--gris)">Votre commune y est-elle&nbsp;?</label>
       <input type="text" id="cherche-zone" placeholder="Tapez le nom de votre commune" style="background:#fff;color:#111;border-color:var(--trait)">
     </div>
     <div class="rv d1">
@@ -537,7 +577,7 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
   <div class="wrap">
     <div class="titre-sec rv"><span class="petit">Contactez-</span><h2 id="co-t">nous</h2></div>
     <div class="contact-grid">
-      <div class="rv"><h3>Téléphone</h3><a class="gros" href="tel:+33695130888">06 95 13 08 88</a><p style="margin-top:8px;color:#aaa;font-size:.9rem">Devis gratuit</p></div>
+      <div class="rv"><h3>Téléphone</h3><a class="gros" href="tel:+33695130888">06&nbsp;95&nbsp;13&nbsp;08&nbsp;88</a><p style="margin-top:8px;color:#aaa;font-size:.9rem">Devis gratuit</p></div>
       <div class="rv d1"><h3>Mail</h3><a href="mailto:mb.tapissier.ebeniste@gmail.com" style="word-break:break-all">mb.tapissier.ebeniste@gmail.com</a></div>
       <div class="rv d2"><h3>Adresses</h3><p>12 rue de la Préfecture<br>42600 Montbrison</p><p style="margin-top:10px;color:#bbb">Chemin des Provendes<br>42610 Saint-Romain-le-Puy</p></div>
     </div>
@@ -548,8 +588,8 @@ footer .mention{border-top:1px solid #222;padding-top:14px;font-size:.78rem;line
 <footer>
   <div class="wrap">
     <nav aria-label="Pied de page"><a href="#haut">Accueil</a><a href="#services">Tapissier</a><a href="#services">Ébénisterie</a><a href="#services">Rempaillage &amp; Cannage</a><a href="#services">Rénovation de Cuir</a><a href="#realisations">Actualités</a><a href="#contact">Contact</a></nav>
-    <p>MB Tapissier Ébéniste · Chemin des Provendes, 42610 Saint-Romain-le-Puy · 06 95 13 08 88</p>
-    <p class="mention">Maquette de démonstration non officielle, réalisée à partir des informations publiques du site actuel de MB Tapissier Ébéniste. Toutes les photos sont celles publiées par l'atelier sur son site ; aucune photo d'illustration n'a été ajoutée. Les couleurs reprennent celles du logo et du site actuel, les polices sont des équivalents libres (Montserrat, Nunito Sans) et restent ajustables. L'outil de demande ne transmet rien en ligne : il prépare un mail que le visiteur envoie lui-même. Aucun prix n'est affiché.</p>
+    <p>MB Tapissier Ébéniste · Chemin des Provendes, 42610 Saint-Romain-le-Puy · 06&nbsp;95&nbsp;13&nbsp;08&nbsp;88</p>
+    <p class="mention">Maquette de démonstration non officielle, réalisée à partir des informations publiques du site actuel de MB Tapissier Ébéniste. Toutes les photos sont celles publiées par l'atelier sur son site&nbsp;; aucune photo d'illustration n'a été ajoutée. Les couleurs reprennent celles du logo et du site actuel, les polices sont des équivalents libres (Montserrat, Nunito Sans) et restent ajustables. L'outil de demande ne transmet rien en ligne&nbsp;: il prépare un mail que le visiteur envoie lui-même. Aucun prix n'est affiché.</p>
   </div>
 </footer>
 

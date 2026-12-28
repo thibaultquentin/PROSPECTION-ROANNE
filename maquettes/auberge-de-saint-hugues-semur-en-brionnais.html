@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Auberge de Saint-Hugues — Restaurant et bar à Semur-en-Brionnais</title>
 <meta name="description" content="Auberge de Saint-Hugues, restaurant et bar à Semur-en-Brionnais : cuisine de saison, viande charolaise, escargots de Bourgogne et desserts maison. Formules de 23 à 34 €.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,6 +238,19 @@ footer p{max-width:720px}
 @media(max-width:700px){.callbar{display:block}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-line span{opacity:1;transform:none}}
+/* boutons : garder l'espace entre les deux quand ils passent l'un sous l'autre */
+.ctas>span{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:900px){.ctas>span{justify-content:center}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .nav ul{display:none;position:absolute;top:72px;left:0px;right:0px;flex-direction:column;background:var(--creme);padding:16px 24px;gap:14px;border-bottom:1px solid rgba(0, 0, 0, 0.1)}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* lisibilité : voile plus dense derrière le texte */
+.hero::after{background:linear-gradient(180deg,rgba(20,35,45,.5),rgba(20,35,45,.68))}
+.hero .kicker,.hero p.lead{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -258,6 +272,42 @@ footer p{max-width:720px}
   {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"13:30"}
  ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -293,7 +343,7 @@ footer p{max-width:720px}
   <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusTxt">Horaires du restaurant</span></div>
 </section>
 
-<div class="conges">Congés d'hiver : <b>restaurant fermé du 20/12 au 21/01</b> · réouverture <b>vendredi 22/01</b></div>
+<div class="conges">Congés d'hiver&nbsp;: <b>restaurant fermé du 20/12 au 21/01</b> · réouverture <b>vendredi 22/01</b></div>
 
 <section id="auberge">
   <div class="wrap auberge-grid">
@@ -301,7 +351,7 @@ footer p{max-width:720px}
       <p class="label reveal">Semur en Brionnais</p>
       <h2 class="reveal d1">Une auberge au pied <em>de l'église</em></h2>
       <p class="reveal d2">Sur la place Bouthier de Rochefort, une salle aux poutres apparentes, un petit coin bistrot et une terrasse couverte à l'arrière. Nous vous proposons également un accueil au bar pour un cocktail, une Sornin, un apéritif…</p>
-      <p class="quote reveal d3">« La cuisine simple, c'est ce qu'il y a de plus compliqué »<small>Joël Robuchon</small></p>
+      <p class="quote reveal d3">«&nbsp;La cuisine simple, c'est ce qu'il y a de plus compliqué&nbsp;»<small>Joël Robuchon</small></p>
       <a class="btn btn-ligne reveal d3" href="#reserver">Réserver une table</a>
     </div>
     <div class="collage reveal d2">
@@ -320,7 +370,7 @@ footer p{max-width:720px}
       <h2 class="reveal d1">Le chef, <em>Paul</em></h2>
       <p class="reveal d2">Ancien élève de l'école hôtelière de Poligny, fort d'une expérience vécue dans différents établissements étoilés, Paul saura vous offrir une cuisine à la fois traditionnelle et plus complexe.</p>
       <p class="reveal d2" style="margin-top:14px">Notre menu, présenté sur ardoise, met à l'honneur les produits locaux et de saison. Escargots de Bourgogne et viandes charolaises restent des incontournables.</p>
-      <p class="reveal d3" style="margin-top:14px">Paul a suivi également une formation en pâtisserie : il crée ses desserts, qui apportent une touche finale douce et sucrée à votre repas.</p>
+      <p class="reveal d3" style="margin-top:14px">Paul a suivi également une formation en pâtisserie&nbsp;: il crée ses desserts, qui apportent une touche finale douce et sucrée à votre repas.</p>
     </div>
   </div>
 </section>
@@ -343,20 +393,20 @@ footer p{max-width:720px}
       <div class="menu-card">
         <h3>Menu Brumaire</h3>
         <div class="formules">
-          <div class="row"><span>Entrée, Plat ou Plat, Dessert</span><span>23,00 €</span></div>
-          <div class="row"><span>Entrée, Plat, Fromage ou Dessert</span><span>29,00 €</span></div>
-          <div class="row"><span>Entrée, Plat, Fromage et Dessert</span><span>34,00 €</span></div>
-          <div class="row"><span>Entrecôte, frites</span><span>23,00 €</span></div>
+          <div class="row"><span>Entrée, Plat ou Plat, Dessert</span><span>23,00&nbsp;€</span></div>
+          <div class="row"><span>Entrée, Plat, Fromage ou Dessert</span><span>29,00&nbsp;€</span></div>
+          <div class="row"><span>Entrée, Plat, Fromage et Dessert</span><span>34,00&nbsp;€</span></div>
+          <div class="row"><span>Entrecôte, frites</span><span>23,00&nbsp;€</span></div>
         </div>
         <div class="centered">
           <h3>Entrées</h3>
           <p>Truite fumée des Dombes, Céleri, Granny Smith</p><p>6 escargots</p><p>Velouté Butternut au Sésame, Pleurotes, Mousse Chèvre</p>
           <h3>Plats</h3>
-          <p>Magret de Canard Rosé, Sauce Figues, Navets Boule d'or</p><p>Onglet de Bœuf, Sauce Poivre vert, Grenailles</p><p>Filet de Truite, Sauce Aneth, Boulgour et Poireaux</p><p>Entrecôte, frites (supplément 5 €)</p>
+          <p>Magret de Canard Rosé, Sauce Figues, Navets Boule d'or</p><p>Onglet de Bœuf, Sauce Poivre vert, Grenailles</p><p>Filet de Truite, Sauce Aneth, Boulgour et Poireaux</p><p>Entrecôte, frites (supplément 5&nbsp;€)</p>
           <h3>Fromages</h3>
           <p>Fromages secs (Mons, Charlieu) ou Fromage blanc</p>
           <h3>Desserts</h3>
-          <p>Millefeuille « Vanille Grand Cru Bleue »</p><p>Paris-Brest Noisette, Sauce Gianduja</p><p>Financier Poire, Chocolat Timut, Glace Tonka</p>
+          <p>Millefeuille «&nbsp;Vanille Grand Cru Bleue&nbsp;»</p><p>Paris-Brest Noisette, Sauce Gianduja</p><p>Financier Poire, Chocolat Timut, Glace Tonka</p>
         </div>
         <p class="note">Prix TTC – Service compris · Viande bovine charolaise · Truite Maison Murgat, Beaufort (38) · Canard Périgord (24)</p>
       </div>
@@ -365,17 +415,17 @@ footer p{max-width:720px}
     <div class="panel" id="p-carte">
       <div class="menu-card">
         <h3>Plats à la carte</h3>
-        <div class="row"><span>Truite fumée des Dombes, Céleri, Granny Smith</span><span>11,00 €</span></div>
-        <div class="row"><span>6 escargots (12 escargots)</span><span>10,00 € (15,00 €)</span></div>
-        <div class="row"><span>Velouté Butternut au Sésame, Pleurotes, Mousse Chèvre</span><span>11,00 €</span></div>
-        <div class="row"><span>Magret de Canard Rosé, Sauce Figues, Navets Boule d'or</span><span>19,00 €</span></div>
-        <div class="row"><span>Onglet de Bœuf, Sauce Poivre Vert, Grenailles</span><span>19,00 €</span></div>
-        <div class="row"><span>Filet de Truite, Sauce Aneth, Boulgour et Poireaux</span><span>18,00 €</span></div>
-        <div class="row"><span>Entrecôte, frites</span><span>23,00 €</span></div>
-        <div class="row"><span>Fromages secs (Mons) ou fromage blanc</span><span>6,00 €</span></div>
-        <div class="row"><span>Millefeuille « Vanille Grand Cru Bleue »</span><span>11,00 €</span></div>
-        <div class="row"><span>Paris-Brest Noisette, Sauce Gianduja</span><span>11,00 €</span></div>
-        <div class="row"><span>Financier Poire, Chocolat Timut, Glace Tonka</span><span>11,00 €</span></div>
+        <div class="row"><span>Truite fumée des Dombes, Céleri, Granny Smith</span><span>11,00&nbsp;€</span></div>
+        <div class="row"><span>6 escargots (12 escargots)</span><span>10,00&nbsp;€ (15,00&nbsp;€)</span></div>
+        <div class="row"><span>Velouté Butternut au Sésame, Pleurotes, Mousse Chèvre</span><span>11,00&nbsp;€</span></div>
+        <div class="row"><span>Magret de Canard Rosé, Sauce Figues, Navets Boule d'or</span><span>19,00&nbsp;€</span></div>
+        <div class="row"><span>Onglet de Bœuf, Sauce Poivre Vert, Grenailles</span><span>19,00&nbsp;€</span></div>
+        <div class="row"><span>Filet de Truite, Sauce Aneth, Boulgour et Poireaux</span><span>18,00&nbsp;€</span></div>
+        <div class="row"><span>Entrecôte, frites</span><span>23,00&nbsp;€</span></div>
+        <div class="row"><span>Fromages secs (Mons) ou fromage blanc</span><span>6,00&nbsp;€</span></div>
+        <div class="row"><span>Millefeuille «&nbsp;Vanille Grand Cru Bleue&nbsp;»</span><span>11,00&nbsp;€</span></div>
+        <div class="row"><span>Paris-Brest Noisette, Sauce Gianduja</span><span>11,00&nbsp;€</span></div>
+        <div class="row"><span>Financier Poire, Chocolat Timut, Glace Tonka</span><span>11,00&nbsp;€</span></div>
         <p class="note">Prix TTC – Service compris</p>
       </div>
     </div>
@@ -383,26 +433,26 @@ footer p{max-width:720px}
     <div class="panel" id="p-vins">
       <div class="menu-card">
         <h3>Rouges</h3>
-        <div class="row"><span><i>Gamay Vieilles Vignes</i> « L'Ainée » Roche des Bancs 2023</span><span>7,00 € · 33,00 €</span></div>
-        <div class="row"><span><i>Corbières</i> Château Auzines « Les Garrigues » D. L. Miquel 2023</span><span>30,00 €</span></div>
-        <div class="row"><span><i>AOC Fleurie</i> Cyril Copéret « Madone » 2024</span><span>24,00 €</span></div>
-        <div class="row"><span><i>Bourgogne Pinot noir</i> Domaine Papillon-L. 2023</span><span>6,50 € · 29,00 €</span></div>
-        <div class="row"><span>Pichet <i>AOC Côtes du Rhône</i> (1/4 · 1/2)</span><span>10,00 € · 18,00 €</span></div>
+        <div class="row"><span><i>Gamay Vieilles Vignes</i> «&nbsp;L'Ainée&nbsp;» Roche des Bancs 2023</span><span>7,00&nbsp;€ · 33,00&nbsp;€</span></div>
+        <div class="row"><span><i>Corbières</i> Château Auzines «&nbsp;Les Garrigues&nbsp;» D. L. Miquel 2023</span><span>30,00&nbsp;€</span></div>
+        <div class="row"><span><i>AOC Fleurie</i> Cyril Copéret «&nbsp;Madone&nbsp;» 2024</span><span>24,00&nbsp;€</span></div>
+        <div class="row"><span><i>Bourgogne Pinot noir</i> Domaine Papillon-L. 2023</span><span>6,50&nbsp;€ · 29,00&nbsp;€</span></div>
+        <div class="row"><span>Pichet <i>AOC Côtes du Rhône</i> (1/4 · 1/2)</span><span>10,00&nbsp;€ · 18,00&nbsp;€</span></div>
         <h3>Blancs</h3>
-        <div class="row"><span><i>Mâcon Péronne</i> « Les Berthelots » D. Papillon-L. 2023</span><span>7,00 € · 33,00 €</span></div>
-        <div class="row"><span><i>Auxerrois Demi-sec</i> « Les grandes Plantées » Roche des Bancs 2022</span><span>28,00 €</span></div>
-        <div class="row"><span><i>Ventoux</i> « Lux Caritatis » Domaine du Barroux 2023</span><span>5,00 € · 24,00 €</span></div>
-        <div class="row"><span><i>Arbois Chardonnay Savagnin</i> Frédéric Lornet 2022</span><span>7,00 € · 35,00 €</span></div>
-        <div class="row"><span>Pichet <i>Viognier</i> (1/4 · 1/2)</span><span>9,00 € · 17,00 €</span></div>
+        <div class="row"><span><i>Mâcon Péronne</i> «&nbsp;Les Berthelots&nbsp;» D. Papillon-L. 2023</span><span>7,00&nbsp;€ · 33,00&nbsp;€</span></div>
+        <div class="row"><span><i>Auxerrois Demi-sec</i> «&nbsp;Les grandes Plantées&nbsp;» Roche des Bancs 2022</span><span>28,00&nbsp;€</span></div>
+        <div class="row"><span><i>Ventoux</i> «&nbsp;Lux Caritatis&nbsp;» Domaine du Barroux 2023</span><span>5,00&nbsp;€ · 24,00&nbsp;€</span></div>
+        <div class="row"><span><i>Arbois Chardonnay Savagnin</i> Frédéric Lornet 2022</span><span>7,00&nbsp;€ · 35,00&nbsp;€</span></div>
+        <div class="row"><span>Pichet <i>Viognier</i> (1/4 · 1/2)</span><span>9,00&nbsp;€ · 17,00&nbsp;€</span></div>
         <h3>Rosé</h3>
-        <div class="row"><span><i>Bordeaux</i> « Nuit de Rosée » Domaine Clémenceau</span><span>5,00 € · 24,00 €</span></div>
-        <div class="row"><span>Pichet <i>AOC Côtes de Provence</i> (1/4 · 1/2)</span><span>9,00 € · 17,00 €</span></div>
+        <div class="row"><span><i>Bordeaux</i> «&nbsp;Nuit de Rosée&nbsp;» Domaine Clémenceau</span><span>5,00&nbsp;€ · 24,00&nbsp;€</span></div>
+        <div class="row"><span>Pichet <i>AOC Côtes de Provence</i> (1/4 · 1/2)</span><span>9,00&nbsp;€ · 17,00&nbsp;€</span></div>
         <h3>Digestifs</h3>
-        <div class="row"><span>Limoncello</span><span>3,00 €</span></div>
-        <div class="row"><span>Whisky, Get 27, Vodka</span><span>4,00 €</span></div>
-        <div class="row"><span>Eau de vie, Vieux Marc, Grand Marnier</span><span>5,00 €</span></div>
-        <div class="row"><span>Verveine</span><span>6,00 €</span></div>
-        <div class="row"><span>Chambord, Eau de pastille n°3, Génépi, Cognac, Armagnac, Calvados, Rhum, Altitude, Absinthe</span><span>9,00 €</span></div>
+        <div class="row"><span>Limoncello</span><span>3,00&nbsp;€</span></div>
+        <div class="row"><span>Whisky, Get 27, Vodka</span><span>4,00&nbsp;€</span></div>
+        <div class="row"><span>Eau de vie, Vieux Marc, Grand Marnier</span><span>5,00&nbsp;€</span></div>
+        <div class="row"><span>Verveine</span><span>6,00&nbsp;€</span></div>
+        <div class="row"><span>Chambord, Eau de pastille n°3, Génépi, Cognac, Armagnac, Calvados, Rhum, Altitude, Absinthe</span><span>9,00&nbsp;€</span></div>
         <p class="note">Au verre · Bouteille — Prix TTC, service compris</p>
       </div>
     </div>
@@ -414,7 +464,7 @@ footer p{max-width:720px}
   <div class="wrap">
     <p class="label reveal">Nos formules</p>
     <h2 class="reveal d1">Composez votre repas, <em>la formule se calcule</em></h2>
-    <p class="reveal d2" style="max-width:720px;margin-bottom:36px">Choisissez ce qui vous fait envie : la bonne formule s'applique toute seule, et vous voyez l'écart avec la carte.</p>
+    <p class="reveal d2" style="max-width:720px;margin-bottom:36px">Choisissez ce qui vous fait envie&nbsp;: la bonne formule s'applique toute seule, et vous voyez l'écart avec la carte.</p>
     <div class="composer">
       <div id="courses"></div>
       <aside class="ticket">
@@ -437,10 +487,10 @@ footer p{max-width:720px}
       <div class="cal reveal">
         <div class="cal-head"><button id="prev" aria-label="Mois précédent">‹</button><strong id="mLabel"></strong><button id="next" aria-label="Mois suivant">›</button></div>
         <div class="grid7" id="cal"></div>
-        <p class="legend">Barré : fermé (mercredi, jeudi, congés) · Demi-case : midi seulement (dimanche)</p>
+        <p class="legend">Barré&nbsp;: fermé (mercredi, jeudi, congés) · Demi-case&nbsp;: midi seulement (dimanche)</p>
       </div>
       <div class="reveal d2">
-        <div class="field"><label>Service</label><div class="seg" id="svc"><button data-s="midi">Midi · 12h–13h30</button><button data-s="soir">Soir · 19h–20h30</button></div></div>
+        <div class="field"><label>Service</label><div class="seg" id="svc"><button data-s="midi">Midi · 12h–&#8288;13h30</button><button data-s="soir">Soir · 19h–&#8288;20h30</button></div></div>
         <div class="field"><label>Couverts</label><div class="stepper"><button id="minus" aria-label="Moins">−</button><output id="pax">2</output><button id="plus" aria-label="Plus">+</button></div></div>
         <div class="recap" id="recap"><p>Choisissez un jour dans le calendrier.</p></div>
       </div>
@@ -473,9 +523,9 @@ footer p{max-width:720px}
     <p class="label reveal" style="color:#ffb3b3">107 avis Google</p>
     <h2 class="reveal d1">Ils en <em style="color:#fff">parlent</em></h2>
     <div class="avis-track">
-      <blockquote class="reveal">« Une carte soignée et des plats généreux. Des bons produits frais travaillés sur place avec un choix entre cuisine du terroir et belles découvertes. »<cite>Emile D. · Google, novembre 2026</cite></blockquote>
-      <blockquote class="reveal d1">« Délicieux repas dans cette auberge chaleureuse. Remarquable équilibre des saveurs. Des plats a priori simples mais magnifiés. »<cite>Odile T. · Google, octobre 2026</cite></blockquote>
-      <blockquote class="reveal d2">« Une salle et une terrasse superbes, une cuisine fine et gourmande et le sourire en plus. »<cite>Jean-Claude H. · Google, septembre 2026</cite></blockquote>
+      <blockquote class="reveal">«&nbsp;Une carte soignée et des plats généreux. Des bons produits frais travaillés sur place avec un choix entre cuisine du terroir et belles découvertes.&nbsp;»<cite>Emile D. · Google, novembre 2026</cite></blockquote>
+      <blockquote class="reveal d1">«&nbsp;Délicieux repas dans cette auberge chaleureuse. Remarquable équilibre des saveurs. Des plats a priori simples mais magnifiés.&nbsp;»<cite>Odile T. · Google, octobre 2026</cite></blockquote>
+      <blockquote class="reveal d2">«&nbsp;Une salle et une terrasse superbes, une cuisine fine et gourmande et le sourire en plus.&nbsp;»<cite>Jean-Claude H. · Google, septembre 2026</cite></blockquote>
     </div>
   </div>
 </section>
@@ -485,9 +535,9 @@ footer p{max-width:720px}
     <p class="label reveal">Nous trouver</p>
     <h2 class="reveal d1">Infos <em>pratiques</em></h2>
     <div class="infos-grid">
-      <div class="reveal"><h3>Adresse</h3><p>60 place Bouthier de Rochefort<br>71110 Semur-en-Brionnais</p><p style="margin-top:10px"><a href="tel:+33385251021"><b>03 85 25 10 21</b></a><br><a href="mailto:contact@aubergedesthugues.com">contact@aubergedesthugues.com</a></p></div>
-      <div class="reveal d1"><h3>Restaurant</h3><p>Service 12h–13h30 et 19h–20h30<br>Fermeture à 23h<br><b>Fermé mercredi, jeudi et dimanche soir</b></p><p style="margin-top:10px">Groupes au-delà de 15 personnes : menu unique. Privatisation de la salle possible.</p></div>
-      <div class="reveal d2"><h3>Bar</h3><p>10h–21h, dimanche jusqu'à 16h<br>Cocktail, Sornin, apéritif…</p><p style="margin-top:10px">Terrasse couverte · Animaux acceptés</p></div>
+      <div class="reveal"><h3>Adresse</h3><p>60 place Bouthier de Rochefort<br>71110 Semur-en-Brionnais</p><p style="margin-top:10px"><a href="tel:+33385251021"><b>03&nbsp;85&nbsp;25&nbsp;10&nbsp;21</b></a><br><a href="mailto:contact@aubergedesthugues.com">contact@aubergedesthugues.com</a></p></div>
+      <div class="reveal d1"><h3>Restaurant</h3><p>Service 12h–&#8288;13h30 et 19h–&#8288;20h30<br>Fermeture à 23h<br><b>Fermé mercredi, jeudi et dimanche soir</b></p><p style="margin-top:10px">Groupes au-delà de 15 personnes&nbsp;: menu unique. Privatisation de la salle possible.</p></div>
+      <div class="reveal d2"><h3>Bar</h3><p>10h–&#8288;21h, dimanche jusqu'à 16h<br>Cocktail, Sornin, apéritif…</p><p style="margin-top:10px">Terrasse couverte · Animaux acceptés</p></div>
     </div>
     <iframe class="map reveal" loading="lazy" title="Plan d'accès" src="https://maps.google.com/maps?q=60%20place%20Bouthier%20de%20Rochefort%2C%2071110%20Semur-en-Brionnais&z=16&output=embed"></iframe>
   </div>
@@ -497,10 +547,10 @@ footer p{max-width:720px}
 <footer>
   <div class="wrap">
     <p><b>Auberge de Saint Hugues</b> — Restaurant – Bar · SAS L'Auberge de Saint-Hugues · 60 place Bouthier de Rochefort, 71110 Semur-en-Brionnais.</p>
-    <p>Maquette de démonstration, non contractuelle. Textes, menus, prix, horaires et avis repris du site actuel de l'auberge (décembre 2026) ; toutes les photos sont celles de l'auberge, publiées sur son site. Couleurs et police (Cormorant) reprises de la charte du site actuel. Le formulaire de réservation ne fait que préparer un appel ou un mail : rien n'est envoyé automatiquement.</p>
+    <p>Maquette de démonstration, non contractuelle. Textes, menus, prix, horaires et avis repris du site actuel de l'auberge (décembre 2026)&nbsp;; toutes les photos sont celles de l'auberge, publiées sur son site. Couleurs et police (Cormorant) reprises de la charte du site actuel. Le formulaire de réservation ne fait que préparer un appel ou un mail&nbsp;: rien n'est envoyé automatiquement.</p>
   </div>
 </footer>
-<a class="callbar" href="tel:+33385251021">Appeler l'auberge · 03 85 25 10 21</a>
+<a class="callbar" href="tel:+33385251021">Appeler l'auberge · 03&nbsp;85&nbsp;25&nbsp;10&nbsp;21</a>
 
 <script>
 /* nav ombre */
@@ -565,7 +615,7 @@ function draw(){
   const list=document.getElementById('tList'),tot=document.getElementById('tTotal'),sv=document.getElementById('tSave');
   const picked=Object.entries(sel).filter(([k,v])=>v!==null).map(([k,v])=>[k,C[k].items[v]]);
   if(!picked.length){list.innerHTML='<li style="opacity:.5;border:0">Rien de choisi pour l\'instant.</li>';tot.innerHTML='—<small>&nbsp;</small>';sv.textContent='';return}
-  list.innerHTML=picked.map(([k,it])=>`<li><span>${it[0]}</span><span>${it[1]} €</span></li>`).join('');
+  list.innerHTML=picked.map(([k,it])=>`<li><span>${it[0]}</span><span>${it[1]} €</span></li>`).join('');
   const carte=picked.reduce((s,[k,it])=>s+it[1],0);
   const E=sel.entree!==null,P=sel.plat!==null,F=sel.fromage!==null,D=sel.dessert!==null;
   const entrecote=P&&sel.plat===3;
@@ -579,9 +629,9 @@ function draw(){
     if(f!==null&&entrecote&&name!=='Entrecôte, frites'){f+=5;name+=' (supplément entrecôte 5 €)'}
     if(f!==null&&F&&!E&&D){f+=6;name+=' + fromage à la carte'}
   }
-  if(f!==null&&f<carte){tot.innerHTML=`${f} €<small>Formule : ${name}</small>`;sv.textContent=`À la carte, le même repas ferait ${carte} € : la formule vous fait gagner ${carte-f} €.`}
-  else if(f!==null&&f===carte){tot.innerHTML=`${f} €<small>${name}</small>`;sv.textContent=''}
-  else{tot.innerHTML=`${carte} €<small>À la carte</small>`;sv.textContent=P?'':'Ajoutez un plat pour profiter d\'une formule.'}
+  if(f!==null&&f<carte){tot.innerHTML=`${f} €<small>Formule : ${name}</small>`;sv.textContent=`À la carte, le même repas ferait ${carte} € : la formule vous fait gagner ${carte-f} €.`}
+  else if(f!==null&&f===carte){tot.innerHTML=`${f} €<small>${name}</small>`;sv.textContent=''}
+  else{tot.innerHTML=`${carte} €<small>À la carte</small>`;sv.textContent=P?'':'Ajoutez un plat pour profiter d\'une formule.'}
 }
 
 /* réservation */

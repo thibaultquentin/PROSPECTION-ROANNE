@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Les Chambres Bourbonnaises — Chambres d'hôtes et bien-être à Laprugne</title>
 <meta name="description" content="Trois chambres d'hôtes spacieuses et un espace bien-être (sauna, hammam, spa) à Laprugne, au cœur de la Montagne bourbonnaise. Ouvert toute l'année.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,6 +251,19 @@ footer b{color:#cfd9d2}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  .menu{display:none;position:absolute;top:68px;left:0px;right:0px;flex-direction:column;gap:0px;background:var(--papier);padding:8px 16px 16px;border-bottom:1px solid rgb(223, 229, 220)}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:12px 0px}
+  .burger{display:block}
+  .nav .btn-bois{display:none}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in{position:relative;z-index:1}
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(23,34,29,.5) 38%,rgba(23,34,29,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(23,34,29,.5)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -271,6 +285,42 @@ footer b{color:#cfd9d2}
     {"@type":"LocationFeatureSpecification","name":"Wifi","value":true}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -306,7 +356,7 @@ footer b{color:#cfd9d2}
     <p class="lead">Trois chambres d'hôtes spacieuses et un espace bien-être, dans un petit village où le calme et la nature sont au rendez-vous. Laurie et Laurent vous accueillent toute l'année.</p>
     <div class="hero-cta">
       <a href="#sejour" class="btn btn-bois">Composer mon séjour →</a>
-      <a href="tel:+33646535118" class="btn btn-ghost">06 46 53 51 18</a>
+      <a href="tel:+33646535118" class="btn btn-ghost">06&nbsp;46&nbsp;53&nbsp;51&nbsp;18</a>
     </div>
   </div>
   <span class="photo-tag">Photo d'illustration</span>
@@ -316,7 +366,7 @@ footer b{color:#cfd9d2}
 <div class="facts">
   <div class="wrap facts-in">
     <div class="fact"><strong data-count="3">3</strong><span>chambres d'hôtes spacieuses</span></div>
-    <div class="fact"><strong>70 €</strong><span>la nuit pour 2 personnes</span></div>
+    <div class="fact"><strong>70&nbsp;€</strong><span>la nuit pour 2 personnes</span></div>
     <div class="fact"><strong>365 j</strong><span>ouvert toute l'année, tous les jours</span></div>
     <div class="fact"><strong>GR 3</strong><span>à proximité, le plus ancien GR de France</span></div>
   </div>
@@ -328,7 +378,7 @@ footer b{color:#cfd9d2}
       <span class="eyebrow">La maison</span>
       <h2>Comme chez vous, le calme en plus</h2>
       <p class="intro">Les chambres sont situées au premier étage de la maison. Au rez-de-chaussée, l'espace bien-être vous attend pour une heure rien qu'à vous, sur réservation. Autour, les chemins de randonnée partent presque de la porte.</p>
-      <p class="quote">« Nous ferons tout pour que vous vous y sentiez comme chez vous. »<small>— Laurie et Laurent</small></p>
+      <p class="quote">«&nbsp;Nous ferons tout pour que vous vous y sentiez comme chez vous.&nbsp;»<small>— Laurie et Laurent</small></p>
       <a href="#chambres" class="btn btn-sapin">Découvrir les chambres</a>
     </div>
     <div class="placeholder reveal d2">
@@ -388,7 +438,7 @@ footer b{color:#cfd9d2}
         <li><b>Spa</b><span>bain bouillonnant</span></li>
         <li><b>Salle d'eau</b><span>douche et WC</span></li>
       </ul>
-      <div class="price-tag"><strong>40 €</strong><span>l'heure, pour 2 personnes</span></div><br>
+      <div class="price-tag"><strong>40&nbsp;€</strong><span>l'heure, pour 2 personnes</span></div><br>
       <a href="#sejour" class="btn btn-bois" data-spa>Ajouter à mon séjour</a>
     </div>
   </div>
@@ -399,7 +449,7 @@ footer b{color:#cfd9d2}
     <div class="reveal">
       <span class="eyebrow">Votre séjour</span>
       <h2>Composez votre séjour, voyez le prix tout de suite</h2>
-      <p class="intro">Choisissez vos dates, le nombre de voyageurs et vos créneaux bien-être : l'estimation se calcule en direct, puis votre demande part directement chez Laurie et Laurent, sans intermédiaire.</p>
+      <p class="intro">Choisissez vos dates, le nombre de voyageurs et vos créneaux bien-être&nbsp;: l'estimation se calcule en direct, puis votre demande part directement chez Laurie et Laurent, sans intermédiaire.</p>
     </div>
     <div class="tool">
       <div class="panel reveal">
@@ -423,7 +473,7 @@ footer b{color:#cfd9d2}
             <button type="button" class="pill" data-v="soirée">Soirée</button>
           </div>
         </div>
-        <label class="toggle"><span>Petit-déjeuner<small>Servi en chambre, à voir sur place (à partir de 5 €)</small></span><input type="checkbox" id="pdj"></label>
+        <label class="toggle"><span>Petit-déjeuner<small>Servi en chambre, à voir sur place (à partir de 5&nbsp;€)</small></span><input type="checkbox" id="pdj"></label>
         <div class="row" style="margin-top:20px">
           <div><label class="lbl" for="nom">Votre nom</label><input type="text" id="nom" placeholder="Prénom Nom"></div>
           <div><label class="lbl" for="mail">Votre e-mail</label><input type="email" id="mail" placeholder="vous@exemple.fr"></div>
@@ -436,8 +486,8 @@ footer b{color:#cfd9d2}
         <h3>Votre estimation</h3>
         <p class="dates" id="rDates">Choisissez vos dates</p>
         <ul class="lines" id="rLines"></ul>
-        <div class="total"><span>Total estimé</span><strong id="rTotal">0 €</strong></div>
-        <p class="mini">Calcul sur la base des tarifs publiés : 70 € la nuit pour 2 personnes, 40 € par personne supplémentaire ou personne seule, 15 € par animal, 40 € l'heure d'espace bien-être pour 2. Petit-déjeuner non inclus, à voir sur place. Estimation indicative, confirmée par vos hôtes.</p>
+        <div class="total"><span>Total estimé</span><strong id="rTotal">0&nbsp;€</strong></div>
+        <p class="mini">Calcul sur la base des tarifs publiés&nbsp;: 70&nbsp;€ la nuit pour 2 personnes, 40&nbsp;€ par personne supplémentaire ou personne seule, 15&nbsp;€ par animal, 40&nbsp;€ l'heure d'espace bien-être pour 2. Petit-déjeuner non inclus, à voir sur place. Estimation indicative, confirmée par vos hôtes.</p>
         <p class="warn" id="warn"></p>
         <button class="btn btn-bois" id="send" type="button">Envoyer ma demande</button>
         <div class="alt"><a href="tel:+33646535118">Appeler</a><a href="#" id="sms">Par SMS</a></div>
@@ -452,7 +502,7 @@ footer b{color:#cfd9d2}
     <div class="reveal">
       <span class="eyebrow">Alentours</span>
       <h2>La Montagne bourbonnaise à pied, à vélo ou en 4×4</h2>
-      <p class="intro">Randonnées pédestres, chemins pour quads et 4×4, routes pour vélos et motos : de quoi remplir les journées avant de retrouver le calme de la maison.</p>
+      <p class="intro">Randonnées pédestres, chemins pour quads et 4×4, routes pour vélos et motos&nbsp;: de quoi remplir les journées avant de retrouver le calme de la maison.</p>
     </div>
     <div class="around">
       <div class="card-a reveal"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=70" alt="Sentier en forêt" loading="lazy"><span class="photo-tag">Photo d'illustration</span><div class="txt"><h3>Le GR 3 tout proche</h3><p>Le plus ancien GR de France passe à proximité.</p></div></div>
@@ -473,11 +523,11 @@ footer b{color:#cfd9d2}
       <div class="box reveal">
         <h3>Tarifs</h3>
         <ul class="tarifs">
-          <li><span>Nuitée, 2 personnes</span><b>70 €</b></li>
-          <li><span>Personne supplémentaire ou seule</span><b>40 €</b></li>
-          <li><span>Animal</span><b>15 €</b></li>
-          <li><span>Espace bien-être, 1 h pour 2</span><b>40 €</b></li>
-          <li><span>Petit-déjeuner</span><b>dès 5 €</b></li>
+          <li><span>Nuitée, 2 personnes</span><b>70&nbsp;€</b></li>
+          <li><span>Personne supplémentaire ou seule</span><b>40&nbsp;€</b></li>
+          <li><span>Animal</span><b>15&nbsp;€</b></li>
+          <li><span>Espace bien-être, 1&nbsp;h pour 2</span><b>40&nbsp;€</b></li>
+          <li><span>Petit-déjeuner</span><b>dès 5&nbsp;€</b></li>
         </ul>
       </div>
       <div class="box reveal d1">
@@ -507,7 +557,7 @@ footer b{color:#cfd9d2}
       <h2>À bientôt à Laprugne</h2>
       <ul class="c-lines">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>2 ruelle de l'Amour<br>03250 Laprugne</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33646535118">06 46 53 51 18</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+33646535118">06&nbsp;46&nbsp;53&nbsp;51&nbsp;18</a></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:auxplaisirspartages03@gmail.com">auxplaisirspartages03@gmail.com</a></li>
       </ul>
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
@@ -524,10 +574,10 @@ footer b{color:#cfd9d2}
 
 <footer>
   <div class="wrap">
-    <b>Les Chambres Bourbonnaises</b> · 2 ruelle de l'Amour, 03250 Laprugne · 06 46 53 51 18<br>
-    Maquette de démonstration réalisée sans site existant : couleurs, typographies et mise en page sont une proposition, entièrement ajustable.
-    Tarifs et informations repris de la fiche publiée par l'office de tourisme (Vichy Destinations) ; prix indicatifs, non contractuels.
-    Photos de paysage : illustrations libres de droits (Unsplash), signalées sur l'image. Photos de la maison, des chambres et de l'espace bien-être : à fournir.
+    <b>Les Chambres Bourbonnaises</b> · 2 ruelle de l'Amour, 03250 Laprugne · 06&nbsp;46&nbsp;53&nbsp;51&nbsp;18<br>
+    Maquette de démonstration réalisée sans site existant&nbsp;: couleurs, typographies et mise en page sont une proposition, entièrement ajustable.
+    Tarifs et informations repris de la fiche publiée par l'office de tourisme (Vichy Destinations)&nbsp;; prix indicatifs, non contractuels.
+    Photos de paysage&nbsp;: illustrations libres de droits (Unsplash), signalées sur l'image. Photos de la maison, des chambres et de l'espace bien-être&nbsp;: à fournir.
   </div>
 </footer>
 
@@ -565,7 +615,7 @@ footer b{color:#cfd9d2}
   const a0=new Date(today); a0.setDate(a0.getDate()+14);
   const d0=new Date(a0); d0.setDate(d0.getDate()+2);
   arr.min=iso(today); arr.value=iso(a0); dep.value=iso(d0);
-  const fmt=n=>n.toLocaleString('fr-FR')+' €';
+  const fmt=n=>n.toLocaleString('fr-FR')+' €';
   const fd=s=>new Date(s+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'});
 
   document.querySelectorAll('.stepper').forEach(sp=>{
@@ -603,10 +653,10 @@ footer b{color:#cfd9d2}
     }
     perNight+=rest*40;
     const nuit=perNight*nights; tot+=nuit;
-    L.push([st.ch+' chambre'+(st.ch>1?'s':'')+' · '+st.pers+' pers. · '+nights+' nuit'+(nights>1?'s':''),nuit]);
-    if(rest>0) L.push(['dont '+rest+' pers. supplémentaire'+(rest>1?'s':''),'inclus']);
+    L.push([st.ch+' chambre'+(st.ch>1?'s':'')+' · '+st.pers+' pers. · '+nights+' nuit'+(nights>1?'s':''),nuit]);
+    if(rest>0) L.push(['dont '+rest+' pers. supplémentaire'+(rest>1?'s':''),'inclus']);
     if(st.ani){const v=st.ani*15;tot+=v;L.push([st.ani+' animal'+(st.ani>1?'aux':''),v])}
-    if(st.spa){const v=st.spa*40;tot+=v;L.push([st.spa+' h d\'espace bien-être ('+st.moment+')',v]);
+    if(st.spa){const v=st.spa*40;tot+=v;L.push([st.spa+' h d\'espace bien-être ('+st.moment+')',v]);
       if(st.spa>nights+1) warn.textContent='Une heure par jour est proposée : pensez à vérifier le nombre de créneaux.';}
     if(document.getElementById('pdj').checked) L.push(['Petit-déjeuner en chambre','sur place']);
     document.getElementById('rLines').innerHTML=L.map(l=>'<li><span>'+l[0]+'</span><span>'+(typeof l[1]==='number'?fmt(l[1]):l[1])+'</span></li>').join('');

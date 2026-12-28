@@ -250,6 +250,19 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
 .sticky-call{position:fixed;right:16px;bottom:16px;z-index:60;display:none}
 @media(max-width:760px){.sticky-call{display:inline-flex}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.reveal-line>span{transform:none}}
+@media(min-width:981px) and (max-width:1110px){.menu a{padding:10px 7px;font-size:.8rem}.nav .btn{padding:12px 15px;font-size:.84rem}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#actus,#contact,#produits,#projet,#qui,#rge,#showroom{scroll-margin-top:92px}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.06em -.10em)}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(18,63,84,.42) 38%,rgba(18,63,84,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(18,63,84,.42)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.hours div{gap:4px 14px}.hours div>b{text-align:right}
+/* outil : les deux boutons passent à la ligne sur téléphone */
+.panel{min-width:0}.nav-step{flex-wrap:wrap}
 </style>
 <script type="application/ld+json">
 {
@@ -272,19 +285,55 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
   ]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo">Maquette de démonstration — proposition de refonte pour Vervier Menuiseries, non officielle</div>
 
 <div class="topbar"><div class="wrap">
-  <span>5 B Allée de l'Alambic, 69400 Gleizé · Lun–Jeu 8h–12h / 13h30–17h30 · Ven 8h–12h / 13h30–16h30</span>
-  <a href="tel:+33474682497">04 74 68 24 97</a>
+  <span>5 B Allée de l'Alambic, 69400 Gleizé · Lun–Jeu 8h–&#8288;12h / 13h30–&#8288;17h30 · Ven 8h–&#8288;12h / 13h30–&#8288;16h30</span>
+  <a href="tel:+33474682497">04&nbsp;74&nbsp;68&nbsp;24&nbsp;97</a>
 </div></div>
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top" aria-label="Vervier Menuiseries, accueil"><img src="https://www.vervier-menuiseries.fr/wp-content/uploads/2023/05/logo-menuiserie-vervier.png" alt="Vervier — Menuisier depuis 1934" width="162" height="54"></a>
   <ul class="menu" id="menu">
-    <li><a href="#qui">Qui sommes-nous ?</a></li>
+    <li><a href="#qui">Qui sommes-nous&nbsp;?</a></li>
     <li><a href="#produits">Nos produits</a></li>
     <li><a href="#projet">Mon projet</a></li>
     <li><a href="#rge">Label RGE</a></li>
@@ -302,7 +351,7 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
   <div class="wrap">
     <span class="kicker">Menuiserie Villefranche-sur-Saône · depuis 1934</span>
     <h1><span class="reveal-line"><span>Fenêtres, portes,</span></span><span class="reveal-line"><span><em>vos équipements sur mesure</em></span></span></h1>
-    <p class="lead">La qualité et le savoir-faire depuis 1934 : fabrication et pose de fenêtres bois, aluminium et PVC, volets, portes et mobilier, par nos propres équipes.</p>
+    <p class="lead">La qualité et le savoir-faire depuis 1934&nbsp;: fabrication et pose de fenêtres bois, aluminium et PVC, volets, portes et mobilier, par nos propres équipes.</p>
     <div class="actions">
       <a class="btn light" href="#projet">Préparer mon projet →</a>
       <a class="btn ghost" href="#showroom">Visiter le showroom</a>
@@ -314,11 +363,11 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
 <section id="qui">
   <div class="wrap intro">
     <div class="reveal">
-      <span class="eyebrow">Qui sommes-nous ?</span>
+      <span class="eyebrow">Qui sommes-nous&nbsp;?</span>
       <h2 style="font-size:clamp(1.8rem,1.3rem + 2vw,2.7rem);font-weight:800">Menuisier dans le Rhône depuis 1934</h2>
-      <blockquote>« Le savait-il, le fondateur de la menuiserie Vervier, que plus de 80 ans après sa création, son entreprise serait toujours là ? »</blockquote>
+      <blockquote>«&nbsp;Le savait-il, le fondateur de la menuiserie Vervier, que plus de 80&nbsp;ans après sa création, son entreprise serait toujours là&nbsp;?&nbsp;»</blockquote>
       <p>Fondée en 1934 par Jean Vervier, la menuiserie est installée depuis 2022 dans ses nouveaux locaux de Gleizé, avec un atelier et un showroom neufs. Nous fabriquons et posons fenêtres, volets, portes, portes de garage, escaliers, dressings et meubles sur mesure, en bois, aluminium, PVC et acier.</p>
-      <p>100 % de nos produits sont posés par nos équipes de pose, pour maintenir un niveau de finition élevé. Nos produits sont tous réalisés en France.</p>
+      <p>100&nbsp;% de nos produits sont posés par nos équipes de pose, pour maintenir un niveau de finition élevé. Nos produits sont tous réalisés en France.</p>
     </div>
     <div class="stats">
       <div class="stat reveal d1"><b data-count="1934">1934</b><span>année de création</span></div>
@@ -333,16 +382,16 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Nos produits</span><h2>La menuiserie sur mesure à votre service</h2></div>
-      <p>Bois, aluminium, PVC ou acier : chaque équipement est choisi, fabriqué et posé selon votre projet et votre habitat.</p>
+      <p>Bois, aluminium, PVC ou acier&nbsp;: chaque équipement est choisi, fabriqué et posé selon votre projet et votre habitat.</p>
     </div>
     <div class="cards">
       <a class="card reveal" href="#projet" data-pick="fenetre">
         <div class="ph"><img loading="lazy" src="https://www.vervier-menuiseries.fr/wp-content/uploads/2017/07/fenetre-bois-vervier-villefranche.jpg" alt="Fenêtre bois posée par Vervier"></div>
-        <div class="bd"><div class="tags"><span>Bois</span><span>Alu</span><span>PVC</span></div><h3>Fenêtres &amp; baies coulissantes</h3><p>Fabrication et pose de vos fenêtres : votre intérieur gagne en isolation thermique et acoustique.</p><span class="more">Ajouter à mon projet <i>→</i></span></div>
+        <div class="bd"><div class="tags"><span>Bois</span><span>Alu</span><span>PVC</span></div><h3>Fenêtres &amp; baies coulissantes</h3><p>Fabrication et pose de vos fenêtres&nbsp;: votre intérieur gagne en isolation thermique et acoustique.</p><span class="more">Ajouter à mon projet <i>→</i></span></div>
       </a>
       <a class="card reveal d1" href="#projet" data-pick="volet">
         <div class="ph"><img loading="lazy" src="https://www.vervier-menuiseries.fr/wp-content/uploads/2017/07/volet-roulant-vervier-villefranche.jpg" alt="Volet roulant Vervier"></div>
-        <div class="bd"><div class="tags"><span>Roulant</span><span>Battant</span><span>BSO</span></div><h3>Volets &amp; brise-soleil</h3><p>Volet roulant ou battant, brise-soleil orientable : pour réguler la luminosité et la chaleur chez vous.</p><span class="more">Ajouter à mon projet <i>→</i></span></div>
+        <div class="bd"><div class="tags"><span>Roulant</span><span>Battant</span><span>BSO</span></div><h3>Volets &amp; brise-soleil</h3><p>Volet roulant ou battant, brise-soleil orientable&nbsp;: pour réguler la luminosité et la chaleur chez vous.</p><span class="more">Ajouter à mon projet <i>→</i></span></div>
       </a>
       <a class="card reveal d2" href="#projet" data-pick="porte">
         <div class="ph"><img loading="lazy" src="https://www.vervier-menuiseries.fr/wp-content/uploads/2017/07/porte-blindee-villefranche-menuiserie.jpg" alt="Porte blindée Vervier"></div>
@@ -354,11 +403,11 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
       </a>
       <a class="card reveal d1" href="#projet" data-pick="escalier">
         <div class="ph"><img loading="lazy" src="https://www.vervier-menuiseries.fr/wp-content/uploads/2017/07/escalier-bois-villefranche-sur-saone-vervier.jpg" alt="Escalier bois réalisé par Vervier"></div>
-        <div class="bd"><div class="tags"><span>Escalier</span><span>Dressing</span><span>Mobilier</span></div><h3>Mobilier &amp; agencement</h3><p>Escaliers bois, dressings, meubles sur mesure : fabriqués dans nos ateliers et posés à votre domicile.</p><span class="more">Ajouter à mon projet <i>→</i></span></div>
+        <div class="bd"><div class="tags"><span>Escalier</span><span>Dressing</span><span>Mobilier</span></div><h3>Mobilier &amp; agencement</h3><p>Escaliers bois, dressings, meubles sur mesure&nbsp;: fabriqués dans nos ateliers et posés à votre domicile.</p><span class="more">Ajouter à mon projet <i>→</i></span></div>
       </a>
       <a class="card reveal d2" href="#rge">
         <div class="ph"><img loading="lazy" src="https://www.vervier-menuiseries.fr/wp-content/uploads/2017/07/vervier-menuiserie-villefranche.jpg" alt="Menuiserie Vervier"></div>
-        <div class="bd"><div class="tags"><span>Qualibat RGE</span><span>K•LINE</span></div><h3>Pourquoi choisir Vervier ?</h3><p>Des compétences éprouvées, des produits fabriqués en France, et une entreprise RGE depuis 2014.</p><span class="more">Nos qualifications <i>→</i></span></div>
+        <div class="bd"><div class="tags"><span>Qualibat RGE</span><span>K•LINE</span></div><h3>Pourquoi choisir Vervier&nbsp;?</h3><p>Des compétences éprouvées, des produits fabriqués en France, et une entreprise RGE depuis 2014.</p><span class="more">Nos qualifications <i>→</i></span></div>
       </a>
     </div>
   </div>
@@ -368,7 +417,7 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Nouveau · Mon projet en 3 étapes</span><h2>Préparez votre demande de devis, aides comprises</h2></div>
-      <p>Sélectionnez vos menuiseries, décrivez votre logement : les aides auxquelles votre projet peut prétendre s'affichent au fur et à mesure, et votre demande arrive complète chez Vervier.</p>
+      <p>Sélectionnez vos menuiseries, décrivez votre logement&nbsp;: les aides auxquelles votre projet peut prétendre s'affichent au fur et à mesure, et votre demande arrive complète chez Vervier.</p>
     </div>
     <div class="tool">
       <div class="panel">
@@ -379,7 +428,7 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
         </div>
 
         <div class="step on" data-step="0">
-          <h3>Que souhaitez-vous remplacer ou installer ?</h3>
+          <h3>Que souhaitez-vous remplacer ou installer&nbsp;?</h3>
           <p class="hint">Cochez les produits et indiquez les quantités.</p>
           <div class="prod-grid" id="prods"></div>
           <div class="q" style="margin-top:16px"><p>Matériau envisagé</p>
@@ -391,9 +440,9 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
         <div class="step" data-step="1">
           <h3>Votre logement</h3>
           <p class="hint">Ces réponses servent uniquement à repérer les aides possibles.</p>
-          <div class="q"><p>Le logement est-il achevé depuis plus de 2 ans ?</p>
+          <div class="q"><p>Le logement est-il achevé depuis plus de 2&nbsp;ans&nbsp;?</p>
             <div class="chips" data-q="age"><button class="chip on" data-v="oui">Oui</button><button class="chip" data-v="non">Non, construction récente</button></div></div>
-          <div class="q"><p>Les fenêtres à remplacer sont-elles en simple vitrage ?</p>
+          <div class="q"><p>Les fenêtres à remplacer sont-elles en simple vitrage&nbsp;?</p>
             <div class="chips" data-q="vitrage"><button class="chip" data-v="simple">Simple vitrage</button><button class="chip on" data-v="double">Double vitrage</button><button class="chip" data-v="nsp">Je ne sais pas</button></div></div>
           <div class="q"><p>Il s'agit de votre…</p>
             <div class="chips" data-q="usage"><button class="chip on" data-v="principale">Résidence principale</button><button class="chip" data-v="secondaire">Résidence secondaire / locatif</button></div></div>
@@ -401,7 +450,7 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
         </div>
 
         <div class="step" data-step="2">
-          <h3>Où vous recontacter ?</h3>
+          <h3>Où vous recontacter&nbsp;?</h3>
           <p class="hint">Votre demande est préparée dans votre messagerie, rien n'est envoyé sans votre accord.</p>
           <div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="name"></div>
           <div class="field"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
@@ -426,7 +475,7 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Label RGE · Nos qualifications</span><h2>Certifiés QUALIBAT RGE depuis 2014</h2></div>
-      <p>Le label RGE (Reconnu Garant de l'Environnement) est la condition pour que vos travaux de rénovation énergétique ouvrent droit aux aides publiques. Depuis 2023, Vervier est aussi « conformité auditée SOCOTEC » au sein du réseau Experts rénovateurs K•LINE.</p>
+      <p>Le label RGE (Reconnu Garant de l'Environnement) est la condition pour que vos travaux de rénovation énergétique ouvrent droit aux aides publiques. Depuis 2023, Vervier est aussi «&nbsp;conformité auditée SOCOTEC&nbsp;» au sein du réseau Experts rénovateurs K•LINE.</p>
     </div>
     <div class="qualifs">
       <div class="q-card reveal"><div class="code">3511</div><h3>Menuiseries extérieures</h3><p>Fourniture et pose de menuiseries extérieures en maison individuelle, petit collectif et petit tertiaire.</p></div>
@@ -450,8 +499,8 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
         </ul>
         <span class="open-badge" id="openBadge"><i></i><span>Horaires</span></span>
         <div class="hours">
-          <div><span>Lundi au jeudi</span><b>8h–12h / 13h30–17h30</b></div>
-          <div><span>Vendredi</span><b>8h–12h / 13h30–16h30</b></div>
+          <div><span>Lundi au jeudi</span><b>8h–&#8288;12h / 13h30–&#8288;17h30</b></div>
+          <div><span>Vendredi</span><b>8h–&#8288;12h / 13h30–&#8288;16h30</b></div>
           <div style="color:var(--gris);font-size:.82rem">Fermeture estivale en août et fermeture hivernale entre Noël et le Jour de l'An</div>
         </div>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=5+B+All%C3%A9e+de+l%27Alambic+69400+Gleiz%C3%A9" target="_blank" rel="noopener">Itinéraire vers le showroom</a>
@@ -479,9 +528,9 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
   <div class="wrap">
     <div class="sec-head reveal"><div><span class="eyebrow">Actualités</span><h2>La vie de l'entreprise</h2></div></div>
     <div class="actus">
-      <article class="actu reveal"><time>Septembre 2026</time><h3>Promo d'automne</h3><p>Du 14 septembre au 11 octobre 2026, jusqu'à -15 % sur la totalité de votre projet.</p></article>
+      <article class="actu reveal"><time>Septembre 2026</time><h3>Promo d'automne</h3><p>Du 14 septembre au 11 octobre 2026, jusqu'à -15&nbsp;% sur la totalité de votre projet.</p></article>
       <article class="actu reveal d1"><time>Janvier 2026</time><h3>Vervier se lance sur Revel'Home</h3><p>Pour se dématérialiser et simplifier nos relations commerciales, Vervier rejoint la plateforme Revel'Home.</p></article>
-      <article class="actu reveal d2"><time>1er octobre 2024</time><h3>Vervier a 90 ans !</h3><p>Pas une ride de prise et toujours la même envie de bien faire depuis 1934.</p></article>
+      <article class="actu reveal d2"><time>1er octobre 2024</time><h3>Vervier a 90&nbsp;ans&nbsp;!</h3><p>Pas une ride de prise et toujours la même envie de bien faire depuis 1934.</p></article>
     </div>
   </div>
 </section>
@@ -509,10 +558,10 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="cta-band reveal">
-      <div><h2>Devis &amp; contact</h2><p>Vous avez une question ou souhaitez obtenir un devis ? N'hésitez pas à nous contacter. Nous vous répondrons dans les plus brefs délais.</p>
+      <div><h2>Devis &amp; contact</h2><p>Vous avez une question ou souhaitez obtenir un devis&nbsp;? N'hésitez pas à nous contacter. Nous vous répondrons dans les plus brefs délais.</p>
         <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn light" href="#projet">Préparer mon projet</a><a class="btn ghost" href="tel:+33474682497">Appeler</a></div></div>
       <div class="coords">
-        <a href="tel:+33474682497">04 74 68 24 97</a>
+        <a href="tel:+33474682497">04&nbsp;74&nbsp;68&nbsp;24&nbsp;97</a>
         <a href="mailto:contact@vervier-menuiseries.fr">contact@vervier-menuiseries.fr</a>
         <span>5 B Allée de l'Alambic<br>69400 Gleizé</span>
       </div>
@@ -529,7 +578,7 @@ footer .demo-note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;fo
       <div><h4>Portes &amp; agencement</h4><ul><li>Porte d'entrée</li><li>Porte intérieure</li><li>Porte blindée</li><li>Portes de garage</li><li>Escalier bois · Dressing</li><li>Mobilier sur mesure</li></ul></div>
       <div><h4>Nos points forts</h4><ul><li>Réactivité</li><li>Maîtrise technique en interne</li><li>À votre service depuis 1934</li><li>Professionnalisme</li><li>Made in France</li></ul></div>
     </div>
-    <p class="demo-note">Maquette de démonstration réalisée à partir des informations publiques de vervier-menuiseries.fr — non contractuelle. Logo et photos : visuels réels publiés par Vervier sur son site (produits, showroom, locaux). Les emplacements marqués « à fournir » attendent des photos de chantiers récents. Couleurs et polices reprises de la feuille de style du site actuel, ajustables. Les aides mentionnées dans l'outil sont des indications générales à confirmer au moment du devis. Vervier Menuiserie — RCS Villefranche-Tarare 623 780 012.</p>
+    <p class="demo-note">Maquette de démonstration réalisée à partir des informations publiques de vervier-menuiseries.fr — non contractuelle. Logo et photos&nbsp;: visuels réels publiés par Vervier sur son site (produits, showroom, locaux). Les emplacements marqués «&nbsp;à fournir&nbsp;» attendent des photos de chantiers récents. Couleurs et polices reprises de la feuille de style du site actuel, ajustables. Les aides mentionnées dans l'outil sont des indications générales à confirmer au moment du devis. Vervier Menuiserie — RCS Villefranche-Tarare 623 780 012.</p>
   </div>
 </footer>
 
@@ -587,7 +636,7 @@ function render(){
  A.push({ok:reno&&vieux,t:'TVA à 10 %',d:'Travaux d\'amélioration (portes intérieures, garage, agencement) dans un logement de plus de 2 ans.'});
  A.push({ok:fen&&state.vitrage==='simple',t:'Prime CEE (fiche BAR-EN-104)',d:fen?(state.vitrage==='simple'?'Possible pour le remplacement de fenêtres en simple vitrage par une entreprise RGE, comme Vervier.':state.vitrage==='nsp'?'Dépend du vitrage actuel : Vervier le vérifiera lors de la visite.':'Réservée au remplacement de fenêtres en simple vitrage.'):'Concerne le remplacement de fenêtres en simple vitrage.'});
  A.push({ok:fen&&state.vitrage==='simple'&&state.usage==='principale',t:'Éco-prêt à taux zéro',d:'Prêt sans intérêt pour des travaux de rénovation énergétique réalisés par une entreprise RGE, en résidence principale.'});
- A.push({ok:null,t:"MaPrimeRénov'",d:"Les conditions pour les fenêtres ont évolué : éligibilité à vérifier avec Vervier selon votre situation."});
+ A.push({ok:null,t:"MaPrimeRénov'",d:"Réservée aux rénovations d'ampleur depuis le 9 décembre 2026 : elle n'aide plus le remplacement de fenêtres seul."});
  document.getElementById('aides').innerHTML=A.map(a=>`<div class="aide ${a.ok===true?'ok':a.ok===false?'no':''}"><b>${a.ok===true?'✓ ':a.ok===false?'– ':'? '}${a.t}</b><small>${a.d}</small></div>`).join('');
 }
 render();

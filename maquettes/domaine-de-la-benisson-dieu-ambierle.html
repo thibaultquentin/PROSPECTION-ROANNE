@@ -242,8 +242,8 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
 .toast.show{transform:translate(-50%,0)}
 
 @media (max-width:980px){
-  .nav ul{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--creme);padding:100px 24px 30px;gap:18px;font-size:1.2rem;transform:translateY(-110%);transition:transform .45s var(--ease);z-index:-1}
-  .nav ul.open{transform:none}
+  .nav ul{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--creme);padding:100px 24px 30px;gap:18px;font-size:1.2rem;transform:translateY(-110%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;z-index:-1}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn.cta-head{display:none}
   .histoire,.carton,.visites__grid,.domaine__intro,.foot{grid-template-columns:1fr}
@@ -271,6 +271,13 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
   .reveal{opacity:1;transform:none}
   .hero h1 .l span{transform:none}
 }
+/* « -10 % » reste sur une ligne dans son palier */
+.palier b{white-space:nowrap}
+@media(max-width:400px){.palier b{font-size:clamp(1.4rem,7.4vw,1.85rem)}}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.08em -.05em -.10em)}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero{height:calc(92vh - 64px)}.hero h1{max-width:11.4em}}
 </style>
 <script type="application/ld+json">
 {
@@ -289,6 +296,42 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
   "sameAs":["https://www.instagram.com/domaine_de_la_benisson_dieu/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -296,8 +339,8 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
 
 <div class="offre" aria-label="Offre en cours">
   <div class="offre__track">
-    <span><b>Offre cartons jusqu'au 15 janvier</b> · -10 % dès 1 carton, -15 % dès 2, -20 % dès 3 · cartons de 6 bouteilles ou de 3 magnums, panachables</span>
-    <span><b>Offre cartons jusqu'au 15 janvier</b> · -10 % dès 1 carton, -15 % dès 2, -20 % dès 3 · cartons de 6 bouteilles ou de 3 magnums, panachables</span>
+    <span><b>Offre cartons<span class="echeance"> jusqu'au 15 janvier</span></b> · -10&nbsp;% dès 1 carton, -15&nbsp;% dès 2, -20&nbsp;% dès 3 · cartons de 6 bouteilles ou de 3 magnums, panachables</span>
+    <span><b>Offre cartons<span class="echeance"> jusqu'au 15 janvier</span></b> · -10&nbsp;% dès 1 carton, -15&nbsp;% dès 2, -20&nbsp;% dès 3 · cartons de 6 bouteilles ou de 3 magnums, panachables</span>
   </div>
 </div>
 
@@ -327,7 +370,7 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
   <div class="wrap hero__content">
     <p class="eyebrow">Ambierle · Côte Roannaise · Loire</p>
     <h1><span class="l"><span>Un domaine situé</span></span><span class="l"><span>en Côte Roannaise, au pied</span></span><span class="l"><span>des Monts de la Madeleine</span></span></h1>
-    <p>Changer de vie, retrouver la terre. Depuis 2019, Régis et Aude-Reine Anouil cultivent 3,5 hectares de vignes, avec une idée simple : faire un vin qui ressemble à ce lieu et à ceux qui le travaillent.</p>
+    <p>Changer de vie, retrouver la terre. Depuis 2019, Régis et Aude-Reine Anouil cultivent 3,5 hectares de vignes, avec une idée simple&nbsp;: faire un vin qui ressemble à ce lieu et à ceux qui le travaillent.</p>
     <div class="ctas">
       <a href="#carton" class="btn btn--light">Composer mon carton</a>
       <a href="#visites" class="btn btn--ghost" style="color:var(--creme);border-color:var(--creme)">Venir au domaine</a>
@@ -351,7 +394,7 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
         <h2 class="reveal d1">De la région parisienne aux coteaux d'Ambierle</h2>
         <p class="reveal d2">En 2019, après trente ans de vie parisienne et sept enfants, nous avons quitté nos bureaux pour quelques hectares de gamay et de chardonnay en Côte Roannaise. C'était l'envie d'une vie plus proche de la nature, plus respectueuse de la Création et plus fraternelle.</p>
         <p class="reveal d2">Chaque saison, nous apprenons à observer avant d'intervenir. Au quotidien, seuls Régis et Aude-Reine travaillent sur le domaine — mais tout autour des vignes, il y a une famille, des voisins de l'Éco-hameau de La Bénisson-Dieu et des amis qui viennent aider.</p>
-        <blockquote class="citation reveal d3">« Que savions-nous en arrivant ? Pas grand-chose... C'est la vigne qui nous apprend, saison après saison. »<small>Aude-Reine Anouil</small></blockquote>
+        <blockquote class="citation reveal d3">«&nbsp;Que savions-nous en arrivant&nbsp;? Pas grand-chose... C'est la vigne qui nous apprend, saison après saison.&nbsp;»<small>Aude-Reine Anouil</small></blockquote>
         <p class="reveal d3" style="margin-top:28px"><a href="#domaine" class="btn btn--ghost">Explorer le domaine</a></p>
       </div>
       <div class="histoire__img reveal" id="histImg">
@@ -391,13 +434,13 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
 <section id="carton">
   <div class="wrap carton">
     <div>
-      <p class="eyebrow reveal">Offre cartons jusqu'au 15 janvier</p>
+      <p class="eyebrow reveal">Offre cartons<span class="echeance"> jusqu'au 15 janvier</span></p><script>if(new Date()>new Date('2027-01-15T23:59:59'))document.querySelectorAll('.echeance').forEach(function(e){e.remove()})</script>
       <h2 class="reveal d1">Composez votre carton panaché</h2>
-      <p class="reveal d2">Ajoutez les cuvées depuis la liste ci-dessus ou ci-dessous : les bouteilles se rangent dans la caisse, un nouveau carton s'ouvre quand le précédent est plein, et la remise de l'offre en cours se calcule au fur et à mesure. Un carton, c'est 6 bouteilles ou 3 magnums — et vous pouvez mélanger.</p>
+      <p class="reveal d2">Ajoutez les cuvées depuis la liste ci-dessus ou ci-dessous&nbsp;: les bouteilles se rangent dans la caisse, un nouveau carton s'ouvre quand le précédent est plein, et la remise de l'offre en cours se calcule au fur et à mesure. Un carton, c'est 6 bouteilles ou 3 magnums — et vous pouvez mélanger.</p>
       <div class="paliers reveal d3">
-        <div class="palier" data-p="1"><b>-10 %</b><small>dès 1 carton</small></div>
-        <div class="palier" data-p="2"><b>-15 %</b><small>dès 2 cartons</small></div>
-        <div class="palier" data-p="3"><b>-20 %</b><small>dès 3 cartons</small></div>
+        <div class="palier" data-p="1"><b>-10&nbsp;%</b><small>dès 1 carton</small></div>
+        <div class="palier" data-p="2"><b>-15&nbsp;%</b><small>dès 2 cartons</small></div>
+        <div class="palier" data-p="3"><b>-20&nbsp;%</b><small>dès 3 cartons</small></div>
       </div>
       <div class="reveal d3" id="ajoutRapide" style="display:flex;flex-wrap:wrap;gap:8px"></div>
       <p class="reveal" style="font-size:.85rem;margin-top:20px;color:var(--encre);opacity:.8">Prix publics relevés sur la boutique du domaine. Modalités exactes de la remise (calcul par carton complet, frais de port) à confirmer avec le domaine.</p>
@@ -406,11 +449,11 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
       <div class="caisse__titre"><h3>Mon carton</h3><span id="nbBt">0 bouteille</span></div>
       <div class="caisses" id="caisses"><p class="vide">Votre caisse est vide. Choisissez une cuvée pour commencer.</p></div>
       <div class="lignes">
-        <div><span>Sous-total</span><span id="st">0,00 €</span></div>
+        <div><span>Sous-total</span><span id="st">0,00&nbsp;€</span></div>
         <div><span>Remise offre cartons</span><span id="rem">—</span></div>
-        <div style="align-items:baseline;margin-top:6px"><span>Total</span><span class="total" id="tot">0,00 €</span></div>
+        <div style="align-items:baseline;margin-top:6px"><span>Total</span><span class="total" id="tot">0,00&nbsp;€</span></div>
       </div>
-      <p class="conseil" id="conseil">Encore 6 bouteilles pour remplir un premier carton et profiter de -10 %.</p>
+      <p class="conseil" id="conseil">Encore 6 bouteilles pour remplir un premier carton et profiter de -10&nbsp;%.</p>
       <button class="btn" id="commander" disabled>Envoyer ma commande au domaine</button>
       <button class="btn btn--ghost" id="vider" style="margin-top:8px">Vider le carton</button>
     </aside>
@@ -426,15 +469,15 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
         <h2 class="reveal d1">Trois hectares et demi, et tout ce qui vit autour</h2>
       </div>
       <div class="reveal d2">
-        <p class="devise">« Tout est donné »</p>
-        <p>La terre nous est donnée. Nous n'en sommes pas les propriétaires, nous en sommes les gardiens. À Ambierle, nous essayons de transformer nos parcelles en un petit écosystème : des arbres, des haies, des plantes, enherbement permanent et pas de travail du sol.</p>
+        <p class="devise">«&nbsp;Tout est donné&nbsp;»</p>
+        <p>La terre nous est donnée. Nous n'en sommes pas les propriétaires, nous en sommes les gardiens. À Ambierle, nous essayons de transformer nos parcelles en un petit écosystème&nbsp;: des arbres, des haies, des plantes, enherbement permanent et pas de travail du sol.</p>
       </div>
     </div>
     <div class="parcelles" id="parcelles" tabindex="0" aria-label="Nos parcelles, faire défiler horizontalement">
       <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_3136_2.jpg?width=800" alt="Vignes de La Goutte au soleil couchant" loading="lazy"></div><div class="parcelle__body"><small>Parcelle principale</small><h3>La Goutte</h3><p>Orientée est et sud-est, en gamay saint-romain et chardonnay. Quelque 1 800 arbres y ont été plantés, à commencer par une ceinture de fruitiers.</p></div></article>
       <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_2402.jpg?width=800" alt="Vignes devant la maison, aux Belins" loading="lazy"></div><div class="parcelle__body"><small>Devant la maison</small><h3>Les Belins</h3><p>Une parcelle plantée il y a plus d'un demi-siècle.</p></div></article>
-      <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_2450.jpg?width=800" alt="Vieilles vignes des Grands Villards" loading="lazy"></div><div class="parcelle__body"><small>Vieilles vignes · 75 ans</small><h3>Les Grands Villards</h3><p>Une parcelle de vieilles vignes venue agrandir le domaine.</p></div></article>
-      <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_0022_1.jpg?width=800" alt="Le clocher de l'abbatiale de La Bénisson-Dieu" loading="lazy"></div><div class="parcelle__body"><small>À La Bénisson-Dieu</small><h3>L'Hermitage</h3><p>Une parcelle bordée de haies et d'arbres, plantée en cépages hybrides : les raisins des vins des prochaines décennies.</p></div></article>
+      <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_2450.jpg?width=800" alt="Vieilles vignes des Grands Villards" loading="lazy"></div><div class="parcelle__body"><small>Vieilles vignes · 75&nbsp;ans</small><h3>Les Grands Villards</h3><p>Une parcelle de vieilles vignes venue agrandir le domaine.</p></div></article>
+      <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_0022_1.jpg?width=800" alt="Le clocher de l'abbatiale de La Bénisson-Dieu" loading="lazy"></div><div class="parcelle__body"><small>À La Bénisson-Dieu</small><h3>L'Hermitage</h3><p>Une parcelle bordée de haies et d'arbres, plantée en cépages hybrides&nbsp;: les raisins des vins des prochaines décennies.</p></div></article>
       <article class="parcelle"><div class="parcelle__img"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_3118_2.jpg?width=800" alt="Coteau de Mailly" loading="lazy"></div><div class="parcelle__body"><small>Brionnais</small><h3>Mailly</h3><p>Un coteau très pentu situé au cœur des magnifiques paysages du Brionnais.</p></div></article>
     </div>
     <p class="drag-hint">← Faites glisser pour parcourir les parcelles →</p>
@@ -445,9 +488,9 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
 <section>
   <div class="wrap">
     <p class="eyebrow reveal">Notre façon de faire</p>
-    <h2 class="reveal d1" style="font-size:clamp(2.2rem,1.6rem + 2.4vw,3.8rem);margin:14px 0 40px;max-width:20ch">Des raisins vivants pour des vins qui font en…vie !</h2>
+    <h2 class="reveal d1" style="font-size:clamp(2.2rem,1.6rem + 2.4vw,3.8rem);margin:14px 0 40px;max-width:20ch">Des raisins vivants pour des vins qui font en…vie&nbsp;!</h2>
     <div class="piliers">
-      <div class="pilier reveal"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/epinette.png?width=300" alt="Illustration d'une épinette, le petit sécateur des vendanges" loading="lazy"><h3>3,5 hectares travaillés à la main</h3><p>Le domaine est certifié en bio. Enherbement permanent, agroforesterie et pas de labour ni de tracteur : l'agronomie que nous avons choisie est exigeante ; les rendements sont bas.</p></div>
+      <div class="pilier reveal"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/epinette.png?width=300" alt="Illustration d'une épinette, le petit sécateur des vendanges" loading="lazy"><h3>3,5 hectares travaillés à la main</h3><p>Le domaine est certifié en bio. Enherbement permanent, agroforesterie et pas de labour ni de tracteur&nbsp;: l'agronomie que nous avons choisie est exigeante&nbsp;; les rendements sont bas.</p></div>
       <div class="pilier reveal d1"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/futs.png?width=300" alt="Illustration de fûts de vin au chai" loading="lazy"><h3>Vins Méthode Nature</h3><p>Raisins bio vendangés à la main, levures indigènes, aucun intrant ajouté en cave et pas (ou très peu) de sulfites ajoutés. Les vins ne sont ni collés, ni filtrés.</p></div>
       <div class="pilier reveal d2"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/pilier-assembler.png?width=300" alt="" loading="lazy"><h3>Libres d'assembler</h3><p>À compter du millésime 2024, tous nos vins sortent en Vin de France, pour assembler notre gamay avec des raisins bio vendangés à la main dans le Sud, tous vinifiés chez nous.</p></div>
     </div>
@@ -460,27 +503,27 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
     <div>
       <p class="eyebrow reveal">Visites &amp; dégustations</p>
       <h2 class="reveal d1">Venez nous rencontrer au domaine</h2>
-      <p class="devise reveal d1">« Tout est nature »</p>
+      <p class="devise reveal d1">«&nbsp;Tout est nature&nbsp;»</p>
       <p class="reveal d2">Marcher dans les vignes enherbées, entre les arbres que nous y plantons, parler du sol, puis visiter le chai et descendre à la cave pour goûter les vins, là où ils s'épanouissent.</p>
       <ul class="infos reveal d2">
-        <li>Visite du domaine et dégustation commentée : 5 € par adulte</li>
+        <li>Visite du domaine et dégustation commentée&nbsp;: 5&nbsp;€ par adulte</li>
         <li>En français et en anglais</li>
-        <li>Tous les jours, de 8 h 30 à 19 h, toute l'année</li>
-        <li>Vente des vins sur place · carte bancaire et Carte Cadeau 100 % Roannaise</li>
+        <li>Tous les jours, de 8&nbsp;h&nbsp;30 à 19&nbsp;h, toute l'année</li>
+        <li>Vente des vins sur place · carte bancaire et Carte Cadeau 100&nbsp;% Roannaise</li>
         <li>Les animaux sont les bienvenus</li>
       </ul>
       <div class="visites__photo reveal d3"><img src="https://domaine-labenissondieu.fr/cdn/shop/files/IMG_6155.jpg?width=1200" alt="Visite et dégustation entre amis dans les vignes" loading="lazy"></div>
     </div>
     <div class="resa reveal d1">
       <h3>Préparer ma visite</h3>
-      <p style="font-size:.9rem;color:var(--encre)">Comme Régis et Aude-Reine sont souvent dans les vignes, choisissez un moment : votre demande leur arrive prête, ils n'ont plus qu'à confirmer.</p>
+      <p style="font-size:.9rem;color:var(--encre)">Comme Régis et Aude-Reine sont souvent dans les vignes, choisissez un moment&nbsp;: votre demande leur arrive prête, ils n'ont plus qu'à confirmer.</p>
       <label>Le jour</label>
       <div class="jours" id="jours"></div>
       <label>Le moment</label>
       <div class="creneaux" id="creneaux">
-        <button class="creneau on">Matin · 9 h 30</button>
-        <button class="creneau">Début d'après-midi · 14 h</button>
-        <button class="creneau">Fin de journée · 17 h</button>
+        <button class="creneau on">Matin · 9&nbsp;h&nbsp;30</button>
+        <button class="creneau">Début d'après-midi · 14&nbsp;h</button>
+        <button class="creneau">Fin de journée · 17&nbsp;h</button>
       </div>
       <label>Adultes</label>
       <div class="compteur"><button id="moins" aria-label="Retirer un adulte">−</button><output id="nbAd">2</output><button id="plus" aria-label="Ajouter un adulte">+</button></div>
@@ -493,7 +536,7 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
         <button class="btn" id="envoyerVisite">Envoyer la demande</button>
         <button class="btn btn--ghost" id="ics">Ajouter à mon agenda</button>
       </div>
-      <p style="font-size:.8rem;margin-top:12px;color:var(--encre);opacity:.75">Ou par téléphone : Régis 06 80 38 58 54 · Aude-Reine 06 11 23 61 96</p>
+      <p style="font-size:.8rem;margin-top:12px;color:var(--encre);opacity:.75">Ou par téléphone&nbsp;: Régis 06&nbsp;80&nbsp;38&nbsp;58&nbsp;54 · Aude-Reine 06&nbsp;11&nbsp;23&nbsp;61&nbsp;96</p>
     </div>
   </div>
 </section>
@@ -523,21 +566,21 @@ footer{background:var(--encre);color:var(--creme);padding:80px 0 30px}
       <h3>Domaine de La Bénisson-Dieu</h3>
       <p>370, route des Belins<br>42820 Ambierle</p>
       <p style="margin-top:14px"><a href="mailto:anouil@domaine-labenissondieu.fr">anouil@domaine-labenissondieu.fr</a></p>
-      <p style="margin-top:20px" class="devise">« Tout est lié »</p>
+      <p style="margin-top:20px" class="devise">«&nbsp;Tout est lié&nbsp;»</p>
     </div>
     <div>
       <p class="eyebrow" style="color:var(--or)">Téléphone</p>
-      <p>Régis : <a href="tel:+33680385854">06 80 38 58 54</a><br>Aude-Reine : <a href="tel:+33611236196">06 11 23 61 96</a></p>
+      <p>Régis&nbsp;: <a href="tel:+33680385854">06&nbsp;80&nbsp;38&nbsp;58&nbsp;54</a><br>Aude-Reine&nbsp;: <a href="tel:+33611236196">06&nbsp;11&nbsp;23&nbsp;61&nbsp;96</a></p>
       <p class="eyebrow" style="color:var(--or);margin-top:20px">Visites</p>
-      <p>Tous les jours, de 8 h 30 à 19 h, sur appel préalable.</p>
+      <p>Tous les jours, de 8&nbsp;h&nbsp;30 à 19&nbsp;h, sur appel préalable.</p>
     </div>
     <div>
       <p class="eyebrow" style="color:var(--or)">Suivre le domaine</p>
       <p><a href="https://www.instagram.com/domaine_de_la_benisson_dieu/" target="_blank" rel="noopener">Instagram</a></p>
       <p style="margin-top:20px"><a class="btn btn--light" href="#carton">Composer mon carton</a></p>
     </div>
-    <p class="petit">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18 ans. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br><br>
-    Maquette de démonstration non contractuelle, réalisée à partir du site actuel du domaine. Textes, prix, coordonnées, couleurs (#8C1B10, #F1EFE9), polices (Cormorant, Jost) et photographies sont ceux publiés par le domaine sur domaine-labenissondieu.fr ; aucune photo d'illustration extérieure n'a été utilisée. Les commandes et demandes de visite de cette maquette ouvrent simplement un e-mail pré-rempli : rien n'est enregistré ni payé. Tout reste ajustable.</p>
+    <p class="petit">Interdiction de vente de boissons alcooliques aux mineurs de moins de 18&nbsp;ans. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.<br><br>
+    Maquette de démonstration non contractuelle, réalisée à partir du site actuel du domaine. Textes, prix, coordonnées, couleurs (#8C1B10, #F1EFE9), polices (Cormorant, Jost) et photographies sont ceux publiés par le domaine sur domaine-labenissondieu.fr&nbsp;; aucune photo d'illustration extérieure n'a été utilisée. Les commandes et demandes de visite de cette maquette ouvrent simplement un e-mail pré-rempli&nbsp;: rien n'est enregistré ni payé. Tout reste ajustable.</p>
   </div>
 </footer>
 
@@ -551,12 +594,12 @@ const VINS=[
  {id:'gg',nom:'Assemblage Gamay Saint-Romain - Grenache noir',cep:'Gamay Saint-Romain & grenache noir · Vin de France',desc:'Soyeux et velouté, bouche gourmande, tannins fondus.',t:'rouge',img:'gamay_grenache_noir_-_packshot.png',bt:17},
  {id:'gs',nom:'Assemblage Gamay Saint-Romain - Syrah',cep:'Gamay Saint-Romain & syrah · Vin de France',desc:'Soyeux, dense et fruité, avec une touche épicée.',t:'rouge',img:'gamay_syrah_-_packshot.png',bt:17,mg:35},
  {id:'or',nom:'Cuvée des Ordinations',cep:'Gamay Saint-Romain & syrah · Vin de France',desc:'Soyeux, dense et fruité, avec une touche épicée.',t:'rouge',img:'cuvee-des-ordinations-vignette.png',bt:19,mg:41},
- {id:'od',nom:'Cuvée 2025 « Mgr Jean-Marie Odin »',cep:'Grenache blanc & clairette · Vin de France',desc:'Fruits jaunes, notes citronnées, bouche ample et sapide, finale minérale.',t:'blanc',img:'mgr-jean-marie-odin-packshot-HD.png',bt:21},
+ {id:'od',nom:'Cuvée 2025 « Mgr Jean-Marie Odin »',cep:'Grenache blanc & clairette · Vin de France',desc:'Fruits jaunes, notes citronnées, bouche ample et sapide, finale minérale.',t:'blanc',img:'mgr-jean-marie-odin-packshot-HD.png',bt:21},
  {id:'gc',nom:'Assemblage Grenache blanc - Clairette 2025',cep:'Grenache blanc & clairette · Vin de France',desc:'Fruits jaunes, notes citronnées, bouche ample et sapide, finale minérale.',t:'blanc',img:'blanc_-_packshot.png',bt:21},
  {id:'nb',nom:'Ni blanc ni rouge 2024',cep:'Chardonnay & grenache noir · Vin de France',desc:'Fruits rouges frais, agrumes relevés, finale saline.',t:'rose',img:'ni_balnc_ni_rouge_24_-_packshot.png',bt:16},
  {id:'cm',nom:'Chardonnay de macération 2025',cep:'Chardonnay · Vin de France',desc:'Fruits jaunes, épices, notes oxydatives, bouche ample et longue.',t:'rose',img:'chardonnay_maceration_-_packshot.png',bt:24}
 ];
-const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
 const $=s=>document.querySelector(s);
 
 /* Grille des vins */
@@ -567,7 +610,7 @@ g.innerHTML=VINS.map((v,i)=>`<article class="vin reveal ${i%4?'d'+(i%4):''}" dat
  <div class="vin__img"><img src="${IMG+v.img}?width=500" alt="${v.nom.replace(/"/g,'&quot;')}" loading="lazy"></div>
  <div class="vin__body"><span class="vin__cep">${v.cep}</span><h3>${v.nom}</h3><p class="vin__desc">${v.desc}</p>
  <div class="vin__foot"><span class="prix">${eur(v.bt).replace(',00','')}</span><div class="add">
- <button data-add="${v.id}" data-f="bt">+ Bouteille</button>${v.mg?`<button data-add="${v.id}" data-f="mg">+ Magnum ${v.mg} €</button>`:''}</div></div></div></article>`).join('');
+ <button data-add="${v.id}" data-f="bt">+ Bouteille</button>${v.mg?`<button data-add="${v.id}" data-f="mg">+ Magnum ${v.mg} €</button>`:''}</div></div></div></article>`).join('');
 $('#ajoutRapide').innerHTML=VINS.map(v=>`<button class="creneau" data-add="${v.id}" data-f="bt">+ ${v.nom.replace('Assemblage ','').replace('Cuvée ','')}</button>`).join('');
 document.querySelectorAll('.filtres button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.filtres button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -599,15 +642,15 @@ function render(){
   $('#nbBt').textContent=nb+' bouteille'+(nb>1?'s':'')+(nm?' · '+nm+' magnum'+(nm>1?'s':''):'');
   $('#pillCount').textContent=items.length;
   $('#st').textContent=eur(st);
-  $('#rem').textContent=taux?'-'+Math.round(taux*100)+' % ( -'+eur(st*taux)+' )':'—';
+  $('#rem').textContent=taux?'-'+Math.round(taux*100)+' % ( -'+eur(st*taux)+' )':'—';
   $('#tot').textContent=eur(st*(1-taux));
   document.querySelectorAll('.palier').forEach(p=>p.classList.toggle('atteint',pleins>=+p.dataset.p));
   const reste=(6-unites%6)%6;
   let msg;
   if(!unites)msg='Encore 6 bouteilles pour remplir un premier carton et profiter de -10 %.';
   else if(pleins>=3&&!reste)msg='Remise maximale atteinte : -20 % sur votre commande.';
-  else if(reste){const prochain=Math.min(pleins+1,3);msg=`Encore ${reste} bouteille${reste>1?'s':''} (ou ${Math.ceil(reste/2)} magnum${Math.ceil(reste/2)>1?'s':''}) pour compléter le carton ${pleins+1}`+(pleins<3?` et passer à -${[10,15,20][prochain-1]} %.`:'.')}
-  else msg=`${pleins} carton${pleins>1?'s':''} complet${pleins>1?'s':''} : -${Math.round(taux*100)} %. Un carton de plus pour passer à -${[10,15,20][Math.min(pleins,2)]} %.`;
+  else if(reste){const prochain=Math.min(pleins+1,3);msg=`Encore ${reste} bouteille${reste>1?'s':''} (ou ${Math.ceil(reste/2)} magnum${Math.ceil(reste/2)>1?'s':''}) pour compléter le carton ${pleins+1}`+(pleins<3?` et passer à -${[10,15,20][prochain-1]} %.`:'.')}
+  else msg=`${pleins} carton${pleins>1?'s':''} complet${pleins>1?'s':''} : -${Math.round(taux*100)} %. Un carton de plus pour passer à -${[10,15,20][Math.min(pleins,2)]} %.`;
   $('#conseil').textContent=msg;
   $('#commander').disabled=!items.length;
 }
@@ -621,7 +664,7 @@ render();
 
 /* Visite */
 const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-const jours=[];const d0=new Date();for(let i=1;i<=14;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);jours.push(d)}
+const jours=[];const d0=new Date();for(let i=1;jours.length<14;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);if(![101,501,1225].includes((d.getMonth()+1)*100+d.getDate()))jours.push(d)}
 let jSel=jours[0],nbAd=2;
 $('#jours').innerHTML=jours.map((d,i)=>`<button class="jour ${i?'':'on'}" data-i="${i}">${J[d.getDay()]}<b>${d.getDate()}</b>${M[d.getMonth()]}</button>`).join('');
 $('#jours').onclick=e=>{const b=e.target.closest('.jour');if(!b)return;$('#jours').querySelectorAll('.jour').forEach(x=>x.classList.remove('on'));b.classList.add('on');jSel=jours[+b.dataset.i];recap()};
@@ -629,10 +672,10 @@ $('#jours').onclick=e=>{const b=e.target.closest('.jour');if(!b)return;$('#jours
 $('#moins').onclick=()=>{nbAd=Math.max(1,nbAd-1);$('#nbAd').textContent=nbAd;recap()};
 $('#plus').onclick=()=>{nbAd=Math.min(30,nbAd+1);$('#nbAd').textContent=nbAd;recap()};
 $('#nom').oninput=recap;
-function heure(){const t=$('#creneaux .on').textContent;return t.includes('9 h 30')?[9,30]:t.includes('14 h')?[14,0]:[17,0]}
+function heure(){const t=$('#creneaux .on').textContent.replace(/\u00a0/g,' ');return t.includes('9 h 30')?[9,30]:t.includes('14 h')?[14,0]:[17,0]}
 function recap(){
-  const [h,m]=heure();const lang=$('#langues .on').textContent;
-  $('#recap').innerHTML=`Visite et dégustation le <b>${J[jSel.getDay()]} ${jSel.getDate()} ${M[jSel.getMonth()]}</b> vers <b>${h} h ${m?m:''}</b>, <b>${nbAd} adulte${nbAd>1?'s':''}</b>, en ${lang.toLowerCase()} — <b>${nbAd*5} €</b> sur place.`;
+  const [h,m]=heure();const lang=$('#langues .on').textContent==='English'?'anglais':'français';
+  $('#recap').innerHTML=`Visite et dégustation le <b>${J[jSel.getDay()]} ${jSel.getDate()} ${M[jSel.getMonth()]}</b> vers <b>${h} h${m?' '+m:''}</b>, <b>${nbAd} adulte${nbAd>1?'s':''}</b>, en ${lang.toLowerCase()} — <b>${nbAd*5} €</b> sur place.`;
 }
 recap();
 $('#envoyerVisite').onclick=()=>{

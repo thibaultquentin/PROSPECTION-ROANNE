@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Coutellerie JC2C — Artisan coutelier d'art en Bourgogne du Sud | Couteaux, rasoirs, stages</title>
 <meta name="description" content="Jean-Charles Claudel, artisan coutelier forgeron à Saint-Pierre-le-Vieux (71) : couteaux et rasoirs coupe-chou faits main, restaurations et stages à l'atelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,8 +64,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(40,40,40,.92);backdrop-f
 .btn.ghost:hover{color:#fff;background:var(--or)}
 .burger{display:none;background:none;border:1px solid var(--or);color:var(--or);border-radius:var(--r);width:44px;height:44px;font-size:1.3rem;cursor:pointer}
 @media (max-width:920px){
-  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--charbon);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);transition:transform .4s var(--ease);border-bottom:1px solid var(--or)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--charbon);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;border-bottom:1px solid var(--or)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -234,6 +235,15 @@ footer.site a{color:var(--or)}
 .mobile-cta{display:none}
 @media (max-width:640px){.mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--charbon);border-top:1px solid var(--or)}.mobile-cta a{flex:1;text-align:center;padding:.9rem;color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}.mobile-cta a+a{background:var(--or)}body{padding-bottom:52px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#ateliers,#contact,#creations,#livre-dor,#sur-mesure,#top{scroll-margin-top:74px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:921px) and (max-width:1099px){
+  .menu{position:fixed;inset:72px 0px auto;flex-direction:column;background:var(--charbon);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;border-bottom:1px solid var(--or)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -249,6 +259,42 @@ footer.site a{color:var(--or)}
  "areaServed":"FR",
  "sameAs":["https://www.facebook.com/jc2c.fr","https://www.instagram.com/jc2c.jfr/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -324,7 +370,7 @@ footer.site a{color:var(--or)}
       <figure class="piece rv" data-c="cuisine"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/santoku-inox.jpg" alt="Santoku inox"><figcaption>Santoku inox</figcaption></figure>
       <figure class="piece rv d1" data-c="table"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/couteau-table-carbone.jpg" alt="Couteau de table sandwich carbone"><figcaption>Couteau de table sandwich carbone</figcaption></figure>
       <figure class="piece rv d2" data-c="rasage"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/blaireau-bol-houx.jpg" alt="Blaireau et bol à raser en bois"><figcaption>Blaireau et bol à raser</figcaption></figure>
-      <figure class="piece rv" data-c="rasage"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/support-blaireau.jpg" alt="Blaireau JC2C sur son support"><figcaption>Blaireau « JC2C » et support</figcaption></figure>
+      <figure class="piece rv" data-c="rasage"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/support-blaireau.jpg" alt="Blaireau JC2C sur son support"><figcaption>Blaireau «&nbsp;JC2C&nbsp;» et support</figcaption></figure>
       <figure class="piece rv d1" data-c="bols"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/bol-merisier.jpg" alt="Bol en merisier tourné"><figcaption>Bol merisier</figcaption></figure>
       <figure class="piece rv d2" data-c="bols"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/bol-charme.jpg" alt="Bol en charme tourné"><figcaption>Bol charme</figcaption></figure>
     </div>
@@ -341,8 +387,8 @@ footer.site a{color:var(--or)}
         <p>Soucieux de la nature, Jean-Charles met un point d'honneur à utiliser au maximum des matériaux naturels issus du commerce local.</p>
       </div>
       <ul class="etapes">
-        <li class="rv d1"><span class="n">01</span><div><h3>Créations</h3><p>Couteaux pliants, de cuisine et de table, rasoirs droits dits « coupe-choux », blaireaux, cuirs d'affilage, bols à raser et plats en bois tourné.</p></div></li>
-        <li class="rv d2"><span class="n">02</span><div><h3>Restaurations</h3><p>Une ancienne pièce à faire revivre ? Lame, chasse, manche : elle peut être restaurée à l'atelier.</p></div></li>
+        <li class="rv d1"><span class="n">01</span><div><h3>Créations</h3><p>Couteaux pliants, de cuisine et de table, rasoirs droits dits «&nbsp;coupe-choux&nbsp;», blaireaux, cuirs d'affilage, bols à raser et plats en bois tourné.</p></div></li>
+        <li class="rv d2"><span class="n">02</span><div><h3>Restaurations</h3><p>Une ancienne pièce à faire revivre&nbsp;? Lame, chasse, manche&nbsp;: elle peut être restaurée à l'atelier.</p></div></li>
         <li class="rv d3"><span class="n">03</span><div><h3>Ateliers et stages</h3><p>Découvrir le rasage à l'ancienne ou fabriquer sa propre pièce, rasoir ou couteau, aux côtés de l'artisan.</p></div></li>
       </ul>
     </div>
@@ -354,20 +400,20 @@ footer.site a{color:var(--or)}
     <div class="sec-head rv">
       <span class="eyebrow">Ateliers / stages</span>
       <h2>Composez votre atelier, voyez le tarif tout de suite</h2>
-      <p>Tous les ateliers sont privatisés : si vous venez seul, vous serez seul ; si l'atelier se déroule à 2 ou 3, c'est que vous venez ensemble. Choisissez une formule, la demande de réservation ou de bon cadeau se prépare automatiquement.</p>
+      <p>Tous les ateliers sont privatisés&nbsp;: si vous venez seul, vous serez seul&nbsp;; si l'atelier se déroule à 2 ou 3, c'est que vous venez ensemble. Choisissez une formule, la demande de réservation ou de bon cadeau se prépare automatiquement.</p>
     </div>
     <div class="config">
       <div class="choix" role="radiogroup" aria-label="Formules d'atelier">
-        <label class="opt rv on"><input type="radio" name="at" value="rasage" checked><div><h3>L'art du rasage à l'ancienne</h3><p>Demi-journée (3 h). Se raser au coupe-chou : les outils, les gestes, le tout devant un miroir et un lavabo.</p></div><span class="prix">90 €</span></label>
-        <label class="opt rv d1"><input type="radio" name="at" value="table"><div><h3>La réalisation d'un couteau de table</h3><p>Demi-journée (3 h). Couteau de table en inox (hors traitements thermiques).</p></div><span class="prix">140 €</span></label>
-        <label class="opt rv d2"><input type="radio" name="at" value="pliant"><div><h3>Couteau pliant ou couteau de cuisine</h3><p>Une journée. Fabrication de A à Z. Possibilité de venir à 2 ou 3 personnes.</p></div><span class="prix">250 €</span></label>
-        <label class="opt rv d3"><input type="radio" name="at" value="rasoir1"><div><h3>La fabrication d'un rasoir — 1 jour</h3><p>Stage à la journée sur une lame déjà préparée un minimum par l'artisan.</p></div><span class="prix">330 €</span></label>
-        <label class="opt rv d3"><input type="radio" name="at" value="rasoir2"><div><h3>La fabrication d'un rasoir — 2 jours</h3><p>Réalisation de A à Z d'un coupe-chou, modèle sur mesure.</p></div><span class="prix">490 €</span></label>
+        <label class="opt rv on"><input type="radio" name="at" value="rasage" checked><div><h3>L'art du rasage à l'ancienne</h3><p>Demi-journée (3&nbsp;h). Se raser au coupe-chou&nbsp;: les outils, les gestes, le tout devant un miroir et un lavabo.</p></div><span class="prix">90&nbsp;€</span></label>
+        <label class="opt rv d1"><input type="radio" name="at" value="table"><div><h3>La réalisation d'un couteau de table</h3><p>Demi-journée (3&nbsp;h). Couteau de table en inox (hors traitements thermiques).</p></div><span class="prix">140&nbsp;€</span></label>
+        <label class="opt rv d2"><input type="radio" name="at" value="pliant"><div><h3>Couteau pliant ou couteau de cuisine</h3><p>Une journée. Fabrication de A à Z. Possibilité de venir à 2 ou 3 personnes.</p></div><span class="prix">250&nbsp;€</span></label>
+        <label class="opt rv d3"><input type="radio" name="at" value="rasoir1"><div><h3>La fabrication d'un rasoir — 1 jour</h3><p>Stage à la journée sur une lame déjà préparée un minimum par l'artisan.</p></div><span class="prix">330&nbsp;€</span></label>
+        <label class="opt rv d3"><input type="radio" name="at" value="rasoir2"><div><h3>La fabrication d'un rasoir — 2 jours</h3><p>Réalisation de A à Z d'un coupe-chou, modèle sur mesure.</p></div><span class="prix">490&nbsp;€</span></label>
       </div>
       <aside class="panier rv d2" aria-live="polite">
         <h3>Votre atelier</h3>
         <div class="ligne"><span>Formule</span><span id="r-titre">Rasage à l'ancienne</span></div>
-        <div class="ligne"><span>Durée</span><span id="r-duree">3 h</span></div>
+        <div class="ligne"><span>Durée</span><span id="r-duree">3&nbsp;h</span></div>
         <div class="field">
           <label>Nombre de participants</label>
           <div class="seg" id="seg">
@@ -377,9 +423,9 @@ footer.site a{color:var(--or)}
           </div>
         </div>
         <label class="toggle"><input type="checkbox" id="cadeau"> C'est pour offrir (bon cadeau)</label>
-        <div class="total"><span>Total indicatif</span><strong id="r-total">90 €</strong></div>
+        <div class="total"><span>Total indicatif</span><strong id="r-total">90&nbsp;€</strong></div>
         <a class="btn" id="r-mail" href="#">Envoyer ma demande</a>
-        <p class="note" id="r-note">Tarifs repris du site actuel. La venue à plusieurs est proposée pour l'atelier couteau pliant / cuisine (210 € par personne supplémentaire).</p>
+        <p class="note" id="r-note">Tarifs repris du site actuel. La venue à plusieurs est proposée pour l'atelier couteau pliant / cuisine (210&nbsp;€ par personne supplémentaire).</p>
       </aside>
     </div>
   </div>
@@ -389,8 +435,8 @@ footer.site a{color:var(--or)}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Sur mesure &amp; restauration</span>
-      <h2>Vous rêvez d'un rasoir, d'un couteau, selon vos goûts ?</h2>
-      <p>Décrivez la pièce en quelques clics : la fiche se remplit à mesure et part directement à l'atelier.</p>
+      <h2>Vous rêvez d'un rasoir, d'un couteau, selon vos goûts&nbsp;?</h2>
+      <p>Décrivez la pièce en quelques clics&nbsp;: la fiche se remplit à mesure et part directement à l'atelier.</p>
     </div>
     <div class="mesure-box">
       <div>
@@ -420,7 +466,7 @@ footer.site a{color:var(--or)}
     <div class="sec-head rv">
       <span class="eyebrow">Rasage à l'ancienne</span>
       <h2>Tout l'univers du coupe-chou</h2>
-      <p>Rasoirs droits, blaireaux « JC2C » (bois, corne et os, de voyage), cuirs d'affilage et bols à raser tournés dans le pistachier, le merisier, le charme, le noyer, le buis ou le houx.</p>
+      <p>Rasoirs droits, blaireaux «&nbsp;JC2C&nbsp;» (bois, corne et os, de voyage), cuirs d'affilage et bols à raser tournés dans le pistachier, le merisier, le charme, le noyer, le buis ou le houx.</p>
     </div>
     <div class="trio">
       <article class="carte rv"><div class="img razor"><img loading="lazy" src="assets/jc2c-saint-pierre-le-vieux/rasoir-coupe-chou.jpg" alt="Rasoir coupe-chou JC2C"></div><div class="txt"><h3>Rasoirs coupe-chou</h3><p>Lames forgées à l'atelier, chasses en bois, corne ou galalithe. Restauration de rasoirs anciens.</p></div></article>
@@ -440,7 +486,7 @@ footer.site a{color:var(--or)}
     <div class="quotes">
       <blockquote class="rv"><p>Reçu dans une belle boîte et vraiment shave ready avec tranchant mirror. Magnifique rasoir. Une merveille pour les yeux et efficace tout en douceur sur la peau.</p><footer>Vincent T. — mars 2024</footer></blockquote>
       <blockquote class="rv d1"><p>J'ai confié à JC2C plusieurs rasoirs à restaurer dont un avec une chasse à faire. Le travail est impeccable, la chasse en corne noire est parfaitement réalisée.</p><footer>Victor M. — juin 2020</footer></blockquote>
-      <blockquote class="rv d2"><p>Le rasoir est très bien équilibré et pèse bien son poids ! De loin mon préféré maintenant. Et la chasse en olivier monobloc, une œuvre d'art !</p><footer>Maxime C. — septembre 2019</footer></blockquote>
+      <blockquote class="rv d2"><p>Le rasoir est très bien équilibré et pèse bien son poids&nbsp;! De loin mon préféré maintenant. Et la chasse en olivier monobloc, une œuvre d'art&nbsp;!</p><footer>Maxime C. — septembre 2019</footer></blockquote>
     </div>
     <p class="source">Messages publiés sur le livre d'or de jc2c.fr, cités tels quels (extraits).</p>
   </div>
@@ -459,7 +505,7 @@ footer.site a{color:var(--or)}
         <li><b>Le JSL</b> — 14 avril 2016</li>
         <li><b>Magazine unik[s] 71</b> — n°3, printemps 2014</li>
         <li><b>Magazine Fèvres</b> — n°48, janvier 2014</li>
-        <li><b>Magazine Village</b> — n°118, hiver 2013-2014</li>
+        <li><b>Magazine Village</b> — n°118, hiver 2013-&#8288;2014</li>
         <li><b>Magazine Fèvres</b> — n°47, octobre 2013</li>
         <li><b>Journal Local (76)</b> — 21 octobre 2013</li>
         <li><b>Dernières Nouvelles d'Alsace</b> — 13 mai 2013</li>
@@ -475,11 +521,11 @@ footer.site a{color:var(--or)}
     <div>
       <div class="sec-head rv" style="margin-bottom:0">
         <span class="eyebrow">Contactez-moi</span>
-        <h2 style="color:#fff">Mes créations et restaurations vous intéressent ?</h2>
-        <p style="color:#bbb">Pièces en stock sur la boutique en ligne, commandes, restaurations, ateliers ou bons cadeaux : n'hésitez pas à me contacter.</p>
+        <h2 style="color:#fff">Mes créations et restaurations vous intéressent&nbsp;?</h2>
+        <p style="color:#bbb">Pièces en stock sur la boutique en ligne, commandes, restaurations, ateliers ou bons cadeaux&nbsp;: n'hésitez pas à me contacter.</p>
       </div>
       <div class="coord">
-        <a href="tel:+33680301690" class="rv"><span class="ic">☎</span><span><small>Téléphone</small>06 80 30 16 90</span></a>
+        <a href="tel:+33680301690" class="rv"><span class="ic">☎</span><span><small>Téléphone</small>06&nbsp;80&nbsp;30&nbsp;16&nbsp;90</span></a>
         <a href="mailto:jc@jc2c.fr" class="rv d1"><span class="ic">✉</span><span><small>E-mail</small>jc@jc2c.fr</span></a>
         <div class="rv d2"><span class="ic">⌂</span><span><small>Atelier</small>154 Route de Saint-Léger<br>71520 Saint-Pierre-le-Vieux</span></div>
         <div class="rv d3"><span class="ic">◎</span><span><small>Réseaux</small><a style="display:inline;color:var(--or)" href="https://www.instagram.com/jc2c.jfr/" target="_blank" rel="noopener">Instagram</a> · <a style="display:inline;color:var(--or)" href="https://www.facebook.com/jc2c.fr" target="_blank" rel="noopener">Facebook</a> · <a style="display:inline;color:var(--or)" href="https://module-market.fr/shop/book/BXIJYUNYVSOO" target="_blank" rel="noopener">Boutique en ligne</a></span></div>
@@ -537,7 +583,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')})
 // Configurateur ateliers
 const AT={rasage:{t:"L'art du rasage à l'ancienne",d:'Demi-journée (3 h)',p:90,multi:false},table:{t:"Réalisation d'un couteau de table",d:'Demi-journée (3 h)',p:140,multi:false},pliant:{t:'Couteau pliant ou de cuisine',d:'Une journée',p:250,multi:true,sup:210},rasoir1:{t:"Fabrication d'un rasoir",d:'Une journée',p:330,multi:false},rasoir2:{t:"Fabrication d'un rasoir sur mesure",d:'Deux journées',p:490,multi:false}};
 let cur='rasage',nb=1;const seg=document.querySelectorAll('#seg button'),cad=document.getElementById('cadeau');
-const eur=n=>n.toLocaleString('fr-FR')+' €';
+const eur=n=>n.toLocaleString('fr-FR')+' €';
 function maj(){const a=AT[cur];if(!a.multi)nb=1;
  seg.forEach(b=>{b.disabled=!a.multi&&b.dataset.p!=='1';b.setAttribute('aria-pressed',+b.dataset.p===nb)});
  const tot=a.p+(a.multi?(nb-1)*a.sup:0);

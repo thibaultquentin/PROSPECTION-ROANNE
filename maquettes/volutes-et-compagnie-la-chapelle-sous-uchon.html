@@ -66,8 +66,8 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left
 .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
 .burger span{display:block;height:1px;background:var(--encre);margin:7px 6px;transition:transform .3s}
 @media (max-width:980px){
-  nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:#fff;padding:1.4rem 20px 2rem;gap:1rem;border-bottom:1px solid var(--filet);transform:translateY(-120%);transition:transform .4s var(--ease);z-index:-1}
-  nav.open ul{transform:none}
+  nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:#fff;padding:1.4rem 20px 2rem;gap:1rem;border-bottom:1px solid var(--filet);transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;z-index:-1}
+  nav.open ul{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .tel{display:none}
 }
@@ -266,6 +266,13 @@ footer a{color:#e6b597}
 .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--rouille);width:0;z-index:100}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero-logo,.hero h1,.hero p.lead,.hero-cta{opacity:1;transform:none}html{scroll-behavior:auto}}
+.budget input{min-width:0}
+.budget output{white-space:nowrap}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#archets,#contact,#location,#services,#violons{scroll-margin-top:94px}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-c::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(29,22,18,.5) 38%,rgba(29,22,18,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-c::before{background:rgba(29,22,18,.46)}}
 </style>
 <script type="application/ld+json">
 {
@@ -281,6 +288,42 @@ footer a{color:#e6b597}
   "areaServed":["Autun","Le Creusot","Montceau-les-Mines","Chalon-sur-Saône","Saône-et-Loire","France"],
   "legalName":"EURL Iksis"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -303,7 +346,7 @@ footer a{color:#e6b597}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="tel" href="tel:+33385543727">03 85 54 37 27</a>
+    <a class="tel" href="tel:+33385543727">03&nbsp;85&nbsp;54&nbsp;37&nbsp;27</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
 </header>
@@ -318,7 +361,7 @@ footer a{color:#e6b597}
   <div class="wrap hero-c">
     <img class="hero-logo" src="https://www.volutes-et-compagnie.fr/im/titre.png" alt="Volutes et Compagnie">
     <h1>Violons et archets <em>anciens</em> restaurés</h1>
-    <p class="lead">Atelier de lutherie situé à mi-chemin entre Autun, Le Creusot, Montceau-les-Mines et à une heure de Chalon-sur-Saône. Venez essayer les violons et les archets à l'atelier ou demandez une expédition : dans tous les cas, vous disposez de 14 jours pour essayer et confirmer votre achat.</p>
+    <p class="lead">Atelier de lutherie situé à mi-chemin entre Autun, Le Creusot, Montceau-les-Mines et à une heure de Chalon-sur-Saône. Venez essayer les violons et les archets à l'atelier ou demandez une expédition&nbsp;: dans tous les cas, vous disposez de 14 jours pour essayer et confirmer votre achat.</p>
     <div class="hero-cta">
       <a href="#violons" class="btn">Trouver mon violon <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       <a href="#location" class="btn ghost">Simuler une location</a>
@@ -330,7 +373,7 @@ footer a{color:#e6b597}
   <div class="wrap">
     <div class="prom rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg><div><h3>14 jours d'essai</h3><p>Pour essayer tranquillement, montrer l'instrument à votre professeur, puis valider l'achat ou le retourner.</p></div></div>
     <div class="prom rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 20c3-1 5-4 6-8l2-7M14 4l6 16M7 14h10"/></svg><div><h3>Un violon et un archet de prêt</h3><p>Vous continuez à jouer pendant l'intervention sur votre instrument, prêt gracieux.</p></div></div>
-    <div class="prom rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Pas de surprise sur le coût</h3><p>Le coût est toujours annoncé avant d'entamer le travail ; tout surcoût est validé avec vous.</p></div></div>
+    <div class="prom rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Pas de surprise sur le coût</h3><p>Le coût est toujours annoncé avant d'entamer le travail&nbsp;; tout surcoût est validé avec vous.</p></div></div>
   </div>
 </div>
 
@@ -355,7 +398,7 @@ footer a{color:#e6b597}
       <div class="budget">
         <label for="budget">Budget max.</label>
         <input type="range" id="budget" min="400" max="2300" step="50" value="2300">
-        <output id="budgetOut" for="budget">2 300 €</output>
+        <output id="budgetOut" for="budget">2&nbsp;300&nbsp;€</output>
       </div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
@@ -363,7 +406,7 @@ footer a{color:#e6b597}
     <div class="grid" id="violinGrid"></div>
     <div class="empty" id="empty">Aucun instrument disponible dans ce budget pour l'instant. <a href="#contact">Recevoir une alerte lors des prochains ajouts</a>.</div>
 
-    <p class="note">Survolez une photo pour voir le fond de l'instrument. Ajoutez un ou plusieurs instruments à votre sélection pour demander un essai à l'atelier ou une expédition. Les identifications, attributions et mentions d'origine sont données à titre indicatif, de bonne foi, sans garantie d'authenticité. Catalogue repris du site actuel le 5 décembre 2026.</p>
+    <p class="note">Survolez ou touchez une photo pour voir le fond de l'instrument. Ajoutez un ou plusieurs instruments à votre sélection pour demander un essai à l'atelier ou une expédition. Les identifications, attributions et mentions d'origine sont données à titre indicatif, de bonne foi, sans garantie d'authenticité. Catalogue repris du site actuel le 5 décembre 2026.</p>
 
     <div id="archets">
       <div class="subhead"><h3>Les archets anciens</h3><span class="count">restaurés à l'atelier et reméchés avec du crin de qualité</span></div>
@@ -382,11 +425,11 @@ footer a{color:#e6b597}
       <p class="rv d1" style="margin-top:1rem">Les violons (entiers, 3/4 ou 1/2) sont loués avec tout le nécessaire. Le loyer, réglé en début de période, varie en fonction de la durée d'engagement.</p>
       <div class="incl rv d2"><span>Étui</span><span>Archet</span><span>Colophane</span><span>Mentonnière</span><span>Barre d'épaule</span><span>Accordeur</span></div>
       <table class="tarifs rv d2">
-        <tr><td>3 mois <small style="color:var(--olive)">(23 € / mois)</small></td><td>69 €</td></tr>
-        <tr><td>6 mois <small style="color:var(--olive)">(21 € / mois)</small></td><td>126 €</td></tr>
-        <tr><td>12 mois <small style="color:var(--olive)">(19 € / mois)</small></td><td>228 €</td></tr>
+        <tr><td>3 mois <small style="color:var(--olive)">(23&nbsp;€ / mois)</small></td><td>69&nbsp;€</td></tr>
+        <tr><td>6 mois <small style="color:var(--olive)">(21&nbsp;€ / mois)</small></td><td>126&nbsp;€</td></tr>
+        <tr><td>12 mois <small style="color:var(--olive)">(19&nbsp;€ / mois)</small></td><td>228&nbsp;€</td></tr>
       </table>
-      <p class="note">Les enfants ne conservent pas leurs violons longtemps : 2 à 3 ans maximum avant de passer à la taille supérieure. Aussi la location est-elle bien souvent la meilleure formule pour les petits violons. Dépôt d'un chèque de caution non encaissé ; détails dans les conditions générales de location.</p>
+      <p class="note">Les enfants ne conservent pas leurs violons longtemps&nbsp;: 2 à 3&nbsp;ans maximum avant de passer à la taille supérieure. Aussi la location est-elle bien souvent la meilleure formule pour les petits violons. Dépôt d'un chèque de caution non encaissé&nbsp;; détails dans les conditions générales de location.</p>
     </div>
 
     <div class="panel rv d1" id="sim">
@@ -404,8 +447,8 @@ footer a{color:#e6b597}
         <button data-v="18" aria-pressed="false">18 mois</button>
       </div>
       <div class="result" aria-live="polite">
-        <div><span class="big" id="simTotal">228 €</span><small>de loyers au total</small></div>
-        <div><span class="big" id="simMonth">19 €</span><small>soit par mois</small></div>
+        <div><span class="big" id="simTotal">228&nbsp;€</span><small>de loyers au total</small></div>
+        <div><span class="big" id="simMonth">19&nbsp;€</span><small>soit par mois</small></div>
         <div class="bar"><i id="simBar"></i></div>
         <div class="option" id="simOpt"></div>
       </div>
@@ -419,10 +462,10 @@ footer a{color:#e6b597}
   <div class="wrap">
     <div class="head">
       <div><p class="eyebrow">Les services en un clin d'œil</p><h2 class="rv">Vente, location, réglages<br>et réparations</h2></div>
-      <p class="rv d1">Tarifs sur demande : le coût des prestations est toujours annoncé avant d'entamer le travail. Pas de mauvaise surprise lorsque vous venez récupérer votre instrument.</p>
+      <p class="rv d1">Tarifs sur demande&nbsp;: le coût des prestations est toujours annoncé avant d'entamer le travail. Pas de mauvaise surprise lorsque vous venez récupérer votre instrument.</p>
     </div>
     <div class="list">
-      <div class="svc rv"><span class="n">i.</span><h3>Vente</h3><ul><li>Violons anciens restaurés, 4/4 et 3/4</li><li>Archets anciens restaurés, 4/4 et 3/4</li><li>Accessoires neufs du 4/4 au 1/2 : archets bois et carbone, cordes, étuis, mentonnières, colophanes, accordeurs…</li></ul></div>
+      <div class="svc rv"><span class="n">i.</span><h3>Vente</h3><ul><li>Violons anciens restaurés, 4/4 et 3/4</li><li>Archets anciens restaurés, 4/4 et 3/4</li><li>Accessoires neufs du 4/4 au 1/2&nbsp;: archets bois et carbone, cordes, étuis, mentonnières, colophanes, accordeurs…</li></ul></div>
       <div class="svc rv d1"><span class="n">ii.</span><h3>Réglage et entretien</h3><ul><li>Nettoyage</li><li>Position de l'âme et du chevalet</li><li>Hauteur des cordes, cordes neuves</li><li>Changement ou optimisation du cordier</li><li>Redressage de la touche</li><li>Ajustement des chevilles</li></ul></div>
       <div class="svc rv d2"><span class="n">iii.</span><h3>Réparation</h3><ul><li>Nouveau chevalet, nouvelle âme</li><li>Fentes et cassures de la table ou du fond</li><li>Fente ou fracture du chevillier</li><li>Nouvelle touche, problème de renversement</li><li>Chevilles neuves, rebouchage des trous</li><li>Retouches de vernis</li></ul></div>
       <div class="svc rv d3"><span class="n">iv.</span><h3>Archets</h3><ul><li>Reméchage</li><li>Nettoyage</li><li>Garniture et poucette</li><li>Plaque de tête</li><li>Problèmes pour tendre l'archet</li></ul></div>
@@ -431,9 +474,9 @@ footer a{color:#e6b597}
       <img class="rv" src="https://www.volutes-et-compagnie.fr/userfiles/images/chevalet_violon.jpg" alt="Chevalet et cordier d'un violon" loading="lazy">
       <div class="rv d1">
         <p class="eyebrow">Le reméchage</p>
-        <h3 style="font-size:2rem;margin-bottom:.8rem">Quand faire remécher son archet ?</h3>
-        <p>D'une manière générale, un musicien amateur qui joue un peu tous les jours devra changer sa mèche une fois par an ; un professionnel qui joue de manière intensive, tous les trois à six mois. Trop de crins cassés, une mèche qui se détache, une colophane jaunâtre, des attaques molles ou des sifflements : autant d'indices.</p>
-        <p style="margin-top:1rem">L'atelier se situant entre Autun, Le Creusot, Montceau-les-Mines et à une heure de Chalon-sur-Saône, l'intervention peut nécessiter deux allers-retours : un archet de remplacement peut vous être prêté le temps des travaux.</p>
+        <h3 style="font-size:2rem;margin-bottom:.8rem">Quand faire remécher son archet&nbsp;?</h3>
+        <p>D'une manière générale, un musicien amateur qui joue un peu tous les jours devra changer sa mèche une fois par an&nbsp;; un professionnel qui joue de manière intensive, tous les trois à six mois. Trop de crins cassés, une mèche qui se détache, une colophane jaunâtre, des attaques molles ou des sifflements&nbsp;: autant d'indices.</p>
+        <p style="margin-top:1rem">L'atelier se situant entre Autun, Le Creusot, Montceau-les-Mines et à une heure de Chalon-sur-Saône, l'intervention peut nécessiter deux allers-retours&nbsp;: un archet de remplacement peut vous être prêté le temps des travaux.</p>
         <a href="#contact" class="btn line" style="margin-top:1.4rem">Confier un archet <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       </div>
     </div>
@@ -448,9 +491,9 @@ footer a{color:#e6b597}
     <h2 class="rv">14 jours pour être sûr de son choix</h2>
     <div class="steps">
       <div class="step"><span class="prog"></span><h3>Le choix</h3><p>À l'atelier sur rendez-vous, ou par expédition assurée avec remise contre signature.</p></div>
-      <div class="step"><span class="prog"></span><h3>Le bon de commande</h3><p>Il stipule clairement les conditions de retour ; un chèque de la valeur de la commande vous est demandé.</p></div>
+      <div class="step"><span class="prog"></span><h3>Le bon de commande</h3><p>Il stipule clairement les conditions de retour&nbsp;; un chèque de la valeur de la commande vous est demandé.</p></div>
       <div class="step"><span class="prog"></span><h3>L'essai</h3><p>14 jours pour jouer, comparer, montrer l'instrument à toute personne qui pourrait vous conseiller.</p></div>
-      <div class="step"><span class="prog"></span><h3>La décision</h3><p>Achat confirmé : facture acquittée. Retour : le chèque vous est restitué sans avoir été encaissé.</p></div>
+      <div class="step"><span class="prog"></span><h3>La décision</h3><p>Achat confirmé&nbsp;: facture acquittée. Retour&nbsp;: le chèque vous est restitué sans avoir été encaissé.</p></div>
     </div>
     <p class="note" style="color:#bfb2a6">Dans tous les cas, les frais de retour sont à la charge de l'acquéreur. Pour les violons d'enfant achetés à l'atelier, une reprise est proposée pour tout achat d'un violon de taille et de valeur supérieures.</p>
   </div>
@@ -475,7 +518,7 @@ footer a{color:#e6b597}
         <li><b>2024</b><p>Premiers salons de luthiers dans les festivals de musique trad' proches de l'atelier.</p></li>
         <li><b>2025</b><p>Organisation du salon des luthiers de la Fête du Violon à Luzy.</p></li>
       </ol>
-      <p class="honest">En l'absence d'un diplôme de luthier, l'atelier ne propose aucune expertise, authentification ou estimation : on juge sur pièce, grâce à l'essai de 14 jours.</p>
+      <p class="honest">En l'absence d'un diplôme de luthier, l'atelier ne propose aucune expertise, authentification ou estimation&nbsp;: on juge sur pièce, grâce à l'essai de 14 jours.</p>
     </div>
   </div>
 </section>
@@ -488,11 +531,11 @@ footer a{color:#e6b597}
       <h2 class="rv">Venir essayer à l'atelier</h2>
       <p class="rv d1" style="margin-top:1rem">En pleine campagne, dans le parc naturel régional du Morvan. Pour venir essayer les violons, merci de prendre contact au préalable pour convenir d'un rendez-vous.</p>
       <div class="coord">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Volutes et Compagnie — Julien Fauchier</b>Lieu-dit « Les Roulots », 71190 La Chapelle-sous-Uchon</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><p><b>Téléphone</b><a href="tel:+33385543727">03 85 54 37 27</a></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Volutes et Compagnie — Julien Fauchier</b>Lieu-dit «&nbsp;Les Roulots&nbsp;», 71190 La Chapelle-sous-Uchon</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><p><b>Téléphone</b><a href="tel:+33385543727">03&nbsp;85&nbsp;54&nbsp;37&nbsp;27</a></p></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><p><b>E-mail</b><a href="mailto:infos@volutes-et-compagnie.fr">infos@volutes-et-compagnie.fr</a></p></div>
       </div>
-      <div class="distances"><span>20 min d'Autun</span><span>20 min du Creusot</span><span>20 min de Montceau-les-Mines</span><span>1 h de Chalon-sur-Saône</span><span>1 h de Beaune</span><span>1 h de Château-Chinon</span></div>
+      <div class="distances"><span>20&nbsp;min d'Autun</span><span>20&nbsp;min du Creusot</span><span>20&nbsp;min de Montceau-les-Mines</span><span>1&nbsp;h de Chalon-sur-Saône</span><span>1&nbsp;h de Beaune</span><span>1&nbsp;h de Château-Chinon</span></div>
     </div>
     <form id="form" class="rv d1" novalidate>
       <div class="f2">
@@ -527,11 +570,11 @@ footer a{color:#e6b597}
   <div class="wrap">
     <div class="top">
       <span class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:#e6b597"><path d="M6 30c4 4 14 5 21 0s9-14 3-19-15-3-16 3 4 9 8 8 5-5 2-6"/></svg>Volutes et Compagnie</span>
-      <span>Violons et archets anciens restaurés · <a href="tel:+33385543727">03 85 54 37 27</a></span>
+      <span>Violons et archets anciens restaurés · <a href="tel:+33385543727">03&nbsp;85&nbsp;54&nbsp;37&nbsp;27</a></span>
     </div>
     <div class="legal">
-      VOLUTES ET COMPAGNIE — EURL Iksis — RCS Chalon-sur-Saône 480 376 631 — Lieu-dit « Les Roulots », 71190 La Chapelle-sous-Uchon.<br>
-      <b style="color:#fff;font-weight:400">Maquette de démonstration</b>, non contractuelle. Textes, prix et catalogue repris du site actuel volutes-et-compagnie.fr (disponibilités à confirmer). Toutes les photos proviennent du site actuel de l'entreprise. Couleurs reprises du site actuel ; les polices Adobe Garamond Pro et Geosans Light sont remplacées ici par des équivalents proches (EB Garamond, Jost), ajustables.
+      VOLUTES ET COMPAGNIE — EURL Iksis — RCS Chalon-sur-Saône 480 376 631 — Lieu-dit «&nbsp;Les Roulots&nbsp;», 71190 La Chapelle-sous-Uchon.<br>
+      <b style="color:#fff;font-weight:400">Maquette de démonstration</b>, non contractuelle. Textes, prix et catalogue repris du site actuel volutes-et-compagnie.fr (disponibilités à confirmer). Toutes les photos proviennent du site actuel de l'entreprise. Couleurs reprises du site actuel&nbsp;; les polices Adobe Garamond Pro et Geosans Light sont remplacées ici par des équivalents proches (EB Garamond, Jost), ajustables.
     </div>
   </div>
 </footer>
@@ -557,16 +600,16 @@ const bows = [
   {n:"Archet en bois d'abeille", s:"Violon 4/4", p:160, f:"archet_8"},
   {n:"Archet d'alto en bois", s:"Alto 4/4", p:390, f:"archet_14"}
 ];
-const eur = v => v.toLocaleString('fr-FR') + ' €';
+const eur = v => v.toLocaleString('fr-FR') + ' €';
 const sizeLabel = {"4/4":"Entier 4/4","3/4":"Trois-quarts","alto":"Alto"};
 const selection = new Map();
 
 function card(o, i, kind){
   const key = kind + i;
-  const back = o.b ? `<img class="back" src="${IMG(o.b)}" alt="" loading="lazy"><span class="flip">Survoler : le fond</span>` : '';
+  const back = o.b ? `<img class="back" src="${IMG(o.b)}" alt="" loading="lazy"><span class="flip">Voir le fond</span>` : '';
   return `<article class="card rv" data-size="${o.s}" data-price="${o.p}">
     <span class="tag">${kind==='v' ? sizeLabel[o.s] : o.s}</span>
-    <div class="ph"><img class="front" src="${IMG(o.f)}" alt="${o.n}" loading="lazy">${back}</div>
+    <div class="ph" onclick=""><img class="front" src="${IMG(o.f)}" alt="${o.n}" loading="lazy">${back}</div>
     <div class="body"><h3>${o.n}</h3>
       <div class="row"><span class="price">${eur(o.p)}</span>
       <button class="add" data-key="${key}" data-label="${o.n} — ${eur(o.p)}" aria-pressed="false">+ Essayer</button></div>
@@ -624,7 +667,7 @@ const REM={12:160,18:240};
 function sim(){
   const tot=T[simDur];
   document.getElementById('simTotal').textContent=eur(tot);
-  document.getElementById('simMonth').textContent=(Math.round(tot/simDur*10)/10).toLocaleString('fr-FR')+' €';
+  document.getElementById('simMonth').textContent=(Math.round(tot/simDur*10)/10).toLocaleString('fr-FR')+' €';
   document.getElementById('simBar').style.width=(tot/354*100)+'%';
   const opt=document.getElementById('simOpt');
   if(simSize!=='entier'){

@@ -284,6 +284,12 @@ footer ul{list-style:none;display:grid;gap:4px}
   .rv{opacity:1;transform:none}
   .reveal-line>span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#apprivoise,#contact,#degustations,#musee,#selections,#top{scroll-margin-top:130px}
+/* tout le menu tient sur la ligne dès la tablette à l'horizontale */
+@media(min-width:1010px) and (max-width:1165px){nav.menu ul{gap:0}nav.menu a{padding:11px 8px}nav.menu a::after{left:8px;right:8px}}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.cat div{margin:0 -22px -22px;width:calc(100% + 44px);flex:none;padding-right:22px;padding-bottom:22px;padding-left:22px;padding-top:64px;background:linear-gradient(transparent,rgba(42,2,4,.5) 58px,rgba(42,2,4,.6))}
 </style>
 <script type="application/ld+json">
 {
@@ -301,11 +307,47 @@ footer ul{list-style:none;display:grid;gap:4px}
   "sameAs":["https://www.facebook.com/Cave.Laly","https://www.instagram.com/cave_laly/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
 <div class="demo"><b>Maquette de démonstration</b> — proposition de refonte pour la Cave Laly, non officielle. Prix et références relevés sur vins-laly.com, à titre indicatif.</div>
-<div class="topbar">Livraison gratuite en France métropolitaine dès 200 €*</div>
+<div class="topbar">Livraison gratuite en France métropolitaine dès 200&nbsp;€*</div>
 
 <header id="hd">
   <div class="wrap head">
@@ -314,7 +356,7 @@ footer ul{list-style:none;display:grid;gap:4px}
     </a>
     <div class="head-actions">
       <a class="btn btn-o" href="#apprivoise">Trouver mon vin</a>
-      <a class="btn btn-p" href="tel:+33385522483"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span>03 85 52 24 83</span></a>
+      <a class="btn btn-p" href="tel:+33385522483"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span>03&nbsp;85&nbsp;52&nbsp;24&nbsp;83</span></a>
     </div>
   </div>
   <nav class="menu" aria-label="Menu principal">
@@ -344,7 +386,7 @@ footer ul{list-style:none;display:grid;gap:4px}
         <span class="reveal-line"><span>Le caviste</span></span>
         <span class="reveal-line"><span>de nos <em>envies</em></span></span>
       </h1>
-      <p class="lead">1 500 références sélectionnées par Benoît Laly, 9<sup>e</sup> génération d'une famille du vin, et désormais Meilleur Caviste de France. Des Grands Crus de Bourgogne aux vins de copains, au cellier comme livrés chez vous en 48 h.</p>
+      <p class="lead">1 500 références sélectionnées par Benoît Laly, 9<sup>e</sup> génération d'une famille du vin, et désormais Meilleur Caviste de France. Des Grands Crus de Bourgogne aux vins de copains, au cellier comme livrés chez vous en 48&nbsp;h.</p>
       <div class="cta">
         <a class="btn btn-w" href="#apprivoise">Apprivoiser un vin</a>
         <a class="btn btn-o" href="#degustations">Les dégustations</a>
@@ -375,8 +417,8 @@ footer ul{list-style:none;display:grid;gap:4px}
 <section class="tool" id="apprivoise">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">Le concept « Apprivoise un vin »</span><h2>Quel vin pour <b>ce soir ?</b></h2></div>
-      <p>Ici, le vin ne se cherche pas par région mais par envie. Choisissez l'occasion, la couleur et votre budget : la sélection de la cave s'ajuste en direct.</p>
+      <div><span class="eyebrow">Le concept «&nbsp;Apprivoise un vin&nbsp;»</span><h2>Quel vin pour <b>ce soir&nbsp;?</b></h2></div>
+      <p>Ici, le vin ne se cherche pas par région mais par envie. Choisissez l'occasion, la couleur et votre budget&nbsp;: la sélection de la cave s'ajuste en direct.</p>
     </div>
     <div class="finder">
       <form class="panel rv" id="finder" onsubmit="return false" aria-label="Sélecteur de vin">
@@ -398,14 +440,14 @@ footer ul{list-style:none;display:grid;gap:4px}
             <button type="button" class="chip" data-v="bulles" aria-pressed="false">Bulles</button>
           </div></div>
         <div class="step"><h3><i>3</i>Le budget</h3>
-          <div><span class="budget-val" id="bv">Jusqu'à 60 €</span></div>
+          <div><span class="budget-val" id="bv">Jusqu'à 60&nbsp;€</span></div>
           <input class="range" type="range" id="budget" min="10" max="340" step="5" value="60" aria-label="Budget maximum par bouteille">
           <p class="hint">Prix relevés sur vins-laly.com en décembre 2026.</p>
         </div>
         <div class="step" style="margin:0"><label style="display:flex;gap:10px;align-items:center;font-size:.88rem;cursor:pointer"><input type="checkbox" id="stock" style="accent-color:var(--laly);width:18px;height:18px"> Uniquement les vins en stock</label></div>
       </form>
       <div>
-        <div class="results-top"><p><b id="count">0</b> bouteilles pour vous</p><a class="btn btn-o" href="tel:+33385522483" style="padding:8px 14px;font-size:.8rem">Un doute ? Benoît vous conseille</a></div>
+        <div class="results-top"><p><b id="count">0</b> bouteilles pour vous</p><a class="btn btn-o" href="tel:+33385522483" style="padding:8px 14px;font-size:.8rem">Un doute&nbsp;? Benoît vous conseille</a></div>
         <div class="grid-w" id="results" aria-live="polite"></div>
       </div>
     </div>
@@ -415,7 +457,7 @@ footer ul{list-style:none;display:grid;gap:4px}
 <!-- sélections -->
 <section id="selections">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Nos sélections</span><h2>De la Bourgogne <b>aux spiritueux</b></h2></div><p>Bourgogne, champagnes, whiskies, rhums : les grandes familles de la cave, choisies auprès des domaines en direct.</p></div>
+    <div class="sec-head rv"><div><span class="eyebrow">Nos sélections</span><h2>De la Bourgogne <b>aux spiritueux</b></h2></div><p>Bourgogne, champagnes, whiskies, rhums&nbsp;: les grandes familles de la cave, choisies auprès des domaines en direct.</p></div>
     <div class="cats">
       <a class="cat big rv" href="https://www.vins-laly.com/60-bourgogne"><img src="https://www.vins-laly.com/img/cms/Theme/Grands_Vins_Prestige_CAVE_LALY_700px.jpg" alt="Grands vins, cave prestige" loading="lazy"><div><h3>Nos vins de Bourgogne</h3><span>De la Côte Chalonnaise aux Grands Crus de la Côte de Beaune</span></div></a>
       <a class="cat rv d1" href="https://www.vins-laly.com/52-champagne"><img src="https://www.vins-laly.com/img/cms/Theme/Champagne2.jpg" alt="Champagnes" loading="lazy"><div><h3>Champagne</h3><span>Les grands noms</span></div></a>
@@ -429,15 +471,15 @@ footer ul{list-style:none;display:grid;gap:4px}
 <!-- dégustations -->
 <section class="degus" id="degustations">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Dégustations thématiques</span><h2>Apprendre en dégustant</h2></div><p>Toute l'année, sur inscription et en places limitées. Ouvertes à tous : une présentation d'environ 30 minutes précède chaque dégustation.</p></div>
+    <div class="sec-head rv"><div><span class="eyebrow">Dégustations thématiques</span><h2>Apprendre en dégustant</h2></div><p>Toute l'année, sur inscription et en places limitées. Ouvertes à tous&nbsp;: une présentation d'environ 30 minutes précède chaque dégustation.</p></div>
     <div class="events">
-      <article class="ev rv"><div class="date">16<small>juillet 2026</small></div><h3>Le Chardonnay, miroir de la Bourgogne</h3><p>Un même cépage, des vins très différents selon le vigneron et le sol.</p><div class="pr"><span class="pill">Passée</span><b>40 €</b></div></article>
-      <article class="ev rv d1"><div class="date">11<small>septembre 2026</small></div><h3>Guadeloupe &amp; Martinique : les voix du rhum</h3><p>La richesse et la diversité des rhums des îles françaises.</p><div class="pr"><span class="pill">Passée</span><b>40 €</b></div></article>
-      <article class="ev rv d2"><div class="date">20<small>novembre 2026</small></div><h3>Au sommet de la Bourgogne, les Grands Crus</h3><p>Pureté, profondeur et émotion : l'essence du terroir.</p><div class="pr"><span class="pill">Passée</span><b>80 €</b></div></article>
+      <article class="ev rv"><div class="date">16<small>juillet 2026</small></div><h3>Le Chardonnay, miroir de la Bourgogne</h3><p>Un même cépage, des vins très différents selon le vigneron et le sol.</p><div class="pr"><span class="pill">Passée</span><b>40&nbsp;€</b></div></article>
+      <article class="ev rv d1"><div class="date">11<small>septembre 2026</small></div><h3>Guadeloupe &amp; Martinique&nbsp;: les voix du rhum</h3><p>La richesse et la diversité des rhums des îles françaises.</p><div class="pr"><span class="pill">Passée</span><b>40&nbsp;€</b></div></article>
+      <article class="ev rv d2"><div class="date">20<small>novembre 2026</small></div><h3>Au sommet de la Bourgogne, les Grands Crus</h3><p>Pureté, profondeur et émotion&nbsp;: l'essence du terroir.</p><div class="pr"><span class="pill">Passée</span><b>80&nbsp;€</b></div></article>
     </div>
     <div class="club rv">
       <div><h3>Le club de dégustation</h3><p>Apprendre, comprendre, partager, échanger, déguster, découvrir… toucher du doigt la magie du vin. Adhésion à l'année, une séance le mardi ou le jeudi.</p></div>
-      <div class="seances"><div><b>Mardi</b>230 € · complet</div><div><b>Jeudi</b>230 € · complet</div><a class="btn btn-w" href="#contact">Liste d'attente</a></div>
+      <div class="seances"><div><b>Mardi</b>230&nbsp;€ · complet</div><div><b>Jeudi</b>230&nbsp;€ · complet</div><a class="btn btn-w" href="#contact">Liste d'attente</a></div>
     </div>
     <p style="margin-top:18px;font-size:.82rem;color:#cdb2b2">Dates 2026 reprises du site actuel. Le programme 2027 viendra s'afficher ici automatiquement, avec inscription et paiement en ligne.</p>
   </div>
@@ -451,7 +493,7 @@ footer ul{list-style:none;display:grid;gap:4px}
       <figcaption>Le Cellier Laly à Autun, autrefois — archives familiales.</figcaption>
     </figure>
     <div>
-      <span class="eyebrow">Qui sommes-nous ?</span>
+      <span class="eyebrow">Qui sommes-nous&nbsp;?</span>
       <h2 style="font-size:clamp(1.9rem,1.4rem + 2vw,3rem);color:var(--laly-deep);margin-bottom:30px">L'histoire de la <b style="color:var(--laly)">famille Laly</b></h2>
       <div class="tl" id="tl"><div class="prog" id="prog"></div>
         <div class="tl-item"><div class="y">1750</div><h3>Une passion ancestrale</h3><p>Jean Laly exerce déjà son art de vigneron à Chassagne-Montrachet.</p></div>
@@ -469,7 +511,7 @@ footer ul{list-style:none;display:grid;gap:4px}
 <!-- musée -->
 <section class="musee" id="musee">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Le musée du vin</span><h2>Un mini-musée <b>au cœur du Cellier</b></h2></div><p>« Nous n'avons pas la prétention d'être un musée » : juste l'hommage d'une famille passionnée au monde du vin. Les visiteurs en ressortent souvent surpris.</p></div>
+    <div class="sec-head rv"><div><span class="eyebrow">Le musée du vin</span><h2>Un mini-musée <b>au cœur du Cellier</b></h2></div><p>«&nbsp;Nous n'avons pas la prétention d'être un musée&nbsp;»&nbsp;: juste l'hommage d'une famille passionnée au monde du vin. Les visiteurs en ressortent souvent surpris.</p></div>
     <div class="musee-grid">
       <figure class="rv"><img src="https://www.vins-laly.com/img/cms/musee-cellier-laly-vin-bourgogne-autun1.jpg" alt="Alphonse le tonnelier" loading="lazy"><figcaption>Alphonse le tonnelier</figcaption></figure>
       <figure class="rv d1"><img src="https://www.vins-laly.com/img/cms/musee-cellier-laly-vin-bourgogne-autun2.jpg" alt="Collection de tire-bouchons" loading="lazy"><figcaption>La collection de tire-bouchons</figcaption></figure>
@@ -488,10 +530,10 @@ footer ul{list-style:none;display:grid;gap:4px}
 <!-- pourquoi -->
 <section id="pourquoi">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Pourquoi acheter chez nous ?</span><h2>Le vin <b>au prix juste</b></h2></div></div>
+    <div class="sec-head rv"><div><span class="eyebrow">Pourquoi acheter chez nous&nbsp;?</span><h2>Le vin <b>au prix juste</b></h2></div></div>
     <div class="why-grid">
-      <div class="why-c rv"><span class="n">1</span><h3>En direct des domaines</h3><p>Aucune bouteille achetée à des particuliers ni aux enchères : la traçabilité est garantie.</p></div>
-      <div class="why-c rv d1"><span class="n">2</span><h3>Conservation optimale</h3><p>Toute la cave est maintenue sous 16 °C pour préserver le potentiel de garde.</p></div>
+      <div class="why-c rv"><span class="n">1</span><h3>En direct des domaines</h3><p>Aucune bouteille achetée à des particuliers ni aux enchères&nbsp;: la traçabilité est garantie.</p></div>
+      <div class="why-c rv d1"><span class="n">2</span><h3>Conservation optimale</h3><p>Toute la cave est maintenue sous 16&nbsp;°C pour préserver le potentiel de garde.</p></div>
       <div class="why-c rv d2"><span class="n">3</span><h3>Un caviste récompensé</h3><p>Caviste d'Argent en 2024, Meilleur Caviste de France en 2026.</p></div>
       <div class="why-c rv d3"><span class="n">4</span><h3>Des conseils personnalisés</h3><p>Du néophyte curieux à l'amateur éclairé, chacun repart avec la bonne bouteille.</p></div>
     </div>
@@ -504,12 +546,12 @@ footer ul{list-style:none;display:grid;gap:4px}
     <div class="rv">
       <span class="eyebrow" style="color:#f0cfa0">Visiter Autun, c'est aussi découvrir la Cave Laly</span>
       <h2>Passez au Cellier</h2>
-      <p style="margin-top:14px">Parking gratuit, retrait en magasin de vos commandes en ligne, ou livraison chez vous en 48 h partout en France métropolitaine.</p>
+      <p style="margin-top:14px">Parking gratuit, retrait en magasin de vos commandes en ligne, ou livraison chez vous en 48&nbsp;h partout en France métropolitaine.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn btn-w" href="https://www.google.com/maps/search/?api=1&query=Cave+Laly+14+rue+de+la+Grange+Vertu+71400+Autun">Itinéraire</a><a class="btn btn-o" style="color:#fff;border-color:#fff" href="mailto:contact@vins-laly.com">Écrire à la cave</a></div>
     </div>
     <div class="cards rv d1">
       <a class="cc" href="https://www.google.com/maps/search/?api=1&query=Cave+Laly+14+rue+de+la+Grange+Vertu+71400+Autun"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg><div><small>Adresse</small><b>14 rue de la Grange Vertu, 71400 Autun</b></div></a>
-      <a class="cc" href="tel:+33385522483"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><div><small>Téléphone</small><b>03 85 52 24 83</b></div></a>
+      <a class="cc" href="tel:+33385522483"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><div><small>Téléphone</small><b>03&nbsp;85&nbsp;52&nbsp;24&nbsp;83</b></div></a>
       <a class="cc" href="mailto:contact@vins-laly.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg><div><small>E-mail</small><b>contact@vins-laly.com</b></div></a>
       <div class="cc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 11h-5V11h3V6h2z"/></svg><div><small>Horaires</small><b>À compléter par la cave</b></div></div>
     </div>
@@ -525,7 +567,7 @@ footer ul{list-style:none;display:grid;gap:4px}
       <div><h4>Infos</h4><ul><li><a href="https://www.vins-laly.com/content/1-livraison">Livraison</a></li><li><a href="https://www.vins-laly.com/3-conditions-generale">Conditions générales</a></li><li><a href="#contact">Nous joindre</a></li></ul></div>
     </div>
     <p class="loi">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
-    <p class="mention">Maquette de démonstration réalisée à partir des contenus publics de vins-laly.com : textes, bouteilles, prix et dates sont repris du site actuel à titre indicatif, non contractuels. Toutes les photos sont celles déjà publiées par la Cave Laly ; aucune image d'illustration n'a été ajoutée. Couleurs et polices relevées sur le site actuel (bordeaux #96000a, Oswald, Open Sans), ajustables. Le logo est ici remplacé par un rendu typographique, à remplacer par le fichier original. Horaires à fournir par la cave.</p>
+    <p class="mention">Maquette de démonstration réalisée à partir des contenus publics de vins-laly.com&nbsp;: textes, bouteilles, prix et dates sont repris du site actuel à titre indicatif, non contractuels. Toutes les photos sont celles déjà publiées par la Cave Laly&nbsp;; aucune image d'illustration n'a été ajoutée. Couleurs et polices relevées sur le site actuel (bordeaux #96000a, Oswald, Open Sans), ajustables. Le logo est ici remplacé par un rendu typographique, à remplacer par le fichier original. Horaires à fournir par la cave.</p>
   </div>
 </footer>
 
@@ -569,7 +611,7 @@ const W=[
 const st={occ:'all',col:'all',max:60,stock:false};
 const SL={in:['En stock',''],out:['Victime de son succès','out'],last:['Derniers articles','last']};
 const bottle='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 160"><path d="M24 4h12v40c0 6 12 12 12 26v82a4 4 0 01-4 4H16a4 4 0 01-4-4V70c0-14 12-20 12-26z" fill="#96000a" opacity=".85"/><rect x="16" y="88" width="28" height="34" rx="2" fill="#f9f2e8"/></svg>');
-const fmt=p=>p.toFixed(2).replace('.',',')+' €';
+const fmt=p=>p.toFixed(2).replace('.',',')+' €';
 function render(){
   const r=W.filter(w=>(st.occ==='all'||w.o.includes(st.occ))&&(st.col==='all'||w.c===st.col)&&w.p<=st.max&&(!st.stock||w.s!=='out')).sort((a,b)=>a.p-b.p);
   const el=document.getElementById('results');
@@ -580,7 +622,7 @@ function render(){
 let cur=0;function animateCount(t){const c=document.getElementById('count');const s=cur;const d=t-s;const t0=performance.now();function f(n){const k=Math.min(1,(n-t0)/400);c.textContent=Math.round(s+d*k);if(k<1)requestAnimationFrame(f);else cur=t}requestAnimationFrame(f)}
 document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');st[g.dataset.key]=b.dataset.v;render()}));
 const rg=document.getElementById('budget'),bv=document.getElementById('bv');
-rg.addEventListener('input',()=>{st.max=+rg.value;bv.textContent=rg.value>=340?'Sans limite':'Jusqu\'à '+rg.value+' €';render()});
+rg.addEventListener('input',()=>{st.max=+rg.value;bv.textContent=rg.value>=340?'Sans limite':'Jusqu\'à '+rg.value+' €';render()});
 document.getElementById('stock').addEventListener('change',e=>{st.stock=e.target.checked;render()});
 document.querySelectorAll('[data-occ]').forEach(a=>a.addEventListener('click',()=>{const b=document.querySelector(`.chips[data-key="occ"] .chip[data-v="${a.dataset.occ}"]`);if(b)b.click()}));
 render();

@@ -189,6 +189,12 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
 }
 @media (max-width:520px){.wrap{padding:0 16px}.prep{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}.needle path{stroke-dashoffset:0}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;position:absolute;top:68px;left:0px;right:0px;flex-direction:column;background:var(--encre);padding:22px 24px;border-bottom:1px solid rgba(184, 154, 94, 0.2)}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -202,6 +208,42 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
   "sameAs":["https://www.facebook.com/AM42300/"],
   "areaServed":"Roanne"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -236,7 +278,7 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
     <p class="sub">Tatouage traditionnel, handpoke, tatouage éphémère au jagua — et une boutique gothique, au 97 rue Mulsant.</p>
     <div class="ctas" style="margin-top:34px">
       <a href="#projet" class="btn">Préparer mon projet</a>
-      <a href="tel:+33767109402" class="btn ghost">07 67 10 94 02</a>
+      <a href="tel:+33767109402" class="btn ghost">07&nbsp;67&nbsp;10&nbsp;94&nbsp;02</a>
     </div>
   </div>
   <div class="hint">Bougez la souris · point par point</div>
@@ -252,19 +294,19 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
     <div class="reveal">
       <div class="eyebrow">Le studio</div>
       <h2>Trois façons de marquer la peau</h2>
-      <p class="lead">À la machine, à la main ou pour quelques semaines seulement : chaque technique répond à une envie différente.</p>
+      <p class="lead">À la machine, à la main ou pour quelques semaines seulement&nbsp;: chaque technique répond à une envie différente.</p>
     </div>
     <div class="tech">
       <article class="card reveal">
         <div class="ph"><img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=900&q=75" alt="Tatouage en cours à la machine" loading="lazy"><span class="illu">Photo d'illustration</span></div>
         <div class="bd"><div class="num">I</div><h3>Traditionnel</h3>
-          <p>Le tatouage à la machine, pour les pièces définitives : traits nets, aplats, ombrages.</p>
+          <p>Le tatouage à la machine, pour les pièces définitives&nbsp;: traits nets, aplats, ombrages.</p>
           <span class="tag">Définitif</span></div>
       </article>
       <article class="card reveal" style="transition-delay:.12s">
         <div class="ph"><img src="https://images.unsplash.com/photo-1562962230-16e4623d36e6?w=900&q=75" alt="Tatouage floral en trait fin" loading="lazy"><span class="illu">Photo d'illustration</span></div>
         <div class="bd"><div class="num">II</div><h3>Handpoke</h3>
-          <p>Sans machine : l'encre est déposée à la main, point après point. Un rendu plus doux, un rythme plus lent.</p>
+          <p>Sans machine&nbsp;: l'encre est déposée à la main, point après point. Un rendu plus doux, un rythme plus lent.</p>
           <span class="tag">Définitif · à la main</span></div>
       </article>
       <article class="card reveal" style="transition-delay:.24s">
@@ -282,7 +324,7 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
     <div class="reveal">
       <div class="eyebrow">Votre projet</div>
       <h2>Préparez votre demande</h2>
-      <p class="lead">Quelques choix, une idée en deux lignes : votre demande arrive au studio déjà complète, prête à être discutée.</p>
+      <p class="lead">Quelques choix, une idée en deux lignes&nbsp;: votre demande arrive au studio déjà complète, prête à être discutée.</p>
     </div>
     <div class="tool">
       <div>
@@ -301,7 +343,7 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
           <div class="sizebox">
             <input type="range" id="size" min="2" max="40" value="8" aria-label="Taille en centimètres">
             <div class="ring"><span id="ringv"></span></div>
-            <div class="sizeval" id="sizev">8 cm</div>
+            <div class="sizeval" id="sizev">8&nbsp;cm</div>
           </div>
           <p class="note">La plus grande dimension du motif, à vue d'œil.</p>
         </div>
@@ -321,7 +363,7 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
         <dl>
           <dt>Technique</dt><dd id="o-tech"><span class="empty">à choisir</span></dd>
           <dt>Zone</dt><dd id="o-zone"><span class="empty">à choisir</span></dd>
-          <dt>Taille</dt><dd id="o-size">env. 8 cm</dd>
+          <dt>Taille</dt><dd id="o-size">env. 8&nbsp;cm</dd>
           <dt>Idée</dt><dd id="o-idea"><span class="empty">à décrire</span></dd>
           <dt>Profil</dt><dd id="o-first"><span class="empty">—</span></dd>
           <dt>Dispos</dt><dd id="o-dispo"><span class="empty">—</span></dd>
@@ -388,7 +430,7 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
       <div class="eyebrow">Contact</div>
       <h2>Rue Mulsant, Roanne</h2>
       <p><span class="lbl">Adresse</span>97 rue Mulsant<br>42300 Roanne</p>
-      <p><span class="lbl">Téléphone</span><a href="tel:+33767109402">07 67 10 94 02</a></p>
+      <p><span class="lbl">Téléphone</span><a href="tel:+33767109402">07&nbsp;67&nbsp;10&nbsp;94&nbsp;02</a></p>
       <p><span class="lbl">Mail</span><a href="mailto:aiguillemoi42300@gmail.com">aiguillemoi42300@gmail.com</a></p>
       <p><span class="lbl">Réseaux</span><a href="https://www.facebook.com/AM42300/" target="_blank" rel="noopener">Facebook — Aiguille Moi Studio Tatouages</a></p>
       <p><span class="lbl">Horaires</span>à compléter par le studio</p>
@@ -404,8 +446,8 @@ footer .fl{font-family:var(--f-titre);font-size:34px;color:var(--os);margin-bott
 <footer>
   <div class="wrap">
     <div class="fl">Aiguille Moi</div>
-    Studio de tatouages — 97 rue Mulsant, 42300 Roanne — 07 67 10 94 02<br><br>
-    Maquette de démonstration, non contractuelle. Couleurs et typographies approchées (l'ancien site n'est plus en ligne et la charte exacte n'a pas pu être récupérée) : ajustables dès réception du logo. Toutes les photos sont des illustrations libres de droits (Unsplash), à remplacer par les réalisations du studio ; les photos de la boutique et les horaires sont à fournir.
+    Studio de tatouages — 97 rue Mulsant, 42300 Roanne — 07&nbsp;67&nbsp;10&nbsp;94&nbsp;02<br><br>
+    Maquette de démonstration, non contractuelle. Couleurs et typographies approchées (l'ancien site n'est plus en ligne et la charte exacte n'a pas pu être récupérée)&nbsp;: ajustables dès réception du logo. Toutes les photos sont des illustrations libres de droits (Unsplash), à remplacer par les réalisations du studio&nbsp;; les photos de la boutique et les horaires sont à fournir.
   </div>
 </footer>
 
@@ -452,11 +494,11 @@ document.getElementById('tn').textContent=String(Math.floor(Date.now()/1000)%100
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function set(id,v,ph){document.getElementById(id).innerHTML=v?esc(v):'<span class="empty">'+ph+'</span>'}
 function txt(){const v=id=>document.getElementById(id).value.trim();
-  return `Bonjour,\n\nJe souhaite préparer un tatouage avec Aiguille Moi.\n\nTechnique : ${st.tech||'à définir'}\nEmplacement : ${st.zone||'à définir'}\nTaille approximative : ${st.size} cm\nMon idée : ${v('idea')||'à préciser'}\n${st.first?'Profil : '+st.first+'\n':''}${v('dispo')?'Disponibilités : '+v('dispo')+'\n':''}\nMerci,\n${v('name')}`}
+  return `Bonjour,\n\nJe souhaite préparer un tatouage avec Aiguille Moi.\n\nTechnique : ${st.tech||'à définir'}\nEmplacement : ${st.zone||'à définir'}\nTaille approximative : ${st.size} cm\nMon idée : ${v('idea')||'à préciser'}\n${st.first?'Profil : '+st.first+'\n':''}${v('dispo')?'Disponibilités : '+v('dispo')+'\n':''}\nMerci,\n${v('name')}`}
 function upd(){const v=id=>document.getElementById(id).value.trim();
   const px=22+(st.size-2)/38*60;ring.style.width=ring.style.height=px+'px';
-  document.getElementById('sizev').textContent=st.size+' cm';
-  set('o-tech',st.tech,'à choisir');set('o-zone',st.zone,'à choisir');set('o-size','env. '+st.size+' cm');
+  document.getElementById('sizev').textContent=st.size+' cm';
+  set('o-tech',st.tech,'à choisir');set('o-zone',st.zone,'à choisir');set('o-size','env. '+st.size+' cm');
   set('o-idea',v('idea'),'à décrire');set('o-first',st.first,'—');set('o-dispo',v('dispo'),'—');
   const n=[st.tech,st.zone,v('idea'),st.first,v('name')].filter(Boolean).length;document.getElementById('bar').style.width=(n/5*100)+'%';
   document.getElementById('send').href='mailto:aiguillemoi42300@gmail.com?subject='+encodeURIComponent('Projet de tatouage'+(v('name')?' — '+v('name'):''))+'&body='+encodeURIComponent(txt())}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>L'Hermitage du Mont Bogdo — Apiculteur en Montagne bourbonnaise | Miels</title>
 <meta name="description" content="Miels d'acacia, de tilleul, de fleurs sauvages, de printemps et d'été récoltés depuis 2003 à Nizerolles, en Montagne bourbonnaise. Vente à la ferme sur rendez-vous.">
 <link rel="icon" href="https://www.montbogdo.com/_next/image?url=%2Fimages%2FLogo.png&w=96&q=75">
@@ -163,6 +164,8 @@ section{padding:clamp(70px,10vw,130px) 0}
 .result{background:var(--creme);color:var(--brun);display:grid;grid-template-columns:150px 1fr;min-height:220px;overflow:hidden}
 .result img{width:100%;height:100%;object-fit:cover}
 .result .in{padding:24px}
+.result .hero-cta .ghost{color:var(--vert);box-shadow:inset 0 0 0 1.5px var(--vert)}
+.result .hero-cta .ghost:hover{background:var(--vert);color:var(--creme)}
 .result h3{font-size:1.6rem;margin:.2em 0 .4em}
 .result .why{font-size:.92rem}
 .result.flash{animation:flash .6s var(--ease)}
@@ -264,8 +267,8 @@ footer p+p{margin-top:8px}
   .story-img .stamp{right:10px;bottom:-20px;width:100px;height:100px}
 }
 @media (max-width:760px){
-  .menu{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:var(--creme);padding:20px 16px 28px;gap:6px;transform:translateY(-130%);transition:transform .4s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:70px 0 auto 0;flex-direction:column;background:var(--creme);padding:20px 16px 28px;gap:6px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .menu a{display:block;padding:12px 0;font-size:1.05rem}
   .burger{display:block}
   .nav .btn{display:none}
@@ -284,7 +287,57 @@ footer p+p{margin-top:8px}
   .reveal{opacity:1;transform:none}
   .hero h1 .w{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:911px){
+  .menu{position:fixed;inset:70px 0px auto;flex-direction:column;background:var(--creme);padding:20px 16px 28px;gap:6px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 30px}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .menu a{display:block;padding:12px 0px;font-size:1.05rem}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .nav{height:70px}
+  .logo img{width:56px;height:56px}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(24,36,28,.42) 38%,rgba(24,36,28,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(24,36,28,.44)}}
+.hero .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -337,7 +390,7 @@ footer p+p{margin-top:8px}
       <p class="eyebrow reveal">Notre histoire</p>
       <h2 class="reveal d1">Une passion pour le miel et la nature</h2>
       <p class="reveal d2">Depuis 2003, je développe mon activité apicole au cœur de l'Auvergne, dans les monts de la Madeleine. Une aventure guidée par la passion des abeilles, le respect de la nature et la recherche de miels aux saveurs authentiques.</p>
-      <p class="reveal d2">Au fil des saisons, mes abeilles butinent une grande diversité de fleurs et de végétaux : acacia, châtaignier, tilleul, pissenlit, ronce, trèfle et bien d'autres encore. J'ai également sélectionné et planté différentes essences d'arbres, comme l'érable sycomore, le bouleau et le tilleul. Mes ruches prennent place au cœur de cette biodiversité, qui contribue à la personnalité de chaque miel.</p>
+      <p class="reveal d2">Au fil des saisons, mes abeilles butinent une grande diversité de fleurs et de végétaux&nbsp;: acacia, châtaignier, tilleul, pissenlit, ronce, trèfle et bien d'autres encore. J'ai également sélectionné et planté différentes essences d'arbres, comme l'érable sycomore, le bouleau et le tilleul. Mes ruches prennent place au cœur de cette biodiversité, qui contribue à la personnalité de chaque miel.</p>
       <p class="sig reveal d3">Christophe Renard, apiculteur</p>
     </div>
   </div>
@@ -355,7 +408,7 @@ footer p+p{margin-top:8px}
 
 <section class="quiz" id="quel-miel">
   <div class="wrap">
-    <p class="eyebrow reveal">Vous hésitez ?</p>
+    <p class="eyebrow reveal">Vous hésitez&nbsp;?</p>
     <h2 class="reveal d1">Quel miel est fait pour vous&nbsp;?</h2>
     <div class="qgrid">
       <div class="reveal d2">
@@ -384,8 +437,8 @@ footer p+p{margin-top:8px}
     <div>
       <p class="eyebrow reveal">Nos engagements</p>
       <h2 class="reveal d1">Planter aujourd'hui pour préserver demain</h2>
-      <p class="reveal d2">Acacia, érable sycomore, châtaignier, tilleul et bouleau : différentes essences d'arbres ont été sélectionnées et plantées pour enrichir l'environnement dans lequel évoluent les abeilles.</p>
-      <p class="reveal d2" style="margin-top:1em">Pour chaque achat effectué, <b style="color:var(--miel)">10 % sont réinvestis</b> dans la préservation des abeilles et de la diversité florale environnante, notamment par la plantation d'arbres.</p>
+      <p class="reveal d2">Acacia, érable sycomore, châtaignier, tilleul et bouleau&nbsp;: différentes essences d'arbres ont été sélectionnées et plantées pour enrichir l'environnement dans lequel évoluent les abeilles.</p>
+      <p class="reveal d2" style="margin-top:1em">Pour chaque achat effectué, <b style="color:var(--miel)">10&nbsp;% sont réinvestis</b> dans la préservation des abeilles et de la diversité florale environnante, notamment par la plantation d'arbres.</p>
     </div>
     <div class="reveal d3">
       <div class="big"><span id="count">0</span></div>
@@ -399,14 +452,14 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <div class="head">
       <div><p class="eyebrow reveal">Commande</p><h2 class="reveal d1">Préparez votre commande en deux minutes</h2></div>
-      <p class="reveal d2">Choisissez vos miels et la façon de les récupérer : la demande part toute prête par mail, et Christophe vous confirme la disponibilité.</p>
+      <p class="reveal d2">Choisissez vos miels et la façon de les récupérer&nbsp;: la demande part toute prête par mail, et Christophe vous confirme la disponibilité.</p>
     </div>
     <div class="ogrid">
       <div>
         <div class="step reveal"><h3><b>1</b>Vos miels</h3><div id="lines"></div></div>
         <div class="step reveal d1"><h3><b>2</b>Récupérer ma commande</h3>
           <div class="modes" id="modes">
-            <label class="mode on"><input type="radio" name="mode" value="ferme" checked><span><b>À la ferme, à Nizerolles</b><small>La petite Chassagne — sur rendez-vous, tous les jours de 12 h à 14 h</small></span></label>
+            <label class="mode on"><input type="radio" name="mode" value="ferme" checked><span><b>À la ferme, à Nizerolles</b><small>La petite Chassagne — sur rendez-vous, tous les jours de 12&nbsp;h à 14&nbsp;h</small></span></label>
             <label class="mode"><input type="radio" name="mode" value="depot"><span><b>Chez un point de vente partenaire</b><small>Selon disponibilité, à confirmer avec Christophe</small></span></label>
             <label class="mode"><input type="radio" name="mode" value="envoi"><span><b>Envoi à domicile</b><small>Frais de livraison en plus, communiqués à la confirmation</small></span></label>
           </div>
@@ -429,13 +482,13 @@ footer p+p{margin-top:8px}
         <h3>Votre panier</h3>
         <ul id="recap"><li class="empty">Aucun miel choisi pour l'instant.</li></ul>
         <div class="jar-meter"><i id="meter"></i></div>
-        <div class="tot"><span>Total estimé</span><strong id="total">0 €</strong></div>
-        <p class="note">18 € le kilo, hors frais de livraison. Règlement par chèque ou en espèces.</p>
+        <div class="tot"><span>Total estimé</span><strong id="total">0&nbsp;€</strong></div>
+        <p class="note">18&nbsp;€ le kilo, hors frais de livraison. Règlement par chèque ou en espèces.</p>
         <p class="note" id="where"></p>
         <div class="acts">
           <a class="btn miel" id="send" href="#" disabled>Envoyer ma demande par mail</a>
           <a class="btn ghost" id="ics" href="#" disabled>Ajouter le rendez-vous à mon agenda</a>
-          <a class="btn ghost" href="tel:+33660369393">Appeler le 06 60 36 93 93</a>
+          <a class="btn ghost" href="tel:+33660369393">Appeler le 06&nbsp;60&nbsp;36&nbsp;93&nbsp;93</a>
         </div>
       </aside>
     </div>
@@ -449,7 +502,7 @@ footer p+p{margin-top:8px}
       <p class="reveal d2">Retrouvez nos miels chez nos partenaires locaux, qui partagent notre attachement aux produits de qualité et aux savoir-faire de notre région.</p>
     </div>
     <div class="pv">
-      <div class="pvc reveal"><span class="tag">À la ferme</span><h3>L'Hermitage du Mont Bogdo</h3><p>La petite Chassagne, 03250 Nizerolles<br>Sur rendez-vous téléphonique, de 12 h à 14 h. Visite du rucher possible sous conditions.</p></div>
+      <div class="pvc reveal"><span class="tag">À la ferme</span><h3>L'Hermitage du Mont Bogdo</h3><p>La petite Chassagne, 03250 Nizerolles<br>Sur rendez-vous téléphonique, de 12&nbsp;h à 14&nbsp;h. Visite du rucher possible sous conditions.</p></div>
       <div class="pvc reveal d1"><span class="tag">Épicerie</span><h3>Épicerie de Nizerolles</h3><p>Nizerolles (03)</p></div>
       <div class="pvc reveal d2"><span class="tag">Boulangerie</span><h3>Au Fournil du Mayet</h3><p>Le Mayet-de-Montagne (03)</p></div>
       <div class="pvc reveal d3"><span class="tag">Boulangerie</span><h3>Le Pain d'Antan</h3><p>Vichy (03)</p></div>
@@ -464,10 +517,10 @@ footer p+p{margin-top:8px}
     <p class="eyebrow">Contact</p>
     <h2>Échangeons ensemble</h2>
     <div class="co">
-      <div><span>Téléphone</span><a href="tel:+33660369393">06 60 36 93 93</a></div>
+      <div><span>Téléphone</span><a href="tel:+33660369393">06&nbsp;60&nbsp;36&nbsp;93&nbsp;93</a></div>
       <div><span>Email</span><a href="mailto:mont.bogdo@gmail.com">mont.bogdo@gmail.com</a></div>
       <div><span>Adresse</span><p>La petite Chassagne<br>03250 Nizerolles</p></div>
-      <div><span>Vente</span><p>Tous les jours, de 12 h à 14 h, sur rendez-vous téléphonique</p></div>
+      <div><span>Vente</span><p>Tous les jours, de 12&nbsp;h à 14&nbsp;h, sur rendez-vous téléphonique</p></div>
     </div>
     <div class="hero-cta" style="margin-top:0">
       <a class="btn miel" href="#commande">Préparer ma commande</a>
@@ -479,8 +532,8 @@ footer p+p{margin-top:8px}
 
 <footer>
   <div class="wrap">
-    <p>© 2026 L'Hermitage du Mont Bogdo — Production française en Montagne bourbonnaise.</p>
-    <p>Maquette de démonstration réalisée à partir des informations publiques de montbogdo.com et de la fiche Vichy Destinations. Prix indicatif (18 € le kilo, hors frais de livraison) non contractuel, à confirmer. Toutes les photos sont celles du site actuel de L'Hermitage du Mont Bogdo ; couleurs et polices reprises du site actuel, ajustables.</p>
+    <p>© L'Hermitage du Mont Bogdo — Production française en Montagne bourbonnaise.</p>
+    <p>Maquette de démonstration réalisée à partir des informations publiques de montbogdo.com et de la fiche Vichy Destinations. Prix indicatif (18&nbsp;€ le kilo, hors frais de livraison) non contractuel, à confirmer. Toutes les photos sont celles du site actuel de L'Hermitage du Mont Bogdo&nbsp;; couleurs et polices reprises du site actuel, ajustables.</p>
   </div>
 </footer>
 
@@ -537,7 +590,7 @@ function pick(){let id;
   else if(ans.go==="parfum") id = ans.us==="cadeau" ? "ete" : "tilleul";
   else id = (ans.tx==="cremeux" && ans.us==="degust") ? "ete" : "sauvages";
   const m=MIELS.find(x=>x.id===id);
-  const why={acacia:"Le seul de la gamme qui ne cristallise pas : doux, fin, parfait sur une tartine.",tilleul:"Une identité aromatique marquée, une fraîcheur parfois mentholée. Il est fluide au départ et devient crémeux avec le temps.",sauvages:"Il change d'une récolte à l'autre, au gré des fleurs de prairie : le reflet le plus fidèle du terroir.",printemps:"Issu des premières floraisons (fruitiers, pissenlit, aubépine…), il cristallise vite et se tartine facilement.",ete:"Châtaignier, tilleul, bruyère, ronce : la richesse des floraisons estivales dans un seul pot."}[id];
+  const why={acacia:"Le seul de la gamme qui ne cristallise pas : doux, fin, parfait sur une tartine.",tilleul:"Une identité aromatique marquée, une fraîcheur parfois mentholée. Il est fluide au départ et devient crémeux avec le temps.",sauvages:"Il change d'une récolte à l'autre, au gré des fleurs de prairie : le reflet le plus fidèle du terroir.",printemps:"Issu des premières floraisons (fruitiers, pissenlit, aubépine…), il cristallise vite et se tartine facilement.",ete:"Châtaignier, tilleul, bruyère, ronce : la richesse des floraisons estivales dans un seul pot."}[id];
   const r=document.getElementById("result");r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
   r.innerHTML=`<img src="${m.pot}" alt="Pot de ${m.nom}"><div class="in"><p class="eyebrow">Notre suggestion</p><h3>${m.nom}</h3><p class="why">${why}</p><div class="hero-cta" style="margin-top:16px"><button class="btn" data-add="${m.id}">Ajouter 1 kg</button><button class="btn ghost" data-open="${m.id}">Voir la fiche</button></div></div>`;}
 document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;g.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");ans[g.dataset.q]=b.dataset.v;pick();}));
@@ -546,7 +599,7 @@ pick();
 
 /* Floraisons */
 const FLO=[
- {n:"01",t:"Printemps",img:"https://www.montbogdo.com/images/engagements-abeilles.jpg",p:"Pommier, poirier, cerisier, pissenlit, aubépine, érable, noisetier, sureau : les premières floraisons de l'année donnent le miel de printemps."},
+ {n:"01",t:"Printemps",img:"https://www.montbogdo.com/images/engagements-abeilles.jpg",p:"Pommier, poirier, cerisier, pissenlit, aubépine, érable, noisetier, sureau : les premières floraisons de l'année donnent le miel de printemps."},
  {n:"02",t:"L'acacia",img:"https://www.montbogdo.com/images/DSC09328.jpg",p:"Les grappes blanches des acacias donnent un miel clair, doux, qui ne cristallise pas."},
  {n:"03",t:"Le tilleul",img:IMG("ING_tilleul.jpg"),p:"Floral et frais, parfois mentholé : un miel à l'identité aromatique marquée."},
  {n:"04",t:"Les prairies",img:"https://www.montbogdo.com/images/envirennement.jpg",p:"Achillée millefeuille, trèfle, serpolet, carotte sauvage, genêt : la palette du miel de fleurs sauvages."},
@@ -562,10 +615,10 @@ function countUp(){if(counted)return;counted=true;const el=document.getElementBy
 
 /* Commande */
 function renderOrder(){
-  document.getElementById("lines").innerHTML=MIELS.map(m=>`<div class="line"><img src="${m.pot}" alt=""><div class="nm">${m.nom}<small>${m.court}</small></div><div class="stp"><button data-d="-1" data-id="${m.id}" aria-label="Retirer 1 kg de ${m.nom}">−</button><output>${qty[m.id]} kg</output><button data-d="1" data-id="${m.id}" aria-label="Ajouter 1 kg de ${m.nom}">+</button></div></div>`).join("");
+  document.getElementById("lines").innerHTML=MIELS.map(m=>`<div class="line"><img src="${m.pot}" alt=""><div class="nm">${m.nom}<small>${m.court}</small></div><div class="stp"><button data-d="-1" data-id="${m.id}" aria-label="Retirer 1 kg de ${m.nom}">−</button><output>${qty[m.id]} kg</output><button data-d="1" data-id="${m.id}" aria-label="Ajouter 1 kg de ${m.nom}">+</button></div></div>`).join("");
   const items=MIELS.filter(m=>qty[m.id]>0),kg=items.reduce((s,m)=>s+qty[m.id],0),tot=kg*PRIX;
-  document.getElementById("recap").innerHTML=items.length?items.map(m=>`<li><span>${m.nom} × ${qty[m.id]} kg</span><span>${qty[m.id]*PRIX} €</span></li>`).join(""):`<li class="empty">Aucun miel choisi pour l'instant.</li>`;
-  document.getElementById("total").textContent=tot.toLocaleString("fr-FR")+" €";
+  document.getElementById("recap").innerHTML=items.length?items.map(m=>`<li><span>${m.nom} × ${qty[m.id]} kg</span><span>${qty[m.id]*PRIX} €</span></li>`).join(""):`<li class="empty">Aucun miel choisi pour l'instant.</li>`;
+  document.getElementById("total").textContent=tot.toLocaleString("fr-FR")+" €";
   document.getElementById("meter").style.width=Math.min(100,kg*10)+"%";
   updateLinks(items,kg,tot);
 }
@@ -578,15 +631,15 @@ function fmtDate(s){return new Date(s+"T12:00").toLocaleDateString("fr-FR",{week
 function updateLinks(items,kg,tot){
   const v=modeOf(),send=document.getElementById("send"),ics=document.getElementById("ics"),where=document.getElementById("where");
   let lieu="";
-  if(v==="ferme"){lieu=`Retrait à la ferme (La petite Chassagne, Nizerolles) le ${fmtDate(jour.value)} vers ${document.getElementById("heure").value.replace(":"," h ")}`;}
+  if(v==="ferme"){lieu=`Retrait à la ferme (La petite Chassagne, Nizerolles) le ${fmtDate(jour.value)} vers ${document.getElementById("heure").value.replace(":"," h ")}`;}
   if(v==="depot"){lieu=`Dépôt souhaité : ${document.getElementById("depot").value}`;}
   if(v==="envoi"){lieu=`Envoi à domicile : ${document.getElementById("cp").value||"(ville à préciser)"} — frais de livraison à communiquer`;}
   where.textContent=lieu;
   const ok=kg>0;[send].forEach(b=>b.toggleAttribute("disabled",!ok));ics.toggleAttribute("disabled",!(ok&&v==="ferme"));
-  const body=`Bonjour,\n\nJe souhaite commander :\n${items.map(m=>`- ${m.nom} : ${qty[m.id]} kg`).join("\n")}\nTotal estimé : ${tot} € (18 €/kg)\n\n${lieu}\n\nNom : ${document.getElementById("nom").value}\nTéléphone : ${document.getElementById("tel").value}\n${document.getElementById("msg").value}\n\nMerci de me confirmer la disponibilité.`;
+  const body=`Bonjour,\n\nJe souhaite commander :\n${items.map(m=>`- ${m.nom} : ${qty[m.id]} kg`).join("\n")}\nTotal estimé : ${tot} € (18 €/kg)\n\n${lieu}\n\nNom : ${document.getElementById("nom").value}\nTéléphone : ${document.getElementById("tel").value}\n${document.getElementById("msg").value}\n\nMerci de me confirmer la disponibilité.`;
   send.href="mailto:mont.bogdo@gmail.com?subject="+encodeURIComponent("Demande de commande de miel")+"&body="+encodeURIComponent(body);
   if(v==="ferme"&&ok){const d=jour.value.replace(/-/g,""),h=document.getElementById("heure").value.replace(":",""),hh=String(+h.slice(0,2)+(h.slice(2)==="30"?1:0)).padStart(2,"0")+(h.slice(2)==="30"?"00":"30");
-    const ical=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mont Bogdo//Maquette//FR","BEGIN:VEVENT","UID:"+Date.now()+"@montbogdo","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+d+"T"+h+"00","DTEND:"+d+"T"+hh+"00","SUMMARY:Retrait miel — L'Hermitage du Mont Bogdo","LOCATION:La petite Chassagne\\, 03250 Nizerolles","DESCRIPTION:"+items.map(m=>m.nom+" "+qty[m.id]+" kg").join("\\, ")+" — à confirmer par téléphone au 06 60 36 93 93","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const ical=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mont Bogdo//Maquette//FR","BEGIN:VEVENT","UID:"+Date.now()+"@montbogdo","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+d+"T"+h+"00","DTEND:"+d+"T"+hh+"00","SUMMARY:Retrait miel — L'Hermitage du Mont Bogdo","LOCATION:La petite Chassagne\\, 03250 Nizerolles","DESCRIPTION:"+items.map(m=>m.nom+" "+qty[m.id]+" kg").join("\\, ")+" — à confirmer par téléphone au 06 60 36 93 93","END:VEVENT","END:VCALENDAR"].join("\r\n");
     ics.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ical);ics.download="retrait-miel-mont-bogdo.ics";}
 }
 document.querySelectorAll(".recap .btn").forEach(b=>b.addEventListener("click",e=>{if(b.hasAttribute("disabled"))e.preventDefault();}));

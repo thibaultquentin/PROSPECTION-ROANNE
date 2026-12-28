@@ -96,8 +96,8 @@ header.scrolled{border-color:#eee;box-shadow:0 6px 24px -18px rgba(0,0,0,.4)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:2px;background:var(--encre);margin:6px 8px;transition:.3s}
 @media(max-width:920px){
-  .menu{position:fixed;inset:74px 0 auto 0;background:#fff;flex-direction:column;padding:20px 24px 28px;gap:14px;border-bottom:1px solid #eee;transform:translateY(-130%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:74px 0 auto 0;background:#fff;flex-direction:column;padding:20px 24px 28px;gap:14px;border-bottom:1px solid #eee;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -110,7 +110,7 @@ header.scrolled{border-color:#eee;box-shadow:0 6px 24px -18px rgba(0,0,0,.4)}
 .eyebrow::before{content:"";width:34px;height:2px;background:var(--degrade-h)}
 .hero h1{font-size:clamp(2.2rem,1.2rem + 4vw,4.3rem);line-height:1.05;font-weight:700;margin:18px 0 22px;letter-spacing:-.01em}
 .hero h1 .l{display:block;overflow:hidden}
-.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.hero h1 .l span{display:inline-block;transform:translateY(135%);animation:up .9s var(--ease) forwards}
 .hero h1 .l:nth-child(2) span{animation-delay:.12s}
 .hero h1 .l:nth-child(3) span{animation-delay:.24s}
 .hero h1 em{font-style:normal;background:var(--degrade-h);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -272,7 +272,57 @@ footer b{color:#fff}
   .reveal{opacity:1;transform:none}
   .hero h1 .l span{transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#a-propos,#accueil,#contact,#etude,#projets,#services{scroll-margin-top:76px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:921px) and (max-width:1023px){
+  .menu{position:fixed;inset:74px 0px auto;background:rgb(255, 255, 255);flex-direction:column;padding:20px 24px 28px;gap:14px;border-bottom:1px solid rgb(238, 238, 238);transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+/* « Compagnons » reste entier sur téléphone et sur tablette à l’horizontale */
+@media(max-width:420px){.fact{padding:20px 16px}.fact b{font-size:clamp(.9rem,4.5vw,1.1rem)}}
+@media(min-width:861px) and (max-width:1090px){.fact{padding:20px 18px}.fact b{font-size:1.25rem}}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.19em -.05em -.14em)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -301,7 +351,7 @@ footer b{color:#fff}
       <li><a href="#etude">Étude et devis gratuit</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-main" href="tel:+33651839049">06 51 83 90 49</a>
+    <a class="btn btn-main" href="tel:+33651839049">06&nbsp;51&nbsp;83&nbsp;90&nbsp;49</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -318,7 +368,7 @@ footer b{color:#fff}
       </h1>
       <p class="lead">Depuis 2010, nous sommes des artisans en climatisation et chauffage, avec la formation des Compagnons du devoir. Neuf, rénovation ou réparation, dans la Loire, la Haute-Loire et le Rhône.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="#etude">Estimer ma climatisation →</a>
+        <a class="btn btn-main" href="#etude">Estimer ma climatisation&nbsp;→</a>
         <a class="btn btn-ghost" href="#contact">Demander un devis gratuit</a>
       </div>
       <div class="badges">
@@ -363,7 +413,7 @@ footer b{color:#fff}
     <div class="reveal">
       <span class="kicker caps">Qui nous sommes</span>
       <blockquote>Dans le secteur de la climatisation-chauffage depuis 2010, <strong>diplômés des Compagnons du devoir</strong>, nous intervenons pour la création, la réparation et la transformation de vos installations, en neuf comme en rénovation.</blockquote>
-      <p style="margin-top:18px;color:var(--gris)">Artisan en climatisation sur le secteur du 42, du 43 et du 69. Chaque client est différent : nous vous proposons une étude et un devis personnalisés, adaptés à vos besoins.</p>
+      <p style="margin-top:18px;color:var(--gris)">Artisan en climatisation sur le secteur du 42, du 43 et du 69. Chaque client est différent&nbsp;: nous vous proposons une étude et un devis personnalisés, adaptés à vos besoins.</p>
     </div>
     <div class="facts reveal">
       <div class="fact c"><b>2010</b><span>Dans la climatisation et le chauffage depuis</span></div>
@@ -383,7 +433,7 @@ footer b{color:#fff}
     <div class="services">
       <article class="svc reveal">
         <figure><img src="https://static.wixstatic.com/media/b89f56c31bcf49db901274a6845755e7.jpg/v1/fill/w_800,h_600,al_c,q_80/b89f56c31bcf49db901274a6845755e7.jpg" alt="Unité intérieure de climatisation murale" loading="lazy"><figcaption class="illu">Photo d'illustration</figcaption></figure>
-        <div class="body"><h3>Installation de climatisation réversible</h3><p>Vos préférences personnalisées : du froid l'été, du chaud l'hiver, avec un seul équipement.</p><span class="line"></span></div>
+        <div class="body"><h3>Installation de climatisation réversible</h3><p>Vos préférences personnalisées&nbsp;: du froid l'été, du chaud l'hiver, avec un seul équipement.</p><span class="line"></span></div>
       </article>
       <article class="svc reveal">
         <figure><img src="https://static.wixstatic.com/media/7d3e670a1e4947c5bcef3d410fe4c9a6.jpg/v1/fill/w_800,h_600,al_c,q_80/7d3e670a1e4947c5bcef3d410fe4c9a6.jpg" alt="Conduit d'air" loading="lazy"><figcaption class="illu">Photo d'illustration</figcaption></figure>
@@ -404,13 +454,13 @@ footer b{color:#fff}
 <section class="tool-sec" id="etude">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><span class="kicker caps">Étude et devis gratuit et sur mesure</span><h2>Quelle puissance de climatisation pour votre logement ?</h2></div>
-      <p>Ajoutez vos pièces : l'outil donne un ordre de grandeur de la puissance et du type d'installation, puis prépare votre demande d'étude.</p>
+      <div><span class="kicker caps">Étude et devis gratuit et sur mesure</span><h2>Quelle puissance de climatisation pour votre logement&nbsp;?</h2></div>
+      <p>Ajoutez vos pièces&nbsp;: l'outil donne un ordre de grandeur de la puissance et du type d'installation, puis prépare votre demande d'étude.</p>
     </div>
     <div class="tool">
       <div class="panel reveal">
         <div class="global" role="group" aria-label="Isolation du logement">
-          <span style="font-size:.78rem;font-weight:600;align-self:center;margin-right:6px">Isolation du logement :</span>
+          <span style="font-size:.78rem;font-weight:600;align-self:center;margin-right:6px">Isolation du logement&nbsp;:</span>
           <button class="chip" data-iso="80" aria-pressed="false">Récente / bonne</button>
           <button class="chip" data-iso="100" aria-pressed="true">Moyenne</button>
           <button class="chip" data-iso="120" aria-pressed="false">Ancienne / faible</button>
@@ -423,8 +473,8 @@ footer b{color:#fff}
         <div class="big"><span id="totKw">0</span> <small>kW</small></div>
         <div class="type" id="totType">—</div>
         <ul id="recap"></ul>
-        <a class="btn btn-main" id="sendStudy" href="#contact">Demander mon étude gratuite →</a>
-        <p class="note">Estimation indicative (environ 80 à 120 W/m² selon l'isolation, ajustée selon l'exposition et la hauteur sous plafond). Seule l'étude sur place par ST2C Énergie fait foi. Aucun prix n'est affiché : le devis reste personnalisé.</p>
+        <a class="btn btn-main" id="sendStudy" href="#contact">Demander mon étude gratuite&nbsp;→</a>
+        <p class="note">Estimation indicative (environ 80 à 120 W/m² selon l'isolation, ajustée selon l'exposition et la hauteur sous plafond). Seule l'étude sur place par ST2C Énergie fait foi. Aucun prix n'est affiché&nbsp;: le devis reste personnalisé.</p>
       </aside>
     </div>
   </div>
@@ -470,18 +520,18 @@ footer b{color:#fff}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker caps" style="color:var(--chaud-clair)">Contact</span><h2>Contactez-nous et voyons ensemble comment nous pouvons vous aider</h2></div>
-      <p>Pour vos projets et vos économies d'énergie : étude et devis personnalisés, gratuits.</p>
+      <p>Pour vos projets et vos économies d'énergie&nbsp;: étude et devis personnalisés, gratuits.</p>
     </div>
     <div class="contact-grid">
       <div class="coord reveal">
-        <a href="tel:+33651839049"><span class="ico">✆</span><span><small>Téléphone</small>06 51 83 90 49</span></a>
+        <a href="tel:+33651839049"><span class="ico">✆</span><span><small>Téléphone</small>06&nbsp;51&nbsp;83&nbsp;90&nbsp;49</span></a>
         <a href="mailto:st2c.energie@gmail.com"><span class="ico">@</span><span><small>E-mail</small>st2c.energie@gmail.com</span></a>
         <div><span class="ico">⌂</span><span><small>Adresse</small>2 place du Belvédère<br>42330 Saint-Galmier</span></div>
         <div><span class="ico">◷</span><span style="flex:1"><small>Horaires d'ouverture</small>
-          <table class="horaires"><tr><td>Lun. – jeu.</td><td>7 h 30 – 19 h</td></tr><tr><td>Vendredi</td><td>7 h 30 – 17 h</td></tr><tr><td>Sam. – dim.</td><td>Fermé</td></tr></table></span></div>
+          <table class="horaires"><tr><td>Lun. – jeu.</td><td>7&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;19&nbsp;h</td></tr><tr><td>Vendredi</td><td>7&nbsp;h&nbsp;30&nbsp;–&#8288;&nbsp;17&nbsp;h</td></tr><tr><td>Sam. – dim.</td><td>Fermé</td></tr></table></span></div>
       </div>
       <form class="devis reveal" id="devis">
-        <h3>Etude et devis gratuit et sur mesure</h3>
+        <h3>Étude et devis gratuits, sur mesure</h3>
         <label>Nom / Prénom<input name="nom" required autocomplete="name"></label>
         <label>Numéro de téléphone<input name="tel" type="tel" autocomplete="tel"></label>
         <label class="full">E-mail<input name="mail" type="email" required autocomplete="email"></label>
@@ -499,7 +549,7 @@ footer b{color:#fff}
 <footer>
   <div class="wrap">
     <span><b>ST2C ÉNERGIE</b> — Climatisation · Chauffage — 2 place du Belvédère, 42330 Saint-Galmier — SIRET 951 807 130 00012</span>
-    <span>Maquette de démonstration non contractuelle. Logo et couleurs repris du site actuel (teintes relevées à l'œil, ajustables). Les quatre photos de services sont des photos d'illustration déjà présentes sur le site actuel ; les photos de réalisations restent à fournir. L'outil d'estimation donne un ordre de grandeur indicatif et ne remplace pas l'étude sur place.</span>
+    <span>Maquette de démonstration non contractuelle. Logo et couleurs repris du site actuel (teintes relevées à l'œil, ajustables). Les quatre photos de services sont des photos d'illustration déjà présentes sur le site actuel&nbsp;; les photos de réalisations restent à fournir. L'outil d'estimation donne un ordre de grandeur indicatif et ne remplace pas l'étude sur place.</span>
   </div>
 </footer>
 
@@ -565,17 +615,17 @@ footer b{color:#fff}
       const w=s*iso*e*h/1000;
       const nom=NOMINAL.find(n=>n>=w)||7.0;
       tot+=w;
-      r.querySelector('.kw').textContent='≈ '+nom.toFixed(1).replace('.',',')+' kW';
+      r.querySelector('.kw').textContent='≈ '+nom.toFixed(1).replace('.',',')+' kW';
       r.querySelector('.bar i').style.width=Math.min(100,w/7*100)+'%';
-      list.push(`<li><span>${t} · ${s} m²</span><b>${nom.toFixed(1).replace('.',',')} kW</b></li>`);
-      lines.push(`- ${t} : ${s} m², exposition ${r.querySelector('.e').selectedOptions[0].text}, plafond ${r.querySelector('.h').selectedOptions[0].text} → environ ${nom.toFixed(1).replace('.',',')} kW`);
+      list.push(`<li><span>${t} · ${s} m²</span><b>${nom.toFixed(1).replace('.',',')} kW</b></li>`);
+      lines.push(`- ${t} : ${s} m², exposition ${r.querySelector('.e').selectedOptions[0].text}, plafond ${r.querySelector('.h').selectedOptions[0].text} → environ ${nom.toFixed(1).replace('.',',')} kW`);
     });
     const n=list.length;
     document.getElementById('totKw').textContent=tot.toFixed(1).replace('.',',');
     const type=n===1?'Monosplit : 1 unité intérieure':n<=5?`Multisplit : ${n} unités intérieures sur un groupe extérieur`:'Plusieurs groupes ou gainable : à étudier sur place';
     document.getElementById('totType').textContent=type;
     document.getElementById('recap').innerHTML=list.join('');
-    summary=`Bonjour,\n\nJe souhaite une étude pour une climatisation réversible.\nIsolation : ${document.querySelector('.chip[aria-pressed=true]').textContent}\n${lines.join('\n')}\nTotal estimé : ${tot.toFixed(1).replace('.',',')} kW (${type})\n\nCommune du projet : `;
+    summary=`Bonjour,\n\nJe souhaite une étude pour une climatisation réversible.\nIsolation : ${document.querySelector('.chip[aria-pressed=true]').textContent}\n${lines.join('\n')}\nTotal estimé : ${tot.toFixed(1).replace('.',',')} kW (${type})\n\nCommune du projet : `;
   }
   document.getElementById('sendStudy').addEventListener('click',()=>{const m=document.getElementById('msg');m.value=summary;setTimeout(()=>m.focus(),600)});
   add('Séjour',30);add('Chambre',12);

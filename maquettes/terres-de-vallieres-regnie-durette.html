@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Terres de Vallières — Domaine viticole bio en Crus du Beaujolais | Régnié, Morgon</title>
 <meta name="description" content="Domaine familial à Régnié-Durette : Régnié, Morgon, Beaujolais Lantignié et Beaujolais-Villages en agriculture biologique. Composez votre carton, dégustation sur rendez-vous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,6 +248,21 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
   .rv{opacity:1;transform:none}
   .hero h1 .w,.hero p,.hero .cta{opacity:1;transform:none}
 }
+@media(max-width:400px){.ligne{grid-template-columns:52px 1fr auto;gap:.6rem;padding:.7rem .6rem}.ligne img{width:52px;height:52px}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1179px){
+  .nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;flex-direction:column;background:rgb(255, 255, 255);padding:1rem 1.25rem;border-bottom:1px solid var(--ligne)}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .mbar{display:flex;position:fixed;bottom:0px;left:0px;right:0px;z-index:60;background:var(--bordeaux)}
+  .mbar a{flex:1 1 0%;text-align:center;color:rgb(255, 255, 255);text-decoration:none;padding:0.9rem 0.5rem;font-size:0.85rem;font-weight:500}
+  .mbar a + a{border-left:1px solid rgba(255, 255, 255, 0.25)}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero__c::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(30,6,10,.42) 38%,rgba(30,6,10,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero__c::before{background:rgba(30,6,10,.44)}}
+.hero small{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -263,6 +279,42 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
   "founder":[{"@type":"Person","name":"Alain Troesch"},{"@type":"Person","name":"Laurence Troesch"}],
   "sameAs":["https://www.instagram.com/terresdevallieres/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -320,7 +372,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
       <span class="kicker rv">Notre histoire</span>
       <h2 class="h2 rv d1">Une reconversion, et le message que tout est encore possible</h2>
       <p class="lead rv d2">Terres de Vallières, c’est l’histoire d’une reconversion professionnelle et d’un nouveau projet de vie à l’aube de la soixantaine. Après un parcours en recherche et développement en (micro)biologie dans le domaine de la santé, Alain s’est formé un an en viticulture et en œnologie à Davayé, avant de s’installer avec Laurence à Régnié-Durette fin 2022.</p>
-      <p class="quote rv d2">« C’est aussi un projet partagé, en famille, où chacun apporte sa contribution. »</p>
+      <p class="quote rv d2">«&nbsp;C’est aussi un projet partagé, en famille, où chacun apporte sa contribution.&nbsp;»</p>
       <p class="rv d3">Dès le démarrage, le domaine a engagé sa conversion en agriculture biologique&nbsp;: certification obtenue en 2025. Pas de produits chimiques de synthèse, intrants œnologiques limités au maximum, vendanges manuelles en cagettes de 15&nbsp;kg avec tri sur souche et au cuvage.</p>
     </div>
   </div>
@@ -377,7 +429,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
         <div class="casier" id="casier"></div>
         <div class="jauge"><i id="jauge"></i></div>
         <ul class="recap" id="recap"></ul>
-        <div class="total"><span>Total</span><span id="total">0,00 €<br><small>TTC, hors frais d’expédition</small></span></div>
+        <div class="total"><span>Total</span><span id="total">0,00&nbsp;€<br><small>TTC, hors frais d’expédition</small></span></div>
         <p class="msg" id="msg"></p>
         <button class="btn btn--light" id="valider" disabled>Envoyer mon carton au domaine</button>
       </aside>
@@ -390,10 +442,10 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
     <span class="kicker rv">Revue de presse</span>
     <h2 class="h2 rv d1">Déjà de belles reconnaissances pour nos premiers millésimes</h2>
     <div class="prix-grid">
-      <div class="prix-card rv"><div class="stars">★★</div><h4>Guide Hachette des Vins 2027</h4><p>Beaujolais Lantignié « Le chant des alouettes » 2023</p></div>
-      <div class="prix-card rv d1"><div class="stars">★</div><h4>Guide Hachette des Vins 2027</h4><p>Beaujolais-Villages rosé « Et au milieu coule un ruisseau » 2025</p></div>
-      <div class="prix-card rv d2"><div class="stars">★</div><h4>Guide Hachette des Vins 2026</h4><p>Régnié « Un brin d’osier » 2023</p></div>
-      <div class="prix-card rv d3"><div class="stars">◆</div><h4>Sélection de Montmartre 2026</h4><p>« Le chant des alouettes » 2024 et « Et au milieu coule un ruisseau » 2025 sélectionnés à l’aveugle</p></div>
+      <div class="prix-card rv"><div class="stars">★★</div><h4>Guide Hachette des Vins 2027</h4><p>Beaujolais Lantignié «&nbsp;Le chant des alouettes&nbsp;» 2023</p></div>
+      <div class="prix-card rv d1"><div class="stars">★</div><h4>Guide Hachette des Vins 2027</h4><p>Beaujolais-Villages rosé «&nbsp;Et au milieu coule un ruisseau&nbsp;» 2025</p></div>
+      <div class="prix-card rv d2"><div class="stars">★</div><h4>Guide Hachette des Vins 2026</h4><p>Régnié «&nbsp;Un brin d’osier&nbsp;» 2023</p></div>
+      <div class="prix-card rv d3"><div class="stars">◆</div><h4>Sélection de Montmartre 2026</h4><p>«&nbsp;Le chant des alouettes&nbsp;» 2024 et «&nbsp;Et au milieu coule un ruisseau&nbsp;» 2025 sélectionnés à l’aveugle</p></div>
     </div>
   </div>
 </section>
@@ -410,7 +462,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
         <li>Vous fournissez votre logo, ou nos équipes imaginent une étiquette sur-mesure.</li>
         <li>Le domaine s’occupe du reste&nbsp;: mise en page, impression, étiquetage, mise en cartons et expédition.</li>
       </ol>
-      <p class="note rv">Déjà réalisées&nbsp;: la cuvée « Regnie Undergrind » pour Halfpipe Records, la cuvée Silenzio pour l’agence Silenzio.</p>
+      <p class="note rv">Déjà réalisées&nbsp;: la cuvée «&nbsp;Regnie Undergrind&nbsp;» pour Halfpipe Records, la cuvée Silenzio pour l’agence Silenzio.</p>
       <p style="margin-top:1.4rem" class="rv"><a class="btn" href="mailto:terresdevallieres@gmail.com?subject=Cuv%C3%A9e%20personnalis%C3%A9e">Demander un devis</a></p>
     </div>
   </div>
@@ -442,7 +494,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
 
 <section style="background:var(--gris)" id="trouver">
   <div class="wrap">
-    <span class="kicker rv">Où nous trouver ?</span>
+    <span class="kicker rv">Où nous trouver&nbsp;?</span>
     <h2 class="h2 rv d1">Nos vins sur les tables et chez les cavistes</h2>
     <div class="lieux rv d2">
       <h4>Beaujolais et ses alentours</h4>
@@ -465,7 +517,7 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
       <span class="kicker rv">Nous visiter</span>
       <h2 class="h2 rv d1">Dégustation et vente de vins sur rendez-vous</h2>
       <p class="rv d2">TERRES DE VALLIÈRES<br>701, route de Vallières<br>69430 Régnié-Durette</p>
-      <p class="rv d2"><a href="tel:+33622105188">06 22 10 51 88</a> · <a href="tel:+33633101505">06 33 10 15 05</a></p>
+      <p class="rv d2"><a href="tel:+33622105188">06&nbsp;22&nbsp;10&nbsp;51&nbsp;88</a> · <a href="tel:+33633101505">06&nbsp;33&nbsp;10&nbsp;15&nbsp;05</a></p>
       <p class="rv d2"><a href="mailto:terresdevallieres@gmail.com">terresdevallieres@gmail.com</a></p>
       <p class="rv d3">Sentier pédestre dans les vignes.</p>
       <p class="rv d3" style="margin-top:1.4rem;display:flex;gap:.6rem;flex-wrap:wrap">
@@ -481,9 +533,9 @@ footer strong{color:#fff;font-family:var(--titre);font-weight:400;font-size:1rem
 <footer>
   <div class="wrap">
     <strong>Terres de Vallières</strong>
-    <p>701, route de Vallières, 69430 Régnié-Durette · 06 22 10 51 88 · terresdevallieres@gmail.com</p>
+    <p>701, route de Vallières, 69430 Régnié-Durette · 06&nbsp;22&nbsp;10&nbsp;51&nbsp;88 · terresdevallieres@gmail.com</p>
     <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
-    <p>Maquette de démonstration réalisée à partir des informations publiques du domaine (site actuel terresdevallieres.com et Guide Hachette des Vins). Toutes les photos, le logo et les visuels de bouteilles proviennent du site actuel ; aucune image d’illustration n’a été ajoutée. Couleurs (#660025, #781010) et typographies (Bitter, Poppins) reprises du site existant, ajustables. Prix repris de la boutique actuelle, indicatifs et non contractuels ; le composeur de carton est une démonstration et le lien de réservation du gîte reste à brancher sur l’annonce réelle.</p>
+    <p>Maquette de démonstration réalisée à partir des informations publiques du domaine (site actuel terresdevallieres.com et Guide Hachette des Vins). Toutes les photos, le logo et les visuels de bouteilles proviennent du site actuel&nbsp;; aucune image d’illustration n’a été ajoutée. Couleurs (#660025, #781010) et typographies (Bitter, Poppins) reprises du site existant, ajustables. Prix repris de la boutique actuelle, indicatifs et non contractuels&nbsp;; le composeur de carton est une démonstration et le lien de réservation du gîte reste à brancher sur l’annonce réelle.</p>
   </div>
 </footer>
 
@@ -504,7 +556,7 @@ const VINS=[
  {id:'ruisseau',nom:'Et au milieu coule un ruisseau',ap:'Beaujolais-Villages Rosé',type:'rose',prix:12,mill:['2025'],img:'Design_sans_titre_e045e955-d672-4510-9835-7ca56a1659f2.png',txt:'Première cuvée de rosé, pressurage direct de gamay. Fruité, friand, croquant, notes d’agrumes et de fruits exotiques.',badge:'Hachette 2027 ★'},
  {id:'chene',nom:'À l’ombre du chêne',ap:'Beaujolais-Villages Blanc',type:'blanc',prix:13,mill:['2024','2025'],img:'BL_Al_ombreduchene_Plandetravail1.png',txt:'Le blanc du domaine, jeunes vignes de chardonnay. Fruits blancs mûrs, abricot, poire, notes florales et d’agrumes.'}
 ];
-const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
 
 /* Grille des vins + filtre */
 const grid=document.getElementById('vinsGrid');
@@ -517,7 +569,7 @@ function renderVins(f){
        <h3>${v.nom}</h3>
        ${v.badge?`<span class="badge">${v.badge}</span>`:''}
        <p>${v.txt}</p>
-       <div class="meta"><span>Millésimes ${v.mill.join(' · ')}</span><span class="prix">${v.prix} €</span></div>
+       <div class="meta"><span>Millésimes ${v.mill.join(' · ')}</span><span class="prix">${v.prix} €</span></div>
      </div>
    </article>`).join('');
 }
@@ -533,7 +585,7 @@ const choix=document.getElementById('choix'),casier=document.getElementById('cas
 choix.innerHTML=ROUGES.map(v=>`
   <div class="ligne" id="l-${v.id}">
     <img src="${CDN+v.img}?width=160" alt="">
-    <div><h4>${v.nom}</h4><small>${v.ap} · ${v.prix} € la bouteille</small>
+    <div><h4>${v.nom}</h4><small>${v.ap} · ${v.prix} € la bouteille</small>
       <select aria-label="Millésime ${v.nom}" data-id="${v.id}">${v.mill.map(m=>`<option ${m===etat[v.id].m?'selected':''}>${m}</option>`).join('')}</select>
     </div>
     <div class="qty"><button aria-label="Retirer ${v.nom}" data-id="${v.id}" data-d="-1">−</button><output id="q-${v.id}">0</output><button aria-label="Ajouter ${v.nom}" data-id="${v.id}" data-d="1">+</button></div>

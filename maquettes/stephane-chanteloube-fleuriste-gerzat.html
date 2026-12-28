@@ -258,8 +258,8 @@ footer img{height:60px;width:auto}
   .boutique,.mariage{background-attachment:scroll}
 }
 @media (max-width:760px){
-  .nav-links{position:fixed;inset:78px 0 auto 0;background:rgba(0,0,0,.96);flex-direction:column;padding:26px 16px;gap:20px;transform:translateY(-130%);transition:transform .5s var(--ease)}
-  .nav-links.open{transform:none}
+  .nav-links{position:absolute;inset:100% 0 auto 0;background:rgba(0,0,0,.96);flex-direction:column;padding:26px 16px;gap:20px;transform:translateY(-130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  .nav-links.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav-cta{display:none}
   .row2{grid-template-columns:1fr}
@@ -271,7 +271,56 @@ footer img{height:60px;width:auto}
   .reveal{opacity:1;transform:none}
   .petals{display:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:1099px){
+  .nav-links{position:absolute;inset:100% 0px auto;background:rgba(0, 0, 0, 0.96);flex-direction:column;padding:26px 16px;gap:20px;transform:translateY(-130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  .nav-links.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav-cta{display:none}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .u-card p{max-height:none}
+}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.u-card .cap{padding-top:58px;background:linear-gradient(transparent,rgba(0,0,0,.6) 50px,rgba(0,0,0,.86))}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -315,7 +364,7 @@ footer img{height:60px;width:auto}
       <span class="kicker">Mon univers</span>
       <h2>Retrouvez-nous en boutique pour découvrir <em>notre univers fleuri</em></h2>
       <p>Vous retrouverez un large choix de fleurs et de plantes pour faire plaisir ou se faire plaisir.</p>
-      <p>Depuis son titre, Stéphane tient à promouvoir la fleur française dans ses boutiques : des fleurs françaises au fil des saisons, travaillées par une équipe à qui il transmet son savoir.</p>
+      <p>Depuis son titre, Stéphane tient à promouvoir la fleur française dans ses boutiques&nbsp;: des fleurs françaises au fil des saisons, travaillées par une équipe à qui il transmet son savoir.</p>
       <a href="#atelier" class="btn" style="margin-top:14px">Préparer une commande</a>
     </div>
     <div class="stack reveal d2">
@@ -339,7 +388,7 @@ footer img{height:60px;width:auto}
         <span class="kicker">Ce que nous créons</span>
         <h2>Pour faire plaisir <em>ou se faire plaisir</em></h2>
       </div>
-      <p class="reveal d2">Un bouquet qui ressemble à la personne qui le reçoit : les fleurs, les couleurs et le format se choisissent ensemble, en boutique ou par téléphone.</p>
+      <p class="reveal d2">Un bouquet qui ressemble à la personne qui le reçoit&nbsp;: les fleurs, les couleurs et le format se choisissent ensemble, en boutique ou par téléphone.</p>
     </div>
     <div class="u-grid">
       <article class="u-card reveal d1" tabindex="0"><img src="https://stephanechanteloubefleuriste.fr/wp-content/uploads/2021/05/chanteloube-focus-001.jpg" alt="" loading="lazy"><div class="cap"><h3>Bouquets sur mesure</h3><p>Composés devant vous, selon votre budget, vos envies et vos goûts.</p></div></article>
@@ -356,7 +405,7 @@ footer img{height:60px;width:auto}
     <div class="intro reveal">
       <span class="kicker">L'atelier en ligne</span>
       <h2>Préparez votre bouquet, <em>on s'occupe du reste</em></h2>
-      <p>Choisissez l'occasion, les couleurs et votre budget : votre demande est prête à envoyer à la boutique de votre choix, ou à dicter en un appel. Le bouquet reste composé à la main par l'équipe, avec les fleurs du moment.</p>
+      <p>Choisissez l'occasion, les couleurs et votre budget&nbsp;: votre demande est prête à envoyer à la boutique de votre choix, ou à dicter en un appel. Le bouquet reste composé à la main par l'équipe, avec les fleurs du moment.</p>
     </div>
 
     <div class="tool">
@@ -387,8 +436,8 @@ footer img{height:60px;width:auto}
         </div>
         <div class="step">
           <div class="step-t"><i>3</i>Votre budget</div>
-          <div class="budget"><input type="range" id="budget" min="20" max="150" step="5" value="45" aria-label="Budget en euros"><output id="bOut">45 €</output></div>
-          <p class="budget-note">C'est vous qui fixez le budget : le fleuriste compose en fonction, comme en boutique.</p>
+          <div class="budget"><input type="range" id="budget" min="20" max="150" step="5" value="45" aria-label="Budget en euros"><output id="bOut">45&nbsp;€</output></div>
+          <p class="budget-note">C'est vous qui fixez le budget&nbsp;: le fleuriste compose en fonction, comme en boutique.</p>
         </div>
         <div class="step">
           <div class="step-t"><i>4</i>Retrait ou livraison</div>
@@ -401,7 +450,7 @@ footer img{height:60px;width:auto}
             <div><label class="f" for="date">Pour le</label><input class="inp" type="date" id="date"></div>
             <div><label class="f" for="nom">Votre nom</label><input class="inp" id="nom" placeholder="Nom et prénom"></div>
           </div>
-          <div style="margin-top:14px"><label class="f" for="msg">Un mot pour la carte, une précision ?</label><textarea class="inp" id="msg" placeholder="Ex. : elle adore les pivoines, petit format pour un bureau…"></textarea></div>
+          <div style="margin-top:14px"><label class="f" for="msg">Un mot pour la carte, une précision&nbsp;?</label><textarea class="inp" id="msg" placeholder="Ex. : elle adore les pivoines, petit format pour un bureau…"></textarea></div>
         </div>
       </div>
 
@@ -422,14 +471,14 @@ footer img{height:60px;width:auto}
           <dl>
             <dt>Occasion</dt><dd id="rOcc">Pour faire plaisir</dd>
             <dt>Couleurs</dt><dd id="rCol">Tendres</dd>
-            <dt>Budget</dt><dd id="rBud">45 €</dd>
+            <dt>Budget</dt><dd id="rBud">45&nbsp;€</dd>
             <dt>Format</dt><dd id="rFmt">Bouquet moyen</dd>
             <dt>Remise</dt><dd id="rMode">Retrait à Gerzat</dd>
             <dt>Date</dt><dd id="rDate">à préciser</dd>
           </dl>
           <div class="acts">
             <a class="btn plein" id="mailBtn" href="#">Envoyer ma demande</a>
-            <a class="btn" id="telBtn" href="tel:+33473232219">Appeler la boutique · 04 73 23 22 19</a>
+            <a class="btn" id="telBtn" href="tel:+33473232219">Appeler la boutique · 04&nbsp;73&nbsp;23&nbsp;22&nbsp;19</a>
           </div>
           <small>La demande part par mail à la boutique, qui confirme la commande et le paiement avec vous. Le format affiché est une indication visuelle, pas un engagement.</small>
         </div>
@@ -450,8 +499,8 @@ footer img{height:60px;width:auto}
       <div class="mof-band reveal" aria-hidden="true"></div>
       <ol class="timeline" id="tl" style="margin-top:40px">
         <span class="prog" id="tlp" aria-hidden="true"></span>
-        <li><div class="yr">2001</div><h3>Ouverture à Gerzat</h3><p>Après son CAP et son BP, Stéphane prend son envol à 23 ans en ouvrant sa boutique à Gerzat, le 25 septembre 2001.</p></li>
-        <li><div class="yr">2011</div><h3>Champion de France des Fleuristes</h3><p>L'année du tremplin. La boutique est agrandie et rénovée ; Stéphane devient ambassadeur et démonstrateur Oasis®, puis ambassadeur Hortisud pour la fleur française.</p></li>
+        <li><div class="yr">2001</div><h3>Ouverture à Gerzat</h3><p>Après son CAP et son BP, Stéphane prend son envol à 23&nbsp;ans en ouvrant sa boutique à Gerzat, le 25 septembre 2001.</p></li>
+        <li><div class="yr">2011</div><h3>Champion de France des Fleuristes</h3><p>L'année du tremplin. La boutique est agrandie et rénovée&nbsp;; Stéphane devient ambassadeur et démonstrateur Oasis®, puis ambassadeur Hortisud pour la fleur française.</p></li>
         <li><div class="yr">2015</div><h3>Finale du concours MOF à Angers</h3><p>Qualifié en 2014, il accède à la finale. Le titre lui échappe de peu.</p></li>
         <li><div class="yr">2018</div><h3>Meilleur Ouvrier de France</h3><p>Après 4 jours d'épreuves à Chartres, il obtient le titre le 15 octobre 2018. Le 30 novembre, la boutique de Riom ouvre ses portes, entre monument historique et vestige industriel.</p></li>
         <li><div class="yr">2019</div><h3>Le col bleu-blanc-rouge</h3><p>Il reçoit son diplôme et sa médaille à la Sorbonne, puis est reçu à l'Élysée avec l'ensemble des lauréats.</p></li>
@@ -507,19 +556,19 @@ footer img{height:60px;width:auto}
       <article class="b-card reveal d1">
         <h3>Boutique de Gerzat</h3>
         <p class="adr">22, rue Jean Jaurès<br>63360 Gerzat</p>
-        <a class="tel" href="tel:+33473232219">04 73 23 22 19</a>
+        <a class="tel" href="tel:+33473232219">04&nbsp;73&nbsp;23&nbsp;22&nbsp;19</a>
         <p class="tag">La boutique historique, ouverte en 2001.</p>
         <div class="row"><a class="btn plein" href="tel:+33473232219">Appeler</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+rue+Jean+Jaur%C3%A8s+63360+Gerzat">Itinéraire</a></div>
       </article>
       <article class="b-card reveal d2">
         <h3>Boutique de Riom</h3>
         <p class="adr">2, bd Étienne Clémentel<br>63200 Riom</p>
-        <a class="tel" href="tel:+33473649426">04 73 64 94 26</a>
+        <a class="tel" href="tel:+33473649426">04&nbsp;73&nbsp;64&nbsp;94&nbsp;26</a>
         <p class="tag">Un jardin en plein cœur du centre-ville, ouvert en 2018.</p>
         <div class="row"><a class="btn plein" href="tel:+33473649426">Appeler</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=2+boulevard+Etienne+Cl%C3%A9mentel+63200+Riom">Itinéraire</a></div>
       </article>
     </div>
-    <p class="horaires-note reveal">Horaires d'ouverture : à compléter avec les horaires de chaque boutique. · <a href="mailto:fleurnaturecreation@orange.fr">fleurnaturecreation@orange.fr</a> · <a href="https://www.facebook.com/stephanechanteloubefleuriste/" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="horaires-note reveal">Horaires d'ouverture&nbsp;: à compléter avec les horaires de chaque boutique. · <a href="mailto:fleurnaturecreation@orange.fr">fleurnaturecreation@orange.fr</a> · <a href="https://www.facebook.com/stephanechanteloubefleuriste/" target="_blank" rel="noopener">Facebook</a></p>
   </div>
 </section>
 </main>
@@ -528,9 +577,9 @@ footer img{height:60px;width:auto}
   <div class="wrap">
     <div class="f-grid">
       <img src="https://stephanechanteloubefleuriste.fr/wp-content/uploads/2021/05/logo-chanteloube-v2-2-480x277.png" alt="Stéphane Chanteloube">
-      <p>Gerzat · 04 73 23 22 19 &nbsp;|&nbsp; Riom · 04 73 64 94 26</p>
+      <p>Gerzat · 04&nbsp;73&nbsp;23&nbsp;22&nbsp;19 &nbsp;|&nbsp; Riom · 04&nbsp;73&nbsp;64&nbsp;94&nbsp;26</p>
     </div>
-    <p class="f-demo">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Textes, logo, couleurs (noir et or), typographie et photos repris du site actuel stephanechanteloubefleuriste.fr ; aucune photo d'illustration extérieure. Le module « Composer un bouquet » est une démonstration : le budget est choisi par le client, aucun prix n'est fixé par la maquette. Horaires à compléter par le client.</p>
+    <p class="f-demo">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Textes, logo, couleurs (noir et or), typographie et photos repris du site actuel stephanechanteloubefleuriste.fr&nbsp;; aucune photo d'illustration extérieure. Le module «&nbsp;Composer un bouquet&nbsp;» est une démonstration&nbsp;: le budget est choisi par le client, aucun prix n'est fixé par la maquette. Horaires à compléter par le client.</p>
   </div>
 </footer>
 
@@ -575,7 +624,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')})
 // ===== Atelier =====
 const state={occ:'Pour faire plaisir',col:'Tendres',pal:['#e8a0a0','#f3d1c8','#b8d27a'],bud:45,mode:'gerzat'};
 const $=id=>document.getElementById(id);
-const modes={gerzat:{l:'Retrait à Gerzat',tel:'+33473232219',t:'04 73 23 22 19'},riom:{l:'Retrait à Riom',tel:'+33473649426',t:'04 73 64 94 26'},livraison:{l:'Livraison (agglomération)',tel:'+33473232219',t:'04 73 23 22 19'}};
+const modes={gerzat:{l:'Retrait à Gerzat',tel:'+33473232219',t:'04 73 23 22 19'},riom:{l:'Retrait à Riom',tel:'+33473649426',t:'04 73 64 94 26'},livraison:{l:'Livraison (agglomération)',tel:'+33473232219',t:'04 73 23 22 19'}};
 const positions=[[150,132],[105,115],[195,113],[80,162],[222,158],[128,82],[172,85],[150,98],[118,148],[184,146],[98,92],[204,94],[66,140],[236,136]];
 function petalsShape(cx,cy,r,c,k){
   let s='';const n=k%2?6:5;
@@ -590,18 +639,18 @@ function draw(){
   const g=$('flowers');g.innerHTML=h;
   requestAnimationFrame(()=>requestAnimationFrame(()=>g.querySelectorAll('.fl').forEach(f=>f.style.transform='scale(1)')));
   const fmt=state.occ==='Une plante'?'Plante':state.bud<35?'Petit bouquet':state.bud<70?'Bouquet moyen':state.bud<110?'Beau bouquet':'Grand bouquet';
-  $('rOcc').textContent=state.occ;$('rCol').textContent=state.col;$('rBud').textContent=state.bud+' €';$('rFmt').textContent=fmt;
+  $('rOcc').textContent=state.occ;$('rCol').textContent=state.col;$('rBud').textContent=state.bud+' €';$('rFmt').textContent=fmt;
   const m=modes[state.mode];$('rMode').textContent=m.l;
   const d=$('date').value;$('rDate').textContent=d?new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'à préciser';
   $('telBtn').href='tel:'+m.tel;$('telBtn').textContent='Appeler la boutique · '+m.t;
-  const body=`Bonjour,\n\nJe souhaite commander :\n- Occasion : ${state.occ}\n- Couleurs : ${state.col}\n- Budget : ${state.bud} €\n- ${m.l}\n- Date : ${$('rDate').textContent}\n- Nom : ${$('nom').value||'—'}\n- Message / précisions : ${$('msg').value||'—'}\n\nMerci de me confirmer la commande.`;
+  const body=`Bonjour,\n\nJe souhaite commander :\n- Occasion : ${state.occ}\n- Couleurs : ${state.col}\n- Budget : ${state.bud} €\n- ${m.l}\n- Date : ${$('rDate').textContent}\n- Nom : ${$('nom').value||'—'}\n- Message / précisions : ${$('msg').value||'—'}\n\nMerci de me confirmer la commande.`;
   $('mailBtn').href='mailto:fleurnaturecreation@orange.fr?subject='+encodeURIComponent('Demande de bouquet — '+state.occ)+'&body='+encodeURIComponent(body);
 }
 document.querySelectorAll('[data-group]').forEach(gr=>gr.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   gr.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
   if(gr.dataset.group==='occasion')state.occ=b.textContent;else state.mode=b.dataset.v;draw()}));
 document.querySelectorAll('#palettes .sw').forEach(s=>s.onclick=()=>{document.querySelectorAll('#palettes .sw').forEach(x=>x.setAttribute('aria-pressed',x===s));state.pal=s.dataset.p.split(',');state.col=s.dataset.n;draw()});
-$('budget').oninput=e=>{state.bud=+e.target.value;$('bOut').textContent=state.bud+' €';draw()};
+$('budget').oninput=e=>{state.bud=+e.target.value;$('bOut').textContent=state.bud+' €';draw()};
 ['date','nom','msg'].forEach(i=>$(i).addEventListener('input',draw));
 const t=new Date();t.setDate(t.getDate()+1);$('date').min=t.toISOString().slice(0,10);
 document.querySelectorAll('[data-occ]').forEach(a=>a.addEventListener('click',()=>{const occ=a.dataset.occ;document.querySelectorAll('[data-group="occasion"] .chip').forEach(c=>{const on=c.textContent===occ;c.setAttribute('aria-pressed',on);if(on)state.occ=occ});draw()}));

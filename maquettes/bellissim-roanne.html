@@ -236,11 +236,14 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
 .toast.show{transform:translate(-50%,0)}
 .mobile-cta{display:none}
 
-@media (max-width:900px){
+.nav ul a,.nav .btn{white-space:nowrap;letter-spacing:.08em;font-size:.74rem}
+@media (max-width:1120px){
   .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--blanc);padding:1rem 1.2rem;gap:1rem;border-bottom:1px solid rgba(181,146,87,.3)}
   .nav ul.open{display:flex}
   .burger{display:block}
   .nav .btn{display:none}
+}
+@media (max-width:900px){
   .hero-inner,.tool,.gift,.about{grid-template-columns:1fr}
   .logo-stage{max-width:280px;order:-1}
   .tiles{grid-template-columns:1fr 1fr}
@@ -261,7 +264,47 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
   .frame{aspect-ratio:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#cadeau,#composer,#infos,#prestations{scroll-margin-top:72px}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -288,7 +331,7 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
   <div class="hero-inner">
     <div>
       <div class="kicker reveal">Institut de beauté · Roanne</div>
-      <h1 class="reveal d1">Ongles, regard, visage et corps : prenez soin de vous chez <em>Bellissim'</em></h1>
+      <h1 class="reveal d1">Ongles, regard, visage et corps&nbsp;: prenez soin de vous chez <em>Bellissim'</em></h1>
       <p class="lead reveal d2">Mélanie et Ophélie vous accueillent rue Jean Jaurès, dans une ambiance chaleureuse où la bonne humeur va de pair avec le professionnalisme.</p>
       <div class="ctas reveal d3">
         <a class="btn btn-or" href="#composer">Composer ma carte de soins</a>
@@ -315,7 +358,7 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
 
 <section id="composer">
   <div class="wrap">
-    <div class="sec-title reveal"><small>Nouveau</small><h2>Ma <em>carte de soins</em></h2><p>Choisissez vos soins : le prix total et le temps à prévoir s'affichent tout de suite. Il ne reste plus qu'à réserver… ou à en faire une carte cadeau.</p></div>
+    <div class="sec-title reveal"><small>Nouveau</small><h2>Ma <em>carte de soins</em></h2><p>Choisissez vos soins&nbsp;: le prix total et le temps à prévoir s'affichent tout de suite. Il ne reste plus qu'à réserver… ou à en faire une carte cadeau.</p></div>
     <div class="tool">
       <div class="reveal">
         <div class="tabs" id="tabs"></div>
@@ -325,14 +368,14 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
         <h3>Ma sélection</h3>
         <ul id="sel"><li class="empty">Aucun soin choisi pour l'instant.</li></ul>
         <div class="totals">
-          <div><small>Total</small><b id="tot">0 €</b></div>
-          <div><small>À prévoir</small><b id="dur">0 min</b></div>
+          <div><small>Total</small><b id="tot">0&nbsp;€</b></div>
+          <div><small>À prévoir</small><b id="dur">0&nbsp;min</b></div>
         </div>
         <div class="actions">
           <a class="btn btn-or" href="https://www.planity.com/bellissim-42300-roanne-aic" target="_blank" rel="noopener">Réserver sur Planity</a>
           <button class="btn btn-ligne" id="toGift">En faire une carte cadeau</button>
         </div>
-        <p class="hint">Tarifs issus de la page de réservation de l'institut, à titre indicatif. Certaines prestations ne sont pas réservables en ligne : appelez le 04 77 71 28 73.</p>
+        <p class="hint">Tarifs issus de la page de réservation de l'institut, à titre indicatif. Certaines prestations ne sont pas réservables en ligne&nbsp;: appelez le 04&nbsp;77&nbsp;71&nbsp;28&nbsp;73.</p>
       </aside>
     </div>
   </div>
@@ -340,7 +383,7 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
 
 <section id="cadeau">
   <div class="wrap">
-    <div class="sec-title reveal"><small>Offrir une Carte Cadeau</small><h2>En panne d'<em>idées cadeaux</em> ?</h2><p>Personnalisez la carte en direct : un montant libre ou les soins de votre sélection, un prénom, un petit mot.</p></div>
+    <div class="sec-title reveal"><small>Offrir une Carte Cadeau</small><h2>En panne d'<em>idées cadeaux</em>&nbsp;?</h2><p>Personnalisez la carte en direct&nbsp;: un montant libre ou les soins de votre sélection, un prénom, un petit mot.</p></div>
     <div class="gift">
       <form id="giftForm" class="reveal" onsubmit="return false">
         <div><label for="gTo">Pour</label><input id="gTo" maxlength="28" placeholder="Prénom de la personne gâtée"></div>
@@ -348,7 +391,7 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
         <div><label for="gMsg">Petit mot</label><textarea id="gMsg" rows="2" maxlength="90" placeholder="Un moment rien que pour toi…"></textarea></div>
         <div><label>Montant</label>
           <div class="amounts" id="amounts">
-            <button type="button" data-v="30">30 €</button><button type="button" data-v="50" class="act">50 €</button><button type="button" data-v="80">80 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="sel">Ma sélection</button>
+            <button type="button" data-v="30">30&nbsp;€</button><button type="button" data-v="50" class="act">50&nbsp;€</button><button type="button" data-v="80">80&nbsp;€</button><button type="button" data-v="100">100&nbsp;€</button><button type="button" data-v="sel">Ma sélection</button>
           </div>
         </div>
         <a class="btn btn-or" style="justify-self:start" href="https://www.planity.com/bellissim-42300-roanne-aic" target="_blank" rel="noopener">Commander la carte</a>
@@ -359,7 +402,7 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
           <div class="t">Carte cadeau · Bellissim'</div>
           <div class="to" id="cTo">Pour toi</div>
           <div class="msg" id="cMsg">Un moment rien que pour toi…</div>
-          <div class="amt" id="cAmt">50 €</div>
+          <div class="amt" id="cAmt">50&nbsp;€</div>
           <div class="from" id="cFrom">24 rue Jean Jaurès<br>Roanne</div>
         </div>
       </div>
@@ -373,8 +416,8 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
       <div class="frame reveal"><h2><span>La beauté</span><br>en toute<em>bonne humeur</em></h2></div>
       <div class="reveal d2">
         <div class="sec-title" style="text-align:left;margin-bottom:1.2rem"><small>À propos · L'équipe</small></div>
-        <p>Après plus de 10 ans chez Liz'ongles, <strong>Mélanie</strong> a ouvert Bellissim' fin 2020, accompagnée d'<strong>Ophélie</strong>.</p>
-        <p>L'institut, situé 24 rue Jean Jaurès à Roanne, mise sur une ambiance chaleureuse, la bonne humeur et le professionnalisme : beauté des ongles, extensions de cils, soins du visage et du corps en Endermologie LPG, épilations, solarium et rituels pour les plus jeunes.</p>
+        <p>Après plus de 10&nbsp;ans chez Liz'ongles, <strong>Mélanie</strong> a ouvert Bellissim' fin 2020, accompagnée d'<strong>Ophélie</strong>.</p>
+        <p>L'institut, situé 24 rue Jean Jaurès à Roanne, mise sur une ambiance chaleureuse, la bonne humeur et le professionnalisme&nbsp;: beauté des ongles, extensions de cils, soins du visage et du corps en Endermologie LPG, épilations, solarium et rituels pour les plus jeunes.</p>
         <a class="btn btn-ligne" href="#infos">Nous situer</a>
       </div>
     </div>
@@ -392,10 +435,10 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
   <div class="wrap">
     <div class="sec-title reveal"><small>Du côté des enfants</small><h2>Des rituels <em>pour les plus jeunes</em></h2></div>
     <div class="kids">
-      <div class="kid reveal"><div class="price">25 €</div><h4>Rituel enfant 6/11 ans</h4><p>45 min : masque, maquillage, vernis, tatouages éphémères.</p></div>
-      <div class="kid reveal d1"><div class="price">30 €</div><h4>Rituel ado 11/14 ans</h4><p>45 min : petit soin du visage, vernis, maquillage, tatouages éphémères.</p></div>
-      <div class="kid reveal d2"><div class="price">36 €</div><h4>Soin visage ou modelage enfant</h4><p>40 à 45 min, jusqu'à 11 ans.</p></div>
-      <div class="kid reveal d3"><div class="price">dès 15 €</div><h4>Formule anniversaire</h4><p>6/11 ans, de 4 à 8 enfants, 2h30. Sur réservation par téléphone.</p></div>
+      <div class="kid reveal"><div class="price">25&nbsp;€</div><h4>Rituel enfant 6/11&nbsp;ans</h4><p>45&nbsp;min&nbsp;: masque, maquillage, vernis, tatouages éphémères.</p></div>
+      <div class="kid reveal d1"><div class="price">30&nbsp;€</div><h4>Rituel ado 11/14&nbsp;ans</h4><p>45&nbsp;min&nbsp;: petit soin du visage, vernis, maquillage, tatouages éphémères.</p></div>
+      <div class="kid reveal d2"><div class="price">36&nbsp;€</div><h4>Soin visage ou modelage enfant</h4><p>40 à 45&nbsp;min, jusqu'à 11&nbsp;ans.</p></div>
+      <div class="kid reveal d3"><div class="price">dès 15&nbsp;€</div><h4>Formule anniversaire</h4><p>6/11&nbsp;ans, de 4 à 8 enfants, 2h30. Sur réservation par téléphone.</p></div>
     </div>
   </div>
 </section>
@@ -406,7 +449,7 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
     <div class="infos">
       <div class="box reveal"><h3>Contact</h3>
         <p>24 rue Jean Jaurès<br>42300 Roanne</p>
-        <a class="big" href="tel:+33477712873">04 77 71 28 73</a>
+        <a class="big" href="tel:+33477712873">04&nbsp;77&nbsp;71&nbsp;28&nbsp;73</a>
         <a href="mailto:bellissim.roanne@gmail.com">bellissim.roanne@gmail.com</a>
         <div style="margin-top:1.2rem;display:grid;gap:.6rem">
           <a class="btn btn-or" href="https://www.planity.com/bellissim-42300-roanne-aic" target="_blank" rel="noopener">Prendre Rendez-Vous</a>
@@ -423,9 +466,9 @@ footer .disclaimer{max-width:760px;margin:1.5rem auto 0;font-size:.74rem;opacity
 
 <footer>
   <img src="https://back.ww-cdn.com/superstatic/version/3847125/iphone/10/photo/root_swipe_header_elements_148881376432_image@iphone6plus.png" alt="Bellissim'">
-  <div>Bellissim' · Institut de beauté · 24 rue Jean Jaurès, 42300 Roanne · 04 77 71 28 73</div>
+  <div>Bellissim' · Institut de beauté · 24 rue Jean Jaurès, 42300 Roanne · 04&nbsp;77&nbsp;71&nbsp;28&nbsp;73</div>
   <div class="soc"><a href="https://www.facebook.com/p/Bellissim-100063771923926/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bellissim.roanne/" target="_blank" rel="noopener">Instagram</a><a href="https://www.planity.com/bellissim-42300-roanne-aic" target="_blank" rel="noopener">Planity</a></div>
-  <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les tarifs et durées sont repris de la page de réservation en ligne de l'institut et donnés à titre indicatif ; seule une partie des prestations y est reprise. Le logo et les visuels des gammes proviennent du site actuel de Bellissim' ; les couleurs (or, crème, brun) sont relevées sur ce site et restent ajustables. La photo de l'institut est à fournir.</p>
+  <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non contractuelle. Les tarifs et durées sont repris de la page de réservation en ligne de l'institut et donnés à titre indicatif&nbsp;; seule une partie des prestations y est reprise. Le logo et les visuels des gammes proviennent du site actuel de Bellissim'&nbsp;; les couleurs (or, crème, brun) sont relevées sur ce site et restent ajustables. La photo de l'institut est à fournir.</p>
 </footer>
 
 <div class="mobile-cta"><a href="tel:+33477712873">Appeler</a><a href="https://www.planity.com/bellissim-42300-roanne-aic" target="_blank" rel="noopener">Rendez-vous</a></div>
@@ -465,7 +508,7 @@ const CATS=[
   ['Soin visage enfant 40 min',60,36],
   ['Modelage du corps enfant 45 min',60,36]]}
 ];
-const fmtD=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')):m+' min';
+const fmtD=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')):m+' min';
 const sel=new Map();let cur='ongles';
 const $=s=>document.querySelector(s);
 
@@ -474,15 +517,15 @@ $('#tabs').innerHTML=CATS.map(c=>`<button data-c="${c.id}">${c.t}</button>`).joi
 function renderList(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('act',b.dataset.c===cur));
   const c=CATS.find(x=>x.id===cur);
-  $('#list').innerHTML=c.items.map((it,i)=>{const k=cur+i;return `<div class="item" style="animation-delay:${i*.06}s"><div><div class="n">${it[0]}</div><div class="meta">${fmtD(it[1])} à prévoir${it[3]?' · '+it[3]:''}</div></div><div class="p">${it[2]} €</div><button class="add ${sel.has(k)?'on':''}" data-k="${k}" aria-label="Ajouter">${sel.has(k)?'✓':'+'}</button></div>`}).join('')+
+  $('#list').innerHTML=c.items.map((it,i)=>{const k=cur+i;return `<div class="item" style="animation-delay:${i*.06}s"><div><div class="n">${it[0]}</div><div class="meta">${fmtD(it[1])} à prévoir${it[3]?' · '+it[3]:''}</div></div><div class="p">${it[2]} €</div><button class="add ${sel.has(k)?'on':''}" data-k="${k}" aria-label="Ajouter">${sel.has(k)?'✓':'+'}</button></div>`}).join('')+
   (cur==='epil'?'<div class="note">Forfaits jusqu\'à 3 zones ou au-delà : sur devis à l\'institut.</div>':'');
 }
 function renderSel(){
   const ul=$('#sel');
   if(!sel.size){ul.innerHTML='<li class="empty">Aucun soin choisi pour l\'instant.</li>'}
-  else ul.innerHTML=[...sel].map(([k,it])=>`<li><span>${it[0]}</span><span>${it[2]} € <button data-r="${k}" aria-label="Retirer">×</button></span></li>`).join('');
+  else ul.innerHTML=[...sel].map(([k,it])=>`<li><span>${it[0]}</span><span>${it[2]} € <button data-r="${k}" aria-label="Retirer">×</button></span></li>`).join('');
   let t=0,d=0;sel.forEach(it=>{t+=it[2];d+=it[1]});
-  animNum($('#tot'),t,' €');$('#dur').textContent=fmtD(d);
+  animNum($('#tot'),t,' €');$('#dur').textContent=fmtD(d);
   if(amountMode==='sel')setAmt(t);
 }
 function animNum(el,to,suf){const from=parseInt(el.textContent)||0;const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/400);el.textContent=Math.round(from+(to-from)*p)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
@@ -496,7 +539,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 
 /* Carte cadeau */
 let amountMode='50';
-function setAmt(v){$('#cAmt').textContent=(v||0)+' €'}
+function setAmt(v){$('#cAmt').textContent=(v||0)+' €'}
 document.querySelectorAll('#amounts button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#amounts button').forEach(x=>x.classList.remove('act'));b.classList.add('act');amountMode=b.dataset.v;
   if(amountMode==='sel'){let t=0;sel.forEach(it=>t+=it[2]);setAmt(t);if(!sel.size)toast('Choisissez d\'abord des soins dans « Ma carte de soins »')}else setAmt(amountMode)});

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>ETS Borel — Plombier chauffagiste à Courpière et Thiers | Depuis 1937</title>
 <meta name="description" content="ETS Borel, plomberie, zinguerie, chauffage bois et granulés à Courpière, Thiers et environs. Magasin de 300 m², salle de bains, cuisine, entretien de poêles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -260,7 +261,53 @@ footer p{max-width:620px}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .rv,.reveal-up{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#tarifs{scroll-margin-top:74px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1179px){
+  .menu{display:none;position:absolute;top:100%;left:0px;right:0px;background:rgb(255, 255, 255);flex-direction:column;padding:10px 16px;border-bottom:1px solid var(--gris-2)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  header .btn.desk{display:none}
+}
+@media(max-width:480px){.mobile-cta a{padding:14px 8px;font-size:.92rem;white-space:nowrap}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -269,7 +316,7 @@ footer p{max-width:620px}
 <div class="topbar">
   <div class="wrap">
     <span class="statut" id="statut"><i></i><span id="statut-txt">Magasin — horaires</span></span>
-    <span><a href="tel:+33473531581">Tél : 04 73 53 15 81</a> &nbsp;·&nbsp; <a href="mailto:contact@borel-plomberie.fr">contact@borel-plomberie.fr</a></span>
+    <span><a href="tel:+33473531581">Tél&nbsp;: 04&nbsp;73&nbsp;53&nbsp;15&nbsp;81</a> &nbsp;·&nbsp; <a href="mailto:contact@borel-plomberie.fr">contact@borel-plomberie.fr</a></span>
   </div>
 </div>
 
@@ -297,7 +344,7 @@ footer p{max-width:620px}
       <small>ETS Borel — à votre service sur Thiers et Courpière depuis 1937</small></h1>
     <div class="cta reveal-up" style="animation-delay:.2s">
       <a class="btn" href="#entretien">Planifier l'entretien de mon poêle</a>
-      <a class="btn ghost" href="tel:+33473531581">04 73 53 15 81</a>
+      <a class="btn ghost" href="tel:+33473531581">04&nbsp;73&nbsp;53&nbsp;15&nbsp;81</a>
     </div>
   </div>
 </section>
@@ -356,7 +403,7 @@ footer p{max-width:620px}
       <span class="kicker">Chauffage bois &amp; granulés</span>
       <h2>Votre entretien de poêle, demandé en une minute</h2>
       <p class="lead">Choisissez votre appareil, le tarif de départ s'affiche (ce sont nos tarifs publiés), puis indiquez le jour et la demi-journée qui vous arrangent. Nous vous rappelons pour confirmer le passage.</p>
-      <p class="note" style="margin-top:22px">Tarifs « à partir de » repris de la page Tarifs actuelle d'ETS Borel. Le prix final dépend de l'appareil et de l'intervention.</p>
+      <p class="note" style="margin-top:22px">Tarifs «&nbsp;à partir de&nbsp;» repris de la page Tarifs actuelle d'ETS Borel. Le prix final dépend de l'appareil et de l'intervention.</p>
       <div class="parallelos" style="margin-top:26px" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
 
@@ -368,7 +415,7 @@ footer p{max-width:620px}
       </div>
 
       <div class="etape on" data-e="0">
-        <h3>Quel est votre besoin ?</h3>
+        <h3>Quel est votre besoin&nbsp;?</h3>
         <div class="choix">
           <input type="radio" name="app" id="a1" value="bois" checked>
           <label for="a1"><svg viewBox="0 0 40 40" fill="none" stroke="#c9302c" stroke-width="2"><rect x="9" y="12" width="22" height="22" rx="2"/><path d="M15 34v3M25 34v3M20 4v8"/><path d="M16 27c0-4 4-5 4-9 2 3 4 5 4 9a4 4 0 0 1-8 0z" fill="#c9302c" opacity=".25"/></svg>Entretien poêle à bois</label>
@@ -377,18 +424,18 @@ footer p{max-width:620px}
           <input type="radio" name="app" id="a3" value="install">
           <label for="a3"><svg viewBox="0 0 40 40" fill="none" stroke="#c9302c" stroke-width="2"><path d="M8 34h24M14 34V16h12v18M20 16V4"/><path d="M29 9l4-4M31 13h4"/></svg>Installation bois / granulés</label>
         </div>
-        <div class="prix"><div><small id="prix-lib">Entretien appareil au bois</small>à partir de</div><b id="prix">49 €</b></div>
+        <div class="prix"><div><small id="prix-lib">Entretien appareil au bois</small>à partir de</div><b id="prix">49&nbsp;€</b></div>
         <div class="nav-et"><span></span><button class="btn" data-go="1">Choisir un créneau →</button></div>
       </div>
 
       <div class="etape" data-e="1">
-        <h3>Quel jour vous arrange ?</h3>
+        <h3>Quel jour vous arrange&nbsp;?</h3>
         <div class="jours" id="jours"></div>
         <div class="creneaux">
-          <button class="on" data-c="Matin">Matin<br><small>8h30 – 12h</small></button>
-          <button data-c="Après-midi">Après-midi<br><small>14h – 18h30</small></button>
+          <button class="on" data-c="Matin">Matin<br><small>8h30&nbsp;–&#8288;&nbsp;12h</small></button>
+          <button data-c="Après-midi">Après-midi<br><small>14h&nbsp;–&#8288;&nbsp;18h30</small></button>
         </div>
-        <p class="note">Jours d'ouverture du mardi au samedi. Le créneau est une préférence : il est confirmé par téléphone.</p>
+        <p class="note">Jours d'ouverture du mardi au samedi. Le créneau est une préférence&nbsp;: il est confirmé par téléphone.</p>
         <div class="nav-et"><button class="btn gris" data-go="0">← Retour</button><button class="btn" data-go="2">Continuer →</button></div>
       </div>
 
@@ -431,9 +478,9 @@ footer p{max-width:620px}
       <h2>Remplacer votre baignoire par une douche</h2>
       <p class="lead">Nous saurons vous guider tout au long du projet jusqu'à la finalisation des travaux, en respectant vos goûts, vos contraintes et votre budget. Grâce au receveur extra plat ou une douche à l'italienne, l'accessibilité vous sera facilitée.</p>
       <ol class="etapes-sdb">
-        <li>Présentation des options : receveur standard, à l'italienne, extra-plat</li>
+        <li>Présentation des options&nbsp;: receveur standard, à l'italienne, extra-plat</li>
         <li>Retrait de la baignoire, surfaces protégées</li>
-        <li>Préparation du support et installation : robinetterie, colonne, pare-douche</li>
+        <li>Préparation du support et installation&nbsp;: robinetterie, colonne, pare-douche</li>
         <li>Tests et vérifications avant de vous livrer la salle de bain</li>
       </ol>
       <p class="note">Pour la pose de carrelage et faïence, nous travaillons en collaboration avec un artisan local.</p>
@@ -446,7 +493,7 @@ footer p{max-width:620px}
   <div class="wrap split">
     <div class="rv">
       <span class="kicker" style="color:#ff6b64">Le magasin</span>
-      <h2>Plus de 300 m² avenue de la Gare</h2>
+      <h2>Plus de 300&nbsp;m² avenue de la Gare</h2>
       <p class="lead">Électroménager et chauffage d'un côté, quincaillerie, jardin, bricolage et droguerie de l'autre. Un atelier réparation en magasin pour le SAV de tous nos articles.</p>
       <div class="rayons">
         <span>Petit électroménager</span><span>Gros électroménager</span><span>Chauffage</span><span>Quincaillerie</span><span>Visserie</span><span>Jardin</span><span>Plomberie</span><span>Électricité</span><span>Électro portatif</span><span>Outillage</span><span>Droguerie</span>
@@ -467,7 +514,7 @@ footer p{max-width:620px}
     <div class="rv">
       <span class="kicker">Univers cuisine</span>
       <h2>Nous composerons votre cuisine à votre goût</h2>
-      <p class="lead">Notre showroom expose un modèle de cuisine. Large gamme de prix, large panel de façades, poignées, plans de travail. Devis réalisé chez vous : quelques jours après, vous recevez un dossier complet avec les plans, les perspectives et le tarif.</p>
+      <p class="lead">Notre showroom expose un modèle de cuisine. Large gamme de prix, large panel de façades, poignées, plans de travail. Devis réalisé chez vous&nbsp;: quelques jours après, vous recevez un dossier complet avec les plans, les perspectives et le tarif.</p>
     </div>
     <div class="rv">
       <span class="kicker">Espace salle de bains</span>
@@ -485,20 +532,20 @@ footer p{max-width:620px}
     <div class="tarifs">
       <div class="tab rv">
         <h3>Prestations de services</h3>
-        <div class="ligne"><span>Main d'œuvre plomberie</span><b><small>à partir de</small> 43 €</b></div>
-        <div class="ligne"><span>Main d'œuvre service après-vente</span><b><small>à partir de</small> 20 €</b></div>
-        <div class="ligne"><span>Entretien appareil au bois</span><b><small>à partir de</small> 49 €</b></div>
-        <div class="ligne"><span>Entretien appareil aux granulés</span><b><small>à partir de</small> 149 €</b></div>
-        <div class="ligne"><span>Forfait installation appareils bois / granulés</span><b><small>à partir de</small> 215 €</b></div>
+        <div class="ligne"><span>Main d'œuvre plomberie</span><b><small>à partir de</small> 43&nbsp;€</b></div>
+        <div class="ligne"><span>Main d'œuvre service après-vente</span><b><small>à partir de</small> 20&nbsp;€</b></div>
+        <div class="ligne"><span>Entretien appareil au bois</span><b><small>à partir de</small> 49&nbsp;€</b></div>
+        <div class="ligne"><span>Entretien appareil aux granulés</span><b><small>à partir de</small> 149&nbsp;€</b></div>
+        <div class="ligne"><span>Forfait installation appareils bois / granulés</span><b><small>à partir de</small> 215&nbsp;€</b></div>
       </div>
       <div class="tab rv">
         <h3>Vente en magasin</h3>
-        <div class="ligne"><span>Gros électroménager</span><b><small>à partir de</small> 79 €</b></div>
-        <div class="ligne"><span>Petit électroménager</span><b><small>à partir de</small> 17,90 €</b></div>
-        <div class="ligne"><span>Appareils de chauffage</span><b><small>à partir de</small> 26,99 €</b></div>
-        <div class="ligne"><span>Droguerie, jardinage, outillage, quincaillerie</span><b><small>à partir de</small> 1 €</b></div>
-        <div class="ligne"><span>Électricité</span><b><small>à partir de</small> 0,20 €</b></div>
-        <div class="ligne"><span>Visserie</span><b><small>à partir de</small> 0,10 €</b></div>
+        <div class="ligne"><span>Gros électroménager</span><b><small>à partir de</small> 79&nbsp;€</b></div>
+        <div class="ligne"><span>Petit électroménager</span><b><small>à partir de</small> 17,90&nbsp;€</b></div>
+        <div class="ligne"><span>Appareils de chauffage</span><b><small>à partir de</small> 26,99&nbsp;€</b></div>
+        <div class="ligne"><span>Droguerie, jardinage, outillage, quincaillerie</span><b><small>à partir de</small> 1&nbsp;€</b></div>
+        <div class="ligne"><span>Électricité</span><b><small>à partir de</small> 0,20&nbsp;€</b></div>
+        <div class="ligne"><span>Visserie</span><b><small>à partir de</small> 0,10&nbsp;€</b></div>
       </div>
     </div>
     <div class="partenaires rv" aria-label="Nos partenaires">
@@ -518,17 +565,17 @@ footer p{max-width:620px}
       <div class="bloc rv">
         <div class="coord">
           <p><b>ETS Borel</b><br>33 Avenue de la Gare<br>63120 Courpière</p>
-          <p><a class="lien" href="tel:+33473531581">04 73 53 15 81</a></p>
+          <p><a class="lien" href="tel:+33473531581">04&nbsp;73&nbsp;53&nbsp;15&nbsp;81</a></p>
           <p><a class="lien" href="mailto:contact@borel-plomberie.fr">contact@borel-plomberie.fr</a></p>
         </div>
         <h3 style="font-style:italic;margin:22px 0 6px">Horaires d'ouverture</h3>
         <div class="horaires" id="horaires">
           <div class="j" data-d="1"><span>Lundi</span><span>Fermé</span></div>
-          <div class="j" data-d="2"><span>Mardi</span><span>08h30–12h / 14h–18h30</span></div>
-          <div class="j" data-d="3"><span>Mercredi</span><span>08h30–12h / 14h–18h30</span></div>
-          <div class="j" data-d="4"><span>Jeudi</span><span>08h30–12h / 14h–18h30</span></div>
-          <div class="j" data-d="5"><span>Vendredi</span><span>08h30–12h / 14h–18h30</span></div>
-          <div class="j" data-d="6"><span>Samedi</span><span>09h–12h / 14h–17h</span></div>
+          <div class="j" data-d="2"><span>Mardi</span><span>08h30–&#8288;12h / 14h–&#8288;18h30</span></div>
+          <div class="j" data-d="3"><span>Mercredi</span><span>08h30–&#8288;12h / 14h–&#8288;18h30</span></div>
+          <div class="j" data-d="4"><span>Jeudi</span><span>08h30–&#8288;12h / 14h–&#8288;18h30</span></div>
+          <div class="j" data-d="5"><span>Vendredi</span><span>08h30–&#8288;12h / 14h–&#8288;18h30</span></div>
+          <div class="j" data-d="6"><span>Samedi</span><span>09h–&#8288;12h / 14h–&#8288;17h</span></div>
           <div class="j" data-d="0"><span>Dimanche</span><span>Fermé</span></div>
         </div>
         <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tel:+33473531581">Appeler</a><a class="btn gris" href="https://www.google.com/maps/dir/?api=1&destination=33+Avenue+de+la+Gare+63120+Courpi%C3%A8re" target="_blank" rel="noopener">Itinéraire</a></div>
@@ -543,8 +590,8 @@ footer p{max-width:620px}
 <footer>
   <div class="wrap">
     <div><img src="https://www.borel-plomberie.fr/wp-content/uploads/2016/03/borel.png" alt="BOREL" style="height:44px;background:#fff;padding:4px;border-radius:4px;margin-bottom:12px">
-      <p>ETS Borel — 33 Avenue de la Gare, 63120 Courpière — 04 73 53 15 81</p></div>
-    <p><b style="color:#fff">Maquette de démonstration.</b> Textes, tarifs, horaires et photos repris du site actuel d'ETS Borel (photos réelles de l'entreprise, aucune image d'illustration). Prix indicatifs « à partir de », non contractuels. Couleurs approchées à partir du logo, ajustables. Le formulaire d'entretien ouvre la messagerie : il n'envoie rien automatiquement.</p>
+      <p>ETS Borel — 33 Avenue de la Gare, 63120 Courpière — 04&nbsp;73&nbsp;53&nbsp;15&nbsp;81</p></div>
+    <p><b style="color:#fff">Maquette de démonstration.</b> Textes, tarifs, horaires et photos repris du site actuel d'ETS Borel (photos réelles de l'entreprise, aucune image d'illustration). Prix indicatifs «&nbsp;à partir de&nbsp;», non contractuels. Couleurs approchées à partir du logo, ajustables. Le formulaire d'entretien ouvre la messagerie&nbsp;: il n'envoie rien automatiquement.</p>
   </div>
 </footer>
 
@@ -583,13 +630,13 @@ footer p{max-width:620px}
   const P={bois:['Entretien appareil au bois',49],granules:['Entretien appareil aux granulés',149],install:['Forfait installation bois / granulés',215]};
   let app='bois',jour=null,creneau='Matin',cur=0;
   const prix=document.getElementById('prix'),lib=document.getElementById('prix-lib');
-  function anim(to){const from=parseInt(prix.textContent)||0,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/450);prix.textContent=Math.round(from+(to-from)*p)+' €';if(p<1)requestAnimationFrame(f)})(t0)}
+  function anim(to){const from=parseInt(prix.textContent)||0,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/450);prix.textContent=Math.round(from+(to-from)*p)+' €';if(p<1)requestAnimationFrame(f)})(t0)}
   document.querySelectorAll('input[name=app]').forEach(r=>r.addEventListener('change',()=>{app=r.value;lib.textContent=P[app][0];anim(P[app][1])}));
   // 10 prochains jours ouvrés (mar-sam)
   const J=document.getElementById('jours'),noms=['dim','lun','mar','mer','jeu','ven','sam'];
   const mois=['janv','févr','mars','avr','mai','juin','juil','août','sept','oct','nov','déc'];
   let dt=new Date(now);dt.setDate(dt.getDate()+1);let n=0;
-  while(n<10){const w=dt.getDay();if(w>=2&&w<=6){const b=document.createElement('button');b.type='button';
+  while(n<10){const w=dt.getDay();if(w>=2&&w<=6&&![101,501,1225].includes((dt.getMonth()+1)*100+dt.getDate())){const b=document.createElement('button');b.type='button';
     b.innerHTML=noms[w]+'<b>'+dt.getDate()+'</b>'+mois[dt.getMonth()];b.dataset.lab=noms[w]+' '+dt.getDate()+' '+mois[dt.getMonth()];b.dataset.sam=w===6?1:0;
     b.onclick=()=>{J.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');jour=b.dataset.lab;
       document.querySelector('[data-c="Après-midi"] small').textContent=b.dataset.sam==1?'14h – 17h':'14h – 18h30';
@@ -598,7 +645,7 @@ footer p{max-width:620px}
   document.querySelectorAll('.creneaux button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.creneaux button').forEach(x=>x.classList.remove('on'));b.classList.add('on');creneau=b.dataset.c});
   const tabs=[...document.querySelectorAll('#tabs button')],steps=[...document.querySelectorAll('.etape')];
   function go(i){cur=i;steps.forEach((s,k)=>s.classList.toggle('on',k===i));tabs.forEach((t,k)=>t.classList.toggle('on',k===i));
-    if(i===2)document.getElementById('recap').innerHTML='<div><span>Prestation</span><b>'+P[app][0]+'</b></div><div><span>À partir de</span><b>'+P[app][1]+' €</b></div><div><span>Préférence</span><b>'+jour+' — '+creneau+'</b></div>'}
+    if(i===2)document.getElementById('recap').innerHTML='<div><span>Prestation</span><b>'+P[app][0]+'</b></div><div><span>À partir de</span><b>'+P[app][1]+' €</b></div><div><span>Préférence</span><b>'+jour+' — '+creneau+'</b></div>'}
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
   document.getElementById('envoyer').onclick=()=>{
     const nom=document.getElementById('nom'),tel=document.getElementById('tel');

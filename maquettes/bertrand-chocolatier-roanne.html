@@ -89,8 +89,8 @@ header.scrolled{box-shadow:0 8px 30px -18px rgba(89,66,63,.5)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:2px;background:var(--brun);margin:6px 10px;transition:.3s}
 @media(max-width:900px){
-  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);transition:transform .45s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;background:#fff;padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -260,7 +260,45 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#boutiques,#coffret,#collections,#contact,#entreprises,#parfums{scroll-margin-top:80px}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -315,7 +353,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
 <section id="collections">
   <div class="wrap">
     <div class="head rv">
-      <div><span class="eyebrow">Nos best-sellers</span><h2>Bertrand chocolatier : des chocolats raffinés artisanaux</h2></div>
+      <div><span class="eyebrow">Nos best-sellers</span><h2>Bertrand chocolatier&nbsp;: des chocolats raffinés artisanaux</h2></div>
       <p>Dômes, chocolats, tablettes et palets — et pour les fêtes, une collection de Noël renouvelée chaque année.</p>
     </div>
     <div class="cols">
@@ -331,7 +369,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
   <div class="wrap">
     <div class="head rv">
       <div><span class="eyebrow">Carte des parfums</span><h2>Découvrez les parfums de dômes</h2></div>
-      <p>Filtrez par famille, cliquez sur vos préférés : votre sélection se garde de côté, à montrer en boutique ou à joindre à votre message.</p>
+      <p>Filtrez par famille, cliquez sur vos préférés&nbsp;: votre sélection se garde de côté, à montrer en boutique ou à joindre à votre message.</p>
     </div>
     <div class="filters rv" id="filters" role="group" aria-label="Familles de parfums"></div>
     <div class="grid-d" id="grid"></div>
@@ -339,7 +377,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
       <div><b>Ma sélection</b> <span id="count">— aucun dôme pour l'instant</span><div class="list" id="sel"></div></div>
       <a class="btn btn-rouge" href="#contact" id="selBtn">Envoyer ma sélection à la boutique</a>
     </div>
-    <p class="note">Comme indiqué sur le site actuel : en période de fêtes, il n'est pas possible de choisir ses parfums dans les coffrets (sauf contre-indication majeure).</p>
+    <p class="note">Comme indiqué sur le site actuel&nbsp;: en période de fêtes, il n'est pas possible de choisir ses parfums dans les coffrets (sauf contre-indication majeure).</p>
   </div>
 </section>
 
@@ -348,7 +386,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
     <div class="rv">
       <span class="eyebrow">Idées cadeaux</span>
       <h2 style="margin-bottom:1.4rem">Le bon coffret, en trois clics</h2>
-      <div class="step"><label class="t">Pour quelle occasion ?</label>
+      <div class="step"><label class="t">Pour quelle occasion&nbsp;?</label>
         <div class="opts" id="occ">
           <button data-v="noel" class="on">Noël</button><button data-v="merci">Merci</button><button data-v="anniv">Anniversaire</button><button data-v="famille">Famille</button><button data-v="plaisir">Se faire plaisir</button>
         </div></div>
@@ -374,7 +412,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
     <div class="rv">
       <span class="eyebrow">Bertrand</span>
       <h2>Je suis devenu chocolatier par amour</h2>
-      <blockquote>« Peu à peu, j'ai appris à dompter la matière, à maîtriser les températures, à façonner les textures. »</blockquote>
+      <blockquote>«&nbsp;Peu à peu, j'ai appris à dompter la matière, à maîtriser les températures, à façonner les textures.&nbsp;»</blockquote>
       <p>Après quelques années aux côtés d'Olivier de Loisy et de la Chocolaterie de l'Opéra, Bertrand s'est lancé à Roanne en 2012. Dans l'univers de Bertrand, le goût est notre guide, avec l'exigence absolue des matières premières.</p>
       <div class="valeurs">
         <div><b>Sans tricher</b>Sans additif, sans colorant, sans conservateur, avec le moins de sucre possible.</div>
@@ -408,7 +446,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
         <li>Cadeaux d'affaires</li>
         <li>Cadeaux CSE</li>
         <li>Coffret personnalisé</li>
-        <li>Team-building : atelier « fabriquez votre tablette » à la chocolaterie du Coteau</li>
+        <li>Team-building&nbsp;: atelier «&nbsp;fabriquez votre tablette&nbsp;» à la chocolaterie du Coteau</li>
       </ul>
       <a class="btn btn-rouge" href="#contact" data-sujet="J'ai besoin d'un devis">Demander un devis</a>
     </div>
@@ -425,22 +463,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
         <div class="ph"><img src="https://www.bertrandchocolatier.com/wp-content/uploads/2026/08/ROANNE-BOUTIQUE-1-scaled.jpg" alt="Boutique de Roanne" loading="lazy"></div>
         <div class="in"><span class="status"></span><h3>La boutique de Roanne</h3>
           <p>44 rue Ch. de Gaulle, 42300 Roanne<br><small>Rue piétonne, face à la fontaine Jean Puy. C'est ici que tout a commencé…</small></p>
-          <table><tr><td>Mar – ven</td><td>9h30 – 12h30 · 13h30 – 19h00</td></tr><tr><td>Samedi</td><td>9h30 – 19h00</td></tr></table>
-          <a class="tel" href="tel:+33477788098">04 77 78 80 98</a></div>
+          <table><tr><td>Mar – ven</td><td>9h30&nbsp;–&#8288;&nbsp;12h30 · 13h30&nbsp;–&#8288;&nbsp;19h00</td></tr><tr><td>Samedi</td><td>9h30&nbsp;–&#8288;&nbsp;19h00</td></tr></table>
+          <a class="tel" href="tel:+33477788098">04&nbsp;77&nbsp;78&nbsp;80&nbsp;98</a></div>
       </article>
       <article class="shop rv" data-h='{"1":[[420,1080]],"2":[[420,1080]],"3":[[420,1080]],"4":[[420,1080]],"5":[[420,1080]],"6":[[600,720],[840,1080]]}'>
         <div class="ph"><img src="https://www.bertrandchocolatier.com/wp-content/uploads/2026/08/CHOCOLATERIE-LE-COTEAU-BOUTIQUE-scaled.jpg" alt="La chocolaterie du Coteau" loading="lazy"></div>
         <div class="in"><span class="status"></span><h3>La Chocolaterie du Coteau</h3>
           <p>3 rue de l'Artisanat, 42120 Le Coteau<br><small>Observez les chocolatiers en pleine fabrication. Visites de groupes et ateliers.</small></p>
-          <table><tr><td>Lun – ven</td><td>7h00 – 18h00</td></tr><tr><td>Samedi</td><td>10h – 12h · 14h – 18h (mois d'hiver)</td></tr></table>
-          <a class="tel" href="tel:+33477780340">04 77 78 03 40</a></div>
+          <table><tr><td>Lun – ven</td><td>7h00&nbsp;–&#8288;&nbsp;18h00</td></tr><tr><td>Samedi</td><td>10h&nbsp;–&#8288;&nbsp;12h · 14h&nbsp;–&#8288;&nbsp;18h (mois d'hiver)</td></tr></table>
+          <a class="tel" href="tel:+33477780340">04&nbsp;77&nbsp;78&nbsp;03&nbsp;40</a></div>
       </article>
       <article class="shop rv" data-h='{"2":[[600,750],[810,1140]],"3":[[600,750],[810,1140]],"4":[[600,750],[810,1140]],"5":[[600,750],[810,1140]],"6":[[570,1140]]}'>
         <div class="ph"><img src="https://www.bertrandchocolatier.com/wp-content/uploads/2026/08/LYON-DEVANTURE-B-E.jpg" alt="Boutique de Lyon" loading="lazy"></div>
         <div class="in"><span class="status"></span><h3>La boutique de Lyon</h3>
           <p>23 rue de Brest, 69002 Lyon<br><small>Au cœur de la Presqu'île. Composez votre coffret sur place.</small></p>
-          <table><tr><td>Mar – ven</td><td>10h00 – 12h30 · 13h30 – 19h00</td></tr><tr><td>Samedi</td><td>9h30 – 19h00</td></tr></table>
-          <a class="tel" href="tel:+33478822907">04 78 82 29 07</a></div>
+          <table><tr><td>Mar – ven</td><td>10h00&nbsp;–&#8288;&nbsp;12h30 · 13h30&nbsp;–&#8288;&nbsp;19h00</td></tr><tr><td>Samedi</td><td>9h30&nbsp;–&#8288;&nbsp;19h00</td></tr></table>
+          <a class="tel" href="tel:+33478822907">04&nbsp;78&nbsp;82&nbsp;29&nbsp;07</a></div>
       </article>
     </div>
   </div>
@@ -452,7 +490,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
     <div class="cards">
       <div class="card rv"><p>Tout est très beau et très bon. On est clairement au-dessus du chocolat “classique”. Au-delà des produits, l'accueil est toujours chaleureux et professionnel, avec de vrais conseils pour nous guider.</p><footer>Alexandre P. <span>· février 2026 · Le Coteau</span></footer></div>
       <div class="card rv"><p>Venu le 21 décembre pour faire des achats de Noël, j'ai eu une vendeuse adorable, polie et patiente. J'ai pu trouver tout ce que je cherchais.</p><footer>Clothilde L. <span>· décembre 2025 · Roanne</span></footer></div>
-      <div class="card rv"><p>Une boutique très agréable avec un accueil très chaleureux. Leurs chocolats sont exceptionnels !</p><footer>Tony C. <span>· avril 2026 · Lyon</span></footer></div>
+      <div class="card rv"><p>Une boutique très agréable avec un accueil très chaleureux. Leurs chocolats sont exceptionnels&nbsp;!</p><footer>Tony C. <span>· avril 2026 · Lyon</span></footer></div>
     </div>
   </div>
 </section>
@@ -461,10 +499,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
   <div class="wrap g">
     <div class="rv">
       <span class="eyebrow">Contact</span>
-      <h2>Besoin d'aide ?</h2>
+      <h2>Besoin d'aide&nbsp;?</h2>
       <p style="margin:1rem 0 1.4rem">Notre équipe est à votre écoute — pour une question, une commande ou un devis.</p>
       <p><a href="mailto:emilie@bertrandchocolatier.com" style="color:var(--rouge);font-weight:600">emilie@bertrandchocolatier.com</a></p>
-      <p style="margin-top:1rem">Roanne · 04 77 78 80 98<br>Le Coteau · 04 77 78 03 40<br>Lyon · 04 78 82 29 07</p>
+      <p style="margin-top:1rem">Roanne · 04&nbsp;77&nbsp;78&nbsp;80&nbsp;98<br>Le Coteau · 04&nbsp;77&nbsp;78&nbsp;03&nbsp;40<br>Lyon · 04&nbsp;78&nbsp;82&nbsp;29&nbsp;07</p>
     </div>
     <form class="rv" id="form">
       <input required placeholder="Nom" aria-label="Nom">
@@ -472,7 +510,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
       <select id="sujet" aria-label="Sujet"><option>J'ai une question</option><option>J'ai un problème avec ma commande</option><option>J'ai besoin d'un devis</option><option>Autre</option></select>
       <textarea id="msg" rows="5" placeholder="Message" aria-label="Message"></textarea>
       <button class="btn btn-rouge" type="submit">Envoyer</button>
-      <div class="ok" id="ok">Merci ! (démonstration : aucun message n'est réellement envoyé)</div>
+      <div class="ok" id="ok">Merci&nbsp;! (démonstration&nbsp;: aucun message n'est réellement envoyé)</div>
     </form>
   </div>
 </section>
@@ -482,11 +520,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
   <div class="wrap">
     <div class="g">
       <div><div class="logo"><img src="https://www.bertrandchocolatier.com/wp-content/uploads/2020/07/logo-bertrandchocolatier.svg" alt="Bertrand Chocolatier"></div>Créé en 2012 à Roanne. Fabriqué dans la Loire.</div>
-      <div><h4>Roanne</h4>44 rue Ch. de Gaulle<br><a href="tel:+33477788098">04 77 78 80 98</a></div>
-      <div><h4>Le Coteau</h4>3 rue de l'artisanat<br><a href="tel:+33477780340">04 77 78 03 40</a></div>
-      <div><h4>Lyon</h4>23 rue de Brest<br><a href="tel:+33478822907">04 78 82 29 07</a></div>
+      <div><h4>Roanne</h4>44 rue Ch. de Gaulle<br><a href="tel:+33477788098">04&nbsp;77&nbsp;78&nbsp;80&nbsp;98</a></div>
+      <div><h4>Le Coteau</h4>3 rue de l'artisanat<br><a href="tel:+33477780340">04&nbsp;77&nbsp;78&nbsp;03&nbsp;40</a></div>
+      <div><h4>Lyon</h4>23 rue de Brest<br><a href="tel:+33478822907">04&nbsp;78&nbsp;82&nbsp;29&nbsp;07</a></div>
     </div>
-    <p class="mention">Maquette de démonstration non contractuelle, réalisée pour présenter une proposition de site à Bertrand Chocolatier. Textes, horaires, prix, récompenses et avis repris tels qu'affichés sur bertrandchocolatier.com (décembre 2026) ; prix indicatifs. Toutes les photos sont celles du site actuel de Bertrand Chocolatier. Couleurs (#59423F, #CF3339, #C9962B, #F6EDE2) et typographie Barlow reprises de la charte du site actuel. Le paiement et le panier ne sont pas branchés dans cette démonstration.</p>
+    <p class="mention">Maquette de démonstration non contractuelle, réalisée pour présenter une proposition de site à Bertrand Chocolatier. Textes, horaires, prix, récompenses et avis repris tels qu'affichés sur bertrandchocolatier.com (décembre 2026)&nbsp;; prix indicatifs. Toutes les photos sont celles du site actuel de Bertrand Chocolatier. Couleurs (#59423F, #CF3339, #C9962B, #F6EDE2) et typographie Barlow reprises de la charte du site actuel. Le paiement et le panier ne sont pas branchés dans cette démonstration.</p>
   </div>
 </footer>
 
@@ -569,7 +607,7 @@ const P=[
 ];
 const st={occ:"noel",gout:"tout",bud:30};
 const res=document.getElementById('res');
-const eur=n=>n.toFixed(2).replace('.',',')+" €";
+const eur=n=>n.toFixed(2).replace('.',',')+" €";
 function render(){
   let l=P.filter(p=>p[3].includes(st.occ)&&(st.gout==="tout"||p[4].includes(st.gout))&&p[1]<=st.bud).sort((a,b)=>b[1]-a[1]).slice(0,4);
   res.innerHTML=l.length?l.map((p,i)=>`<div class="prod" style="animation-delay:${i*80}ms"><img src="${U+p[2]}" alt="${p[0]}" loading="lazy"><div><h4>${p[0]}</h4><small>Retrait gratuit en boutique</small></div><span class="px">${eur(p[1])}</span></div>`).join(''):`<div class="empty">Rien dans cette combinaison avec ce budget — augmentez un peu le curseur, ou appelez la boutique : l'équipe vous conseille volontiers.</div>`;

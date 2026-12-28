@@ -75,8 +75,8 @@ header.top.solid{top:0;background:rgba(10,10,10,.82);backdrop-filter:blur(10px)}
 .btn.ghost:hover{border-color:var(--or);color:var(--or-clair)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 @media (max-width:900px){
-  .nav ul{position:fixed;inset:110px 0 auto 0;flex-direction:column;background:rgba(10,10,10,.96);padding:24px 16px;gap:18px;transform:translateY(-130%);transition:transform .4s var(--ease)}
-  .nav ul.open{transform:none}
+  .nav ul{position:absolute;inset:100% 0 auto 0;flex-direction:column;background:rgba(10,10,10,.96);padding:24px 16px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -264,7 +264,52 @@ footer a:hover{color:var(--or-clair)}
 @media (max-width:520px){.f-grid{grid-template-columns:1fr}.vente-grid{grid-template-columns:1fr 1fr}.inst{grid-template-columns:1fr 1fr 1fr}.inst span{font-size:.78rem;padding:8px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#ateliers,#contact,#histoire,#location,#reglages,#vente{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .nav ul{position:absolute;inset:100% 0px auto;flex-direction:column;background:rgba(10, 10, 10, 0.96);padding:24px 16px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .nav ul.open{transform:none;visibility:visible;transition-delay:0s}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -315,7 +360,7 @@ footer a:hover{color:var(--or-clair)}
     <div class="sec-head reveal">
       <span class="eyebrow">Uniquement sur rendez-vous</span>
       <h2>Nos ateliers, de Saint-Étienne à Paris</h2>
-      <p>Nous vous accueillons dans nos différents ateliers afin de nous occuper au mieux de votre instrument, du quatuor à la contrebasse. Chaque atelier a ses jours : la semaine ci-dessous s'éclaire d'elle-même.</p>
+      <p>Nous vous accueillons dans nos différents ateliers afin de nous occuper au mieux de votre instrument, du quatuor à la contrebasse. Chaque atelier a ses jours&nbsp;: la semaine ci-dessous s'éclaire d'elle-même.</p>
     </div>
     <div class="at-grid">
       <article class="at st reveal" data-days="2,3,4">
@@ -323,7 +368,7 @@ footer a:hover{color:var(--or-clair)}
         <h3>Saint-Étienne</h3>
         <p>88 bis rue de la Sablière<br>42000 Saint-Étienne</p>
         <div class="days"></div>
-        <p><a class="l" href="tel:+33477251272">04 77 25 12 72</a></p>
+        <p><a class="l" href="tel:+33477251272">04&nbsp;77&nbsp;25&nbsp;12&nbsp;72</a></p>
         <p><a class="l" href="mailto:chartoons@wanadoo.fr">chartoons@wanadoo.fr</a></p>
         <p style="font-size:.85rem">Uniquement sur rendez-vous, du mardi au jeudi.</p>
         <button class="go" data-at="se">Demander un rendez-vous ici →</button>
@@ -333,7 +378,7 @@ footer a:hover{color:var(--or-clair)}
         <h3>Paris</h3>
         <p>9 rue des Trois-Bornes<br>75011 Paris</p>
         <div class="days"></div>
-        <p><a class="l" href="tel:+33143140316">01 43 14 03 16</a></p>
+        <p><a class="l" href="tel:+33143140316">01&nbsp;43&nbsp;14&nbsp;03&nbsp;16</a></p>
         <p><a class="l" href="mailto:atelierchartonparis@gmail.com">atelierchartonparis@gmail.com</a></p>
         <p style="font-size:.85rem">Du mardi au vendredi de 9h30 à 18h30. Métro Parmentier, Oberkampf, République. Parking souterrain au 11-13 rue des Trois Bornes.</p>
         <button class="go" data-at="pa">Demander un rendez-vous ici →</button>
@@ -371,9 +416,9 @@ footer a:hover{color:var(--or-clair)}
           <div class="step">
             <h4><b>1</b>Choisissez l'instrument</h4>
             <div class="inst">
-              <label><input type="radio" name="inst" value="va" checked><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/1.jpg" alt="Violon en location"><span>Violon / alto<small>15 € / mois</small></span></label>
-              <label><input type="radio" name="inst" value="vc"><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/2.jpg" alt="Violoncelle en location"><span>Violoncelle<small>25 € / mois</small></span></label>
-              <label><input type="radio" name="inst" value="cb"><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/3.jpg" alt="Contrebasse en location"><span>Contrebasse<small>44 € / mois</small></span></label>
+              <label><input type="radio" name="inst" value="va" checked><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/1.jpg" alt="Violon en location"><span>Violon / alto<small>15&nbsp;€ / mois</small></span></label>
+              <label><input type="radio" name="inst" value="vc"><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/2.jpg" alt="Violoncelle en location"><span>Violoncelle<small>25&nbsp;€ / mois</small></span></label>
+              <label><input type="radio" name="inst" value="cb"><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/3.jpg" alt="Contrebasse en location"><span>Contrebasse<small>44&nbsp;€ / mois</small></span></label>
             </div>
           </div>
           <div class="step">
@@ -430,9 +475,9 @@ footer a:hover{color:var(--or-clair)}
           <dl>
             <dt>Instrument</dt><dd id="rInst">Violon / alto</dd>
             <dt>Durée</dt><dd id="rDuree">12 mois</dd>
-            <dt>Loyers</dt><dd id="rLoyers">180 €</dd>
-            <dt>Assurance annuelle</dt><dd id="rAss">25 €</dd>
-            <dt style="color:#fff">Total sur la période</dt><dd id="rTotal" style="color:var(--or-clair)">205 €</dd>
+            <dt>Loyers</dt><dd id="rLoyers">180&nbsp;€</dd>
+            <dt>Assurance annuelle</dt><dd id="rAss">25&nbsp;€</dd>
+            <dt style="color:#fff">Total sur la période</dt><dd id="rTotal" style="color:var(--or-clair)">205&nbsp;€</dd>
           </dl>
         </div>
         <div class="temp-only">
@@ -449,7 +494,7 @@ footer a:hover{color:var(--or-clair)}
         </dl>
         <button class="btn" id="send">Envoyer ma demande à l'atelier</button>
         <p class="sent" id="sent">Votre messagerie s'ouvre avec la demande déjà rédigée.</p>
-        <p class="note">Tarifs repris de la page Location du site actuel. Pour les violons, altos et violoncelles, instruments d'étude par défaut ; quelques instruments anciens, tarifs et disponibilité sur demande. Le rendez-vous reste à confirmer par l'atelier.</p>
+        <p class="note">Tarifs repris de la page Location du site actuel. Pour les violons, altos et violoncelles, instruments d'étude par défaut&nbsp;; quelques instruments anciens, tarifs et disponibilité sur demande. Le rendez-vous reste à confirmer par l'atelier.</p>
       </aside>
     </div>
   </div>
@@ -481,7 +526,7 @@ footer a:hover{color:var(--or-clair)}
     <div class="sec-head reveal">
       <span class="eyebrow">Vente</span>
       <h2>Du violon à la contrebasse, pour tous les budgets</h2>
-      <p>Nous souhaitons proposer des instruments adaptés aux musiciens débutants comme aux professionnels et à tous les budgets : plusieurs gammes d'instruments d'étude ainsi que des instruments anciens en dépôt-vente.</p>
+      <p>Nous souhaitons proposer des instruments adaptés aux musiciens débutants comme aux professionnels et à tous les budgets&nbsp;: plusieurs gammes d'instruments d'étude ainsi que des instruments anciens en dépôt-vente.</p>
     </div>
     <div class="vente-grid">
       <div class="dv reveal"><img src="https://chartonluthier.fr/wp-content/uploads/2026/10/DV-violon-mouseover.jpg" alt="Violons en dépôt-vente"><img class="h" loading="lazy" src="https://chartonluthier.fr/wp-content/uploads/2026/10/DV-violon.jpg" alt=""></div>
@@ -507,8 +552,8 @@ footer a:hover{color:var(--or-clair)}
         <span class="eyebrow">Fabriquée à l'atelier</span>
         <h2 style="font-size:clamp(1.9rem,1.4rem + 2vw,2.8rem);margin:10px 0 16px">Les Suit-Bass</h2>
         <p>L'atelier fabrique des Suit-Bass, contrebasses de voyage, afin de faciliter vos déplacements sans compromettre la sonorité de votre instrument.</p>
-        <p style="margin-top:12px">La SB21 est une contrebasse qui s'ouvre en deux dans son épaisseur et qui se contient elle-même : la moitié « fond » reçoit la moitié « table » ainsi que le manche, la tête et tous les accessoires, qui se démontent sans un tour de vis ! Cet ensemble se monte et se démonte en quelques minutes. Le tout se met dans une housse qui se porte sur le dos et se glisse dans la mallette qui roule et qui part en soute ou dans le train.</p>
-        <p style="margin:22px 0 8px;color:var(--titre)">Pour toute information sur les Suit-Bass :</p>
+        <p style="margin-top:12px">La SB21 est une contrebasse qui s'ouvre en deux dans son épaisseur et qui se contient elle-même&nbsp;: la moitié «&nbsp;fond&nbsp;» reçoit la moitié «&nbsp;table&nbsp;» ainsi que le manche, la tête et tous les accessoires, qui se démontent sans un tour de vis&nbsp;! Cet ensemble se monte et se démonte en quelques minutes. Le tout se met dans une housse qui se porte sur le dos et se glisse dans la mallette qui roule et qui part en soute ou dans le train.</p>
+        <p style="margin:22px 0 8px;color:var(--titre)">Pour toute information sur les Suit-Bass&nbsp;:</p>
         <a class="btn" href="mailto:bzlutherie@proton.me?subject=Suit-Bass%20SB21">bzlutherie@proton.me</a>
         <p style="margin-top:18px;font-size:.9rem">N'hésitez pas à nous contacter pour une prise de rendez-vous afin d'essayer un instrument.</p>
       </div>
@@ -531,7 +576,7 @@ footer a:hover{color:var(--or-clair)}
         <button aria-expanded="false">Le positionnement de l'âme <span>+</span></button>
         <div><p>Un des paramètres qui influent sur le son et le confort du musicien.</p></div>
         <button aria-expanded="false">La conception du chevalet <span>+</span></button>
-        <div><p>Son ajustage, sa forme, sa taille : autant de paramètres qui influent sur le son et le confort du musicien.</p></div>
+        <div><p>Son ajustage, sa forme, sa taille&nbsp;: autant de paramètres qui influent sur le son et le confort du musicien.</p></div>
         <button aria-expanded="false">Réparations <span>+</span></button>
         <div><p>En cas de chute, de choc climatique ou d'accident, votre instrument nécessite une réparation dont nous nous occupons avec soin.</p></div>
         <button aria-expanded="false">Entretien <span>+</span></button>
@@ -557,12 +602,12 @@ footer a:hover{color:var(--or-clair)}
     </div>
     <div class="timeline" id="tline"><div class="fill" id="tfill"></div>
       <div class="tl reveal"><b>1982</b><p>Ouverture de l'atelier de Saint-Étienne.</p></div>
-      <div class="tl reveal"><b>Premiers instruments</b><p>Sa première contrebasse est réalisée pour le soliste de l'Opéra de Paris ; suivent de nombreux instruments du quatuor pour des solistes internationaux.</p></div>
-      <div class="tl reveal"><b>La famille 21</b><p>Les instruments pour le 21<sup>e</sup> siècle : contrebasses B21 et C21, puis cello 21, alto A21 et violon V21.</p></div>
+      <div class="tl reveal"><b>Premiers instruments</b><p>Sa première contrebasse est réalisée pour le soliste de l'Opéra de Paris&nbsp;; suivent de nombreux instruments du quatuor pour des solistes internationaux.</p></div>
+      <div class="tl reveal"><b>La famille 21</b><p>Les instruments pour le 21<sup>e</sup> siècle&nbsp;: contrebasses B21 et C21, puis cello 21, alto A21 et violon V21.</p></div>
       <div class="tl reveal"><b>2007</b><p>Ouverture de l'atelier de Paris.</p></div>
       <div class="tl reveal"><b>2016</b><p>Présentation de la Suit Bass au salon Musicora.</p></div>
       <div class="tl reveal"><b>Octobre 2020</b><p>Patrick Charton décède prématurément, en ayant toujours eu à cœur de former la nouvelle génération de luthiers et de leur transmettre généreusement son savoir.</p></div>
-      <div class="tl reveal"><b>Aujourd'hui</b><p>Lucie et Rachel s'occupent de l'atelier parisien ; Francesco effectue les réparations et entretiens d'instruments déposés à Saint-Étienne.</p></div>
+      <div class="tl reveal"><b>Aujourd'hui</b><p>Lucie et Rachel s'occupent de l'atelier parisien&nbsp;; Francesco effectue les réparations et entretiens d'instruments déposés à Saint-Étienne.</p></div>
     </div>
 
     <div class="team">
@@ -588,11 +633,11 @@ footer a:hover{color:var(--or-clair)}
 <section class="cta-band" id="contact">
   <div class="wrap reveal">
     <span class="eyebrow">Contact et horaires</span>
-    <h2>Un instrument à régler, à louer ou à essayer ?</h2>
+    <h2>Un instrument à régler, à louer ou à essayer&nbsp;?</h2>
     <p style="max-width:560px;margin:0 auto 28px;color:#ddd">Tous nos ateliers reçoivent uniquement sur rendez-vous. Choisissez le vôtre, le jour qui vous arrange, et votre demande part directement au bon atelier.</p>
     <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
       <a href="#location" class="btn">Prendre rendez-vous</a>
-      <a href="tel:+33477251272" class="btn ghost">Saint-Étienne · 04 77 25 12 72</a>
+      <a href="tel:+33477251272" class="btn ghost">Saint-Étienne · 04&nbsp;77&nbsp;25&nbsp;12&nbsp;72</a>
     </div>
   </div>
 </section>
@@ -602,11 +647,11 @@ footer a:hover{color:var(--or-clair)}
   <div class="wrap">
     <div class="f-grid">
       <div><img src="https://chartonluthier.fr/wp-content/uploads/2024/05/logo.png" alt="les Ateliers Charton" style="height:56px;width:auto;margin-bottom:12px"><p>Luthiers du quatuor et de la contrebasse.</p></div>
-      <div><h4>Saint-Étienne</h4><p>88 bis rue de la Sablière<br>42000 Saint-Étienne<br><a href="tel:+33477251272">04 77 25 12 72</a><br><a href="mailto:chartoons@wanadoo.fr">chartoons@wanadoo.fr</a><br>Du mardi au jeudi, sur rendez-vous</p></div>
-      <div><h4>Paris</h4><p>9 rue des Trois-Bornes<br>75011 Paris<br><a href="tel:+33143140316">01 43 14 03 16</a><br><a href="mailto:atelierchartonparis@gmail.com">atelierchartonparis@gmail.com</a><br>Du mardi au vendredi, 9h30 – 18h30</p></div>
-      <div><h4>Pont-à-Mousson</h4><p>8 rue du port<br>54700 Pont-à-Mousson<br><a href="mailto:atelierchartonpam@gmail.com">atelierchartonpam@gmail.com</a><br>Jeudi et vendredi, 8h30 – 17h30</p></div>
+      <div><h4>Saint-Étienne</h4><p>88 bis rue de la Sablière<br>42000 Saint-Étienne<br><a href="tel:+33477251272">04&nbsp;77&nbsp;25&nbsp;12&nbsp;72</a><br><a href="mailto:chartoons@wanadoo.fr">chartoons@wanadoo.fr</a><br>Du mardi au jeudi, sur rendez-vous</p></div>
+      <div><h4>Paris</h4><p>9 rue des Trois-Bornes<br>75011 Paris<br><a href="tel:+33143140316">01&nbsp;43&nbsp;14&nbsp;03&nbsp;16</a><br><a href="mailto:atelierchartonparis@gmail.com">atelierchartonparis@gmail.com</a><br>Du mardi au vendredi, 9h30&nbsp;–&#8288;&nbsp;18h30</p></div>
+      <div><h4>Pont-à-Mousson</h4><p>8 rue du port<br>54700 Pont-à-Mousson<br><a href="mailto:atelierchartonpam@gmail.com">atelierchartonpam@gmail.com</a><br>Jeudi et vendredi, 8h30&nbsp;–&#8288;&nbsp;17h30</p></div>
     </div>
-    <p class="mention">Maquette de démonstration non contractuelle, réalisée à partir du site actuel chartonluthier.fr. Toutes les photos, textes, tarifs de location et coordonnées proviennent du site actuel des Ateliers Patrick Charton ; aucune photo d'illustration extérieure n'a été ajoutée. Couleurs (noir, blanc, or du menu) et polices (Fraunces, Kaisei Decol) reprises du site actuel. Tarifs indicatifs, à confirmer par l'atelier. Le formulaire de rendez-vous ouvre la messagerie du visiteur avec une demande pré-remplie, adressée à l'atelier choisi.</p>
+    <p class="mention">Maquette de démonstration non contractuelle, réalisée à partir du site actuel chartonluthier.fr. Toutes les photos, textes, tarifs de location et coordonnées proviennent du site actuel des Ateliers Patrick Charton&nbsp;; aucune photo d'illustration extérieure n'a été ajoutée. Couleurs (noir, blanc, or du menu) et polices (Fraunces, Kaisei Decol) reprises du site actuel. Tarifs indicatifs, à confirmer par l'atelier. Le formulaire de rendez-vous ouvre la messagerie du visiteur avec une demande pré-remplie, adressée à l'atelier choisi.</p>
   </div>
 </footer>
 
@@ -668,13 +713,13 @@ $$('.at .go').forEach(b=>b.onclick=()=>{selAt(b.dataset.at);$('#location').scrol
 /* Outil location */
 const PRIX={va:{n:'Violon / alto',m:15,a:25},vc:{n:'Violoncelle',m:25,a:30},cb:{n:'Contrebasse',m:44,a:35}};
 const S={mode:'long',inst:'va',duree:12,at:'se',jour:null,cordes:'Cordes acier',cell:false,modele:$('#tModele').value};
-const eur=n=>n.toLocaleString('fr-FR')+' €';
+const eur=n=>n.toLocaleString('fr-FR')+' €';
 function animNum(el,to){const from=+el.textContent||0,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/450);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function render(){
   const p=PRIX[S.inst],ans=Math.ceil(S.duree/12),loy=p.m*S.duree,ass=p.a*ans;
   animNum($('#rMois'),p.m);
   $('#rInst').textContent=p.n;$('#rDuree').textContent=S.duree+' mois';$('#dureeOut').textContent=S.duree+' mois';
-  $('#rLoyers').textContent=eur(loy);$('#rAss').textContent=eur(ass)+(ans>1?` (${ans} × ${p.a} €)`:'');$('#rTotal').textContent=eur(loy+ass);
+  $('#rLoyers').textContent=eur(loy);$('#rAss').textContent=eur(ass)+(ans>1?` (${ans} × ${p.a} €)`:'');$('#rTotal').textContent=eur(loy+ass);
   $('#rModele').textContent=S.modele;$('#rCordes').textContent=S.cordes;$('#rCell').textContent=S.cell?'Oui (tarif sur demande)':'Non';
   $('#rAt').textContent=AT[S.at].nom;
   $('#rJour').textContent=S.jour?fmt(S.jour):'—';
@@ -703,7 +748,7 @@ $$('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 $$('[data-pick]').forEach(b=>b.onclick=()=>{setMode('temp');$('#tModele').value=b.dataset.pick;S.modele=b.dataset.pick;render();$('#location').scrollIntoView({behavior:'smooth'})});
 $('#send').onclick=()=>{
   const a=AT[S.at],p=PRIX[S.inst];let L=[];
-  if(S.mode==='long'){L.push('Demande de location longue durée','Instrument : '+p.n,'Durée envisagée : '+S.duree+' mois','Estimation : '+p.m+' € / mois + '+p.a+' € d\'assurance annuelle');if($('#taille').value)L.push('Taille souhaitée : '+$('#taille').value)}
+  if(S.mode==='long'){L.push('Demande de location longue durée','Instrument : '+p.n,'Durée envisagée : '+S.duree+' mois','Estimation : '+p.m+' € / mois + '+p.a+' € d\'assurance annuelle');if($('#taille').value)L.push('Taille souhaitée : '+$('#taille').value)}
   else{L.push('Demande de location temporaire','Modèle : '+S.modele,S.cordes,'Cellule : '+(S.cell?'oui':'non'));if($('#tDates').value)L.push('Dates : '+$('#tDates').value)}
   L.push('Atelier : '+a.nom,'Jour souhaité pour le rendez-vous : '+(S.jour?fmt(S.jour):'à convenir'),'','Nom : '+($('#nom').value||''),'Téléphone : '+($('#tel').value||''));
   if($('#msg').value)L.push('',$('#msg').value);

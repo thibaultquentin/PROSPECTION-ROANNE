@@ -236,6 +236,11 @@ h2{font-size:clamp(2rem,1.5rem + 2vw,3.2rem);margin:.5rem 0 1rem;font-weight:300
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3rem)}
 .bloc{background:#fff;border-radius:24px;padding:clamp(1.4rem,3vw,2.2rem);color:var(--encre)}
 .bloc h3{font-size:1.4rem;margin-bottom:.8rem}
+.fond-violet .fiche h3,.fond-violet .bloc h3{color:var(--violet)}
+.fond-violet .bloc .btn-plein{background:var(--violet);color:#fff;border-color:var(--violet)}
+.fond-violet .bloc .btn-plein:hover{background:var(--violet-fonce);border-color:var(--violet-fonce)}
+.fond-violet .bloc .btn-ligne{color:var(--violet);border-color:var(--violet)}
+.fond-violet .bloc .btn-ligne:hover{background:var(--violet);color:#fff}
 .bloc p{margin-bottom:.8rem}
 .horaires{width:100%;border-collapse:collapse;font-size:.95rem}
 .horaires td{padding:.5rem 0;border-bottom:1px solid var(--brume)}
@@ -267,6 +272,10 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
   .rv{opacity:1;transform:none}
   .mot{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#artisanes,#contact,#projet{scroll-margin-top:76px}
+/* la légende ne passe plus sous la petite photo */
+.mosaique .m1 figcaption{top:.7rem;bottom:auto}
 </style>
 <script type="application/ld+json">
 {
@@ -286,6 +295,42 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
   ],
   "sameAs":["https://www.facebook.com/atelierbijoucreatif/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -318,7 +363,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
       <p class="lead rv d1">Des collections de bijoux artisanaux imaginés et conçus sur place, qui suivent l'Histoire de Chalon-sur-Saône et de la Bourgogne. Créations, transformations, enfilages et réparations dans nos deux ateliers, rue aux Fèvres.</p>
       <div class="ctas rv d2">
         <a class="btn btn-plein mag" href="#projet">Préparer mon projet ✦</a>
-        <a class="btn btn-ligne mag" href="tel:+33385481532">03 85 48 15 32</a>
+        <a class="btn btn-ligne mag" href="tel:+33385481532">03&nbsp;85&nbsp;48&nbsp;15&nbsp;32</a>
       </div>
       <div class="infos-rapides rv d3">
         <span><span class="dot" id="dot"></span><b id="etat">Horaires</b> <span id="etat-detail"></span></span>
@@ -338,12 +383,12 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
   <div class="wrap">
     <div class="entete rv">
       <span class="surtitre">Savoir-faire &amp; Histoire</span>
-      <h2>35 ans à Chalon-sur-Saône, <em>en or 750/000</em></h2>
-      <p>En partenariat avec le Musée Vivant Denon ou fruits de nos envies, les collections « Savoir-faire &amp; Histoire » sont toujours issues de nombreuses recherches historiques et architecturales. Des mois de travail donnent naissance à des bijoux originaux, souvent fabriqués en exemplaires uniques — exceptionnellement en argent 925/000.</p>
+      <h2>35&nbsp;ans à Chalon-sur-Saône, <em>en or 750/000</em></h2>
+      <p>En partenariat avec le Musée Vivant Denon ou fruits de nos envies, les collections «&nbsp;Savoir-faire &amp; Histoire&nbsp;» sont toujours issues de nombreuses recherches historiques et architecturales. Des mois de travail donnent naissance à des bijoux originaux, souvent fabriqués en exemplaires uniques — exceptionnellement en argent 925/000.</p>
     </div>
     <div class="collections" id="collections-piste">
-      <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_a9cea4d7004943529ba55d74949005f2~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bague de la collection Savoir-faire et Histoire"></div><div class="txt"><h3>35 ans à Chalon-sur-Saône</h3><p>La collection anniversaire, dessinée à l'atelier.</p></div></article>
-      <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_37e0fcd92aa749eab005aa3862548a0b~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bijou de la collection Chalon, capitale du royaume de Burgondie"></div><div class="txt"><h3>Chalon : capitale du royaume de Burgondie</h3><p>Quand la ville était au cœur d'un royaume.</p></div></article>
+      <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_a9cea4d7004943529ba55d74949005f2~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bague de la collection Savoir-faire et Histoire"></div><div class="txt"><h3>35&nbsp;ans à Chalon-sur-Saône</h3><p>La collection anniversaire, dessinée à l'atelier.</p></div></article>
+      <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_37e0fcd92aa749eab005aa3862548a0b~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bijou de la collection Chalon, capitale du royaume de Burgondie"></div><div class="txt"><h3>Chalon&nbsp;: capitale du royaume de Burgondie</h3><p>Quand la ville était au cœur d'un royaume.</p></div></article>
       <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_09b4910f57f645a1bb621cad28d8c13c~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bague or et rubis de la collection Marie de Bourgogne"></div><div class="txt"><h3>Marie de Bourgogne</h3><p>Or 750/000 et pierre centrale.</p></div></article>
       <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_ca657b14018f47babcf8c6ad5149ff51~mv2.jpeg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bagues de la collection Isabelle de Portugal"></div><div class="txt"><h3>Isabelle de Portugal</h3><p>Des anneaux fins qui se portent ensemble.</p></div></article>
       <article class="carte-col"><div class="img"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_1145b7add5ee49e7be0b742b8526ffbc~mv2.jpg/v1/fit/w_700,h_700,q_85/a.jpg" alt="Bague de la collection Le Triomphe de Cupidon"></div><div class="txt"><h3>Le Triomphe de Cupidon</h3><p>Une collection autour d'une œuvre et de ses détails.</p></div></article>
@@ -368,7 +413,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
     </div>
     <div class="services">
       <article class="service rv"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_cfadf328accd47b782a68e34b5eedeff~mv2.jpg/v1/fit/w_400,h_400,q_85/a.jpg" alt="Bague tourmalines"><div><h3>CRÉATIONS</h3><p>Bagues de fiançailles, alliances, médailles ou gourmettes de baptême, chevalières… Des bijoux uniques en or 750/000.</p><a href="#projet" data-projet="creation">Préparer une création →</a></div></article>
-      <article class="service rv d1"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_f4bd10c8e3a241098eb3df034a0be5d5~mv2.jpg/v1/fit/w_400,h_400,q_85/a.jpg" alt="Bagues or 18 carats réalisées à partir d'une médaille et d'alliances familiales"><div><h3>TRANSFORMATIONS</h3><p>Vous tenez à votre bijou mais son style ne vous correspond plus ? À partir de l'un de vos bijoux, nous réalisons une création unique et modernisée.</p><a href="#projet" data-projet="transformation">Transformer un bijou →</a></div></article>
+      <article class="service rv d1"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_f4bd10c8e3a241098eb3df034a0be5d5~mv2.jpg/v1/fit/w_400,h_400,q_85/a.jpg" alt="Bagues or 18 carats réalisées à partir d'une médaille et d'alliances familiales"><div><h3>TRANSFORMATIONS</h3><p>Vous tenez à votre bijou mais son style ne vous correspond plus&nbsp;? À partir de l'un de vos bijoux, nous réalisons une création unique et modernisée.</p><a href="#projet" data-projet="transformation">Transformer un bijou →</a></div></article>
       <article class="service rv"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_947a8d8c32634c1bb39733d2d0c53ae6~mv2.jpg/v1/fit/w_400,h_400,q_85/a.jpg" alt="Collier argent doré et pierre de lune enfilé à l'atelier"><div><h3>ENFILAGES</h3><p>Avec notre sélection de pierres naturelles, des colliers, bracelets et boucles d'oreilles montés sur argent 925/000, argent doré ou or 750/000.</p><a href="#projet" data-projet="enfilage">Composer une parure →</a></div></article>
       <article class="service rv d1"><img loading="lazy" src="https://static.wixstatic.com/media/ec528e_d08a50b5ffba4a8c9a26ad9229fa0c8b~mv2.jpg/v1/fit/w_400,h_400,q_85/a.jpg" alt="Réparation d'un bijou à l'établi"><div><h3>RÉPARATIONS</h3><p>Mettre à taille, redresser les corps abîmés, sertir des pierres, changer les fermoirs, ré-enfiler, coller, percer et polir des pierres naturelles.</p><a href="#projet" data-projet="reparation">Décrire une réparation →</a></div></article>
     </div>
@@ -380,13 +425,13 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
     <div class="entete rv">
       <span class="surtitre">Votre projet</span>
       <h2>Préparez votre visite <em>en quatre questions</em></h2>
-      <p style="color:var(--lavande)">Décrivez votre idée avant de passer à l'atelier : l'équipe reçoit une fiche claire et peut vous conseiller dès votre premier échange.</p>
+      <p style="color:var(--lavande)">Décrivez votre idée avant de passer à l'atelier&nbsp;: l'équipe reçoit une fiche claire et peut vous conseiller dès votre premier échange.</p>
     </div>
     <div class="atelier">
       <div class="panneau">
         <div class="etapes-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="etape active" data-e="1">
-          <h3>Que souhaitez-vous faire ?</h3>
+          <h3>Que souhaitez-vous faire&nbsp;?</h3>
           <p class="aide">Étape 1 sur 4</p>
           <div class="choix" data-champ="type">
             <button data-v="creation" aria-pressed="false">Une création<small>Bijou unique imaginé avec vous</small></button>
@@ -397,7 +442,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
           </div>
         </div>
         <div class="etape" data-e="2">
-          <h3>Pour quel bijou ?</h3>
+          <h3>Pour quel bijou&nbsp;?</h3>
           <p class="aide">Étape 2 sur 4</p>
           <div class="choix" data-champ="bijou">
             <button data-v="Bague" aria-pressed="false">Bague</button>
@@ -432,7 +477,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
             <button data-v="Argent doré" aria-pressed="false">Argent doré</button>
             <button data-v="À définir ensemble" aria-pressed="false">À définir ensemble</button>
           </div>
-          <p class="sous-titre">Une pierre en tête ? <span style="text-transform:none;letter-spacing:0;font-weight:400">(plus de 120 sortes à l'atelier)</span></p>
+          <p class="sous-titre">Une pierre en tête&nbsp;? <span style="text-transform:none;letter-spacing:0;font-weight:400">(plus de 120 sortes à l'atelier)</span></p>
           <div class="pierres" data-champ="pierre" id="pierres"></div>
         </div>
         <div class="etape" data-e="4">
@@ -440,7 +485,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
           <p class="aide">Étape 4 sur 4</p>
           <div class="champ"><label for="nom">Prénom et nom</label><input id="nom" autocomplete="name" placeholder="Votre nom"></div>
           <div class="champ"><label for="tel">Téléphone ou e-mail</label><input id="tel" autocomplete="tel" placeholder="Pour vous recontacter"></div>
-          <div class="champ"><label for="occasion">Une date à tenir ?</label>
+          <div class="champ"><label for="occasion">Une date à tenir&nbsp;?</label>
             <select id="occasion"><option value="">Pas de date particulière</option><option>Fiançailles</option><option>Mariage</option><option>Baptême</option><option>Anniversaire</option><option>Noël</option><option>Autre occasion</option></select></div>
           <div class="champ"><label for="msg">Votre idée, en quelques mots</label><textarea id="msg" placeholder="Ex. : refaire une bague à partir de l'alliance de ma grand-mère…"></textarea></div>
         </div>
@@ -472,7 +517,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
         </dl>
         <div class="actions">
           <a class="btn btn-plein" id="envoyer" href="#">Envoyer à l'atelier</a>
-          <a class="btn btn-ligne" href="tel:+33385481532">Appeler le 03 85 48 15 32</a>
+          <a class="btn btn-ligne" href="tel:+33385481532">Appeler le 03&nbsp;85&nbsp;48&nbsp;15&nbsp;32</a>
         </div>
         <p class="note">Le devis est gratuit et se fait à l'atelier, après avoir vu le bijou ou la pierre. Aucun prix n'est affiché ici.</p>
       </aside>
@@ -484,9 +529,9 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
   <div class="wrap titrage">
     <div class="rv">
       <span class="surtitre">Le titrage de votre or</span>
-      <h2>Que veut dire <em>750/000</em> ?</h2>
-      <p>Le titrage indique la part d'or pur dans l'alliage, en millièmes. Un bijou en or 750/000 — 18 carats — contient 75 % d'or pur. C'est le titre que nous utilisons pour nos créations : plus d'or, c'est un bijou qui garde sa couleur et sa valeur dans le temps.</p>
-      <p style="margin-top:1rem;color:var(--gris)">Nous en parlons plus longuement sur notre blog : « L'or et ses titrages : comment ne pas se faire avoir et avoir le bijou le plus durable possible ».</p>
+      <h2>Que veut dire <em>750/000</em>&nbsp;?</h2>
+      <p>Le titrage indique la part d'or pur dans l'alliage, en millièmes. Un bijou en or 750/000 — 18 carats — contient 75&nbsp;% d'or pur. C'est le titre que nous utilisons pour nos créations&nbsp;: plus d'or, c'est un bijou qui garde sa couleur et sa valeur dans le temps.</p>
+      <p style="margin-top:1rem;color:var(--gris)">Nous en parlons plus longuement sur notre blog&nbsp;: «&nbsp;L'or et ses titrages&nbsp;: comment ne pas se faire avoir et avoir le bijou le plus durable possible&nbsp;».</p>
     </div>
     <div class="jauge rv d1">
       <div class="onglets" role="group" aria-label="Choisir un titrage">
@@ -495,8 +540,8 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
         <button data-t="750" aria-pressed="true">750</button>
       </div>
       <div class="barre"><span id="barre-or" style="width:75%"></span></div>
-      <div class="chiffre" id="t-chiffre">75 % d'or pur</div>
-      <p id="t-texte">Or 750/000, soit 18 carats : le titre de nos créations.</p>
+      <div class="chiffre" id="t-chiffre">75&nbsp;% d'or pur</div>
+      <p id="t-texte">Or 750/000, soit 18 carats&nbsp;: le titre de nos créations.</p>
     </div>
   </div>
 </section>
@@ -507,7 +552,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
     <div class="rv d1">
       <span class="surtitre">Et plus encore…</span>
       <h2>Les <em>Émaux bressans</em></h2>
-      <p>Fabriqués par le dernier émailleur bressan à Bourg-en-Bresse, entreprise du patrimoine vivant. À découvrir à l'atelier, à côté de notre sélection argent 925/000 et pierres naturelles : bagues, boucles d'oreilles, pendentifs, chaînes, colliers d'ambre pour bébés, bracelets… et des pierres facettées, en cabochon ou roulées.</p>
+      <p>Fabriqués par le dernier émailleur bressan à Bourg-en-Bresse, entreprise du patrimoine vivant. À découvrir à l'atelier, à côté de notre sélection argent 925/000 et pierres naturelles&nbsp;: bagues, boucles d'oreilles, pendentifs, chaînes, colliers d'ambre pour bébés, bracelets… et des pierres facettées, en cabochon ou roulées.</p>
       <a class="btn btn-ligne" style="margin-top:1.4rem" href="#contact">Venir les voir</a>
     </div>
   </div>
@@ -520,7 +565,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
       <span class="surtitre">Qui sommes-nous</span>
       <div class="compteur"><span data-compte="35">0</span> ans</div>
       <h2 style="margin-top:.4rem">rue aux Fèvres, <em>à votre écoute</em></h2>
-      <p>À Chalon-sur-Saône depuis plus de 35 ans, artisanes bijoutières-joaillières inscrites à la Chambre des Métiers et de l'Artisanat. Des bijoux pour femmes, hommes et enfants, et un service de recyclage d'or pour créer de nouveaux bijoux en or 750/000 : une reprise en compte-poids qui conduit à un bijou créé à partir d'or retraité.</p>
+      <p>À Chalon-sur-Saône depuis plus de 35&nbsp;ans, artisanes bijoutières-joaillières inscrites à la Chambre des Métiers et de l'Artisanat. Des bijoux pour femmes, hommes et enfants, et un service de recyclage d'or pour créer de nouveaux bijoux en or 750/000&nbsp;: une reprise en compte-poids qui conduit à un bijou créé à partir d'or retraité.</p>
       <p style="margin-top:.8rem;color:var(--gris)">Dessin technique, travail de la cire, serti… les étapes se déroulent dans notre magasin. Quand d'autres métiers interviennent, nous préférons choisir des ateliers d'artisans français.</p>
       <div class="valeurs"><div>Artisanat français</div><div>Bijoux durables</div><div>Fabrication main</div><div>Éthique</div></div>
     </div>
@@ -546,7 +591,7 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
       <div class="bloc rv">
         <h3>L'atelier</h3>
         <p>32 rue aux Fèvres<br>71100 Chalon-sur-Saône<br><span style="color:var(--gris)">(rue piétonne, à côté du Théâtre Piccolo)</span></p>
-        <p><a href="tel:+33385481532"><b>03 85 48 15 32</b></a><br><a href="mailto:bijoucreatif2@gmail.com">bijoucreatif2@gmail.com</a></p>
+        <p><a href="tel:+33385481532"><b>03&nbsp;85&nbsp;48&nbsp;15&nbsp;32</b></a><br><a href="mailto:bijoucreatif2@gmail.com">bijoucreatif2@gmail.com</a></p>
         <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
           <a class="btn btn-plein" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Atelier+Bijou+Cr%C3%A9atif+32+rue+aux+F%C3%A8vres+71100+Chalon-sur-Sa%C3%B4ne">Itinéraire</a>
           <a class="btn btn-ligne" target="_blank" rel="noopener" href="https://www.facebook.com/atelierbijoucreatif/">Facebook</a>
@@ -556,11 +601,11 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
         <h3>Horaires</h3>
         <table class="horaires" id="horaires">
           <tr data-j="1"><td>Lundi</td><td>Fermé</td></tr>
-          <tr data-j="2"><td>Mardi</td><td>10h–12h30 · 14h–19h</td></tr>
-          <tr data-j="3"><td>Mercredi</td><td>10h–12h30 · 14h–19h</td></tr>
-          <tr data-j="4"><td>Jeudi</td><td>10h–12h30 · 14h–19h</td></tr>
-          <tr data-j="5"><td>Vendredi</td><td>10h–12h30 · 14h–19h</td></tr>
-          <tr data-j="6"><td>Samedi</td><td>10h–12h30 · 14h–19h</td></tr>
+          <tr data-j="2"><td>Mardi</td><td>10h–&#8288;12h30 · 14h–&#8288;19h</td></tr>
+          <tr data-j="3"><td>Mercredi</td><td>10h–&#8288;12h30 · 14h–&#8288;19h</td></tr>
+          <tr data-j="4"><td>Jeudi</td><td>10h–&#8288;12h30 · 14h–&#8288;19h</td></tr>
+          <tr data-j="5"><td>Vendredi</td><td>10h–&#8288;12h30 · 14h–&#8288;19h</td></tr>
+          <tr data-j="6"><td>Samedi</td><td>10h–&#8288;12h30 · 14h–&#8288;19h</td></tr>
           <tr data-j="0"><td>Dimanche</td><td>Fermé</td></tr>
         </table>
       </div>
@@ -572,10 +617,10 @@ footer .mention{margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255
 <footer>
   <div class="wrap">
     <div class="ligne">
-      <div><b style="color:#fff">Atelier Bijou Créatif</b> — SARL AB Créatif<br>32 rue aux Fèvres, 71100 Chalon-sur-Saône · 03 85 48 15 32</div>
+      <div><b style="color:#fff">Atelier Bijou Créatif</b> — SARL AB Créatif<br>32 rue aux Fèvres, 71100 Chalon-sur-Saône · 03&nbsp;85&nbsp;48&nbsp;15&nbsp;32</div>
       <div><a href="#accueil">Haut de page ↑</a></div>
     </div>
-    <p class="mention">Maquette de démonstration, non contractuelle. Textes repris du site actuel de l'Atelier Bijou Créatif ; toutes les photos proviennent de son site (aucune photo d'illustration). Couleurs relevées dans le thème du site actuel ; polices approchées, ajustables. L'outil « Votre projet » prépare un message pour l'atelier : aucun prix n'y est calculé.</p>
+    <p class="mention">Maquette de démonstration, non contractuelle. Textes repris du site actuel de l'Atelier Bijou Créatif&nbsp;; toutes les photos proviennent de son site (aucune photo d'illustration). Couleurs relevées dans le thème du site actuel&nbsp;; polices approchées, ajustables. L'outil «&nbsp;Votre projet&nbsp;» prépare un message pour l'atelier&nbsp;: aucun prix n'y est calculé.</p>
   </div>
 </footer>
 

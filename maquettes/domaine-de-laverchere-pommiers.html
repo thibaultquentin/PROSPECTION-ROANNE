@@ -252,7 +252,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
 .barre-mobile{display:none}
 
 @media (max-width:980px){
-  nav.menu{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:var(--vert-nuit);flex-direction:column;align-items:flex-start;padding:6rem 2rem;transform:translateX(100%);transition:transform .4s var(--ease);z-index:40}
+  nav.menu{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:var(--vert-nuit);flex-direction:column;align-items:flex-start;padding:6rem 2rem;transform:translateX(100%);transition:transform .4s var(--ease);z-index:40}
   nav.menu.ouvert{transform:none}
   .burger{display:block;z-index:50}
   .hebs,.ferme .grille,.outil,.acces,.contact,footer .wrap{grid-template-columns:1fr}
@@ -276,7 +276,62 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
 }
+nav.menu a.btn{padding:.7rem 1.25rem}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#acces,#contact{scroll-margin-top:78px}
+/* le prix et son € restent ensemble */
+.prix b{white-space:nowrap}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:0;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(19,38,29,.45) 38%,rgba(19,38,29,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(19,38,29,.45)}}
+.hero p.chapo{font-weight:400;opacity:1}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie button span{opacity:1;transform:none}
+}
+/* titre sur trois lignes au lieu de six : les boutons tiennent dans le premier écran sur ordinateur */
+@media (min-width:900px){.hero h1{max-width:none}}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.compteur,.trajet{gap:6px 14px}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -305,7 +360,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
       <p class="chapo">Cinq chambres, une grande cour intérieure, des animaux, et au petit-déjeuner comme au dîner des produits de la ferme et des producteurs locaux. Sur le chemin de Saint-Jacques-de-Compostelle.</p>
       <div class="actions">
         <a href="#sejour" class="btn or">Composer mon séjour</a>
-        <a href="tel:+33643724166" class="btn ghost">06 43 72 41 66</a>
+        <a href="tel:+33643724166" class="btn ghost">06&nbsp;43&nbsp;72&nbsp;41&nbsp;66</a>
       </div>
       <div class="puces" aria-label="En bref">
         <span>Ouvert toute l'année</span><span>Jusqu'à 15 personnes</span><span>Table d'hôtes</span><span>Wi-Fi &amp; parking privé</span>
@@ -315,7 +370,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
 
   <div class="chiffres">
     <div class="wrap">
-      <div class="chiffre reveal"><b data-compte="5">0</b><span>chambres de 20 à 25 m²</span></div>
+      <div class="chiffre reveal"><b data-compte="5">0</b><span>chambres de 20 à 25&nbsp;m²</span></div>
       <div class="chiffre reveal d1"><b data-compte="15">0</b><span>couchages dans le gîte entier</span></div>
       <div class="chiffre reveal d2"><b data-compte="5">0</b><span>minutes de l'autoroute A89</span></div>
       <div class="chiffre reveal d3"><b data-compte="365">0</b><span>jours par an, ouvert tous les jours</span></div>
@@ -327,7 +382,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
       <div class="entete reveal">
         <p class="surtitre">Notre hébergement</p>
         <h2>Chambres d'hôtes ou gîte entier, à la ferme dans le Forez</h2>
-        <p>Le décor est très chaleureux : une ferme rénovée par nos soins, idéale pour des vacances en famille, des retrouvailles entre amis ou une étape sur le chemin de Compostelle.</p>
+        <p>Le décor est très chaleureux&nbsp;: une ferme rénovée par nos soins, idéale pour des vacances en famille, des retrouvailles entre amis ou une étape sur le chemin de Compostelle.</p>
       </div>
       <div class="hebs">
         <article class="carte reveal">
@@ -335,12 +390,12 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
           <div class="corps">
             <h3>Les chambres d'hôtes</h3>
             <ul>
-              <li>5 chambres de 20 et 25 m² pour 2 personnes</li>
+              <li>5 chambres de 20 et 25&nbsp;m² pour 2 personnes</li>
               <li>Chambre familiale avec 2 enfants</li>
               <li>Repas du soir en table d'hôtes</li>
               <li>Lit bébé, chaise et baignoire bébé</li>
             </ul>
-            <div class="prix"><small>la nuit, 2 personnes</small><b>89 €</b></div>
+            <div class="prix"><small>la nuit, 2 personnes</small><b>89&nbsp;€</b></div>
           </div>
         </article>
         <article class="carte reveal d1">
@@ -350,18 +405,18 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
             <ul>
               <li>15 couchages, 5 chambres, 3 salles de bains</li>
               <li>Grande pièce à vivre avec cuisine équipée</li>
-              <li>Cour fermée et abri extérieur de 60 m² avec barbecue plancha</li>
+              <li>Cour fermée et abri extérieur de 60&nbsp;m² avec barbecue plancha</li>
               <li>Ménage, draps et serviettes compris</li>
             </ul>
-            <div class="prix"><small>la nuit · week-end 980 €</small><b>dès 450 €</b></div>
+            <div class="prix"><small>la nuit · week-end 980&nbsp;€</small><b>dès 450&nbsp;€</b></div>
           </div>
         </article>
       </div>
 
       <div class="galerie reveal" style="margin-top:2.4rem" aria-label="Photos des chambres">
-        <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/b4a30fa759acd3e1.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/b4a30fa759acd3e1.webp" alt="Chambre jaune éclairée le soir" loading="lazy"><span>Agrandir</span></button>
+        <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/b4a30fa759acd3e1.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/b4a30fa759acd3e1.webp" alt="Chambre jaune éclairée le soir" loading="lazy"><span>Une chambre</span></button>
         <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/1e60c38cb214ad45.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/1e60c38cb214ad45.webp" alt="Petit-déjeuner servi sur la grande table" loading="lazy"><span>Le petit-déjeuner</span></button>
-        <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121971/26d2d3e44477ec62.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121971/26d2d3e44477ec62.webp" alt="Chambre au linge à motifs triangles" loading="lazy"><span>Agrandir</span></button>
+        <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121971/26d2d3e44477ec62.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121971/26d2d3e44477ec62.webp" alt="Chambre au linge à motifs triangles" loading="lazy"><span>Une chambre</span></button>
         <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121971/a6a092fa50730a07.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121971/a6a092fa50730a07.webp" alt="Allée bordée d'arbres menant au domaine" loading="lazy"><span>L'allée du domaine</span></button>
         <button data-src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/1c49f5af409ac625.webp"><img src="https://cdn.iris-etourism.io/media/ot_roannais_tourisme/5121926/1c49f5af409ac625.webp" alt="Vieux pont de pierre aux alentours" loading="lazy"><span>Aux alentours</span></button>
       </div>
@@ -382,7 +437,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
         </div>
         <div class="engagements">
           <div class="eng reveal d1"><i aria-hidden="true">🌾</i><div><b>Domaine en agriculture biologique</b><p>Au petit-déjeuner et au dîner, des produits de qualité issus de la ferme et des producteurs locaux et bio.</p></div></div>
-          <div class="eng reveal d2"><i aria-hidden="true">🍽️</i><div><b>Table d'hôtes le soir</b><p>Repas du soir sur réservation, 29 € par personne.</p></div></div>
+          <div class="eng reveal d2"><i aria-hidden="true">🍽️</i><div><b>Table d'hôtes le soir</b><p>Repas du soir sur réservation, 29&nbsp;€ par personne.</p></div></div>
           <div class="eng reveal d3"><i aria-hidden="true">🐚</i><div><b>Étape sur le chemin de Compostelle</b><p>Le domaine se trouve sur le chemin de Saint-Jacques-de-Compostelle.</p></div></div>
         </div>
       </div>
@@ -395,7 +450,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
       <div class="entete reveal">
         <p class="surtitre">Composer mon séjour</p>
         <h2>Vos dates, votre formule, le prix tout de suite</h2>
-        <p>Choisissez entre une chambre et le gîte entier, indiquez vos dates et le nombre de personnes : l'estimation s'affiche aussitôt, et votre demande de disponibilité part déjà rédigée.</p>
+        <p>Choisissez entre une chambre et le gîte entier, indiquez vos dates et le nombre de personnes&nbsp;: l'estimation s'affiche aussitôt, et votre demande de disponibilité part déjà rédigée.</p>
       </div>
 
       <form class="outil" id="outil" onsubmit="return false">
@@ -403,9 +458,9 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
           <div class="etape">
             <div class="lab"><span class="num">1</span> Votre formule</div>
             <div class="formules">
-              <label><input type="radio" name="formule" value="chambre" checked><span class="f"><b>Chambre d'hôte</b><small>2 personnes · 89 €</small></span></label>
-              <label><input type="radio" name="formule" value="famille"><span class="f"><b>Chambre familiale</b><small>2 adultes + 2 enfants · 129 €</small></span></label>
-              <label><input type="radio" name="formule" value="gite"><span class="f"><b>Gîte entier</b><small>jusqu'à 15 pers. · 450 à 590 €</small></span></label>
+              <label><input type="radio" name="formule" value="chambre" checked><span class="f"><b>Chambre d'hôte</b><small>2 personnes · 89&nbsp;€</small></span></label>
+              <label><input type="radio" name="formule" value="famille"><span class="f"><b>Chambre familiale</b><small>2 adultes + 2 enfants · 129&nbsp;€</small></span></label>
+              <label><input type="radio" name="formule" value="gite"><span class="f"><b>Gîte entier</b><small>jusqu'à 15&nbsp;pers. · 450 à 590&nbsp;€</small></span></label>
             </div>
           </div>
 
@@ -421,12 +476,12 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
             <div class="lab"><span class="num">3</span> Vous serez</div>
             <div class="compteur"><span id="libChambres">Chambres</span><div class="ctl"><button type="button" data-cible="chambres" data-pas="-1" aria-label="Une chambre de moins">−</button><output id="chambres">1</output><button type="button" data-cible="chambres" data-pas="1" aria-label="Une chambre de plus">+</button></div></div>
             <div class="compteur"><span>Personnes au total</span><div class="ctl"><button type="button" data-cible="personnes" data-pas="-1" aria-label="Une personne de moins">−</button><output id="personnes">2</output><button type="button" data-cible="personnes" data-pas="1" aria-label="Une personne de plus">+</button></div></div>
-            <div class="compteur" id="blocAppoint"><span>Enfants 3-17 ans en lit d'appoint</span><div class="ctl"><button type="button" data-cible="appoint" data-pas="-1" aria-label="Un lit d'appoint de moins">−</button><output id="appoint">0</output><button type="button" data-cible="appoint" data-pas="1" aria-label="Un lit d'appoint de plus">+</button></div></div>
+            <div class="compteur" id="blocAppoint"><span>Enfants 3-17&nbsp;ans en lit d'appoint</span><div class="ctl"><button type="button" data-cible="appoint" data-pas="-1" aria-label="Un lit d'appoint de moins">−</button><output id="appoint">0</output><button type="button" data-cible="appoint" data-pas="1" aria-label="Un lit d'appoint de plus">+</button></div></div>
           </div>
 
           <div class="etape" id="blocTable">
             <div class="lab"><span class="num">4</span> Le soir</div>
-            <label class="option"><input type="checkbox" id="table"> Dîner en table d'hôtes chaque soir (29 € / personne)</label>
+            <label class="option"><input type="checkbox" id="table"> Dîner en table d'hôtes chaque soir (29&nbsp;€ / personne)</label>
           </div>
         </div>
 
@@ -452,7 +507,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
       </div>
       <div class="avis">
         <blockquote class="citation reveal"><p>Repas du soir et petit déjeuner avec des produits de la ferme, copieux, et excellents. Chambre très spacieuse. Très bon couchage, équipements très récents.</p><p class="source">Avis publié sur le site du domaine</p></blockquote>
-        <blockquote class="citation reveal d1"><p>Accueil très sympa, excellent petit déjeuner, produits locaux et viande bio Loire. Chambres spacieuses propres, literie confortable, salle de bains parfaite, des espaces communs très agréables, qualité/prix parfait. Gîte à recommander !</p><p class="source">Avis publié sur le site du domaine</p></blockquote>
+        <blockquote class="citation reveal d1"><p>Accueil très sympa, excellent petit déjeuner, produits locaux et viande bio Loire. Chambres spacieuses propres, literie confortable, salle de bains parfaite, des espaces communs très agréables, qualité/prix parfait. Gîte à recommander&nbsp;!</p><p class="source">Avis publié sur le site du domaine</p></blockquote>
         <blockquote class="citation reveal d2"><p>L'accueil fort sympathique. Les lieux extrêmement propres. La nourriture bio et le repos… Nous avons tellement bien dormi.</p><p class="source">Avis publié sur le site du domaine</p></blockquote>
       </div>
 
@@ -461,7 +516,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
         <div>
           <h2>Bénédicte <em>vous accueille</em></h2>
           <p style="margin:.8rem 0 1.2rem;max-width:56ch">Chacun trouvera les ingrédients d'une étape où convivialité, charme et calme se rassemblent pour se détendre et passer de bons moments en famille. Nous parlons français et anglais.</p>
-          <a href="#contact" class="btn">Venez nous rendre visite !</a>
+          <a href="#contact" class="btn">Venez nous rendre visite&nbsp;!</a>
         </div>
       </div>
     </div>
@@ -477,9 +532,9 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
       <div class="acces">
         <div class="trajets">
           <div class="trajet reveal"><b>De Saint-Étienne</b><span>A72, sortie 6 Feurs-Boën</span></div>
-          <div class="trajet reveal d1"><b>De Roanne ou Thiers</b><span>A72, sortie 5 Saint-Germain-Laval · Roanne à 39 km</span></div>
-          <div class="trajet reveal d2"><b>Autoroutes</b><span>A89 à 5 min · A72 à 10 min</span></div>
-          <div class="trajet reveal d3"><b>À découvrir</b><span>Bâtie d'Urfé, Écopôle du Forez, lac de Villerest, Chalmazel (40 min)</span></div>
+          <div class="trajet reveal d1"><b>De Roanne ou Thiers</b><span>A72, sortie 5 Saint-Germain-Laval · Roanne à 39&nbsp;km</span></div>
+          <div class="trajet reveal d2"><b>Autoroutes</b><span>A89 à 5&nbsp;min · A72 à 10&nbsp;min</span></div>
+          <div class="trajet reveal d3"><b>À découvrir</b><span>Bâtie d'Urfé, Écopôle du Forez, lac de Villerest, Chalmazel (40&nbsp;min)</span></div>
           <div class="trajet reveal"><b>GPS</b><span>45° 49′ 7.104 N – 4° 4′ 7.2948 E</span></div>
         </div>
         <div class="carte-geo reveal d1">
@@ -498,8 +553,8 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
           <p>Lieu-dit Laverchère, 38 route de la Verchère<br>42260 Pommiers-en-Forez</p>
         </div>
         <div class="coord">
-          <a href="tel:+33643724166">📞 06 43 72 41 66</a>
-          <a href="tel:+33477246298">☎️ 04 77 24 62 98</a>
+          <a href="tel:+33643724166">📞 06&nbsp;43&nbsp;72&nbsp;41&nbsp;66</a>
+          <a href="tel:+33477246298">☎️ 04&nbsp;77&nbsp;24&nbsp;62&nbsp;98</a>
           <a href="mailto:laverchere@laposte.net">✉️ laverchere@laposte.net</a>
         </div>
       </div>
@@ -516,7 +571,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
     <div>
       <p>Ouvert du 1er janvier au 31 décembre, tous les jours.<br>Wi-Fi gratuit · parking privé · matériel bébé.<br>Animaux acceptés dans le gîte, pas dans les chambres d'hôtes.</p>
     </div>
-    <p class="note-demo">Maquette de démonstration réalisée à partir des informations publiques du domaine (site actuel et fiches Roannais Tourisme mises à jour en mars 2026). Toutes les photos sont celles déjà publiées par le domaine ; logo, couleurs (vert, doré, beige) et polices (Arvo, Roboto) sont repris du site actuel. Les tarifs affichés et l'estimation sont indicatifs et non contractuels. Les trois avis sont ceux déjà publiés sur le site actuel.</p>
+    <p class="note-demo">Maquette de démonstration réalisée à partir des informations publiques du domaine (site actuel et fiches Roannais Tourisme mises à jour en mars 2026). Toutes les photos sont celles déjà publiées par le domaine&nbsp;; logo, couleurs (vert, doré, beige) et polices (Arvo, Roboto) sont repris du site actuel. Les tarifs affichés et l'estimation sont indicatifs et non contractuels. Les trois avis sont ceux déjà publiés sur le site actuel.</p>
   </div>
 </footer>
 
@@ -535,7 +590,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
     appoint: 20         // enfant 3-17 ans en lit d'appoint, par nuit
   };
   const $ = s => document.querySelector(s);
-  const euros = n => n.toLocaleString('fr-FR') + ' €';
+  const euros = n => n.toLocaleString('fr-FR') + ' €';
   const etat = { chambres: 1, personnes: 2, appoint: 0 }; let bloque = false;
 
   // En-tête qui se fixe
@@ -621,7 +676,7 @@ footer img{height:54px;width:auto;margin-bottom:1rem}
       lignes.push(['Petit-déjeuner', 'inclus']);
       if (f === 'chambre' && etat.appoint) { const p = etat.appoint * T.appoint * n; totalMin += p; totalMax += p; lignes.push([etat.appoint + ' lit' + (etat.appoint > 1 ? 's' : '') + ' d’appoint (3-17 ans)', euros(p)]); }
     }
-    if ($('#table').checked) { const r = etat.personnes * T.table * n; totalMin += r; totalMax += r; lignes.push(['Table d’hôtes · ' + etat.personnes + ' pers. × ' + n + ' soir' + (n > 1 ? 's' : ''), euros(r)]); }
+    if ($('#table').checked) { const r = etat.personnes * T.table * n; totalMin += r; totalMax += r; lignes.push(['Table d’hôtes · ' + etat.personnes + ' pers. × ' + n + ' soir' + (n > 1 ? 's' : ''), euros(r)]); }
     if (bloque && !gite) alerte = alerte || 'Capacité maximale atteinte : ajoutez une chambre ou passez au gîte entier.';
 
     $('#lignes').innerHTML = lignes.map(l => '<div class="ligne"><span>' + l[0] + '</span><span>' + l[1] + '</span></div>').join('');

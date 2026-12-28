@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Sicard Wine — Caviste et sommelier à Riom | Vins, champagnes, spiritueux</title>
 <meta name="description" content="Sicard Wine, cave à vin à Riom : vins bio et biodynamiques, vins d'Auvergne, champagnes de vignerons, spiritueux et bières auvergnates, choisis par un sommelier.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +88,7 @@ nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
 nav a:hover::after,nav a.actif::after{transform:scaleX(1);transform-origin:left}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer;width:44px;height:44px}
 @media(max-width:860px){
-  nav{position:fixed;inset:74px 0 auto 0;background:var(--nuit);max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+  nav{position:absolute;inset:100% 0 auto 0;background:var(--nuit);max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
   nav.ouvert{max-height:420px}
   nav ul{flex-direction:column;gap:0;padding:10px 16px 20px}
   nav li a{display:block;padding:12px 0;border-bottom:1px solid #444}
@@ -104,7 +105,7 @@ nav a:hover::after,nav a.actif::after{transform:scaleX(1);transform-origin:left}
 .kicker::before{content:"";width:42px;height:1px;background:var(--or)}
 .hero h1{font-size:clamp(3.4rem,2rem + 7vw,8.5rem);margin:14px 0 6px}
 .hero h1 .l{display:block;overflow:hidden}
-.hero h1 .l span{display:inline-block;transform:translateY(105%);animation:monte 1s var(--ease) forwards}
+.hero h1 .l span{display:inline-block;transform:translateY(135%);animation:monte 1s var(--ease) forwards}
 .hero h1 .l:nth-child(2) span{animation-delay:.15s;color:var(--or)}
 @keyframes monte{to{transform:none}}
 .hero p{max-width:620px;font-size:clamp(1rem,.9rem + .4vw,1.2rem);font-weight:300;opacity:0;animation:fondu 1s .6s forwards}
@@ -215,8 +216,8 @@ blockquote{font-family:var(--f-titre);font-size:clamp(1.8rem,1.2rem + 2vw,3rem);
 .horaires{list-style:none;margin-top:6px}
 .horaires li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--gris-clair)}
 .horaires li.auj{color:var(--vin);font-weight:700}
-.ouvert{display:inline-block;margin-top:12px;font-size:.85rem;padding:4px 10px;background:var(--gris-clair)}
-.ouvert.oui{background:#e3efe4;color:#255a2d}
+span.ouvert{display:inline-block;margin-top:12px;font-size:.85rem;padding:4px 10px;background:var(--gris-clair)}
+span.ouvert.oui{background:#e3efe4;color:#255a2d}
 .carte-map{width:100%;height:100%;min-height:320px;border:0;filter:grayscale(.6)}
 
 footer{background:var(--nuit);color:#bdbdbd;padding:46px 0 30px;font-size:.88rem}
@@ -233,7 +234,51 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
   body{padding-bottom:54px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .l span{transform:none}.hero p,.hero__cta,.hero__quote{opacity:1}.bout{transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#cave,#contact{scroll-margin-top:74px}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero__in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(20,20,20,.2) 38%,rgba(20,20,20,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero__in::before{background:rgba(20,20,20,.35)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.13em -.05em -.10em)}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -241,7 +286,7 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
 
 <div class="infos"><div class="wrap">
   <span>Cave à vin à Riom · 51 rue du Commerce</span>
-  <span>Du lundi au samedi : 10:00 – 19:00 · <a href="tel:+33621544316">06 21 54 43 16</a></span>
+  <span>Du lundi au samedi&nbsp;: 10:00 – 19:00 · <a href="tel:+33621544316">06&nbsp;21&nbsp;54&nbsp;43&nbsp;16</a></span>
 </div></div>
 
 <header class="nav" id="nav"><div class="wrap">
@@ -270,7 +315,7 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
       <a class="btn btn--ligne" href="#contact">Venir à la cave</a>
     </div>
   </div>
-  <p class="hero__quote">« En matière de vin, il faut savoir faire passer le plaisir avant le prestige. »<br>— Amaël Sicard</p>
+  <p class="hero__quote">«&nbsp;En matière de vin, il faut savoir faire passer le plaisir avant le prestige.&nbsp;»<br>— Amaël Sicard</p>
 </section>
 
 <section id="cave">
@@ -280,7 +325,7 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
     <div class="univers">
       <a class="carte rv" href="#coffret" tabindex="0">
         <img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/33367/Breuilly.jpg" alt="Bouteilles de Clos de Breuilly posées sur un tonneau" loading="lazy">
-        <div class="carte__t"><h3>Vins</h3><p>Rouges, rosés, blancs : des producteurs engagés, une gamme de vins auvergnats et un bon rapport qualité/prix/plaisir.</p></div>
+        <div class="carte__t"><h3>Vins</h3><p>Rouges, rosés, blancs&nbsp;: des producteurs engagés, une gamme de vins auvergnats et un bon rapport qualité/prix/plaisir.</p></div>
       </a>
       <a class="carte rv" href="#contact">
         <img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/33367/IMG_1776.jpg" alt="Armagnacs Laballe présentés sur un fût" loading="lazy">
@@ -288,11 +333,11 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
       </a>
       <a class="carte rv" href="#contact">
         <img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/33367/IMG_1778.jpg" alt="Bouteilles dans les vignes" loading="lazy">
-        <div class="carte__t"><h3>Champagnes</h3><p>Grandes maisons et champagnes de vignerons : Drappier, Taittinger, Brimoncourt, J.L Vergnon, Pierre Gerbais.</p></div>
+        <div class="carte__t"><h3>Champagnes</h3><p>Grandes maisons et champagnes de vignerons&nbsp;: Drappier, Taittinger, Brimoncourt, J.L Vergnon, Pierre Gerbais.</p></div>
       </a>
       <a class="carte rv" href="#contact">
         <img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/33367/scard-wine-img-3.jpg" alt="Intérieur de la cave Sicard Wine" loading="lazy">
-        <div class="carte__t"><h3>Bières</h3><p>Une sélection de bières locales d'Auvergne : Brasserie La Banne, Le Brasseur Arverne. Blondes, blanches, ambrées, cuivrées.</p></div>
+        <div class="carte__t"><h3>Bières</h3><p>Une sélection de bières locales d'Auvergne&nbsp;: Brasserie La Banne, Le Brasseur Arverne. Blondes, blanches, ambrées, cuivrées.</p></div>
       </a>
     </div>
   </div>
@@ -316,10 +361,10 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
         <div class="etape rv">
           <h3><i>1</i>Votre parcours</h3>
           <div class="formules" id="formules">
-            <button class="choix" data-f="rouge" aria-pressed="true"><b>Tous en Rouge !</b><span>30 €, 40 € ou 50 €</span></button>
-            <button class="choix" data-f="decouverte" aria-pressed="false"><b>Confiance et Découverte</b><span>30 €, 40 € ou 50 €</span></button>
-            <button class="choix" data-f="region" aria-pressed="false"><b>Une région après l'autre</b><span>40 €, 50 € ou 60 €</span></button>
-            <button class="choix" data-f="blanc" aria-pressed="false"><b>Tous en Blanc !</b><span>30 €, 40 € ou 50 €</span></button>
+            <button class="choix" data-f="rouge" aria-pressed="true"><b>Tous en Rouge&nbsp;!</b><span>30&nbsp;€, 40&nbsp;€ ou 50&nbsp;€</span></button>
+            <button class="choix" data-f="decouverte" aria-pressed="false"><b>Confiance et Découverte</b><span>30&nbsp;€, 40&nbsp;€ ou 50&nbsp;€</span></button>
+            <button class="choix" data-f="region" aria-pressed="false"><b>Une région après l'autre</b><span>40&nbsp;€, 50&nbsp;€ ou 60&nbsp;€</span></button>
+            <button class="choix" data-f="blanc" aria-pressed="false"><b>Tous en Blanc&nbsp;!</b><span>30&nbsp;€, 40&nbsp;€ ou 50&nbsp;€</span></button>
           </div>
         </div>
         <div class="etape rv">
@@ -347,14 +392,14 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
         <div class="caisse" aria-hidden="true">
           <div class="bout" id="b1"></div><div class="bout" id="b2"></div><div class="bout" id="b3"></div>
         </div>
-        <div class="ligne"><span>Parcours</span><span id="rF">Tous en Rouge !</span></div>
-        <div class="ligne"><span>Coffret mensuel</span><span id="rB">30 €</span></div>
+        <div class="ligne"><span>Parcours</span><span id="rF">Tous en Rouge&nbsp;!</span></div>
+        <div class="ligne"><span>Coffret mensuel</span><span id="rB">30&nbsp;€</span></div>
         <div class="ligne"><span>Engagement</span><span id="rD">3 mois</span></div>
         <div class="ligne"><span>Réception</span><span id="rM">À la cave</span></div>
-        <div class="total"><span>Total sur la période</span><b id="rT">90 €</b></div>
-        <p class="note">Calcul indicatif : prix du coffret × nombre de mois. Les avantages et réductions sur les vins dégustés en boutique vous sont présentés à la cave.</p>
+        <div class="total"><span>Total sur la période</span><b id="rT">90&nbsp;€</b></div>
+        <p class="note">Calcul indicatif&nbsp;: prix du coffret × nombre de mois. Les avantages et réductions sur les vins dégustés en boutique vous sont présentés à la cave.</p>
         <a class="btn btn--or" id="envoi" href="#">Envoyer ma demande</a>
-        <a class="tel" href="tel:+33621544316">ou appeler la cave : 06 21 54 43 16</a>
+        <a class="tel" href="tel:+33621544316">ou appeler la cave&nbsp;: 06&nbsp;21&nbsp;54&nbsp;43&nbsp;16</a>
       </aside>
     </div>
 
@@ -373,7 +418,7 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
     <div class="rv">
       <h2 class="sec-titre"><small>Le parcours de notre gérant</small>Amaël Sicard, sommelier</h2>
       <p class="lead">Après avoir travaillé dans plusieurs établissements étoilés au Michelin, notamment l'hôtel-restaurant Le Pré de Xavier Beaudiment à Durtol, Amaël Sicard vous reçoit aujourd'hui à Riom pour vous conseiller et vous aiguiller sur le choix d'un vin, d'une bière ou d'un spiritueux, en fonction de vos envies.</p>
-      <blockquote>« En matière de vin, il faut savoir faire passer le plaisir avant le prestige. »</blockquote>
+      <blockquote>«&nbsp;En matière de vin, il faut savoir faire passer le plaisir avant le prestige.&nbsp;»</blockquote>
       <a class="btn btn--or" href="#coffret">Demander conseil</a>
     </div>
   </div>
@@ -399,7 +444,7 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
       <div class="bloc rv">
         <h3>Sicard Wine</h3>
         <p>51 rue du Commerce<br>63200 Riom</p>
-        <p style="margin-top:10px"><a href="tel:+33621544316">06 21 54 43 16</a><br><a href="mailto:contact@sicard-wine.fr">contact@sicard-wine.fr</a></p>
+        <p style="margin-top:10px"><a href="tel:+33621544316">06&nbsp;21&nbsp;54&nbsp;43&nbsp;16</a><br><a href="mailto:contact@sicard-wine.fr">contact@sicard-wine.fr</a></p>
         <h3 style="margin-top:24px">Horaires</h3>
         <ul class="horaires" id="horaires">
           <li data-j="1"><span>Lundi</span><span>10:00 – 19:00</span></li>
@@ -421,8 +466,8 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
 
 <footer><div class="wrap">
   <img src="https://local-fr-public.s3.eu-west-3.amazonaws.com/prod/webtool/userfiles/33367/logo.png" alt="Sicard Wine">
-  <p>Sicard Wine · Sommelier caviste · 51 rue du Commerce, 63200 Riom · 06 21 54 43 16</p>
-  <p class="mention">Maquette de démonstration, non contractuelle. Toutes les photos et tous les textes proviennent du site actuel de Sicard Wine ; les tarifs des coffrets sont ceux publiés sur ce site et restent à confirmer. Couleurs et polices reprises du site actuel, ajustables selon la charte exacte. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  <p>Sicard Wine · Sommelier caviste · 51 rue du Commerce, 63200 Riom · 06&nbsp;21&nbsp;54&nbsp;43&nbsp;16</p>
+  <p class="mention">Maquette de démonstration, non contractuelle. Toutes les photos et tous les textes proviennent du site actuel de Sicard Wine&nbsp;; les tarifs des coffrets sont ceux publiés sur ce site et restent à confirmer. Couleurs et polices reprises du site actuel, ajustables selon la charte exacte. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
 </div></footer>
 
 <div class="appel"><a href="tel:+33621544316">Appeler</a><a href="#coffret">Mon coffret</a></div>
@@ -455,18 +500,18 @@ footer .mention{border-top:1px solid #444;padding-top:18px;font-size:.78rem;colo
   function presse(groupe,btn){groupe.querySelectorAll('.choix').forEach(function(x){x.setAttribute('aria-pressed',x===btn)})}
   function budgets(){
     var p=F[s.f].p; if(p.indexOf(s.b)<0) s.b=p[0];
-    bud.innerHTML=p.map(function(v){return '<button class="choix" data-b="'+v+'" aria-pressed="'+(v===s.b)+'"><b>'+v+' €</b></button>'}).join('');
+    bud.innerHTML=p.map(function(v){return '<button class="choix" data-b="'+v+'" aria-pressed="'+(v===s.b)+'"><b>'+v+' €</b></button>'}).join('');
   }
   function maj(){
     document.getElementById('rF').textContent=F[s.f].n;
-    document.getElementById('rB').textContent=s.b+' €';
+    document.getElementById('rB').textContent=s.b+' €';
     document.getElementById('rD').textContent=s.d+' mois';
     document.getElementById('rM').textContent=s.m.indexOf('Livraison')===0?'Livraison':'À la cave';
-    document.getElementById('rT').textContent=(s.b*s.d)+' €';
+    document.getElementById('rT').textContent=(s.b*s.d)+' €';
     var bs=[b1,b2,b3];
     bs.forEach(function(b,i){b.classList.remove('on');b.style.background=F[s.f].c[i]});
     bs.forEach(function(b,i){setTimeout(function(){b.classList.add('on')},120+i*140)});
-    var corps="Bonjour,\n\nJe souhaite m'abonner au coffret Sicard Wine :\n- Parcours : "+F[s.f].n+"\n- Coffret : "+s.b+" € par mois\n- Engagement : "+s.d+" mois\n- Réception : "+s.m+"\n\nMerci de me recontacter pour réaliser ma fiche client.\n\nNom :\nTéléphone :\n";
+    var corps="Bonjour,\n\nJe souhaite m'abonner au coffret Sicard Wine :\n- Parcours : "+F[s.f].n+"\n- Coffret : "+s.b+" € par mois\n- Engagement : "+s.d+" mois\n- Réception : "+s.m+"\n\nMerci de me recontacter pour réaliser ma fiche client.\n\nNom :\nTéléphone :\n";
     document.getElementById('envoi').href="mailto:contact@sicard-wine.fr?subject="+encodeURIComponent("Abonnement coffret - "+F[s.f].n)+"&body="+encodeURIComponent(corps);
   }
   document.getElementById('formules').addEventListener('click',function(e){var b=e.target.closest('.choix');if(!b)return;s.f=b.dataset.f;presse(this,b);budgets();maj()});

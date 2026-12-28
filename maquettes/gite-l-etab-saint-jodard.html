@@ -100,8 +100,8 @@ section{padding:6rem 0}
 .divider i{width:52px;height:52px;border-radius:50%;border:1px solid #f0d6c8;display:grid;place-items:center;font-style:normal;color:var(--terracotta);box-shadow:0 6px 18px rgba(171,78,55,.12)}
 
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
-.split.rev{grid-template-columns:1fr 1.05fr}
-.split.rev .media{order:2}
+.split.inverse{grid-template-columns:1fr 1.05fr}
+.split.inverse .media{order:2}
 .media{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 25px 50px rgba(60,30,20,.18);aspect-ratio:4/3}
 .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .media:hover img{transform:scale(1.05)}
@@ -242,8 +242,8 @@ footer p+p{margin-top:.6rem}
   .hero-cards,.rating{display:none}
   .facts-grid{grid-template-columns:repeat(2,1fr)}
   .fact{border-bottom:1px solid #f1e4dc}
-  .split,.split.rev,.tool,.contact-grid{grid-template-columns:1fr;gap:2rem}
-  .split.rev .media{order:0}
+  .split,.split.inverse,.tool,.contact-grid{grid-template-columns:1fr;gap:2rem}
+  .split.inverse .media{order:0}
   .packs{grid-template-columns:1fr 1fr}
   .acts{grid-template-columns:1fr 1fr}
   .story{background-attachment:scroll}
@@ -260,6 +260,18 @@ footer p+p{margin-top:.6rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#activites,#bergerie,#contact,#salle{scroll-margin-top:84px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0px;right:0px;background:var(--terracotta-fonce);padding:1.2rem 4vw}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(30,15,10,.28) 38%,rgba(30,15,10,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(30,15,10,.42)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -280,6 +292,42 @@ footer p+p{margin-top:.6rem}
   ],
   "sameAs":["https://www.facebook.com/letab42","https://www.instagram.com/l.etab/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -323,7 +371,7 @@ footer p+p{margin-top:.6rem}
 <div class="wrap facts">
   <div class="facts-grid rv">
     <div class="fact"><strong data-count="15">15</strong><span>couchages dont 1 PMR</span></div>
-    <div class="fact"><strong data-count="100" data-suffix=" m²">100 m²</strong><span>de salle, 65 personnes</span></div>
+    <div class="fact"><strong data-count="100" data-suffix=" m²">100&nbsp;m²</strong><span>de salle, 65 personnes</span></div>
     <div class="fact"><strong data-count="2">2</strong><span>salles de bain dont une PMR</span></div>
     <div class="fact"><strong>Pro</strong><span>cuisine équipée, matériel professionnel</span></div>
     <div class="fact"><strong data-count="30">30</strong><span>places de parking</span></div>
@@ -336,8 +384,8 @@ footer p+p{margin-top:.6rem}
     <div class="txt rv d1">
       <p class="ghost-title">Gîte L'Étab'</p>
       <h2 class="script">Bienvenue au Gîte L'Étab'</h2>
-      <p>Au cœur de la Loire, découvrez notre gîte de groupe pour partager des moments inoubliables ! À moins d'une heure de <strong>Lyon</strong>, <strong>Clermont-Ferrand</strong> et <strong>Saint-Étienne</strong>, au cœur de la nature et dans un cadre chaleureux, organisez un événement à votre image.</p>
-      <p>Notre salle atypique est spécialement conçue pour mêler convivialité et intimité, idéal pour vos mariages, baptêmes, anniversaires, cousinades, communions ou vacances au vert !</p>
+      <p>Au cœur de la Loire, découvrez notre gîte de groupe pour partager des moments inoubliables&nbsp;! À moins d'une heure de <strong>Lyon</strong>, <strong>Clermont-Ferrand</strong> et <strong>Saint-Étienne</strong>, au cœur de la nature et dans un cadre chaleureux, organisez un événement à votre image.</p>
+      <p>Notre salle atypique est spécialement conçue pour mêler convivialité et intimité, idéal pour vos mariages, baptêmes, anniversaires, cousinades, communions ou vacances au vert&nbsp;!</p>
       <div class="chips"><span class="chip">Mariages</span><span class="chip">Baptêmes</span><span class="chip">Anniversaires</span><span class="chip">Cousinades</span><span class="chip">Séminaires</span><span class="chip">Week-ends en famille</span></div>
     </div>
   </div>
@@ -348,7 +396,7 @@ footer p+p{margin-top:.6rem}
     <div class="sec-head rv">
       <div class="divider"><i>✦</i></div>
       <h2 class="script">La salle</h2>
-      <p>Une salle de réception 100 % adaptable pour vos soirées d'anniversaire, mariages, séminaires d'entreprise, cousinades, proposée avec un vidéoprojecteur et du mobilier confortable. En hauteur, la mezzanine accueille l'espace détente : coin lecture et jeux de société.</p>
+      <p>Une salle de réception 100&nbsp;% adaptable pour vos soirées d'anniversaire, mariages, séminaires d'entreprise, cousinades, proposée avec un vidéoprojecteur et du mobilier confortable. En hauteur, la mezzanine accueille l'espace détente&nbsp;: coin lecture et jeux de société.</p>
     </div>
     <div class="gal-nav"><button aria-label="Photo précédente" data-dir="-1">←</button><button aria-label="Photo suivante" data-dir="1">→</button></div>
     <div class="gallery" id="gal">
@@ -363,13 +411,13 @@ footer p+p{margin-top:.6rem}
 </section>
 
 <section style="padding-top:0">
-  <div class="wrap split rev">
+  <div class="wrap split inverse">
     <div class="media rv"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/dortoir-gite-letab.jpg" alt="Le dortoir La Tête dans les Nuages" loading="lazy"><span class="badge">15 couchages</span></div>
     <div class="txt rv d1">
       <p class="ghost-title">Et le soir, tout le monde reste dormir</p>
       <h2 class="script">L'espace nuit</h2>
-      <p><strong>Chambre 1</strong> : 1 lit double – 2 pers.<br><strong>Chambre 2</strong> : 1 lit double – 2 pers.<br><strong>Chambre 3</strong> : 1 lit double et un lit simple – 3 pers.<br><strong>Chambre 4</strong> : 1 lit double – 2 pers.<br><strong>Le dortoir « La Tête dans les Nuages »</strong> : 6 pers.</p>
-      <p>Dont 1 chambre PMR. Un espace adaptable pour les groupes avec une décoration 100 % nature.</p>
+      <p><strong>Chambre 1</strong>&nbsp;: 1 lit double – 2&nbsp;pers.<br><strong>Chambre 2</strong>&nbsp;: 1 lit double – 2&nbsp;pers.<br><strong>Chambre 3</strong>&nbsp;: 1 lit double et un lit simple – 3&nbsp;pers.<br><strong>Chambre 4</strong>&nbsp;: 1 lit double – 2&nbsp;pers.<br><strong>Le dortoir «&nbsp;La Tête dans les Nuages&nbsp;»</strong>&nbsp;: 6&nbsp;pers.</p>
+      <p>Dont 1 chambre PMR. Un espace adaptable pour les groupes avec une décoration 100&nbsp;% nature.</p>
     </div>
   </div>
 </section>
@@ -380,7 +428,7 @@ footer p+p{margin-top:.6rem}
     <div class="txt rv d1">
       <p class="ghost-title">Au gîte L'Étab', à Saint-Jodard</p>
       <h2 class="script">Le gîte de la Bergerie</h2>
-      <p>La Bergerie est un gîte de <strong>140 m²</strong> avec son terrain aménagé de <strong>300 m²</strong>. Elle accueille jusqu'à <strong>8 personnes</strong> pour un week-end en famille ou entre amis, en complément de la salle L'Étab' ou pour un séjour professionnel en semaine.</p>
+      <p>La Bergerie est un gîte de <strong>140&nbsp;m²</strong> avec son terrain aménagé de <strong>300&nbsp;m²</strong>. Elle accueille jusqu'à <strong>8 personnes</strong> pour un week-end en famille ou entre amis, en complément de la salle L'Étab' ou pour un séjour professionnel en semaine.</p>
       <div class="chips"><span class="chip">4 chambres, lit double 140</span><span class="chip">2 salles de bain</span><span class="chip">Wi-Fi</span><span class="chip">Cuisine équipée</span></div>
     </div>
   </div>
@@ -390,9 +438,9 @@ footer p+p{margin-top:.6rem}
 <section class="planner" id="preparer">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="ghost-title">Une date en tête ?</p>
+      <p class="ghost-title">Une date en tête&nbsp;?</p>
       <h2 class="script">Composez votre séjour</h2>
-      <p>Choisissez votre événement, indiquez combien vous serez et combien restent dormir : le plan des couchages se remplit, la formule adaptée et son tarif s'affichent, et votre demande part déjà complète.</p>
+      <p>Choisissez votre événement, indiquez combien vous serez et combien restent dormir&nbsp;: le plan des couchages se remplit, la formule adaptée et son tarif s'affichent, et votre demande part déjà complète.</p>
     </div>
     <div class="tool">
       <div class="panel rv">
@@ -408,7 +456,7 @@ footer p+p{margin-top:.6rem}
         <div class="step" id="st-guests">
           <div class="step-t"><b>2</b> Invités dans la salle</div>
           <div class="range-row"><input type="range" id="guests" min="5" max="90" value="40" aria-label="Nombre d'invités"><span class="out" id="guestsOut">40</span></div>
-          <p class="hint" id="guestsHint">La salle de 100 m² reçoit jusqu'à 65 personnes.</p>
+          <p class="hint" id="guestsHint">La salle de 100&nbsp;m² reçoit jusqu'à 65 personnes.</p>
         </div>
         <div class="step">
           <div class="step-t"><b>3</b> Personnes qui dorment sur place</div>
@@ -422,7 +470,7 @@ footer p+p{margin-top:.6rem}
         </div>
         <div class="step" style="margin-bottom:0">
           <div class="step-t"><b>5</b> Options</div>
-          <label class="opt"><input type="checkbox" id="o-sono"> Pack enceinte connectée + micro + vidéoprojecteur <em>80 €</em></label>
+          <label class="opt"><input type="checkbox" id="o-sono"> Pack enceinte connectée + micro + vidéoprojecteur <em>80&nbsp;€</em></label>
           <label class="opt"><input type="checkbox" id="o-traiteur"> Traiteur sur demande (repas, jambon à la broche, lunch) <em>sur devis</em></label>
           <label class="opt"><input type="checkbox" id="o-equip"> Équipements événementiels <em>sur devis</em></label>
         </div>
@@ -434,10 +482,10 @@ footer p+p{margin-top:.6rem}
         <div class="result" id="result">
           <small>Formule conseillée</small>
           <div class="pack" id="rPack">Pack week-end</div>
-          <div class="price" id="rPrice">990 €</div>
+          <div class="price" id="rPrice">990&nbsp;€</div>
           <ul id="rList"></ul>
           <a class="btn btn-blanc" id="rBtn" href="#">Envoyer ma demande</a>
-          <p class="mini" id="rMini">Tarifs 2026-2027 publiés par L'Étab'. Le devis final est établi par le gîte.</p>
+          <p class="mini" id="rMini">Tarifs 2026-&#8288;2027 publiés par L'Étab'. Le devis final est établi par le gîte.</p>
         </div>
       </div>
     </div>
@@ -449,16 +497,16 @@ footer p+p{margin-top:.6rem}
     <div class="sec-head rv">
       <p class="ghost-title">Gîte L'Étab'</p>
       <h2 class="script">Nos formules</h2>
-      <p>Une demande particulière ? Nous vous confectionnerons un devis sur mesure pour satisfaire au mieux vos envies.</p>
+      <p>Une demande particulière&nbsp;? Nous vous confectionnerons un devis sur mesure pour satisfaire au mieux vos envies.</p>
     </div>
     <div class="packs">
-      <article class="packc rv"><h3>Pack week-end</h3><p class="when">2026-2027 · Vendredi 17h – Dimanche 16h<br>Ménage – Linge de lit</p><p class="p">990 € <small>le week-end</small></p><a class="btn btn-terra" href="#preparer" data-pick="weekend">Réserver ce pack</a></article>
-      <article class="packc rv d1"><h3>L'Étab' et Bergerie</h3><p class="when">Vendredi 17h – Dimanche 17h<br>Jusqu'à 23 couchages</p><p class="p">1 410 € <small>le week-end</small></p><a class="btn btn-terra" href="#preparer" data-pick="weekend" data-sleep="20">Réserver ce pack</a></article>
+      <article class="packc rv"><h3>Pack week-end</h3><p class="when">2026-&#8288;2027 · Vendredi 17h – Dimanche 16h<br>Ménage – Linge de lit</p><p class="p">990&nbsp;€ <small>le week-end</small></p><a class="btn btn-terra" href="#preparer" data-pick="weekend">Réserver ce pack</a></article>
+      <article class="packc rv d1"><h3>L'Étab' et Bergerie</h3><p class="when">Vendredi 17h – Dimanche 17h<br>Jusqu'à 23 couchages</p><p class="p">1&nbsp;410&nbsp;€ <small>le week-end</small></p><a class="btn btn-terra" href="#preparer" data-pick="weekend" data-sleep="20">Réserver ce pack</a></article>
       <article class="packc rv d2"><h3>Pack mariage</h3><p class="when">Vendredi 11h – Dimanche 17h<br>avec prestations spéciales</p><p class="p" style="font-size:1.3rem">Tarif, nous consulter</p><a class="btn btn-terra" href="#preparer" data-pick="mariage">Demander un devis</a></article>
       <article class="packc rv d3"><h3>Pack séminaire</h3><p class="when">Séminaire, formation,<br>repas d'entreprise</p><p class="p" style="font-size:1.3rem">Tarif, nous consulter</p><a class="btn btn-terra" href="#preparer" data-pick="seminaire">Demander un devis</a></article>
     </div>
     <div class="options rv">
-      <span><b>Bergerie seule</b> · vendredi 17h – dimanche 17h · 560 €</span>
+      <span><b>Bergerie seule</b> · vendredi 17h – dimanche 17h · 560&nbsp;€</span>
       <span><b>Formule semaine professionnels</b> · lundi – vendredi matin, de 2 à 8 personnes · nous consulter</span>
       <span><b>Séjours spéciaux</b> · Pâques, Noël, Jour de l'an, Ascension · nous consulter</span>
     </div>
@@ -468,9 +516,9 @@ footer p+p{margin-top:.6rem}
 <section class="story">
   <div class="wrap rv">
     <p class="ghost-title" style="color:#f3dccd">Notre histoire</p>
-    <h2 class="script">Pourquoi L'ÉTAB' ?</h2>
+    <h2 class="script">Pourquoi L'ÉTAB'&nbsp;?</h2>
     <p>Un rêve de jeune fille pour Karine, qui se concrétise avec l'aide d'Éric.</p>
-    <blockquote>« Nous souhaitions redonner vie à cette étable… Une belle manière de recevoir et partager des moments conviviaux et chaleureux. »</blockquote>
+    <blockquote>«&nbsp;Nous souhaitions redonner vie à cette étable… Une belle manière de recevoir et partager des moments conviviaux et chaleureux.&nbsp;»</blockquote>
     <p><strong>Karine et Éric</strong></p>
   </div>
 </section>
@@ -484,14 +532,14 @@ footer p+p{margin-top:.6rem}
   </div>
   <div class="marquee rv">
     <div class="track" id="track">
-      <div class="rev"><span class="stars">★★★★★</span><p>« Le cadre est superbe, et l'établissement plein de cachet ! »</p><small>Clara · Anniversaire · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« Un lieu magnifique, avec énormément de cachet et de charme »</p><small>Laura · Mariage · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« Soirée magique pour nos 50 ans, dans un cadre exceptionnel. »</p><small>Cédric · Anniversaire · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« Tout le monde a été charmé par la beauté de la charpente apparente »</p><small>Claire · Mariage · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« Le gîte est génial, avec suffisamment d'espace pour réunir tous les cousins. »</p><small>David et Valery · Week-end en famille · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« Le matériel est complet et la cuisine parfaite pour accueillir un traiteur. »</p><small>Ségolène · Rassemblement · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« Tous les invités ont adoré la salle magnifique, rustique et moderne à la fois. »</p><small>Flore · Séjour au gîte · Avis Google</small></div>
-      <div class="rev"><span class="stars">★★★★★</span><p>« La salle des fêtes est très spacieuse pour danser et installer un buffet. »</p><small>Julie · Anniversaire · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Le cadre est superbe, et l'établissement plein de cachet&nbsp;!&nbsp;»</p><small>Clara · Anniversaire · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Un lieu magnifique, avec énormément de cachet et de charme&nbsp;»</p><small>Laura · Mariage · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Soirée magique pour nos 50&nbsp;ans, dans un cadre exceptionnel.&nbsp;»</p><small>Cédric · Anniversaire · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Tout le monde a été charmé par la beauté de la charpente apparente&nbsp;»</p><small>Claire · Mariage · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Le gîte est génial, avec suffisamment d'espace pour réunir tous les cousins.&nbsp;»</p><small>David et Valery · Week-end en famille · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Le matériel est complet et la cuisine parfaite pour accueillir un traiteur.&nbsp;»</p><small>Ségolène · Rassemblement · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;Tous les invités ont adoré la salle magnifique, rustique et moderne à la fois.&nbsp;»</p><small>Flore · Séjour au gîte · Avis Google</small></div>
+      <div class="rev"><span class="stars">★★★★★</span><p>«&nbsp;La salle des fêtes est très spacieuse pour danser et installer un buffet.&nbsp;»</p><small>Julie · Anniversaire · Avis Google</small></div>
     </div>
   </div>
 </section>
@@ -501,15 +549,15 @@ footer p+p{margin-top:.6rem}
     <div class="sec-head rv">
       <p class="ghost-title">Gîte L'Étab'</p>
       <h2 class="script">Les activités d'à côté</h2>
-      <p>Saint-Jodard, dans la Loire : la campagne, sans partir loin.</p>
+      <p>Saint-Jodard, dans la Loire&nbsp;: la campagne, sans partir loin.</p>
     </div>
     <div class="acts">
       <article class="act rv"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2021/06/chateau-roche-14637_w500.jpg" alt="Château de la Roche" loading="lazy"></div><div class="t"><h4>Château de la Roche</h4><p>Ancienne maison forte du XIIIe siècle posée sur un piton rocheux au bord de la Loire. Visites théâtralisées et escape games.</p></div></article>
-      <article class="act rv d1"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/lac-de-villerest-loire.jpg" alt="La Loire près de Cordelle" loading="lazy"><span class="cap">Photo : Mahé Petit Garçon Curieux, CC BY-SA 3.0</span></div><div class="t"><h4>Base nautique de Cordelle</h4><p>Sur le plus grand méandre de la Loire, dans un cadre classé Natura 2000 : canoë-kayak et activités de plein air, sur réservation.</p></div></article>
-      <article class="act rv d2"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2021/06/grapes-553464_1920.jpg" alt="Vignes" loading="lazy"><span class="cap">Photo d'illustration</span></div><div class="t"><h4>La Côte Roannaise</h4><p>Un séjour gourmand, à proximité des vignobles et des villages de caractère : Saint-Haon-le-Vieux, Saint-Haon-le-Châtel, Ambierle, Saint-Alban-les-Eaux…</p></div></article>
-      <article class="act rv"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/port-de-bully-loire.jpg" alt="Port de Bully" loading="lazy"><span class="cap">Photo : Nanzig, CC BY-SA 4.0</span></div><div class="t"><h4>Port de Bully</h4><p>Port de plaisance en bord de Loire : pédalos, canoës, kayaks et bateaux à moteur, bar ouvert de mai à octobre.</p></div></article>
+      <article class="act rv d1"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/lac-de-villerest-loire.jpg" alt="La Loire près de Cordelle" loading="lazy"><span class="cap">Photo&nbsp;: Mahé Petit Garçon Curieux, CC BY-SA 3.0</span></div><div class="t"><h4>Base nautique de Cordelle</h4><p>Sur le plus grand méandre de la Loire, dans un cadre classé Natura 2000&nbsp;: canoë-kayak et activités de plein air, sur réservation.</p></div></article>
+      <article class="act rv d2"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2021/06/grapes-553464_1920.jpg" alt="Vignes" loading="lazy"><span class="cap">Photo d'illustration</span></div><div class="t"><h4>La Côte Roannaise</h4><p>Un séjour gourmand, à proximité des vignobles et des villages de caractère&nbsp;: Saint-Haon-le-Vieux, Saint-Haon-le-Châtel, Ambierle, Saint-Alban-les-Eaux…</p></div></article>
+      <article class="act rv"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/port-de-bully-loire.jpg" alt="Port de Bully" loading="lazy"><span class="cap">Photo&nbsp;: Nanzig, CC BY-SA 4.0</span></div><div class="t"><h4>Port de Bully</h4><p>Port de plaisance en bord de Loire&nbsp;: pédalos, canoës, kayaks et bateaux à moteur, bar ouvert de mai à octobre.</p></div></article>
       <article class="act rv d1"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/gite-letab-campagne-loire-768x576.jpg" alt="Campagne autour du gîte" loading="lazy"></div><div class="t"><h4>Violay et ses activités</h4><p>La Tour Matagrin, le Parc Aventure, le Bike Parc, la randonnée, le parapente, les balades à cheval…</p></div></article>
-      <article class="act rv d2"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/terrasse-gite-letab.jpg" alt="Terrasse du gîte" loading="lazy"></div><div class="t"><h4>Feurs et Montrond-les-Bains</h4><p>Cinéma, hippodrome, musée, château du Rozier ; casino, thermes, spa des Iléades et château médiéval à Montrond.</p></div></article>
+      <article class="act rv d2"><div class="im"><img src="https://gite-letab42.fr/wp-content/uploads/2026/11/terrasse-gite-letab.jpg" alt="Terrasse du gîte" loading="lazy"></div><div class="t"><h4>Feurs et Montrond-les-Bains</h4><p>Cinéma, hippodrome, musée, château du Rozier&nbsp;; casino, thermes, spa des Iléades et château médiéval à Montrond.</p></div></article>
     </div>
   </div>
 </section>
@@ -519,9 +567,9 @@ footer p+p{margin-top:.6rem}
     <div class="rv">
       <p class="ghost-title" style="color:#f3dccd">Gîte L'Étab'</p>
       <h2 class="script">Parlons de votre projet</h2>
-      <p>Mariage, séminaire, anniversaire ou simple week-end : on prépare avec vous un devis sur mesure.</p>
+      <p>Mariage, séminaire, anniversaire ou simple week-end&nbsp;: on prépare avec vous un devis sur mesure.</p>
       <div class="cinfo">
-        <a href="tel:+33674830032"><i>☎</i>06 74 83 00 32</a>
+        <a href="tel:+33674830032"><i>☎</i>06&nbsp;74&nbsp;83&nbsp;00&nbsp;32</a>
         <a href="mailto:l.etab42590@gmail.com"><i>✉</i>l.etab42590@gmail.com</a>
         <div><i>⌂</i>1062 route de Neulise, 42590 Saint-Jodard</div>
         <a href="https://www.facebook.com/letab42" target="_blank" rel="noopener"><i>f</i>Facebook</a>
@@ -535,8 +583,8 @@ footer p+p{margin-top:.6rem}
 
 <footer>
   <div class="wrap">
-    <p>© Gîte L'Étab' — 1062 route de Neulise, 42590 Saint-Jodard · 06 74 83 00 32</p>
-    <p>Maquette de démonstration non contractuelle. Textes, formules et tarifs repris du site actuel gite-letab42.fr (tarifs 2026-2027, indicatifs). Toutes les photos du gîte, de la salle et de la Bergerie sont celles publiées par L'Étab' ; les photos des activités sont celles déjà utilisées sur le site actuel, avec leurs crédits (photo des vignes : illustration). Les avis sont des extraits d'avis Google affichés sur le site actuel. Le choix d'un week-end ne réserve rien : la disponibilité reste à confirmer par le gîte.</p>
+    <p>© Gîte L'Étab' — 1062 route de Neulise, 42590 Saint-Jodard · 06&nbsp;74&nbsp;83&nbsp;00&nbsp;32</p>
+    <p>Maquette de démonstration non contractuelle. Textes, formules et tarifs repris du site actuel gite-letab42.fr (tarifs 2026-&#8288;2027, indicatifs). Toutes les photos du gîte, de la salle et de la Bergerie sont celles publiées par L'Étab'&nbsp;; les photos des activités sont celles déjà utilisées sur le site actuel, avec leurs crédits (photo des vignes&nbsp;: illustration). Les avis sont des extraits d'avis Google affichés sur le site actuel. Le choix d'un week-end ne réserve rien&nbsp;: la disponibilité reste à confirmer par le gîte.</p>
   </div>
 </footer>
 
@@ -572,7 +620,7 @@ footer p+p{margin-top:.6rem}
   /* ===== Outil : composer son séjour ===== */
   const ROOMS=[
     {n:'Chambre 1',b:2,k:'etab'},{n:'Chambre 2',b:2,k:'etab'},{n:'Chambre 3',b:3,k:'etab'},
-    {n:'Chambre 4',b:2,k:'etab'},{n:'Dortoir « La Tête dans les Nuages »',b:6,k:'etab'},
+    {n:'Chambre 4',b:2,k:'etab'},{n:'Dortoir « La Tête dans les Nuages »',b:6,k:'etab'},
     {n:'Bergerie · 4 chambres',b:8,k:'berg'}
   ];
   const roomsEl=document.getElementById('rooms');
@@ -623,7 +671,7 @@ footer p+p{margin-top:.6rem}
     else if(s>15){pack='Pack week-end L\'Étab\' et Bergerie';price='1 410 €';list=['Vendredi 17h – dimanche 17h','Salle 100 m² + '+s+' couchages sur 23',g+' invités dans la salle']}
     else{pack='Pack week-end';price='990 €';list=['Vendredi 17h – dimanche 16h','Ménage – linge de lit',g+' invités · '+s+' couchages sur 15']}
     const opts=[];
-    if($('o-sono').checked){opts.push('Pack enceinte + micro + vidéoprojecteur (80 €, caution supplémentaire)');if(!devis){const base=parseInt(price.replace(/\s/g,''));price=(base+80).toLocaleString('fr-FR')+' €'}}
+    if($('o-sono').checked){opts.push('Pack enceinte + micro + vidéoprojecteur (80 €, caution supplémentaire)');if(!devis){const base=parseInt(price.replace(/\s/g,''));price=(base+80).toLocaleString('fr-FR')+' €'}}
     if($('o-traiteur').checked)opts.push('Traiteur sur demande');
     if($('o-equip').checked)opts.push('Équipements événementiels');
     list=list.concat(opts);

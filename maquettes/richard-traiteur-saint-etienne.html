@@ -307,6 +307,16 @@ footer .legal{padding-top:26px;line-height:1.7}
   .reveal{opacity:1;transform:none}
 }
 :focus-visible{outline:2px solid var(--creme);outline-offset:3px}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#actualites,#contact{scroll-margin-top:84px}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .w{padding:.08em .05em .09em;margin:-.08em -.05em -.09em}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(35,37,37,.5) 38%,rgba(35,37,37,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(35,37,37,.46)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* boutons plus serrés sur petit téléphone, la carte garde sa marge */
+@media(max-width:420px){.composer{grid-template-columns:minmax(0,1fr)}.nav-steps .btn{padding-left:16px;padding-right:16px;letter-spacing:.08em;white-space:nowrap}}
 </style>
 <script type="application/ld+json">
 {
@@ -322,6 +332,42 @@ footer .legal{padding-top:26px;line-height:1.7}
   "areaServed":["Loire","Haute-Loire","Rhône","Auvergne-Rhône-Alpes"],
   "sameAs":["https://www.instagram.com/richardtraiteur","https://www.facebook.com/richardtraiteur1"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -367,10 +413,11 @@ footer .legal{padding-top:26px;line-height:1.7}
 <!-- ============ ACTUALITÉ ============ -->
 <div class="news" id="actualites">
   <div class="wrap">
-    <div><strong>Carte des fêtes Traiteur 2026-2027</strong> &nbsp;<span>Richard Traiteur vous souhaite de belles fêtes de fin d’année.</span></div>
-    <a href="https://richardtraiteur.fr/wp-content/uploads/2026/12/Carte_des_Fetes_Richard_Traiteur_2026-2027_v10_vert_sapin_compressed.pdf" target="_blank" rel="noopener">Voir la carte des fêtes →</a>
+    <div><strong>Carte des fêtes Traiteur 2026-&#8288;2027</strong> &nbsp;<span>Richard Traiteur vous souhaite de belles fêtes de fin d’année.</span></div>
+    <a href="https://richardtraiteur.fr/wp-content/uploads/2026/12/Carte_des_Fetes_Richard_Traiteur_2026-2027_v10_vert_sapin_compressed.pdf" target="_blank" rel="noopener">Voir la carte des fêtes&nbsp;→</a>
   </div>
 </div>
+<script>if(new Date()>new Date('2027-01-03T23:59:59'))document.querySelector('#actualites .wrap').remove()</script>
 
 <!-- ============ QUI SOMMES-NOUS ============ -->
 <section class="pad">
@@ -381,12 +428,12 @@ footer .legal{padding-top:26px;line-height:1.7}
       <div class="tag">Une passion commune</div>
     </div>
     <div>
-      <span class="eyebrow reveal">Qui sommes-nous ?</span>
+      <span class="eyebrow reveal">Qui sommes-nous&nbsp;?</span>
       <h2 class="reveal d1">Passion du goût, <b>exacte maîtrise</b> culinaire</h2>
       <p class="muted reveal d2">Passion du goût et de la gastronomie alliées à une exacte maîtrise culinaire, vous trouverez chez nous des produits et un service de qualité. L’équipe Richard Traiteur se tient à votre disposition afin de vous proposer une prestation sur mesure qui comblera vos convives, en vous accompagnant lors de l’organisation de vos projets en région Auvergne Rhône-Alpes et alentours.</p>
       <div class="pillars">
-        <div class="reveal d1"><h4>Traiteur évènementiel</h4><p>Buffet, cocktail, livraison de plateaux-repas pour vos évènements professionnels ; mariage, anniversaire, départ en retraite pour vos réceptions privées.</p></div>
-        <div class="reveal d2"><h4>Domaine de réception</h4><p>Un lieu de charme niché en pleine nature, à deux pas de Saint-Étienne : le Domaine du Moulin.</p></div>
+        <div class="reveal d1"><h4>Traiteur évènementiel</h4><p>Buffet, cocktail, livraison de plateaux-repas pour vos évènements professionnels&nbsp;; mariage, anniversaire, départ en retraite pour vos réceptions privées.</p></div>
+        <div class="reveal d2"><h4>Domaine de réception</h4><p>Un lieu de charme niché en pleine nature, à deux pas de Saint-Étienne&nbsp;: le Domaine du Moulin.</p></div>
         <div class="reveal d2"><h4>Original et créatif</h4><p>De l’élaboration de mets traditionnels à une cuisine revisitée, tout au long de l’année.</p></div>
         <div class="reveal d3"><h4>Produits du terroir</h4><p>Produits frais, locaux et qualitatifs, valorisation du terroir français et de notre belle région.</p></div>
       </div>
@@ -416,22 +463,22 @@ footer .legal{padding-top:26px;line-height:1.7}
       <article class="card reveal" tabindex="0" data-pick="mariage">
         <img src="https://richardtraiteur.fr/wp-content/uploads/2025/07/image00007.jpg" alt="Réception de mariage en terrasse" loading="lazy">
         <div class="in"><span class="num">01</span><h3>Traiteur <b>mariages</b></h3>
-        <p>Votre traiteur mariage Loire, Haute-Loire, Rhône. Julie et Isabelle sont vos interlocutrices dédiées aux mariages, pour vous accompagner dans les préparatifs, vous guider et vous conseiller.</p><span class="go">Composer ma demande →</span></div>
+        <p>Votre traiteur mariage Loire, Haute-Loire, Rhône. Julie et Isabelle sont vos interlocutrices dédiées aux mariages, pour vous accompagner dans les préparatifs, vous guider et vous conseiller.</p><span class="go">Composer ma demande&nbsp;→</span></div>
       </article>
       <article class="card reveal d1" tabindex="0" data-pick="pro">
         <img src="https://richardtraiteur.fr/wp-content/uploads/2025/05/IMG_4022.jpg" alt="Assiettes dressées pour un évènement" loading="lazy">
         <div class="in"><span class="num">02</span><h3>Évènements <b>professionnels</b></h3>
-        <p>Cocktails, buffet, séminaire, congrès, plateaux repas, food truck, frigo connecté, bocaux maison en entreprise. Démarche RSE et politique anti-gaspillage.</p><span class="go">Composer ma demande →</span></div>
+        <p>Cocktails, buffet, séminaire, congrès, plateaux repas, food truck, frigo connecté, bocaux maison en entreprise. Démarche RSE et politique anti-gaspillage.</p><span class="go">Composer ma demande&nbsp;→</span></div>
       </article>
       <article class="card reveal d2" tabindex="0" data-pick="grand">
         <img src="https://richardtraiteur.fr/wp-content/uploads/2024/04/434370193_18019246541125112_7558064133848952857_n.jpg" alt="Chef au grill lors d'un évènement" loading="lazy">
         <div class="in"><span class="num">03</span><h3>Grands <b>évènements</b></h3>
-        <p>Évènements de 50 à 3 000 personnes, avec nos partenaires d’exception : Stade Geoffroy-Guichard, Zénith, Parc Expo, Eurexpo Lyon…</p><span class="go">Composer ma demande →</span></div>
+        <p>Évènements de 50 à 3 000 personnes, avec nos partenaires d’exception&nbsp;: Stade Geoffroy-Guichard, Zénith, Parc Expo, Eurexpo Lyon…</p><span class="go">Composer ma demande&nbsp;→</span></div>
       </article>
       <article class="card reveal d3" tabindex="0" data-pick="particulier">
         <img src="https://richardtraiteur.fr/wp-content/uploads/2025/05/IMG_3982.jpg" alt="Buffet de charcuteries et plats" loading="lazy">
         <div class="in"><span class="num">04</span><h3>Évènements <b>particuliers</b></h3>
-        <p>Déclinaison de nos prestations pour tous vos évènements : cocktail, buffet, repas, baptêmes, anniversaires, départs en retraite.</p><span class="go">Composer ma demande →</span></div>
+        <p>Déclinaison de nos prestations pour tous vos évènements&nbsp;: cocktail, buffet, repas, baptêmes, anniversaires, départs en retraite.</p><span class="go">Composer ma demande&nbsp;→</span></div>
       </article>
     </div>
   </div>
@@ -442,7 +489,7 @@ footer .legal{padding-top:26px;line-height:1.7}
   <div class="wrap">
     <div class="tool-intro">
       <div><span class="eyebrow reveal">Votre projet en quelques clics</span><h2 class="reveal d1">Composez votre <b>demande de devis</b></h2></div>
-      <p class="reveal d2">Type d’évènement, format, nombre de convives, date et lieu : la fiche se remplit pendant que vous choisissez, et elle arrive directement à la bonne personne de l’équipe, déjà complète. Aucun prix n’est affiché ici : chaque prestation Richard Traiteur reste chiffrée sur mesure.</p>
+      <p class="reveal d2">Type d’évènement, format, nombre de convives, date et lieu&nbsp;: la fiche se remplit pendant que vous choisissez, et elle arrive directement à la bonne personne de l’équipe, déjà complète. Aucun prix n’est affiché ici&nbsp;: chaque prestation Richard Traiteur reste chiffrée sur mesure.</p>
     </div>
 
     <div class="composer">
@@ -450,7 +497,7 @@ footer .legal{padding-top:26px;line-height:1.7}
         <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 
         <div class="step on" data-step="1">
-          <h3>1. Quel évènement préparez-vous ?</h3>
+          <h3>1. Quel évènement préparez-vous&nbsp;?</h3>
           <p class="hint">Un choix suffit, il oriente la suite.</p>
           <div class="opts" data-key="type">
             <button class="opt" data-v="mariage"><b>Mariage</b><small>Vin d’honneur, repas, brunch du lendemain</small></button>
@@ -461,7 +508,7 @@ footer .legal{padding-top:26px;line-height:1.7}
         </div>
 
         <div class="step" data-step="2">
-          <h3>2. Quel format vous ressemble ?</h3>
+          <h3>2. Quel format vous ressemble&nbsp;?</h3>
           <p class="hint">Plusieurs choix possibles.</p>
           <div class="opts multi" data-key="format">
             <button class="opt" data-v="Cocktail"><b>Cocktail</b><small>Pièces cocktail, finger food</small></button>
@@ -474,7 +521,7 @@ footer .legal{padding-top:26px;line-height:1.7}
         </div>
 
         <div class="step" data-step="3">
-          <h3>3. Combien de convives ?</h3>
+          <h3>3. Combien de convives&nbsp;?</h3>
           <p class="hint">Une estimation suffit, elle s’affine ensuite avec l’équipe.</p>
           <div class="guests"><output id="gOut">80<small>convives</small></output></div>
           <input type="range" id="guests" min="10" max="3000" step="5" value="80" aria-label="Nombre de convives">
@@ -482,7 +529,7 @@ footer .legal{padding-top:26px;line-height:1.7}
         </div>
 
         <div class="step" data-step="4">
-          <h3>4. Quand et où ?</h3>
+          <h3>4. Quand et où&nbsp;?</h3>
           <p class="hint">Le Domaine du Moulin, à Caloire, peut aussi accueillir votre évènement.</p>
           <div class="row2">
             <div class="field"><label for="date">Date envisagée</label><input type="date" id="date"></div>
@@ -513,7 +560,7 @@ footer .legal{padding-top:26px;line-height:1.7}
 
         <div class="nav-steps">
           <button class="btn ghost" id="prev" disabled>← Retour</button>
-          <button class="btn" id="next">Continuer →</button>
+          <button class="btn" id="next">Continuer&nbsp;→</button>
         </div>
       </div>
 
@@ -532,7 +579,7 @@ footer .legal{padding-top:26px;line-height:1.7}
         <p class="who" id="who">Votre demande sera adressée à <b>l’équipe Richard Traiteur</b> — contact@richardtraiteur.fr</p>
         <a class="btn" id="send" href="#">Envoyer ma demande</a>
         <button class="copy" id="copy">Copier la fiche</button>
-        <p class="toolnote" style="color:#9b9b9b">Démonstration : le bouton ouvre votre messagerie avec la fiche déjà rédigée.</p>
+        <p class="toolnote" style="color:#9b9b9b">Démonstration&nbsp;: le bouton ouvre votre messagerie avec la fiche déjà rédigée.</p>
       </aside>
     </div>
   </div>
@@ -546,11 +593,11 @@ footer .legal{padding-top:26px;line-height:1.7}
     <h2 class="reveal d1">Un lieu de charme niché <b>en pleine nature</b></h2>
     <p class="muted reveal d2">À deux pas de Saint-Étienne, entre prairie, rivière et bâtisse de caractère, le Domaine du Moulin offre un cadre paisible et authentique, avec une vue imprenable sur les gorges de la Loire.</p>
     <div class="uses reveal d2"><span>Domaine de mariage</span><span>Lieu de vie</span><span>Séminaire</span><span>Lieu évènementiel</span></div>
-    <div class="raclette reveal d3"><b>Raclettes &amp; pierrade au Domaine</b> — dès le jeudi 3 décembre au soir, ambiance montagne les soirs et week-ends : raclette classique, raclette du Moulin, pierrade du Moulin. À partager à partir de deux personnes.</div>
+    <div class="raclette reveal d3"><b>Raclettes &amp; pierrade au Domaine</b> — ambiance montagne les soirs et week-ends&nbsp;: raclette classique, raclette du Moulin, pierrade du Moulin. À partager à partir de deux personnes.</div>
     <dl class="hours reveal d3">
-      <dt>Lundi → dimanche</dt><dd>Ouvert le midi</dd>
+      <dt>Lundi&nbsp;→ dimanche</dt><dd>Ouvert le midi</dd>
       <dt>Jeudi, vendredi, samedi</dt><dd>Ouvert en soirée</dd>
-      <dt>Réservations</dt><dd><a href="tel:+33663420366">06 63 42 03 66</a></dd>
+      <dt>Réservations</dt><dd><a href="tel:+33663420366">06&nbsp;63&nbsp;42&nbsp;03&nbsp;66</a></dd>
     </dl>
     <div class="reveal d3"><a href="#devis" class="btn" data-lieu="Au Domaine du Moulin (Caloire)">Organiser mon évènement au Domaine</a></div>
   </div>
@@ -565,7 +612,7 @@ footer .legal{padding-top:26px;line-height:1.7}
         <span class="eyebrow">Food Truck</span>
         <h3 style="font-size:28px;font-weight:300">Notre food truck à privatiser</h3>
         <p>Un food truck et traiteur original pour votre évènement d’entreprise, team building, soirée de lancement produit, anniversaire, brunch de mariage, mariage, kermesse, inauguration, foire, évènement sportif…</p>
-        <div class="list-tags"><span>Cordon bleu 100 % maison</span><span>Croque-monsieur</span><span>Gammes finger food</span></div>
+        <div class="list-tags"><span>Cordon bleu 100&nbsp;% maison</span><span>Croque-monsieur</span><span>Gammes finger food</span></div>
         <a href="#devis" class="btn ghost" data-format="Food truck">Privatiser le food truck</a>
       </div>
     </article>
@@ -574,7 +621,7 @@ footer .legal{padding-top:26px;line-height:1.7}
       <div class="bd">
         <span class="eyebrow">Coffrets repas</span>
         <h3 style="font-size:28px;font-weight:300">Pour tous vos déjeuners</h3>
-        <p>Chaque mois, nos chefs conçoivent des gammes de plateaux repas renouvelées, inspirées par les saveurs de la saison. En complément : un plateau du jour qui change quotidiennement, et quatre plateaux fixes. Boîtes écoresponsables et entièrement recyclables.</p>
+        <p>Chaque mois, nos chefs conçoivent des gammes de plateaux repas renouvelées, inspirées par les saveurs de la saison. En complément&nbsp;: un plateau du jour qui change quotidiennement, et quatre plateaux fixes. Boîtes écoresponsables et entièrement recyclables.</p>
         <div class="list-tags"><span>Plateau du jour</span><span>4 plateaux fixes</span><span>plateauxrepas@richardtraiteur.fr</span></div>
         <a href="https://richardtraiteur.fr/coffrets-repas/" class="btn ghost" target="_blank" rel="noopener">Commander en ligne</a>
       </div>
@@ -604,7 +651,7 @@ footer .legal{padding-top:26px;line-height:1.7}
     <div>
       <span class="eyebrow reveal">Politique RSE</span>
       <h2 class="reveal d1">Un traiteur de qualité, <b>engagé et responsable</b></h2>
-      <p class="reveal d2" style="color:#4b4d4d">Richard Traiteur est engagé dans une démarche qualitative et de responsabilité sociétale des entreprises. Les déchets organiques sont qualifiés à tort de déchets : ils sont en réalité une réelle ressource.</p>
+      <p class="reveal d2" style="color:#4b4d4d">Richard Traiteur est engagé dans une démarche qualitative et de responsabilité sociétale des entreprises. Les déchets organiques sont qualifiés à tort de déchets&nbsp;: ils sont en réalité une réelle ressource.</p>
     </div>
     <ol>
       <li class="reveal">Respect de l’intérêt des clients et des fournisseurs</li>
@@ -613,7 +660,7 @@ footer .legal{padding-top:26px;line-height:1.7}
       <li class="reveal d2">Tri sélectif, recyclage, réduction des consommables jetables et du plastique</li>
       <li class="reveal d2">Limitation des pertes de matières premières, traitement des denrées et des huiles</li>
       <li class="reveal d3">Mutualisation des livraisons pour limiter notre impact carbone</li>
-      <li class="reveal d3">Opération « Too Good To Go » dans nos boutiques traiteur</li>
+      <li class="reveal d3">Opération «&nbsp;Too Good To Go&nbsp;» dans nos boutiques traiteur</li>
     </ol>
   </div>
 </section>
@@ -635,10 +682,10 @@ footer .legal{padding-top:26px;line-height:1.7}
   <div class="wrap contact">
     <div>
       <span class="eyebrow reveal">Contact</span>
-      <h2 class="reveal d1">Un traiteur pour un évènement <b>professionnel ou particulier</b> ?</h2>
+      <h2 class="reveal d1">Un traiteur pour un évènement <b>professionnel ou particulier</b>&nbsp;?</h2>
       <div class="coord">
         <div class="reveal"><small>Siège social</small><p>14 rue Jean Neyret, 42000 Saint-Étienne</p></div>
-        <div class="reveal d1"><small>Téléphone</small><a href="tel:+33477416774">04 77 41 67 74</a></div>
+        <div class="reveal d1"><small>Téléphone</small><a href="tel:+33477416774">04&nbsp;77&nbsp;41&nbsp;67&nbsp;74</a></div>
         <div class="reveal d2"><small>Email</small><a href="mailto:contact@richardtraiteur.fr">contact@richardtraiteur.fr</a></div>
         <div class="reveal d3"><small>Coffrets repas</small><a href="mailto:plateauxrepas@richardtraiteur.fr">plateauxrepas@richardtraiteur.fr</a></div>
       </div>
@@ -659,8 +706,8 @@ footer .legal{padding-top:26px;line-height:1.7}
       <div class="socials"><a href="https://www.instagram.com/richardtraiteur" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/richardtraiteur1" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="legal">
-      © 2026 Richard Traiteur — 14 rue Jean Neyret, 42000 Saint-Étienne — 04 77 41 67 74<br>
-      <b style="color:var(--creme)">Maquette de démonstration</b>, non contractuelle, préparée à partir des contenus publics de richardtraiteur.fr. Logo, couleurs (#232525 / #E7DDC1) et typographie (Montserrat) repris de la charte du site actuel. Toutes les photos sont celles publiées par Richard Traiteur sur son site ; aucune photo d’illustration externe. Textes, chiffres, témoignage et partenaires repris tels qu’affichés sur le site actuel. L’outil de demande de devis n’affiche aucun prix : la fiche est simplement transmise par mail.
+      © Richard Traiteur — 14 rue Jean Neyret, 42000 Saint-Étienne — 04&nbsp;77&nbsp;41&nbsp;67&nbsp;74<br>
+      <b style="color:var(--creme)">Maquette de démonstration</b>, non contractuelle, préparée à partir des contenus publics de richardtraiteur.fr. Logo, couleurs (#232525 / #E7DDC1) et typographie (Montserrat) repris de la charte du site actuel. Toutes les photos sont celles publiées par Richard Traiteur sur son site&nbsp;; aucune photo d’illustration externe. Textes, chiffres, témoignage et partenaires repris tels qu’affichés sur le site actuel. L’outil de demande de devis n’affiche aucun prix&nbsp;: la fiche est simplement transmise par mail.
     </div>
   </div>
 </footer>

@@ -30,8 +30,8 @@
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:6px}
@@ -194,6 +194,8 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
 }
 @media (max-width:520px){.choix,.duo{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#epicerie{scroll-margin-top:74px}
 </style>
 <script type="application/ld+json">
 {
@@ -215,6 +217,42 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
   "sameAs":["https://www.facebook.com/profile.php?id=61573220466984"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -233,7 +271,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
       <li><a href="#epicerie">L'épicerie</a></li>
       <li><a href="#contact">Accès</a></li>
     </ul>
-    <a class="btn btn-plein btn-appel" href="tel:+33477626506">04 77 62 65 06</a>
+    <a class="btn btn-plein btn-appel" href="tel:+33477626506">04&nbsp;77&nbsp;62&nbsp;65&nbsp;06</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </nav>
 </header>
@@ -266,7 +304,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
   <div class="wrap">
     <span class="eyebrow">Multiservices</span>
     <h2 class="rv">Trois façons de passer à An Ti Plézi</h2>
-    <p class="intro rv d1">Pour déjeuner, faire quelques courses ou commander pour une occasion : tout se passe au même endroit, 40 rue de la Mairie.</p>
+    <p class="intro rv d1">Pour déjeuner, faire quelques courses ou commander pour une occasion&nbsp;: tout se passe au même endroit, 40 rue de la Mairie.</p>
     <div class="univers">
       <article class="carte rv">
         <div class="photo"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=900&q=70&auto=format&fit=crop" alt="Plat de riz garni (illustration)" loading="lazy"><span class="illus">Photo d'illustration</span></div>
@@ -298,7 +336,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
   <div class="wrap">
     <span class="eyebrow">Groupes &amp; traiteur</span>
     <h2 class="rv">Préparez votre demande en une minute</h2>
-    <p class="intro rv d1">Repas de famille, sortie d'association, commande traiteur : choisissez la formule, la date et le nombre de personnes. Le message est prêt, il ne reste qu'à l'envoyer ou à appeler.</p>
+    <p class="intro rv d1">Repas de famille, sortie d'association, commande traiteur&nbsp;: choisissez la formule, la date et le nombre de personnes. Le message est prêt, il ne reste qu'à l'envoyer ou à appeler.</p>
 
     <div class="outil">
       <form class="panneau" id="form" onsubmit="return false">
@@ -349,7 +387,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
         </dl>
         <div class="actions">
           <a class="btn btn-clair" id="mail" href="#">Envoyer la demande par mail</a>
-          <a class="btn btn-ligne" href="tel:+33477626506">Appeler le 04 77 62 65 06</a>
+          <a class="btn btn-ligne" href="tel:+33477626506">Appeler le 04&nbsp;77&nbsp;62&nbsp;65&nbsp;06</a>
           <button class="btn btn-ligne" type="button" id="ics">Ajouter à mon agenda</button>
         </div>
         <small>La réservation est confirmée par An Ti Plézi. Aucun paiement en ligne.</small>
@@ -363,7 +401,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
     <div>
       <span class="eyebrow">L'épicerie du village</span>
       <h2 class="rv">De bons produits, à deux pas</h2>
-      <p class="intro rv d1">Pas besoin de prendre la voiture pour l'essentiel : l'épicerie et le dépôt de pain vous attendent aux heures d'ouverture, du mardi au dimanche.</p>
+      <p class="intro rv d1">Pas besoin de prendre la voiture pour l'essentiel&nbsp;: l'épicerie et le dépôt de pain vous attendent aux heures d'ouverture, du mardi au dimanche.</p>
       <div class="rayons rv d2">
         <span>Pain frais</span><span>Fruits &amp; légumes</span><span>Produits frais</span><span>Charcuterie</span><span>Boissons locales</span><span>Produits du quotidien</span>
       </div>
@@ -383,9 +421,9 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
     <div class="grille">
       <div class="coord rv">
         <p><strong>An Ti Plézi</strong><br>40 rue de la Mairie<br>42260 Saint-Polgues</p>
-        <p>Téléphone : <a href="tel:+33477626506">04 77 62 65 06</a></p>
-        <p>Mail : <a href="mailto:jlouisfabrice@hotmail.fr">jlouisfabrice@hotmail.fr</a></p>
-        <p>Facebook : <a href="https://www.facebook.com/profile.php?id=61573220466984" target="_blank" rel="noopener">page An Ti Plézi</a></p>
+        <p>Téléphone&nbsp;: <a href="tel:+33477626506">04&nbsp;77&nbsp;62&nbsp;65&nbsp;06</a></p>
+        <p>Mail&nbsp;: <a href="mailto:jlouisfabrice@hotmail.fr">jlouisfabrice@hotmail.fr</a></p>
+        <p>Facebook&nbsp;: <a href="https://www.facebook.com/profile.php?id=61573220466984" target="_blank" rel="noopener">page An Ti Plézi</a></p>
         <p style="margin-top:20px"><a class="btn btn-plein" href="https://www.google.com/maps/dir/?api=1&destination=45.911967,3.977631" target="_blank" rel="noopener">Itinéraire</a></p>
       </div>
       <div class="carte-map rv d1">
@@ -400,7 +438,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
   <div class="wrap">
     <strong>An Ti Plézi</strong>
     <p>Restaurant, bar, épicerie, dépôt de pain et traiteur — 40 rue de la Mairie, 42260 Saint-Polgues.</p>
-    <p>Maquette de démonstration réalisée sans engagement, non officielle. Informations reprises de la fiche publique Roannais Tourisme (horaires, services) et du visuel « Ti Plézi » publié par l'établissement. Les photos marquées « Photo d'illustration » proviennent d'Unsplash et ne montrent pas l'établissement ; la photo de la salle ou de la façade reste à fournir. Couleurs reprises du visuel existant, ajustables à partir du logo d'origine.</p>
+    <p>Maquette de démonstration réalisée sans engagement, non officielle. Informations reprises de la fiche publique Roannais Tourisme (horaires, services) et du visuel «&nbsp;Ti Plézi&nbsp;» publié par l'établissement. Les photos marquées «&nbsp;Photo d'illustration&nbsp;» proviennent d'Unsplash et ne montrent pas l'établissement&nbsp;; la photo de la salle ou de la façade reste à fournir. Couleurs reprises du visuel existant, ajustables à partir du logo d'origine.</p>
   </div>
 </footer>
 
@@ -484,7 +522,7 @@ footer strong{color:#fff;font-family:var(--f-titre);letter-spacing:.14em;text-tr
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//An Ti Plezi//Maquette//FR","BEGIN:VEVENT",
       "UID:"+Date.now()+"@antiplezi","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
       "DTSTART:"+d0+"T"+hh(c.deb),"DTEND:"+d0+"T"+hh(c.fin),
-      "SUMMARY:"+c.nom+" - An Ti Plézi ("+nb+" pers.)","LOCATION:40 rue de la Mairie\\, 42260 Saint-Polgues",
+      "SUMMARY:"+c.nom+" - An Ti Plézi ("+nb+" pers.)","LOCATION:40 rue de la Mairie\\, 42260 Saint-Polgues",
       "DESCRIPTION:Demande à confirmer auprès d'An Ti Plézi : 04 77 62 65 06","END:VEVENT","END:VCALENDAR"].join("\r\n");
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="an-ti-plezi.ics";a.click();
   };

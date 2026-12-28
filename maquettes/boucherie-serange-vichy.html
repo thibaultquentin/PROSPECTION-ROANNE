@@ -222,6 +222,16 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
   .hero h1,.hero__texte p,.hero__cta{opacity:1;transform:none}
   .ruban-anime{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%)}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:821px) and (max-width:911px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.ouvert ul{display:flex;flex-direction:column;position:absolute;top:74px;left:0px;right:0px;background:rgb(255, 255, 255);padding:12px 16px 20px;gap:6px;border-bottom:1px solid rgb(240, 226, 222)}
+  .nav.ouvert ul a{display:block;padding:10px 0px}
+  .nav.ouvert .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav.ouvert .burger span:nth-child(2){opacity:0}
+  .nav.ouvert .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -238,6 +248,42 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
   "sameAs":["https://www.facebook.com/boucherieserange/"],
   "areaServed":"Vichy"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -263,12 +309,12 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
   <div class="wrap hero__grille">
     <div class="hero__texte">
       <span class="ruban ruban-anime">Boucherie, charcuterie, traiteur</span>
-      <h1><span class="l">L</span>a Boucherie Sérange vous souhaite la bienvenue !</h1>
+      <h1><span class="l">L</span>a Boucherie Sérange vous souhaite la bienvenue&nbsp;!</h1>
       <p>La Maison Sérange, boucherie-charcuterie artisanale et labellisée, nichée au cœur du quartier Jeanne d'Arc à Vichy, met l'accent sur la qualité avec des viandes labellisées.</p>
       <p>Composez votre commande en ligne, puis passez la retirer en boutique au 137 rue Jean Jaurès.</p>
       <div class="hero__cta">
         <a class="btn btn--plein" href="#commander">Préparer ma commande</a>
-        <a class="btn btn--creux" href="tel:+33470983135">04 70 98 31 35</a>
+        <a class="btn btn--creux" href="tel:+33470983135">04&nbsp;70&nbsp;98&nbsp;31&nbsp;35</a>
       </div>
     </div>
     <figure class="hero__photo">
@@ -321,15 +367,15 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
       <button role="tab" aria-selected="false" aria-controls="p-traiteur" id="t-traiteur" tabindex="-1">Traiteur</button>
     </div>
     <div class="panneau" role="tabpanel" id="p-boeuf" aria-labelledby="t-boeuf">
-      <div><h3>Bœuf charolais</h3><p>La viande de bœuf de race charolaise, l'une des spécialités saluées par le guide Gault&amp;Millau. Steaks, rosbif, bifteck, bourguignon ou bœuf braisé : tout est préparé à la demande au comptoir.</p><p class="note">Logo Blason Prestige tel qu'affiché sur le site actuel.</p></div>
+      <div><h3>Bœuf charolais</h3><p>La viande de bœuf de race charolaise, l'une des spécialités saluées par le guide Gault&amp;Millau. Steaks, rosbif, bifteck, bourguignon ou bœuf braisé&nbsp;: tout est préparé à la demande au comptoir.</p><p class="note">Logo Blason Prestige tel qu'affiché sur le site actuel.</p></div>
       <div class="panneau__visuel"><img src="assets/boucherie-serange-vichy/blason-prestige.jpg" alt="Logo Blason Prestige"></div>
     </div>
     <div class="panneau" role="tabpanel" id="p-veau" aria-labelledby="t-veau" hidden>
-      <div><h3>Veau fermier du Limousin</h3><p>Du veau fermier élevé dans le Limousin, à rôtir, à farcir ou à mijoter. Le rôti de veau farci à la tomate fait partie des plats déjà passés sur l'ardoise.</p><p class="note">Logo Label Rouge tel qu'affiché sur le site actuel ; labels exacts par produit à confirmer.</p></div>
+      <div><h3>Veau fermier du Limousin</h3><p>Du veau fermier élevé dans le Limousin, à rôtir, à farcir ou à mijoter. Le rôti de veau farci à la tomate fait partie des plats déjà passés sur l'ardoise.</p><p class="note">Logo Label Rouge tel qu'affiché sur le site actuel&nbsp;; labels exacts par produit à confirmer.</p></div>
       <div class="panneau__visuel"><img src="assets/boucherie-serange-vichy/label-rouge.png" alt="Logo Label Rouge"></div>
     </div>
     <div class="panneau" role="tabpanel" id="p-volaille" aria-labelledby="t-volaille" hidden>
-      <div><h3>Volailles</h3><p>Filets et cuisses de poulet, volailles entières : de quoi compléter un repas de semaine comme un repas de fête.</p></div>
+      <div><h3>Volailles</h3><p>Filets et cuisses de poulet, volailles entières&nbsp;: de quoi compléter un repas de semaine comme un repas de fête.</p></div>
       <div class="panneau__visuel"><p class="vide">Photo des volailles à fournir par la boucherie</p></div>
     </div>
     <div class="panneau" role="tabpanel" id="p-charcut" aria-labelledby="t-charcut" hidden>
@@ -349,7 +395,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
       <span class="ruban">L'ardoise</span>
       <h2 class="titre">Le plat du jour, sans avoir à passer</h2>
       <p class="chapo">Chaque jour, un plat cuisiné change sur l'ardoise de la boutique. Ici, la boucherie peut la mettre à jour en un instant depuis son téléphone, et vous la consultez avant de venir.</p>
-      <p class="aide" style="margin-top:14px">Exemples de plats cités par le guide Gault&amp;Millau ; l'ardoise réelle sera tenue par la boucherie.</p>
+      <p class="aide" style="margin-top:14px">Exemples de plats cités par le guide Gault&amp;Millau&nbsp;; l'ardoise réelle sera tenue par la boucherie.</p>
     </div>
     <div class="tableau" aria-live="polite">
       <h3>L'ardoise</h3>
@@ -359,7 +405,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
         <li>Chou farci</li>
         <li>Rôti de veau farci à la tomate</li>
       </ul>
-      <p class="pied">Plats à emporter · à réserver au 04 70 98 31 35</p>
+      <p class="pied">Plats à emporter · à réserver au 04&nbsp;70&nbsp;98&nbsp;31&nbsp;35</p>
     </div>
   </div>
 </section>
@@ -374,8 +420,8 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
         <img src="assets/boucherie-serange-vichy/colis-1.jpg" alt="Affiche du colis d'hiver n°1" data-zoom>
         <div>
           <h3>Colis n°1</h3>
-          <ul><li>1 kg de steaks hachés</li><li>1 kg de filets de poulet</li><li>1 kg de saucisses</li><li>1 kg de rosbif</li><li>1 kg de bœuf bourguignon</li><li>+ une bouteille de vin rouge</li></ul>
-          <p class="prix">42 €<small>tarif de l'affiche publiée sur le site, à confirmer</small></p>
+          <ul><li>1&nbsp;kg de steaks hachés</li><li>1&nbsp;kg de filets de poulet</li><li>1&nbsp;kg de saucisses</li><li>1&nbsp;kg de rosbif</li><li>1&nbsp;kg de bœuf bourguignon</li><li>+ une bouteille de vin rouge</li></ul>
+          <p class="prix">42&nbsp;€<small>tarif de l'affiche publiée sur le site, à confirmer</small></p>
           <button class="btn btn--plein" data-colis="Colis d'hiver n°1">Ajouter à ma commande</button>
         </div>
       </article>
@@ -383,8 +429,8 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
         <img src="assets/boucherie-serange-vichy/colis-2.jpg" alt="Affiche du colis d'hiver n°2" data-zoom>
         <div>
           <h3>Colis n°2</h3>
-          <ul><li>1 kg de steaks hachés</li><li>1 kg de cuisses de poulet</li><li>2 filets mignons de porc</li><li>1 kg de bifteck</li><li>1 kg de bœuf braisé</li><li>+ une bouteille de vin rouge</li></ul>
-          <p class="prix">42 €<small>tarif de l'affiche publiée sur le site, à confirmer</small></p>
+          <ul><li>1&nbsp;kg de steaks hachés</li><li>1&nbsp;kg de cuisses de poulet</li><li>2 filets mignons de porc</li><li>1&nbsp;kg de bifteck</li><li>1&nbsp;kg de bœuf braisé</li><li>+ une bouteille de vin rouge</li></ul>
+          <p class="prix">42&nbsp;€<small>tarif de l'affiche publiée sur le site, à confirmer</small></p>
           <button class="btn btn--plein" data-colis="Colis d'hiver n°2">Ajouter à ma commande</button>
         </div>
       </article>
@@ -396,7 +442,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
   <div class="wrap">
     <span class="ruban">Commander</span>
     <h2 class="titre">Préparez votre commande, retirez-la en boutique</h2>
-    <p class="chapo">Indiquez le nombre de convives et le plat prévu : la quantité conseillée s'affiche. Votre liste part ensuite par e-mail ou se dicte au téléphone, et le retrait s'ajoute à votre agenda.</p>
+    <p class="chapo">Indiquez le nombre de convives et le plat prévu&nbsp;: la quantité conseillée s'affiche. Votre liste part ensuite par e-mail ou se dicte au téléphone, et le retrait s'ajoute à votre agenda.</p>
     <div class="cmd">
       <div>
         <div class="etape">
@@ -419,11 +465,11 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
               <div class="compteur" role="group" aria-labelledby="lblConv"><button type="button" id="moins" aria-label="Un convive de moins">−</button><output id="conv" aria-live="polite">4</output><button type="button" id="plus" aria-label="Un convive de plus">+</button></div>
             </div>
           </div>
-          <div class="reco"><span>Quantité conseillée : <strong id="qte">720 g</strong></span><button class="btn btn--plein" id="ajoutPlat" type="button">Ajouter à ma commande</button></div>
+          <div class="reco"><span>Quantité conseillée&nbsp;: <strong id="qte">720 g</strong></span><button class="btn btn--plein" id="ajoutPlat" type="button">Ajouter à ma commande</button></div>
           <p class="aide">Repères indicatifs par personne, à ajuster avec votre boucher selon l'appétit et la découpe.</p>
         </div>
         <div class="etape">
-          <h3><span class="num">2</span>Un colis d'hiver ?</h3>
+          <h3><span class="num">2</span>Un colis d'hiver&nbsp;?</h3>
           <div class="choix-colis">
             <label><input type="checkbox" value="Colis d'hiver n°1" class="cc"> Colis n°1</label>
             <label><input type="checkbox" value="Colis d'hiver n°2" class="cc"> Colis n°2</label>
@@ -443,7 +489,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
       <aside class="recap" aria-labelledby="recapTitre">
         <h3 id="recapTitre">Ma commande</h3>
         <p class="sous">À retirer au 137 rue Jean Jaurès, Vichy</p>
-        <ul id="liste"><li class="vide" style="display:block;border:0">Votre liste est vide : ajoutez un plat ou un colis.</li></ul>
+        <ul id="liste"><li class="vide" style="display:block;border:0">Votre liste est vide&nbsp;: ajoutez un plat ou un colis.</li></ul>
         <p class="infos-retrait" id="infosRetrait"></p>
         <div class="actions">
           <a class="btn btn--blanc" id="envoyer" href="#">Envoyer par e-mail</a>
@@ -464,7 +510,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
       <div class="coord">
         <dl>
           <dt>Adresse</dt><dd>137 rue Jean Jaurès<br>03200 Vichy<br><a href="https://www.google.com/maps?q=46.134491,3.422784" target="_blank" rel="noopener">Voir l'itinéraire</a></dd>
-          <dt>Téléphone</dt><dd><a href="tel:+33470983135">04 70 98 31 35</a></dd>
+          <dt>Téléphone</dt><dd><a href="tel:+33470983135">04&nbsp;70&nbsp;98&nbsp;31&nbsp;35</a></dd>
           <dt>E-mail</dt><dd><a href="mailto:boucherievichyssoise@orange.fr">boucherievichyssoise@orange.fr</a></dd>
           <dt>Facebook</dt><dd><a href="https://www.facebook.com/boucherieserange/" target="_blank" rel="noopener">@boucherieserange</a></dd>
           <dt>Horaires</dt><dd>À compléter par la boucherie</dd>
@@ -479,8 +525,8 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
 
 <footer>
   <div class="wrap">
-    <p><strong>Boucherie Sérange</strong> · SARL Boucherie Vichyssoise · 137 rue Jean Jaurès, 03200 Vichy · 04 70 98 31 35</p>
-    <p>Maquette de démonstration, non officielle. Photos réelles : la boutique, le logo, les labels et les affiches « Colis d'hiver » proviennent du site actuel boucherie-vichy.fr. Photos des volailles, de la charcuterie, de la vitrine traiteur et de la façade à fournir. Tarifs indicatifs non contractuels, quantités conseillées données à titre de repère, horaires à compléter. Couleurs relevées sur le logo et les affiches, ajustables.</p>
+    <p><strong>Boucherie Sérange</strong> · SARL Boucherie Vichyssoise · 137 rue Jean Jaurès, 03200 Vichy · 04&nbsp;70&nbsp;98&nbsp;31&nbsp;35</p>
+    <p>Maquette de démonstration, non officielle. Photos réelles&nbsp;: la boutique, le logo, les labels et les affiches «&nbsp;Colis d'hiver&nbsp;» proviennent du site actuel boucherie-vichy.fr. Photos des volailles, de la charcuterie, de la vitrine traiteur et de la façade à fournir. Tarifs indicatifs non contractuels, quantités conseillées données à titre de repère, horaires à compléter. Couleurs relevées sur le logo et les affiches, ajustables.</p>
   </div>
 </footer>
 
@@ -514,7 +560,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
   const items=[]; const liste=document.getElementById('liste');
   const toast=document.getElementById('toast'); let tt;
   function dire(m){toast.textContent=m;toast.classList.add('vu');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('vu'),2200)}
-  function fmt(g){return g>=1000?(Math.round(g/50)*50/1000).toLocaleString('fr-FR')+' kg':Math.round(g/10)*10+' g'}
+  function fmt(g){return g>=1000?(Math.round(g/50)*50/1000).toLocaleString('fr-FR')+' kg':Math.round(g/10)*10+' g'}
   let conv=4; const plat=document.getElementById('plat'), out=document.getElementById('conv'), qte=document.getElementById('qte');
   function calc(){const g=+plat.value.split('|')[1]*conv;qte.textContent=fmt(g);return g}
   document.getElementById('moins').onclick=()=>{conv=Math.max(1,conv-1);out.textContent=conv;calc()};
@@ -527,7 +573,7 @@ dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;bor
     majLiens();
   }
   function ajouter(t){items.push(t);rendre();dire('Ajouté : '+t)}
-  document.getElementById('ajoutPlat').onclick=()=>{const n=plat.value.split('|')[0];ajouter(n+' — '+fmt(calc())+' ('+conv+' pers.)')};
+  document.getElementById('ajoutPlat').onclick=()=>{const n=plat.value.split('|')[0];ajouter(n+' — '+fmt(calc())+' ('+conv+' pers.)')};
   document.querySelectorAll('.cc').forEach(c=>c.onchange=()=>{if(c.checked){if(!items.includes(c.value))ajouter(c.value)}else{const i=items.indexOf(c.value);if(i>-1){items.splice(i,1);rendre()}}});
   document.querySelectorAll('[data-colis]').forEach(b=>b.onclick=()=>{const v=b.dataset.colis;if(!items.includes(v)){ajouter(v);document.querySelectorAll('.cc').forEach(c=>{if(c.value===v)c.checked=true})}else dire('Déjà dans votre commande');document.getElementById('commander').scrollIntoView({behavior:'smooth'})});
   const nom=document.getElementById('nom'), tel=document.getElementById('tel'), date=document.getElementById('date'), libre=document.getElementById('libre');

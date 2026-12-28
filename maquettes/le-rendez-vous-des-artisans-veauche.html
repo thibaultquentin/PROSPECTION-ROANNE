@@ -213,7 +213,52 @@ footer a{text-decoration:underline}
 footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12px;max-width:760px;margin-inline:auto;line-height:1.6}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .w,.hero .tag,.hero p,.hero .ctas{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#metiers{scroll-margin-top:86px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .nav ul{position:fixed;inset:84px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:24px;gap:18px;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s;border-bottom:1px solid var(--line)}
+  .nav ul.open{transform:none;visibility:visible}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -243,7 +288,7 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
   <div class="in">
     <div class="tag">L'art de rénover. L'exigence de sublimer.</div>
     <h1><span class="w">Le</span> <span class="w">Rendez-Vous</span><br><span class="w">des</span> <span class="w">Artisans</span></h1>
-    <p>Le Rendez-Vous des Artisans réunit des professionnels tous corps d'état autour d'une même exigence : qualité, précision et coordination parfaite.</p>
+    <p>Le Rendez-Vous des Artisans réunit des professionnels tous corps d'état autour d'une même exigence&nbsp;: qualité, précision et coordination parfaite.</p>
     <div class="ctas"><a href="#projet" class="btn">Composer mon projet</a><a href="#realisations" class="btn ghost">Voir nos réalisations</a></div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
@@ -253,7 +298,7 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
   <div class="wrap">
     <div class="kicker rv">Rénovation tous corps d'état — Veauche, Loire</div>
     <h2 class="h2 rv">Notre Concept</h2>
-    <p class="lead rv">Depuis plus de 20 ans, Sébastien et son équipe façonnent, rénovent et transforment des lieux de vie et des espaces professionnels avec une même exigence : le travail bien fait. Plus qu'une rénovation, une signature.</p>
+    <p class="lead rv">Depuis plus de 20&nbsp;ans, Sébastien et son équipe façonnent, rénovent et transforment des lieux de vie et des espaces professionnels avec une même exigence&nbsp;: le travail bien fait. Plus qu'une rénovation, une signature.</p>
     <div class="frame rv"><img id="para" src="https://rdvdesartisans42.fr/wp-content/uploads/2026/04/Terrasse-charpiniere.jpg" alt="Terrasse en bois réalisée par Le Rendez-Vous des Artisans" loading="lazy"></div>
   </div>
 </section>
@@ -268,7 +313,7 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
   </div>
   <div class="marquee" aria-hidden="true"><div class="track"><span>Électricité</span><span>Plomberie générale</span><span>Plâtrerie</span><span>Peinture</span><span>Carrelage</span><span>Béton ciré</span><span>Plafond tendu</span><span>Sol PVC</span><span>Plan de travail granit</span><span>Fenêtre</span></div><div class="track"><span>Électricité</span><span>Plomberie générale</span><span>Plâtrerie</span><span>Peinture</span><span>Carrelage</span><span>Béton ciré</span><span>Plafond tendu</span><span>Sol PVC</span><span>Plan de travail granit</span><span>Fenêtre</span></div></div>
   <div class="marquee rev" aria-hidden="true"><div class="track"><span>Pergola</span><span>Véranda</span><span>Façade</span><span>Charpente</span><span>Ferronnerie</span><span>Garde-corps</span><span>Portail</span><span>Porte de garage</span><span>Piscine</span><span>Spa</span><span>Poêle à bois</span></div><div class="track"><span>Pergola</span><span>Véranda</span><span>Façade</span><span>Charpente</span><span>Ferronnerie</span><span>Garde-corps</span><span>Portail</span><span>Porte de garage</span><span>Piscine</span><span>Spa</span><span>Poêle à bois</span></div></div>
-  <p class="wrap" style="position:absolute;left:-9999px">Corps d'état : électricité, plomberie générale, plâtrerie, peinture, carrelage, béton ciré, plafond tendu, sol PVC, plan de travail granit, fenêtre, pergola, véranda, façade, charpente, ferronnerie, garde-corps, portail, porte de garage, piscine, spa, poêle à bois.</p>
+  <p class="wrap" style="position:absolute;left:-9999px">Corps d'état&nbsp;: électricité, plomberie générale, plâtrerie, peinture, carrelage, béton ciré, plafond tendu, sol PVC, plan de travail granit, fenêtre, pergola, véranda, façade, charpente, ferronnerie, garde-corps, portail, porte de garage, piscine, spa, poêle à bois.</p>
 </section>
 
 <section class="engage" id="engagement">
@@ -329,12 +374,12 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
     <div class="center">
       <div class="kicker rv">Votre projet</div>
       <h2 class="h2 rv">Composez votre projet de rénovation</h2>
-      <p class="rv" style="max-width:640px;margin:0 auto;font-weight:400">Choisissez le lieu et les travaux envisagés : la feuille de route se construit à droite, dans l'ordre où les métiers interviennent sur un chantier. Il ne reste qu'à l'envoyer.</p>
+      <p class="rv" style="max-width:640px;margin:0 auto;font-weight:400">Choisissez le lieu et les travaux envisagés&nbsp;: la feuille de route se construit au fur et à mesure, dans l'ordre où les métiers interviennent sur un chantier. Il ne reste qu'à l'envoyer.</p>
     </div>
     <div class="box rv">
       <div class="left">
         <div class="q">
-          <h3><i>1</i>Quel lieu rénover ?</h3>
+          <h3><i>1</i>Quel lieu rénover&nbsp;?</h3>
           <div class="chips" id="lieu">
             <button class="chip" aria-pressed="true">Habitat privé</button>
             <button class="chip" aria-pressed="false">Hôtellerie</button>
@@ -343,11 +388,11 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
           </div>
         </div>
         <div class="q">
-          <h3><i>2</i>Quels travaux ?</h3>
+          <h3><i>2</i>Quels travaux&nbsp;?</h3>
           <div id="travaux"></div>
         </div>
         <div class="q" style="margin-bottom:0">
-          <h3><i>3</i>Quand souhaitez-vous démarrer ?</h3>
+          <h3><i>3</i>Quand souhaitez-vous démarrer&nbsp;?</h3>
           <input type="range" id="delai" min="0" max="3" value="1" step="1" aria-label="Délai souhaité">
           <div class="rg"><span>Dès que possible</span><span>D'ici 3 mois</span><span>D'ici 6 mois</span><span>Pas encore fixé</span></div>
         </div>
@@ -376,10 +421,10 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
     <div class="rv">
       <div class="kicker">Le showroom</div>
       <h2 class="h2">Venez en parler à Veauche</h2>
-      <p style="font-weight:400">Les métiers réunis, sous un même toit : passez au 62 chemin des Granges pour voir les matériaux et échanger sur votre projet avec l'équipe.</p>
+      <p style="font-weight:400">Les métiers réunis, sous un même toit&nbsp;: passez au 62 chemin des Granges pour voir les matériaux et échanger sur votre projet avec l'équipe.</p>
       <ul class="checks" style="margin-top:20px">
         <li>62 chemin des Granges, 42340 Veauche</li>
-        <li>Du lundi au vendredi, 14h – 18h <span style="color:#999;font-weight:400">(horaires à confirmer)</span></li>
+        <li>Du lundi au vendredi, 14h&nbsp;–&#8288;&nbsp;18h <span style="color:#999;font-weight:400">(horaires à confirmer)</span></li>
       </ul>
       <a class="btn ghost" style="margin-top:24px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=62+chemin+des+Granges+42340+Veauche">Itinéraire</a>
     </div>
@@ -390,10 +435,10 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
   <div class="wrap">
     <div class="cta-card rv">
       <h2 class="h2" style="margin-top:0">Discutez de votre projet de rénovation</h2>
-      <p>Prêt à transformer votre espace ? Contactez notre équipe d'experts pour discuter de votre projet de rénovation. Avec plus de 20 ans d'expérience, nous sommes là pour concrétiser vos idées avec précision et passion.</p>
+      <p>Prêt à transformer votre espace&nbsp;? Contactez notre équipe d'experts pour discuter de votre projet de rénovation. Avec plus de 20&nbsp;ans d'expérience, nous sommes là pour concrétiser vos idées avec précision et passion.</p>
       <div class="row">
         <div><small>Mail</small><a href="mailto:contact@rdvdesartisans42.fr">contact@rdvdesartisans42.fr</a></div>
-        <div><small>Téléphone</small><a href="tel:+33769053420">07 69 05 34 20</a></div>
+        <div><small>Téléphone</small><a href="tel:+33769053420">07&nbsp;69&nbsp;05&nbsp;34&nbsp;20</a></div>
         <div><small>Adresse</small>62 chemin des Granges, 42340 Veauche</div>
       </div>
       <a href="#projet" class="btn">Contactez-nous</a>
@@ -407,7 +452,7 @@ footer .demo-note{margin-top:30px;text-transform:none;color:#8a8a8a;font-size:12
   <div>contact@rdvdesartisans42.fr</div>
   <div>62 chemin des Granges. 42340 Veauche</div>
   <div style="margin-top:14px">MCS Expo — SAS — <a href="https://rdvdesartisans42.fr/mentions-legales/">Mentions légales</a></div>
-  <p class="demo-note">Maquette de démonstration réalisée à partir du site actuel rdvdesartisans42.fr : textes, logo, couleurs (noir, blanc, or) et polices repris de la charte existante. Toutes les photos sont celles publiées par l'entreprise ; les légendes reprennent les noms de fichiers et restent à valider. Liste des corps d'état reprise de la vitrine du showroom. Téléphone et horaires issus d'un annuaire en ligne, à confirmer. Aucun avis, chiffre ou certification n'a été ajouté.</p>
+  <p class="demo-note">Maquette de démonstration réalisée à partir du site actuel rdvdesartisans42.fr&nbsp;: textes, logo, couleurs (noir, blanc, or) et polices repris de la charte existante. Toutes les photos sont celles publiées par l'entreprise&nbsp;; les légendes reprennent les noms de fichiers et restent à valider. Liste des corps d'état reprise de la vitrine du showroom. Téléphone et horaires issus d'un annuaire en ligne, à confirmer. Aucun avis, chiffre ou certification n'a été ajouté.</p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Agrandissement">

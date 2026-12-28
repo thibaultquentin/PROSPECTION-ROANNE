@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Domaine des Chaffangeons — Vigneron à Fleurie, crus du Beaujolais | Dégustation gratuite</title>
 <meta name="description" content="Domaine familial depuis 1955 à Fleurie : Fleurie, Morgon, Moulin-à-Vent, blancs et bulles. Dégustation gratuite au domaine, préparez votre visite en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,7 +278,57 @@ footer b{color:#ddd;font-weight:500}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}.photo-stack .main{clip-path:none}
 }
+@media(max-width:400px){.cal{gap:2px}.day{min-height:38px}}
+/* téléphones et mail entiers sur une ligne */
+.contact dd a[href^="tel"]{white-space:nowrap}
+@media(max-width:520px){.contact dd a[href^="mailto"]{font-size:min(.9rem,3.6vw)}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-in{position:relative;z-index:1}
+.hero-in::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25) 38%,rgba(0,0,0,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-in::before{background:rgba(0,0,0,.42)}}
+.hero .kicker,.hero h1 .script{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+.hero p.lead{font-weight:400}
+/* lisibilité : bloc dégustation sur téléphone */
+@media (max-width:800px){.degust .ov{background:rgba(25,25,25,.7)}}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.hours div{gap:4px 12px}.hours div>span:last-child{text-align:right}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -331,7 +382,7 @@ footer b{color:#ddd;font-weight:500}
     <div class="domaine-txt">
       <div class="eyebrow rv">Le Domaine</div>
       <h2 class="sec-title rv">Une exploitation <em>familiale</em><br>dans les Crus du Beaujolais</h2>
-      <p class="rv">Le domaine des Chaffangeons a été créé par M. Depardon en 1955. Nous sommes aujourd'hui la 3<sup>e</sup> génération et exploitons 16,5 hectares répartis sur différentes appellations : Fleurie, Morgon, Moulin-à-Vent, Beaujolais et Beaujolais-Villages.</p>
+      <p class="rv">Le domaine des Chaffangeons a été créé par M. Depardon en 1955. Nous sommes aujourd'hui la 3<sup>e</sup> génération et exploitons 16,5 hectares répartis sur différentes appellations&nbsp;: Fleurie, Morgon, Moulin-à-Vent, Beaujolais et Beaujolais-Villages.</p>
       <p class="rv">Le gamay pour les rouges, le chardonnay pour les blancs, des bulles en méthode traditionnelle, et une exploitation certifiée Haute Valeur Environnementale.</p>
       <div class="facts rv">
         <div class="fact"><b data-count="1955">1955</b><span>Création</span></div>
@@ -366,7 +417,7 @@ footer b{color:#ddd;font-weight:500}
       </div>
     </div>
     <div class="bottles" id="bottles"></div>
-    <p class="vins-note">Prix TTC relevés sur la boutique en ligne actuelle du domaine. Le « + » ajoute la bouteille à votre carton, à retirer lors de votre visite.</p>
+    <p class="vins-note">Prix TTC relevés sur la boutique en ligne actuelle du domaine. Le «&nbsp;+&nbsp;» ajoute la bouteille à votre carton, à retirer lors de votre visite.</p>
   </div>
 </section>
 
@@ -375,13 +426,13 @@ footer b{color:#ddd;font-weight:500}
     <div class="visite-intro">
       <div class="eyebrow rv">Préparer ma visite</div>
       <h2 class="sec-title rv">Annoncez votre <em>venue</em>,<br>on vous attend</h2>
-      <p class="rv">Souvent en salon le week-end, nous ne sommes pas toujours sur place. Choisissez votre jour, vos vins à goûter et, si vous le souhaitez, le carton à préparer : votre demande nous arrive directement, et nous vous confirmons le créneau.</p>
+      <p class="rv">Souvent en salon le week-end, nous ne sommes pas toujours sur place. Choisissez votre jour, vos vins à goûter et, si vous le souhaitez, le carton à préparer&nbsp;: votre demande nous arrive directement, et nous vous confirmons le créneau.</p>
       <div class="hours rv">
-        <div><span>Lundi – Vendredi</span><span>10h – 18h30 non-stop <span class="tag ok">Ouvert</span></span></div>
+        <div><span>Lundi – Vendredi</span><span>10h&nbsp;–&#8288;&nbsp;18h30 non-stop <span class="tag ok">Ouvert</span></span></div>
         <div><span>Samedi</span><span>De préférence sur rendez-vous</span></div>
         <div><span>Dimanche</span><span>Uniquement sur rendez-vous</span></div>
       </div>
-      <p class="quote rv">« N'étant pas toujours sur place, n'hésitez pas à nous appeler avant votre visite. » — ici, la visite se prépare aussi en ligne.</p>
+      <p class="quote rv">«&nbsp;N'étant pas toujours sur place, n'hésitez pas à nous appeler avant votre visite.&nbsp;» — ici, la visite se prépare aussi en ligne.</p>
     </div>
 
     <div class="planner rv" id="planner">
@@ -398,7 +449,7 @@ footer b{color:#ddd;font-weight:500}
           <button id="next" aria-label="Mois suivant">›</button>
         </div>
         <div class="cal" id="cal"></div>
-        <div class="legend"><span><i></i>Ouvert 10h – 18h30</span><span><i class="r"></i>Sur rendez-vous</span></div>
+        <div class="legend"><span><i></i>Ouvert 10h&nbsp;–&#8288;&nbsp;18h30</span><span><i class="r"></i>Sur rendez-vous</span></div>
         <div id="slotsWrap" hidden>
           <div class="field"><label>Heure d'arrivée</label></div>
           <div class="slots" id="slots"></div>
@@ -418,8 +469,8 @@ footer b{color:#ddd;font-weight:500}
         <div class="carton" id="carton"></div>
         <div class="total">
           <div><small style="font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8">Mon carton</small><div id="btlCount">0 bouteille</div>
-            <div class="bar"><i id="barFill"></i></div><small id="cartonHint" style="font-size:.75rem;opacity:.8">Carton de 6 : encore 6 bouteilles</small></div>
-          <b id="total">0,00 €</b>
+            <div class="bar"><i id="barFill"></i></div><small id="cartonHint" style="font-size:.75rem;opacity:.8">Carton de 6&nbsp;: encore 6 bouteilles</small></div>
+          <b id="total">0,00&nbsp;€</b>
         </div>
         <div class="nav-btns"><button class="btn ghost" data-go="0">Retour</button><button class="btn" data-go="2">Continuer</button></div>
       </div>
@@ -458,7 +509,7 @@ footer b{color:#ddd;font-weight:500}
   <div class="wrap">
     <div class="eyebrow rv">Salons</div>
     <h2 class="sec-title rv">Sur la route <em>des salons</em></h2>
-    <p class="rv" style="color:var(--ink-soft);max-width:60ch;margin-top:14px">Une bonne partie de l'année, le domaine part à votre rencontre. Les dates de salons alimentent automatiquement le calendrier de visite : les jours d'absence y apparaissent d'eux-mêmes.</p>
+    <p class="rv" style="color:var(--ink-soft);max-width:60ch;margin-top:14px">Une bonne partie de l'année, le domaine part à votre rencontre. Les dates de salons alimentent automatiquement le calendrier de visite&nbsp;: les jours d'absence y apparaissent d'eux-mêmes.</p>
     <div class="salons-list" id="salonsList"></div>
   </div>
 </section>
@@ -477,9 +528,9 @@ footer b{color:#ddd;font-weight:500}
       <h2 class="sec-title">Au plaisir de vous <em>accueillir</em></h2>
       <dl>
         <dt>Adresse</dt><dd>73 Rue du Millésime<br>69820 Fleurie</dd>
-        <dt>Téléphone</dt><dd><a href="tel:+33672225630">06 72 22 56 30</a> / <a href="tel:+33687564480">06 87 56 44 80</a></dd>
-        <dt>Mail</dt><dd><a href="mailto:domainedeschaffangeons@gmail.com">domainedeschaffangeons@gmail.com</a></dd>
-        <dt>Horaires</dt><dd>Lun – Ven : 10h – 18h30 non-stop<br>Sam : de préférence sur rendez-vous<br>Dim : uniquement sur rendez-vous</dd>
+        <dt>Téléphone</dt><dd><a href="tel:+33672225630">06&nbsp;72&nbsp;22&nbsp;56&nbsp;30</a> / <a href="tel:+33687564480">06&nbsp;87&nbsp;56&nbsp;44&nbsp;80</a></dd>
+        <dt>Mail</dt><dd><a href="mailto:domainedeschaffangeons@gmail.com">domainedeschaffangeons<wbr>@gmail.com</a></dd>
+        <dt>Horaires</dt><dd>Lun – Ven&nbsp;: 10h&nbsp;–&#8288;&nbsp;18h30 non-stop<br>Sam&nbsp;: de préférence sur rendez-vous<br>Dim&nbsp;: uniquement sur rendez-vous</dd>
         <dt>Suivre</dt><dd><a href="https://www.facebook.com/domainedeschaffangeonsperrier" target="_blank" rel="noopener">Facebook</a></dd>
       </dl>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px">
@@ -494,8 +545,8 @@ footer b{color:#ddd;font-weight:500}
 
 <footer>
   <div class="wrap">
-    <p><b>Maquette de démonstration</b> réalisée pour le Domaine des Chaffangeons — non contractuelle. Les textes, horaires, prix et coordonnées sont repris du site actuel du domaine ; les prix sont indicatifs.</p>
-    <p>Photos et visuels : tous issus du site actuel du domaine (bouteilles, famille, vignes, cave, illustrations gravées, labels). Couleurs reprises du site (noir et blanc) avec un accent rouge relevé sur les étiquettes, ajustable. Les dates de salons sont celles publiées pour novembre 2026.</p>
+    <p><b>Maquette de démonstration</b> réalisée pour le Domaine des Chaffangeons — non contractuelle. Les textes, horaires, prix et coordonnées sont repris du site actuel du domaine&nbsp;; les prix sont indicatifs.</p>
+    <p>Photos et visuels&nbsp;: tous issus du site actuel du domaine (bouteilles, famille, vignes, cave, illustrations gravées, labels). Couleurs reprises du site (noir et blanc) avec un accent rouge relevé sur les étiquettes, ajustable. Les dates de salons sont celles publiées pour novembre 2026.</p>
     <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
   </div>
 </footer>
@@ -523,7 +574,7 @@ const SALONS = [
   {d:'27 – 29 nov. 2026', n:'La Foire des Cousins', l:'Saint-Julien-les-Villas (10)', s:'2026-11-27', e:'2026-11-29'},
   {d:'28 – 29 nov. 2026', n:'Salon de Passy', l:'Passy (74)', s:'2026-11-28', e:'2026-11-29'}
 ];
-const euro = v => v.toFixed(2).replace('.',',')+' €';
+const euro = v => v.toFixed(2).replace('.',',')+' €';
 const state = {date:null, slot:null, qty:{}, taste:new Set(['madone','morgon'])};
 const $ = s=>document.querySelector(s);
 const toast = m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};

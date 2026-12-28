@@ -32,7 +32,7 @@
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 body{font-family:var(--f-texte);color:var(--brun);background:var(--blanc);font-size:17px;line-height:1.6;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -250,6 +250,8 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -269,6 +271,42 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
   "Cusset","Vichy","Bellerive-sur-Allier","Gannat","Thiers","Riom"],
  "sameAs":["https://www.facebook.com/profile.php?id=61586161535321","https://www.instagram.com/arelec03/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -303,10 +341,10 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     <div>
       <span class="kicker rv"><i></i>Entreprise d'électricité générale</span>
       <h1 class="rv d1">Votre électricien à <em>Cusset</em>, depuis 2006.</h1>
-      <p class="lead rv d2">Électricité générale, chauffage, climatisation, ventilation et domotique — pour les logements neufs, les rénovations et les locaux tertiaires, à Cusset, Vichy et dans les 40 km alentour.</p>
+      <p class="lead rv d2">Électricité générale, chauffage, climatisation, ventilation et domotique — pour les logements neufs, les rénovations et les locaux tertiaires, à Cusset, Vichy et dans les 40&nbsp;km alentour.</p>
       <div class="ctas rv d3">
         <a class="btn" href="#projet">⚡ Préparer ma demande de devis</a>
-        <a class="btn ghost" href="tel:+33422610861">04 22 61 08 61</a>
+        <a class="btn ghost" href="tel:+33422610861">04&nbsp;22&nbsp;61&nbsp;08&nbsp;61</a>
       </div>
     </div>
     <aside class="hero-card rv d2" aria-label="En bref">
@@ -363,7 +401,7 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     <div class="head rv">
       <span class="kicker"><i></i>Votre projet en 4 étapes</span>
       <h2>Décrivez votre projet, on vous rappelle avec les bonnes questions déjà réglées</h2>
-      <p>En une minute, vous précisez le type de travaux, le logement et ce que vous constatez. A.R. Elec reçoit une demande complète, prête à chiffrer — pas un simple « rappelez-moi ».</p>
+      <p>En une minute, vous précisez le type de travaux, le logement et ce que vous constatez. A.R. Elec reçoit une demande complète, prête à chiffrer — pas un simple «&nbsp;rappelez-moi&nbsp;».</p>
     </div>
 
     <div class="tool">
@@ -371,7 +409,7 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
         <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
 
         <div class="step on" data-step="1">
-          <h3>Quel est votre projet ?</h3>
+          <h3>Quel est votre projet&nbsp;?</h3>
           <p class="sub">Choisissez ce qui s'en rapproche le plus.</p>
           <div class="choices" data-key="projet">
             <button class="choice" data-v="Mise aux normes / mise en sécurité"><span class="ic">🛡️</span><span><b>Mise aux normes</b><small>Installation ancienne, vente, location</small></span></button>
@@ -393,7 +431,7 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
             <button class="choice" data-v="Local professionnel / tertiaire"><span class="ic">🏬</span><span><b>Local professionnel</b></span></button>
             <button class="choice" data-v="Logement en location (propriétaire bailleur)"><span class="ic">🔑</span><span><b>Logement loué</b><small>Propriétaire bailleur</small></span></button>
           </div>
-          <label class="f" for="surf">Surface approximative : <span class="range-out" id="surfOut">100 m²</span></label>
+          <label class="f" for="surf">Surface approximative&nbsp;: <span class="range-out" id="surfOut">100&nbsp;m²</span></label>
           <input type="range" id="surf" min="20" max="400" step="10" value="100">
           <label class="f" for="age">Âge de l'installation électrique</label>
           <select class="f" id="age">
@@ -456,7 +494,7 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     <div class="head rv">
       <span class="kicker dark"><i></i>Galerie photo</span>
       <h2>Nos chantiers autour de Vichy</h2>
-      <p>Quelques réalisations récentes publiées par l'entreprise : éclairage extérieur LED, tableaux électriques, rénovations intérieures.</p>
+      <p>Quelques réalisations récentes publiées par l'entreprise&nbsp;: éclairage extérieur LED, tableaux électriques, rénovations intérieures.</p>
     </div>
     <div class="grid">
       <figure class="g1 rv"><img loading="lazy" src="https://www.ar-elec-03.com/media/images/gallery/16/big/60.webp" alt="Appliques LED murales en façade d'une villa"><figcaption><b>Éclairage extérieur</b> · villa neuve, Creuzier-le-Vieux</figcaption></figure>
@@ -469,7 +507,7 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
       <div class="rv">
         <span class="kicker dark"><i></i>Avant / après</span>
         <h2 style="font-size:clamp(1.8rem,1.4rem + 1.6vw,2.6rem);margin:12px 0">Chantier de rénovation intérieure</h2>
-        <p style="color:#5c5446">Remplacement des appareillages, liaison de l'ensemble des circuits à la terre, remise en sécurité d'un réseau vétuste : le genre de chantier qu'A.R. Elec raconte dans ses actualités, ici en une image.</p>
+        <p style="color:#5c5446">Remplacement des appareillages, liaison de l'ensemble des circuits à la terre, remise en sécurité d'un réseau vétuste&nbsp;: le genre de chantier qu'A.R. Elec raconte dans ses actualités, ici en une image.</p>
       </div>
       <div class="ba-box rv d1"><img loading="lazy" src="https://www.ar-elec-03.com/media/images/gallery/16/big/61.webp" alt="Pièce avant et après rénovation"></div>
     </div>
@@ -484,8 +522,8 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     </div>
     <div class="grid3">
       <div class="card rv"><div class="big" data-count="2006">2006</div><h3>Depuis 2006</h3><p>A.R. Elec accompagne les particuliers et les professionnels du bassin de Vichy dans leurs projets d'électricité.</p></div>
-      <div class="card rv d1"><div class="big"><span data-count="40">40</span> km</div><h3>Autour de Cusset</h3><p>Vichy, Bellerive-sur-Allier, Gannat, Thiers, Riom : l'équipe se déplace régulièrement sur tout le secteur.</p></div>
-      <div class="card rv d2"><div class="big">0 €</div><h3>Devis gratuit</h3><p>Une étude personnalisée et un devis gratuit pour chaque projet, du simple dépannage à la rénovation complète.</p></div>
+      <div class="card rv d1"><div class="big"><span data-count="40">40</span> km</div><h3>Autour de Cusset</h3><p>Vichy, Bellerive-sur-Allier, Gannat, Thiers, Riom&nbsp;: l'équipe se déplace régulièrement sur tout le secteur.</p></div>
+      <div class="card rv d2"><div class="big">0&nbsp;€</div><h3>Devis gratuit</h3><p>Une étude personnalisée et un devis gratuit pour chaque projet, du simple dépannage à la rénovation complète.</p></div>
     </div>
   </div>
 </section>
@@ -494,8 +532,8 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
   <div class="wrap split">
     <div class="rv">
       <span class="kicker dark"><i></i>Zone d'intervention</span>
-      <h2 style="font-size:clamp(2rem,1.5rem + 2vw,3.1rem);margin:12px 0 14px">Cusset, Vichy et 40 km alentour</h2>
-      <p style="color:#5c5446">Basée à Cusset, notre entreprise d'électricité intervient dans les 40 km aux alentours, notamment sur les secteurs de :</p>
+      <h2 style="font-size:clamp(2rem,1.5rem + 2vw,3.1rem);margin:12px 0 14px">Cusset, Vichy et 40&nbsp;km alentour</h2>
+      <p style="color:#5c5446">Basée à Cusset, notre entreprise d'électricité intervient dans les 40&nbsp;km aux alentours, notamment sur les secteurs de&nbsp;:</p>
       <ul class="list"><li>Vichy</li><li>Cusset</li><li>Bellerive-sur-Allier</li><li>Creuzier-le-Vieux</li><li>Gannat</li><li>Thiers</li><li>Riom</li></ul>
     </div>
     <div class="radar rv d1" aria-hidden="true">
@@ -516,11 +554,11 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     <div>
       <div class="head rv">
         <span class="kicker"><i></i>Contact</span>
-        <h2>Un projet ? Parlons-en.</h2>
+        <h2>Un projet&nbsp;? Parlons-en.</h2>
         <p>N'hésitez pas à contacter votre électricien à Cusset pour plus d'informations ou pour obtenir un devis gratuit.</p>
       </div>
       <div class="info rv d1">
-        <a href="tel:+33422610861"><span class="dot">📞</span><span><small>Téléphone</small><b>04 22 61 08 61</b></span></a>
+        <a href="tel:+33422610861"><span class="dot">📞</span><span><small>Téléphone</small><b>04&nbsp;22&nbsp;61&nbsp;08&nbsp;61</b></span></a>
         <a href="mailto:contact@ar-elec-03.com"><span class="dot">✉️</span><span><small>E-mail</small><b>contact@ar-elec-03.com</b></span></a>
         <a href="https://www.google.com/maps/search/?api=1&query=7+rue+des+Charmes+03300+Cusset" target="_blank" rel="noopener"><span class="dot">📍</span><span><small>Adresse</small><b>7 rue des Charmes, 03300 Cusset</b></span></a>
       </div>
@@ -528,12 +566,12 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     <div class="panel rv d2" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px">
       <h3 style="color:var(--jaune);margin-bottom:12px">Horaires</h3>
       <table class="hours" id="hours">
-        <tr data-d="1"><td>Lundi</td><td>8h – 19h</td></tr>
-        <tr data-d="2"><td>Mardi</td><td>8h – 19h</td></tr>
-        <tr data-d="3"><td>Mercredi</td><td>8h – 19h</td></tr>
-        <tr data-d="4"><td>Jeudi</td><td>8h – 19h</td></tr>
-        <tr data-d="5"><td>Vendredi</td><td>8h – 19h</td></tr>
-        <tr data-d="6"><td>Samedi</td><td>8h – 12h</td></tr>
+        <tr data-d="1"><td>Lundi</td><td>8h&nbsp;–&#8288;&nbsp;19h</td></tr>
+        <tr data-d="2"><td>Mardi</td><td>8h&nbsp;–&#8288;&nbsp;19h</td></tr>
+        <tr data-d="3"><td>Mercredi</td><td>8h&nbsp;–&#8288;&nbsp;19h</td></tr>
+        <tr data-d="4"><td>Jeudi</td><td>8h&nbsp;–&#8288;&nbsp;19h</td></tr>
+        <tr data-d="5"><td>Vendredi</td><td>8h&nbsp;–&#8288;&nbsp;19h</td></tr>
+        <tr data-d="6"><td>Samedi</td><td>8h&nbsp;–&#8288;&nbsp;12h</td></tr>
         <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
       </table>
       <p id="openNow" style="margin-top:16px;font-weight:700"></p>
@@ -550,8 +588,8 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
 <footer>
   <div class="wrap">
     <span>© A.R. Elec — Électricité générale, chauffage, climatisation, VMC, domotique · 7 rue des Charmes, 03300 Cusset</span>
-    <span>04 22 61 08 61 · contact@ar-elec-03.com</span>
-    <p class="mention">Maquette de démonstration, non contractuelle. Textes, coordonnées, horaires et photos repris du site actuel ar-elec-03.com : les photos de la galerie et des actualités sont celles publiées par l'entreprise ; les visuels de la rubrique « Nos services » sont ceux déjà utilisés sur le site actuel. Couleurs (brun #3A3327, jaune or #F1B11D) et typographies (Outfit, Urbanist) reprises de la feuille de style du site actuel, ajustables. Le formulaire « Votre projet » prépare un e-mail : aucune donnée n'est enregistrée ni transmise par cette maquette. Aucun avis client, prix ou certification n'est affiché.</p>
+    <span>04&nbsp;22&nbsp;61&nbsp;08&nbsp;61 · contact@ar-elec-03.com</span>
+    <p class="mention">Maquette de démonstration, non contractuelle. Textes, coordonnées, horaires et photos repris du site actuel ar-elec-03.com&nbsp;: les photos de la galerie et des actualités sont celles publiées par l'entreprise&nbsp;; les visuels de la rubrique «&nbsp;Nos services&nbsp;» sont ceux déjà utilisés sur le site actuel. Couleurs (brun #3A3327, jaune or #F1B11D) et typographies (Outfit, Urbanist) reprises de la feuille de style du site actuel, ajustables. Le formulaire «&nbsp;Votre projet&nbsp;» prépare un e-mail&nbsp;: aucune donnée n'est enregistrée ni transmise par cette maquette. Aucun avis client, prix ou certification n'est affiché.</p>
   </div>
 </footer>
 
@@ -594,13 +632,13 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
       else{g.querySelectorAll('.choice').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});c.classList.add('sel');st[k]=c.dataset.v;setTimeout(function(){if(cur===1&&k==="projet")go(2)},280)}
       c.setAttribute('aria-pressed',c.classList.contains('sel'));render()})})});
   var surf=document.getElementById('surf'),age=document.getElementById('age');
-  surf.addEventListener('input',function(){document.getElementById('surfOut').textContent=surf.value+' m²';render()});
+  surf.addEventListener('input',function(){document.getElementById('surfOut').textContent=surf.value+' m²';render()});
   ['age','nom','ville','tel','msg'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
   function v(id,t){document.getElementById(id).innerHTML=t||'<span class="empty">—</span>'}
   function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   function render(){
     v('rProjet',st.projet?esc(st.projet):'<span class="empty">à choisir</span>');
-    v('rLieu',st.lieu?esc(st.lieu)+' · '+surf.value+' m²':'');
+    v('rLieu',st.lieu?esc(st.lieu)+' · '+surf.value+' m²':'');
     v('rInst',age.value?esc(age.value):(cur>=2?'Âge inconnu':''));
     v('rConst',st.constats.length?esc(st.constats.join(', ')):'');
     v('rVille',esc(document.getElementById('ville').value.trim()));
@@ -620,7 +658,7 @@ footer p.mention{flex-basis:100%;font-size:12.5px;color:#8f8676;border-top:1px s
     var ready=st.projet&&cur===4;
     document.getElementById('send').classList.toggle('on',!!ready);
     if(ready){
-      var body='Bonjour,\n\nVoici ma demande de devis :\n- Projet : '+st.projet+'\n- Lieu : '+(st.lieu||'non précisé')+', environ '+surf.value+' m²\n- Installation : '+(age.value||'âge inconnu')+'\n- Constats : '+(st.constats.join(', ')||'aucun')+'\n- Commune : '+(document.getElementById('ville').value||'non précisée')+'\n- Nom : '+(document.getElementById('nom').value||'')+'\n- Téléphone : '+(document.getElementById('tel').value||'')+'\n\n'+(document.getElementById('msg').value||'')+'\n\nMerci de me recontacter.';
+      var body='Bonjour,\n\nVoici ma demande de devis :\n- Projet : '+st.projet+'\n- Lieu : '+(st.lieu||'non précisé')+', environ '+surf.value+' m²\n- Installation : '+(age.value||'âge inconnu')+'\n- Constats : '+(st.constats.join(', ')||'aucun')+'\n- Commune : '+(document.getElementById('ville').value||'non précisée')+'\n- Nom : '+(document.getElementById('nom').value||'')+'\n- Téléphone : '+(document.getElementById('tel').value||'')+'\n\n'+(document.getElementById('msg').value||'')+'\n\nMerci de me recontacter.';
       document.getElementById('mailBtn').href='mailto:contact@ar-elec-03.com?subject='+encodeURIComponent('Demande de devis – '+st.projet)+'&body='+encodeURIComponent(body);
     }
   }

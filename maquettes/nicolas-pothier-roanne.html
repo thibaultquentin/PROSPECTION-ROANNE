@@ -259,6 +259,15 @@ footer img{width:90px}
 }
 @media (max-width:520px){.sf-grid,.atouts,.steps{grid-template-columns:1fr}.fields,.row-opts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero h1 .word{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#contact,#estimation,#processus,#realisations,#savoir-faire,#temoignages{scroll-margin-top:84px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:769px) and (max-width:1179px){
+  .nav-links{display:none;position:absolute;top:100%;left:0px;right:0px;background:var(--forest);flex-direction:column;padding:1.5rem 5%;gap:1.2rem}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav-cta{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -276,6 +285,42 @@ footer img{width:90px}
   "description":"Artisan peintre indépendant à Roanne : peintures intérieures et extérieures, finitions décoratives, travaux de plâtrerie (bandes à joints, ratissage).",
   "sameAs":["https://www.instagram.com/nicolaspothierpeinture/"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -307,7 +352,7 @@ footer img{width:90px}
     <div>
       <p class="eyebrow">Peintre en bâtiment — Roanne</p>
       <h1><span class="word">L'art</span> <span class="word" style="animation-delay:.12s">de</span> <span class="word" style="animation-delay:.24s">la</span><br><em class="word" style="animation-delay:.4s">couleur juste</em></h1>
-      <p class="desc">Artisan peintre indépendant à Roanne, Nicolas Pothier met un point d'honneur à soigner chaque détail : préparation rigoureuse des supports, protection méticuleuse des surfaces, finitions impeccables et chantier rendu parfaitement propre.</p>
+      <p class="desc">Artisan peintre indépendant à Roanne, Nicolas Pothier met un point d'honneur à soigner chaque détail&nbsp;: préparation rigoureuse des supports, protection méticuleuse des surfaces, finitions impeccables et chantier rendu parfaitement propre.</p>
       <div class="cta-row">
         <a href="#estimation" class="btn">Estimer mon chantier</a>
         <a href="#contact" class="btn-ghost">Demander un devis</a>
@@ -339,7 +384,7 @@ footer img{width:90px}
   <div class="wrap">
     <span class="tag reveal">Expertise</span>
     <h2 class="reveal">Un savoir-faire <em>transmis et affiné</em></h2>
-    <p class="lead reveal">Artisan indépendant basé à Roanne, je me consacre entièrement à chaque chantier avec la même exigence : une préparation soignée des supports, une protection rigoureuse des surfaces, et des finitions dont je suis fier.</p>
+    <p class="lead reveal">Artisan indépendant basé à Roanne, je me consacre entièrement à chaque chantier avec la même exigence&nbsp;: une préparation soignée des supports, une protection rigoureuse des surfaces, et des finitions dont je suis fier.</p>
     <div class="sf-grid">
       <article class="svc reveal"><div class="svc-swatch"></div>
         <div class="svc-img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=70&auto=format&fit=crop" alt="Intérieur fraîchement peint" loading="lazy"><span class="illu">Photo d'illustration</span></div>
@@ -362,7 +407,7 @@ footer img{width:90px}
   <div class="wrap">
     <span class="tag reveal">Estimation en ligne</span>
     <h2 class="reveal">Votre chantier, <em>pièce par pièce</em></h2>
-    <p class="lead reveal">Ajoutez vos pièces, indiquez leurs dimensions et l'état des murs : la surface à peindre et une première fourchette s'affichent tout de suite. Le devis précis se fait ensuite sur place, gratuitement.</p>
+    <p class="lead reveal">Ajoutez vos pièces, indiquez leurs dimensions et l'état des murs&nbsp;: la surface à peindre et une première fourchette s'affichent tout de suite. Le devis précis se fait ensuite sur place, gratuitement.</p>
     <div class="estim-grid">
       <div>
         <div class="rooms" id="rooms"></div>
@@ -374,7 +419,7 @@ footer img{width:90px}
         <div class="meter"><i id="meter" style="width:0"></i></div>
         <ul class="lines" id="lines"></ul>
         <a href="#contact" class="btn" id="toContact">Recevoir mon devis précis</a>
-        <p class="note">Fourchette indicative TTC, fournitures et main-d'œuvre, calculée à partir de prix moyens constatés pour la peinture en bâtiment. Non contractuelle : seul le devis établi après visite fait foi. Tarifs à ajuster par Nicolas Pothier.</p>
+        <p class="note">Fourchette indicative TTC, fournitures et main-d'œuvre, calculée à partir de prix moyens constatés pour la peinture en bâtiment. Non contractuelle&nbsp;: seul le devis établi après visite fait foi. Tarifs à ajuster par Nicolas Pothier.</p>
       </aside>
     </div>
   </div>
@@ -400,7 +445,7 @@ footer img{width:90px}
     <div>
       <span class="tag reveal">Nuancier</span>
       <h2 class="reveal">Essayez <em>la couleur juste</em></h2>
-      <p class="lead reveal">Avant même la visite, vos clients peuvent tester quelques teintes sur une pièce type, puis vous les indiquer dans leur demande de devis. Le nuancier reprend notamment l'association « Blanc cassé &amp; Vert sauge » présentée sur votre site.</p>
+      <p class="lead reveal">Avant même la visite, vos clients peuvent tester quelques teintes sur une pièce type, puis vous les indiquer dans leur demande de devis. Le nuancier reprend notamment l'association «&nbsp;Blanc cassé &amp; Vert sauge&nbsp;» présentée sur votre site.</p>
       <div class="swatches reveal" id="swatches"></div>
       <div class="sw-name reveal" id="swName">Vert sauge</div>
       <p class="note">Teintes indicatives à l'écran, le rendu réel dépend de la lumière et du produit.</p>
@@ -426,7 +471,7 @@ footer img{width:90px}
   <div class="wrap">
     <span class="tag reveal">Portfolio</span>
     <h2 class="reveal">Quelques <em>réalisations</em></h2>
-    <p class="lead reveal">Un curseur avant / après pour chaque chantier : c'est ce qui convainc le plus vite. Les emplacements ci-dessous attendent vos propres photos.</p>
+    <p class="lead reveal">Un curseur avant / après pour chaque chantier&nbsp;: c'est ce qui convainc le plus vite. Les emplacements ci-dessous attendent vos propres photos.</p>
     <div class="real-grid">
       <div class="ba reveal" id="ba" role="slider" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
         <img class="before" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=1100&q=70&auto=format&fit=crop" alt="Avant travaux (illustration)">
@@ -451,9 +496,9 @@ footer img{width:90px}
     <h2 class="reveal">La confiance de mes <em>clients</em></h2>
     <p class="lead reveal">Extraits des avis Google déjà publiés sur votre site actuel.</p>
     <div class="avis-grid">
-      <div class="temo reveal"><div class="st">★★★★★</div><p>« Le travail réalisé sur nos peintures intérieures est superbe avec des finitions impeccables ! »</p><div class="who"><div class="av">JD</div><div>Julie D.<span>Roanne (42) — Appartement neuf complet</span></div></div></div>
-      <div class="temo reveal" style="transition-delay:.1s"><div class="st">★★★★★</div><p>« Nicolas a réalisé toutes les peintures après une préparation minutieuse de tous les supports en rénovation. Travail de qualité et de très grande propreté. »</p><div class="who"><div class="av">AV</div><div>Alexis V.<span>Riorges (42) — Rénovation complète appartement</span></div></div></div>
-      <div class="temo reveal" style="transition-delay:.2s"><div class="st">★★★★★</div><p>« Un artisan sérieux, consciencieux et fiable que je recommande les yeux fermés. »</p><div class="who"><div class="av">PM</div><div>Pierrick M.<span>Le Donjon (03) — Rénovations peintures intérieures</span></div></div></div>
+      <div class="temo reveal"><div class="st">★★★★★</div><p>«&nbsp;Le travail réalisé sur nos peintures intérieures est superbe avec des finitions impeccables&nbsp;!&nbsp;»</p><div class="who"><div class="av">JD</div><div>Julie D.<span>Roanne (42) — Appartement neuf complet</span></div></div></div>
+      <div class="temo reveal" style="transition-delay:.1s"><div class="st">★★★★★</div><p>«&nbsp;Nicolas a réalisé toutes les peintures après une préparation minutieuse de tous les supports en rénovation. Travail de qualité et de très grande propreté.&nbsp;»</p><div class="who"><div class="av">AV</div><div>Alexis V.<span>Riorges (42) — Rénovation complète appartement</span></div></div></div>
+      <div class="temo reveal" style="transition-delay:.2s"><div class="st">★★★★★</div><p>«&nbsp;Un artisan sérieux, consciencieux et fiable que je recommande les yeux fermés.&nbsp;»</p><div class="who"><div class="av">PM</div><div>Pierrick M.<span>Le Donjon (03) — Rénovations peintures intérieures</span></div></div></div>
     </div>
   </div>
 </section>
@@ -469,13 +514,13 @@ footer img{width:90px}
         <g id="towns"></g>
         <circle cx="200" cy="200" r="9" fill="#641735"/>
         <text x="212" y="196" class="town-lbl" style="font-weight:600">Roanne</text>
-        <text x="200" y="16" text-anchor="middle" class="town-lbl" style="fill:#6b6358">≈ 50 km</text>
+        <text x="200" y="16" text-anchor="middle" class="town-lbl" style="fill:#6b6358">≈ 50&nbsp;km</text>
       </svg>
     </div>
     <div>
       <span class="tag reveal">Zone d'intervention</span>
-      <h2 class="reveal">Roanne, et <em>50 km autour</em></h2>
-      <p class="lead reveal">Basé à Roanne (42300), votre artisan peintre intervient dans un rayon d'environ 50 km pour tous vos travaux de peinture intérieure, peinture extérieure, rénovation, bandes à joint, enduits décoratifs et finitions. En neuf comme en rénovation.</p>
+      <h2 class="reveal">Roanne, et <em>50&nbsp;km autour</em></h2>
+      <p class="lead reveal">Basé à Roanne (42300), votre artisan peintre intervient dans un rayon d'environ 50&nbsp;km pour tous vos travaux de peinture intérieure, peinture extérieure, rénovation, bandes à joint, enduits décoratifs et finitions. En neuf comme en rénovation.</p>
       <div class="check reveal">
         <input id="cityIn" list="cityList" placeholder="Votre commune (ex. Charlieu)" aria-label="Votre commune">
         <datalist id="cityList"></datalist>
@@ -494,10 +539,10 @@ footer img{width:90px}
     <p class="lead reveal" style="color:rgba(245,244,240,.75)">Je réponds à toutes les demandes dans les meilleurs délais. Devis gratuit et sans engagement.</p>
     <div class="c-grid">
       <div class="c-info reveal">
-        <div class="c-item"><small>Téléphone</small><a href="tel:+33668067501">06 68 06 75 01</a></div>
+        <div class="c-item"><small>Téléphone</small><a href="tel:+33668067501">06&nbsp;68&nbsp;06&nbsp;75&nbsp;01</a></div>
         <div class="c-item"><small>Email</small><a href="mailto:contact@nicolaspothier.fr">contact@nicolaspothier.fr</a></div>
         <div class="c-item"><small>Zone d'intervention</small><p>Loire — Roanne et alentours</p></div>
-        <div class="c-item"><small>Disponibilités</small><p>Lundi – Vendredi (7h - 19h)</p></div>
+        <div class="c-item"><small>Disponibilités</small><p>Lundi – Vendredi (7h&nbsp;-&#8288;&nbsp;19h)</p></div>
       </div>
       <form class="cf reveal" id="cf">
         <input placeholder="Prénom &amp; Nom" required aria-label="Prénom et nom">
@@ -516,9 +561,9 @@ footer img{width:90px}
   <div class="wrap">
     <div class="f-grid">
       <img src="https://www.nicolaspothier.fr/data/img/LOGO_NICOLAS_POTHIER_PEINTURE.png" alt="Logo Nicolas Pothier Peinture">
-      <div>Peintre en bâtiment indépendant, Loire — Roanne (42300)<br><a href="tel:+33668067501">06 68 06 75 01</a> · <a href="mailto:contact@nicolaspothier.fr">contact@nicolaspothier.fr</a> · <a href="https://www.instagram.com/nicolaspothierpeinture/" target="_blank" rel="noopener">Instagram</a></div>
+      <div>Peintre en bâtiment indépendant, Loire — Roanne (42300)<br><a href="tel:+33668067501">06&nbsp;68&nbsp;06&nbsp;75&nbsp;01</a> · <a href="mailto:contact@nicolaspothier.fr">contact@nicolaspothier.fr</a> · <a href="https://www.instagram.com/nicolaspothierpeinture/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <p class="disclaimer">Maquette de démonstration non officielle, réalisée à partir des informations publiques du site nicolaspothier.fr (textes, couleurs, polices et logo repris du site actuel). Prix de l'estimateur indicatifs et non contractuels, calculés sur des moyennes de marché, à remplacer par les tarifs réels de l'entreprise. Photos : le logo est celui du site actuel ; les autres visuels sont des photos d'illustration libres de droits (Unsplash), signalées comme telles ; les photos de chantiers sont à fournir par le client. Les avis cités sont ceux déjà publiés sur le site actuel.</p>
+    <p class="disclaimer">Maquette de démonstration non officielle, réalisée à partir des informations publiques du site nicolaspothier.fr (textes, couleurs, polices et logo repris du site actuel). Prix de l'estimateur indicatifs et non contractuels, calculés sur des moyennes de marché, à remplacer par les tarifs réels de l'entreprise. Photos&nbsp;: le logo est celui du site actuel&nbsp;; les autres visuels sont des photos d'illustration libres de droits (Unsplash), signalées comme telles&nbsp;; les photos de chantiers sont à fournir par le client. Les avis cités sont ceux déjà publiés sur le site actuel.</p>
   </div>
 </footer>
 
@@ -547,7 +592,7 @@ footer img{width:90px}
 
   /* ===== Estimateur ===== */
   const fmt=n=>Math.round(n/10)*10;
-  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
   // Prix moyens TTC fournitures + pose, €/m² (fourchette basse / haute) — à ajuster
   const P={murs:[22,34],plafond:[26,40],boiseries:[30,48]};
   const ETAT={bon:[1,1],moyen:[1.15,1.25],abime:[1.35,1.55],degat:[1.45,1.7]};
@@ -579,10 +624,10 @@ footer img{width:90px}
       if(r.querySelector('.cp').checked){const s=L*W;a+=s;l+=s*P.plafond[0];h+=s*P.plafond[1]}
       if(r.querySelector('.cb').checked){const s=6;a+=s;l+=s*P.boiseries[0];h+=s*P.boiseries[1]}
       l*=e[0];h*=e[1]; lo+=l;hi+=h;m2+=a;
-      lines.push(`<li><span>${r.querySelector('.t').value} · ${Math.round(a)} m²</span><b>${eur(l)} – ${eur(h)}</b></li>`);
+      lines.push(`<li><span>${r.querySelector('.t').value} · ${Math.round(a)} m²</span><b>${eur(l)} – ${eur(h)}</b></li>`);
     });
-    document.getElementById('lines').innerHTML=lines.join('')+(m2?`<li><span>Surface totale à peindre</span><b>${Math.round(m2)} m²</b></li>`:'');
-    document.getElementById("range").innerHTML=m2?`<span style="white-space:nowrap">${eur(lo)} – ${eur(hi)}</span><br><small>pour environ ${Math.round(m2)} m² à peindre</small>`:'Ajoutez une pièce';
+    document.getElementById('lines').innerHTML=lines.join('')+(m2?`<li><span>Surface totale à peindre</span><b>${Math.round(m2)} m²</b></li>`:'');
+    document.getElementById("range").innerHTML=m2?`<span style="white-space:nowrap">${eur(lo)} – ${eur(hi)}</span><br><small>pour environ ${Math.round(m2)} m² à peindre</small>`:'Ajoutez une pièce';
     document.getElementById('meter').style.width=Math.min(100,hi/120)+'%';
     window.__estim={lo,hi,m2,lines:[...rooms.querySelectorAll('.room')].map(r=>r.querySelector('.t').value)};
   }
@@ -591,7 +636,7 @@ footer img{width:90px}
   document.getElementById('toContact').addEventListener('click',()=>{
     const s=window.__estim; if(!s||!s.m2)return;
     document.getElementById('presta').value='Peinture intérieure';
-    document.getElementById('projet').value=`Estimation en ligne : ${s.lines.join(', ')} — environ ${Math.round(s.m2)} m² à peindre, fourchette indicative ${eur(s.lo)} – ${eur(s.hi)}.${chosen?' Teinte envisagée : '+chosen+'.':''}`;
+    document.getElementById('projet').value=`Estimation en ligne : ${s.lines.join(', ')} — environ ${Math.round(s.m2)} m² à peindre, fourchette indicative ${eur(s.lo)} – ${eur(s.hi)}.${chosen?' Teinte envisagée : '+chosen+'.':''}`;
   });
 
   /* ===== Nuancier ===== */
@@ -628,7 +673,7 @@ footer img{width:90px}
     if(norm('Roanne')===v){out.textContent='Roanne : c\'est ici que l\'atelier est basé.';return}
     const f=T.find(t=>norm(t[0])===v);
     g.querySelectorAll('.town').forEach(c=>{c.setAttribute('r',4);c.style.fill=''});
-    if(f&&f[1]<=50){out.textContent=`${f[0]} : environ ${f[1]} km de Roanne, dans la zone d'intervention habituelle.`;const c=g.querySelector(`[data-n="${f[0]}"]`);if(c){c.setAttribute('r',8);c.style.fill='#641735'}}
+    if(f&&f[1]<=50){out.textContent=`${f[0]} : environ ${f[1]} km de Roanne, dans la zone d'intervention habituelle.`;const c=g.querySelector(`[data-n="${f[0]}"]`);if(c){c.setAttribute('r',8);c.style.fill='#641735'}}
     else if(f){out.textContent=`${f[0]} : un peu au-delà des 50 km, chantier possible sous réserve de disponibilités.`}
     else out.textContent='Commune non listée : les chantiers hors zone sont acceptés sous réserve de disponibilités, contactez-nous pour en discuter.';
   };

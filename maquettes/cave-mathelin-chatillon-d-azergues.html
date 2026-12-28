@@ -63,8 +63,8 @@ nav.menu a:hover::after{transform:scaleX(1);transform-origin:left}
 .tools button:hover{border-color:var(--dore);background:color-mix(in srgb,var(--dore) 12%,transparent)}
 .burger{display:none}
 @media (max-width:1060px){
-  nav.menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--fond);padding:6rem 1.5rem 2rem;gap:1rem;transform:translateY(-105%);transition:transform .45s var(--ease);margin:0;font-size:1rem;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.15)}
-  nav.menu.open{transform:none}
+  nav.menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:var(--fond);padding:6rem 1.5rem 2rem;gap:1rem;transform:translateY(-105%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;margin:0;font-size:1rem;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  nav.menu.open{border-radius:0;transform:none;visibility:visible;transition-delay:0s}
   .burger{display:inline-block}
   .tools{margin-left:auto}
 }
@@ -275,6 +275,23 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#agenda,#boutique,#calculateur,#contacts,#equipe{scroll-margin-top:80px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:1061px) and (max-width:1279px){
+  nav.menu{position:fixed;inset:0px 0px auto;flex-direction:column;background:var(--fond);padding:6rem 1.5rem 2rem;gap:1rem;transform:translateY(-105%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;margin:0px;font-size:1rem;z-index:-1;box-shadow:rgba(0, 0, 0, 0.15) 0px 20px 40px}
+  .burger{display:inline-block}
+  .tools{margin-left:auto}
+  nav.menu.open{border-radius:0;transform:none;visibility:visible;transition-delay:0s}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(30,12,10,.5) 38%,rgba(30,12,10,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(30,12,10,.48)}}
+.hero .eyebrow,.hero h1 .l:nth-child(2) span{color:#ecd08f}
+.hero .eyebrow{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.team figcaption{padding-top:58px;background:linear-gradient(transparent,rgba(0,0,0,.6) 50px,rgba(0,0,0,.86))}
 </style>
 <script type="application/ld+json">
 {
@@ -299,6 +316,42 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
        {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"14:30","closes":"19:00"}]}
   ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -338,12 +391,12 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-ghost" href="#contacts">Nos deux caves</a>
     </div>
-    <div class="chips"><span>Entreprise familiale depuis 1972</span><span>Producteur en Beaujolais</span><span>Prix propriété sur 90 % de la gamme</span><span>Label HVE niveau 3</span></div>
+    <div class="chips"><span>Entreprise familiale depuis 1972</span><span>Producteur en Beaujolais</span><span>Prix propriété sur 90&nbsp;% de la gamme</span><span>Label HVE niveau 3</span></div>
   </div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="track" id="track">
-  <span>Beaujolais blanc</span><span>Viognier Perle de Sandar</span><span>Beaujolais rouge Vieilles Vignes</span><span>Gamaret Perle de Sandar</span><span>Gamay rosé</span><span>Crémant de Bourgogne 100 % Chardonnay</span><span>Bourgogne blanc Les Eparcieux</span>
+  <span>Beaujolais blanc</span><span>Viognier Perle de Sandar</span><span>Beaujolais rouge Vieilles Vignes</span><span>Gamaret Perle de Sandar</span><span>Gamay rosé</span><span>Crémant de Bourgogne 100&nbsp;% Chardonnay</span><span>Bourgogne blanc Les Eparcieux</span>
 </div></div>
 
 <!-- ============ OUTIL CENTRAL : CALCULATEUR ============ -->
@@ -351,8 +404,8 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
   <div class="wrap">
     <div class="head reveal">
       <span class="eyebrow dk">Mariages, conscrits, anniversaires, repas d'entreprise</span>
-      <h2>Combien prévoir pour <em>votre vin d'honneur</em> ?</h2>
-      <p>Nos conseils de quantités, appliqués à votre événement en quelques secondes. Indiquez le nombre d'invités et le style de la réception : la liste se calcule, avec la tireuse et les fûts si vous en voulez.</p>
+      <h2>Combien prévoir pour <em>votre vin d'honneur</em>&nbsp;?</h2>
+      <p>Nos conseils de quantités, appliqués à votre événement en quelques secondes. Indiquez le nombre d'invités et le style de la réception&nbsp;: la liste se calcule, avec la tireuse et les fûts si vous en voulez.</p>
     </div>
     <div class="calc">
       <div class="panel reveal">
@@ -363,7 +416,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
         <div class="step">
           <span class="t" style="display:block;font-weight:600;font-size:.9rem;margin-bottom:.7rem">Style de l'événement</span>
           <div class="types" id="types">
-            <button type="button" data-t="chic" aria-pressed="true">Mariage « chic »<small>On sort les flûtes</small></button>
+            <button type="button" data-t="chic" aria-pressed="true">Mariage «&nbsp;chic&nbsp;»<small>On sort les flûtes</small></button>
             <button type="button" data-t="festif" aria-pressed="false">Mariage détendu et festif<small>Blanc, rosé et tireuse</small></button>
             <button type="button" data-t="conscrits" aria-pressed="false">Conscrits, fête de village<small>Kir et solutions économiques</small></button>
             <button type="button" data-t="officiel" aria-pressed="false">Inauguration, vœux du maire<small>Le kir traditionnel</small></button>
@@ -373,7 +426,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
           <label class="tg">Des bulles (Champagne ou Crémant) <input type="checkbox" id="bulles" checked></label>
           <label class="tg">Une tireuse à bière <input type="checkbox" id="biere"></label>
           <div class="sub" id="beerSub">
-            <label class="t" for="beerPct" style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:600">Part d'amateurs de bière <output id="bOut">30 %</output></label>
+            <label class="t" for="beerPct" style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:600">Part d'amateurs de bière <output id="bOut">30&nbsp;%</output></label>
             <input type="range" id="beerPct" min="10" max="70" step="5" value="30">
           </div>
           <label class="tg">Saison chaude (mai à septembre) <input type="checkbox" id="ete" checked></label>
@@ -382,8 +435,8 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
 
       <div class="result reveal d1" aria-live="polite">
         <span class="eyebrow">Votre liste indicative</span>
-        <h3 id="rTitle">Mariage « chic » · 120 invités</h3>
-        <p class="sm">Base : 1 litre de boisson alcoolisée pour trois personnes.</p>
+        <h3 id="rTitle">Mariage «&nbsp;chic&nbsp;» · 120 invités</h3>
+        <p class="sm">Base&nbsp;: 1 litre de boisson alcoolisée pour trois personnes.</p>
         <div class="glass" id="glass" aria-hidden="true"></div>
         <ul class="lines" id="lines"></ul>
         <div class="advice" id="advice"></div>
@@ -392,7 +445,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
           <button class="btn btn-dore" type="button" id="send">Envoyer ma liste à la cave</button>
           <button class="btn btn-ghost" type="button" id="copy">Copier la liste</button>
         </div>
-        <p class="note">Estimation indicative, non contractuelle. Prix des fûts et de la tireuse repris du site actuel ; les vins sont chiffrés sur devis.</p>
+        <p class="note">Estimation indicative, non contractuelle. Prix des fûts et de la tireuse repris du site actuel&nbsp;; les vins sont chiffrés sur devis.</p>
       </div>
     </div>
   </div>
@@ -404,16 +457,16 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
     <div class="stack reveal">
       <figure class="a"><img src="https://cave-mathelin.com/wp-content/uploads/2023/09/20230902_150944-1024x768.jpg" alt="Les vignes du Domaine de Sandar" loading="lazy"></figure>
       <figure class="b"><img src="https://cave-mathelin.com/wp-content/uploads/2023/09/31-1024x768.jpg" alt="Les vins Mathelin, photo d'archive" loading="lazy"></figure>
-      <div class="tag"><span><b>12 ha</b>Domaine<br>de Sandar</span></div>
+      <div class="tag"><span><b>12&nbsp;ha</b>Domaine<br>de Sandar</span></div>
     </div>
     <div>
       <span class="eyebrow dk reveal">Le domaine</span>
-      <h2 class="reveal" style="font-size:clamp(1.9rem,1.4rem + 2vw,3rem);margin:.6rem 0 1rem">Les Mathelin : un domaine beaujolais familial</h2>
+      <h2 class="reveal" style="font-size:clamp(1.9rem,1.4rem + 2vw,3rem);margin:.6rem 0 1rem">Les Mathelin&nbsp;: un domaine beaujolais familial</h2>
       <p class="reveal d1">Bienvenue chez nous, bienvenue au Domaine de Sandar. Implanté à Châtillon-d'Azergues au cœur du Beaujolais des Pierres Dorées, notre vignoble de 12 hectares est cultivé par Romain Mathelin, 3<sup>e</sup> génération de vignerons, en viticulture raisonnée labellisée HVE niveau 3.</p>
       <div class="cuvees reveal d2"><span>Beaujolais blanc</span><span>Viognier Perle de Sandar</span><span>Beaujolais rouge Vieilles Vignes</span><span>Gamaret Perle de Sandar</span><span>Gamay rosé</span><span>Crémant de Bourgogne</span><span>Bourgogne blanc Les Eparcieux</span></div>
       <div class="timeline reveal d2">
         <div><b>1946</b><p>Raymond Mathelin cultive lui-même les vignes du Domaine de Sandar.</p></div>
-        <div><b>1948-1950</b><p>Premier domaine beaujolais à planter du chardonnay : l'appellation Beaujolais blanc voit le jour.</p></div>
+        <div><b>1948-&#8288;1950</b><p>Premier domaine beaujolais à planter du chardonnay&nbsp;: l'appellation Beaujolais blanc voit le jour.</p></div>
         <div><b>1972</b><p>Création de la SARL Raymond Mathelin &amp; Fils et ouverture de la cave de Châtillon.</p></div>
         <div><b>2020</b><p>Romain reprend les vignes, Amandine rejoint le domaine.</p></div>
       </div>
@@ -433,30 +486,30 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
     <div class="grid3">
       <article class="card reveal">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2024/06/LOT-DOMAINE-DE-SANDAR--1024x710.png" alt="Les vins du Domaine de Sandar" loading="lazy" style="object-fit:contain;background:#fff"></div>
-        <div class="bd"><h3>Boutique en ligne</h3><p>Commandez, c'est livré : paiement sécurisé, expédition sous 24 h, emballage anti-casse.</p><span class="px">Frais de port offerts dès 150 € d'achat</span><a class="more" href="#contacts">Découvrir la boutique →</a></div>
+        <div class="bd"><h3>Boutique en ligne</h3><p>Commandez, c'est livré&nbsp;: paiement sécurisé, expédition sous 24&nbsp;h, emballage anti-casse.</p><span class="px">Frais de port offerts dès 150&nbsp;€ d'achat</span><a class="more" href="#contacts">Découvrir la boutique →</a></div>
       </article>
       <article class="card reveal d1">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2023/02/location-bis-1024x1024.png" alt="Bière à la pression" loading="lazy"></div>
-        <div class="bd"><h3>Location de tireuse</h3><p>Fûts de 30 litres de bières artisanales (environ 100 à 120 verres) ou mini-fûts de 6 litres. Retrait en cave, à Châtillon ou à Villefranche.</p><span class="px">Premier fût de 30 L à 69 € · tireuse 15 €, offerte dès 3 fûts</span><a class="more" href="#calculateur">Calculer mes fûts →</a></div>
+        <div class="bd"><h3>Location de tireuse</h3><p>Fûts de 30 litres de bières artisanales (environ 100 à 120 verres) ou mini-fûts de 6 litres. Retrait en cave, à Châtillon ou à Villefranche.</p><span class="px">Premier fût de 30 L à 69&nbsp;€ · tireuse 15&nbsp;€, offerte dès 3 fûts</span><a class="more" href="#calculateur">Calculer mes fûts →</a></div>
       </article>
       <article class="card reveal d2">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2024/07/bouteilles-gravees-classes-en-4-bis2-1024x579.jpg" alt="Bouteilles gravées" loading="lazy"></div>
-        <div class="bd"><h3>Cadeaux &amp; coffrets d'entreprise</h3><p>Coffrets tout inclus ou composés sur mesure, gravure sur bouteille, bons cadeaux de 20 à 200 € utilisables en ligne et dans les deux caves.</p><a class="more" href="#contacts">Demander un devis →</a></div>
+        <div class="bd"><h3>Cadeaux &amp; coffrets d'entreprise</h3><p>Coffrets tout inclus ou composés sur mesure, gravure sur bouteille, bons cadeaux de 20 à 200&nbsp;€ utilisables en ligne et dans les deux caves.</p><a class="more" href="#contacts">Demander un devis →</a></div>
       </article>
       <article class="card reveal" id="seminaire">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2026/02/salle-seminaire-bandeau.png" alt="La salle de séminaire" loading="lazy"></div>
-        <div class="bd"><h3>Salle de séminaire</h3><p>Environ 58 m², lumineuse, jusqu'à 20 personnes (40 selon la configuration). Wi-Fi, vidéoprojecteur, espace café/thé, dégustation en option.</p><span class="px">À partir de 6 personnes, sur rendez-vous</span><a class="more" href="#contacts">Réserver la salle →</a></div>
+        <div class="bd"><h3>Salle de séminaire</h3><p>Environ 58&nbsp;m², lumineuse, jusqu'à 20 personnes (40 selon la configuration). Wi-Fi, vidéoprojecteur, espace café/thé, dégustation en option.</p><span class="px">À partir de 6 personnes, sur rendez-vous</span><a class="more" href="#contacts">Réserver la salle →</a></div>
       </article>
       <article class="card reveal d1">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2022/07/romain-cuvier-1-scaled-e1657037919329-1024x596.jpg" alt="Dégustation au fût" loading="lazy"></div>
-        <div class="bd"><h3>Dégustation privée</h3><p>Cinq vins de régions et cépages différents, commentés, avec plateaux de charcuteries et fromages régionaux. Durée 1 h 30, groupes de 6 à 20 personnes.</p><span class="px">À partir de 35 € par personne</span><a class="more" href="#contacts">Réserver →</a></div>
+        <div class="bd"><h3>Dégustation privée</h3><p>Cinq vins de régions et cépages différents, commentés, avec plateaux de charcuteries et fromages régionaux. Durée 1&nbsp;h&nbsp;30, groupes de 6 à 20 personnes.</p><span class="px">À partir de 35&nbsp;€ par personne</span><a class="more" href="#contacts">Réserver →</a></div>
       </article>
       <article class="card reveal d2">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2026/02/Trotinette-image-1024x1024.jpg" alt="Balade en trottinette électrique dans les vignes" loading="lazy"></div>
-        <div class="bd"><h3>Trottinette dans les vignes</h3><p>Environ 1 h 30 de balade guidée en trottinette électrique tout-terrain entre vignes et villages en pierres dorées, puis dégustation. Dès 14 ans, casque fourni.</p><span class="px">Groupes de 12 à 40 personnes · environ 3 h</span><a class="more" href="#contacts">Organiser une sortie →</a></div>
+        <div class="bd"><h3>Trottinette dans les vignes</h3><p>Environ 1&nbsp;h&nbsp;30 de balade guidée en trottinette électrique tout-terrain entre vignes et villages en pierres dorées, puis dégustation. Dès 14&nbsp;ans, casque fourni.</p><span class="px">Groupes de 12 à 40 personnes · environ 3&nbsp;h</span><a class="more" href="#contacts">Organiser une sortie →</a></div>
       </article>
     </div>
-    <p class="reveal" style="margin-top:2rem;font-size:.9rem;color:var(--texte-doux)">Professionnels des métiers de bouche, cavistes, traiteurs, restaurateurs : la Cave Mathelin est aussi votre grossiste en vin, à prix propriété sur la quasi-totalité des références.</p>
+    <p class="reveal" style="margin-top:2rem;font-size:.9rem;color:var(--texte-doux)">Professionnels des métiers de bouche, cavistes, traiteurs, restaurateurs&nbsp;: la Cave Mathelin est aussi votre grossiste en vin, à prix propriété sur la quasi-totalité des références.</p>
   </div>
 </section>
 
@@ -466,7 +519,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
     <div class="head reveal">
       <span class="eyebrow dk">Actualités</span>
       <h2>Les prochaines <em>dégustations</em> en cave</h2>
-      <p>Filtrez par cave et ajoutez la date à votre agenda en un clic.</p>
+      <p>Filtrez par cave et ajoutez la date à votre agenda en un clic. Exemple avec vos dégustations de décembre 2026.</p>
     </div>
     <div class="filters reveal" id="filters">
       <button type="button" data-f="all" aria-pressed="true">Toutes</button>
@@ -483,7 +536,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
     <div class="head reveal">
       <span class="eyebrow dk">L'équipe à votre service</span>
       <h2>Une famille, <em>deux caves</em></h2>
-      <p>Du lundi 14 h au samedi 18 h 30, la Cave Mathelin est là pour répondre à vos questions, prendre vos commandes et vos réservations.</p>
+      <p>Du lundi 14&nbsp;h au samedi 18&nbsp;h&nbsp;30, la Cave Mathelin est là pour répondre à vos questions, prendre vos commandes et vos réservations.</p>
     </div>
     <div class="team">
       <figure class="reveal"><img src="https://cave-mathelin.com/wp-content/uploads/2023/09/20230902_114518-1024x768.jpg" alt="Les vendanges à la cave" loading="lazy"><figcaption><b>Les vendanges</b>Au chai du Domaine de Sandar</figcaption></figure>
@@ -500,14 +553,14 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
     <div class="head reveal">
       <span class="eyebrow dk">Coordonnées et horaires</span>
       <h2>Venez nous voir <em>en cave</em></h2>
-      <p>Besoin d'un renseignement sur les vins, nos prestations touristiques, les dégustations, les tarifs et événements à venir ? N'hésitez pas à nous contacter !</p>
+      <p>Besoin d'un renseignement sur les vins, nos prestations touristiques, les dégustations, les tarifs et événements à venir&nbsp;? N'hésitez pas à nous contacter&nbsp;!</p>
     </div>
     <div class="caves">
       <article class="cave reveal" data-cave="chatillon">
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2024/05/IMG_0727-scaled.jpg" alt="Cave Mathelin de Châtillon" loading="lazy"></div>
         <div class="bd">
           <h3>Cave Mathelin Châtillon <span class="open" data-status></span></h3>
-          <address>38 Chemin de Sandar, 69380 Châtillon d'Azergues · <a href="tel:+33472542654">04 72 54 26 54</a></address>
+          <address>38 Chemin de Sandar, 69380 Châtillon d'Azergues · <a href="tel:+33472542654">04&nbsp;72&nbsp;54&nbsp;26&nbsp;54</a></address>
           <table class="hours"><tbody>
             <tr data-d="1"><td>Lundi</td><td>14h00 à 19h00</td></tr>
             <tr data-d="2 3 4 5"><td>Mardi à vendredi</td><td>9h00 à 12h00 et 14h00 à 19h00</td></tr>
@@ -521,7 +574,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
         <div class="ph"><img src="https://cave-mathelin.com/wp-content/uploads/2022/08/pauline.jpg" alt="Cave Mathelin de Villefranche-sur-Saône" loading="lazy" style="object-position:center 30%"></div>
         <div class="bd">
           <h3>Cave Mathelin Villefranche <span class="open" data-status></span></h3>
-          <address>100 rue Philippe Héron, 69400 Villefranche-sur-Saône, à côté du marché couvert · <a href="tel:+33474681957">04 74 68 19 57</a></address>
+          <address>100 rue Philippe Héron, 69400 Villefranche-sur-Saône, à côté du marché couvert · <a href="tel:+33474681957">04&nbsp;74&nbsp;68&nbsp;19&nbsp;57</a></address>
           <table class="hours"><tbody>
             <tr data-d="1"><td>Lundi</td><td>Fermé</td></tr>
             <tr data-d="2 3 4 5"><td>Mardi à vendredi</td><td>9h30 à 12h30 et 15h00 à 19h00</td></tr>
@@ -537,7 +590,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
       <label>Nom<input required name="nom" autocomplete="family-name"></label>
       <label>Prénom<input required name="prenom" autocomplete="given-name"></label>
       <label>Email<input required type="email" name="email" autocomplete="email"></label>
-      <label>Quelle cave souhaitez-vous contacter ?<select name="cave"><option>Châtillon</option><option>Villefranche</option></select></label>
+      <label>Quelle cave souhaitez-vous contacter&nbsp;?<select name="cave"><option>Châtillon</option><option>Villefranche</option></select></label>
       <label class="full">Sujet<input required name="sujet" id="sujet"></label>
       <label class="full">Message<textarea required name="message" id="message"></textarea></label>
       <div class="full" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap"><button class="btn btn-rouge" type="submit">Envoyer</button><span id="formMsg" role="status"></span></div>
@@ -547,7 +600,7 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
 
 <div class="wrap reass">
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Paiement sécurisé</div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Expédition sous 24 h</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Expédition sous 24&nbsp;h</div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Emballage anti-casse</div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Stock en France</div>
 </div>
@@ -557,10 +610,10 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
   <div class="wrap">
     <div class="cols">
       <div><h4>Cave Mathelin</h4><p>S.A.R.L. Raymond Mathelin &amp; Fils<br>Entreprise familiale depuis 1972, producteur en Beaujolais.<br><a href="mailto:contact@cave-mathelin.com">contact@cave-mathelin.com</a></p></div>
-      <div><h4>Châtillon</h4><p>38 Chemin de Sandar<br>69380 Châtillon d'Azergues<br><a href="tel:+33472542654">04 72 54 26 54</a></p></div>
-      <div><h4>Villefranche</h4><p>100 rue Philippe Héron<br>69400 Villefranche-sur-Saône<br><a href="tel:+33474681957">04 74 68 19 57</a></p></div>
+      <div><h4>Châtillon</h4><p>38 Chemin de Sandar<br>69380 Châtillon d'Azergues<br><a href="tel:+33472542654">04&nbsp;72&nbsp;54&nbsp;26&nbsp;54</a></p></div>
+      <div><h4>Villefranche</h4><p>100 rue Philippe Héron<br>69400 Villefranche-sur-Saône<br><a href="tel:+33474681957">04&nbsp;74&nbsp;68&nbsp;19&nbsp;57</a></p></div>
     </div>
-    <p class="bar">Maquette de démonstration non officielle, réalisée à partir des informations publiques du site cave-mathelin.com : textes, horaires, tarifs des fûts et de la tireuse, dates de dégustation, couleurs (« rouge » et « doré » du thème), polices et logo repris du site actuel. Toutes les photos sont celles publiées sur le site actuel de la Cave Mathelin, aucune image d'illustration n'a été ajoutée. Les quantités du calculateur appliquent les conseils publiés dans l'article « Vin d'honneur : faites les bons choix ! » ; elles sont indicatives et non contractuelles. Le formulaire et l'envoi de liste n'envoient rien dans cette maquette. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+    <p class="bar">Maquette de démonstration non officielle, réalisée à partir des informations publiques du site cave-mathelin.com&nbsp;: textes, horaires, tarifs des fûts et de la tireuse, dates de dégustation, couleurs («&nbsp;rouge&nbsp;» et «&nbsp;doré&nbsp;» du thème), polices et logo repris du site actuel. Toutes les photos sont celles publiées sur le site actuel de la Cave Mathelin, aucune image d'illustration n'a été ajoutée. Les quantités du calculateur appliquent les conseils publiés dans l'article «&nbsp;Vin d'honneur&nbsp;: faites les bons choix&nbsp;!&nbsp;»&nbsp;; elles sont indicatives et non contractuelles. Le formulaire et l'envoi de liste n'envoient rien dans cette maquette. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
   </div>
 </footer>
 
@@ -617,14 +670,14 @@ footer .bar{font-size:.74rem;opacity:.75;margin-top:2.5rem;border-top:1px solid 
   let last='';
   function calc(){
     const n=+g.value,t=T[type],bulles=$('#bulles').checked,biere=$('#biere').checked,ete=$('#ete').checked,pct=+bp.value/100;
-    $('#gOut').textContent=n;$('#bOut').textContent=Math.round(pct*100)+' %';$('#beerSub').classList.toggle('on',biere);
+    $('#gOut').textContent=n;$('#bOut').textContent=Math.round(pct*100)+' %';$('#beerSub').classList.toggle('on',biere);
     $('#rTitle').textContent=`${t.n} · ${n} invités`;
     const L=[];const totalL=n/3;let reste=n;
     if(biere){const amateurs=Math.round(n*pct);const litres=amateurs;const futs=Math.max(1,Math.ceil(litres/30));
       const prix=futs*69+(futs>=3?0:15);
       L.push([ic.b,`Fûts de bière de 30 L`,`${amateurs} amateurs · 1 L (4 demis) chacun · ${futs*100} à ${futs*120} verres`,`${futs}`]);
       L.push([ic.b,`Tireuse à bière`,futs>=3?'Offerte dès 3 fûts de 30 L':'15 € le forfait week-end',futs>=3?'offerte':'15 €']);
-      L.push([ic.e.replace('M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z','M4 7h16v12H4zM8 7V5h8v2M12 11v4M10 13h4'),'Budget bière (blonde « Frenchy »)','Fûts + tireuse, retrait en cave',`${prix} €`]);
+      L.push([ic.e.replace('M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z','M4 7h16v12H4zM8 7V5h8v2M12 11v4M10 13h4'),'Budget bière (blonde « Frenchy »)','Fûts + tireuse, retrait en cave',`${prix} €`]);
       reste-=amateurs;}
     if(bulles){const lo=Math.ceil(reste/3),hi=Math.ceil(reste/2);
       L.push([ic.v,'Bouteilles de bulles',`Champagne ou Crémant · 1 bouteille pour 2 à 3 personnes (${reste} invités)`,`${lo} à ${hi}`]);

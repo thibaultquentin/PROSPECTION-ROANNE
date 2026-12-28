@@ -198,7 +198,55 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
 .revele{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .revele.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revele{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#commande,#venir{scroll-margin-top:94px}
+/* téléphone : le nom ne touche plus le haut de l'en-tête */
+@media(max-width:560px){.marque b{font-size:1.08rem}.marque small{display:block;margin-top:3px;line-height:1.2}}
+/* le menu reste sur une ligne entre la tablette et le petit ordinateur */
+@media(min-width:861px) and (max-width:1239px){nav.menu{gap:13px;font-size:.82rem}nav.menu a,.marque b,.top .btn{white-space:nowrap}.top .wrap{gap:13px}}
+@media(min-width:861px) and (max-width:1239px){.top .etat{display:none}}
+@media(min-width:861px) and (max-width:950px){nav.menu{display:none}}
+@media(min-width:1240px){.top .wrap{max-width:1300px;gap:16px}nav.menu{gap:18px;font-size:.9rem}nav.menu a,.marque b,.top .btn,.top .etat{white-space:nowrap}}
+/* téléphone : le nom reste entier, même quand l'état est long (« Fermé, ouvre lundi à 7h30 ») */
+@media(max-width:600px){.top .wrap{gap:10px}.marque{gap:8px}.marque svg{width:30px;height:30px;flex:none}.marque b{font-size:1rem}.marque b,.marque small{white-space:nowrap}.top .etat{gap:6px;white-space:normal;max-width:138px;font-size:.72rem;line-height:1.25;border-radius:14px;padding:6px 9px}.top .etat i{flex:none}}
+@media(max-width:380px){.marque svg{display:none}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -217,7 +265,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
       <a href="#venir">Horaires et accès</a>
     </nav>
     <span class="etat" id="etat" role="status"><i></i><span>…</span></span>
-    <a class="btn btn-plein" href="tel:+33477637029">04 77 63 70 29</a>
+    <a class="btn btn-plein" href="tel:+33477637029">04&nbsp;77&nbsp;63&nbsp;70&nbsp;29</a>
   </div>
 </header>
 
@@ -244,7 +292,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
 <div class="bande">
   <div class="wrap">
     <span><b>Vente à la ferme</b> du lundi au samedi</span>
-    <span><b>7h30 – 12h15</b> et <b>16h30 – 19h</b></span>
+    <span><b>7h30&nbsp;–&#8288;&nbsp;12h15</b> et <b>16h30&nbsp;–&#8288;&nbsp;19h</b></span>
     <span>Règlement par <b>chèque ou espèces</b></span>
   </div>
 </div>
@@ -280,7 +328,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
         <p class="lead" style="margin-top:18px">Nos fromages secs sont affinés plus ou moins longtemps et existent en différentes tailles. Faites glisser la réglette pour voir comment ils évoluent.</p>
         <div class="fiche" aria-live="polite">
           <h3 id="fiche-titre">Fromage blanc frais</h3>
-          <p id="fiche-texte">Le point de départ de tous nos fromages : un caillé frais, doux et crémeux, tel qu'il sort de la fromagerie.</p>
+          <p id="fiche-texte">Le point de départ de tous nos fromages&nbsp;: un caillé frais, doux et crémeux, tel qu'il sort de la fromagerie.</p>
         </div>
       </div>
     </div>
@@ -319,7 +367,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
     <div class="vide revele">Photo de la ferme, du troupeau ou de la fromagerie<br><b>à fournir par le GAEC</b></div>
     <div class="revele">
       <h2>Une ferme laitière qui transforme une partie de son lait</h2>
-      <blockquote>« Nous fabriquons des fromages avec une partie du lait de nos vaches, le reste étant vendu à la coopérative. »</blockquote>
+      <blockquote>«&nbsp;Nous fabriquons des fromages avec une partie du lait de nos vaches, le reste étant vendu à la coopérative.&nbsp;»</blockquote>
       <p class="lead">Le lait est trait à la ferme, transformé sur place, et les fromages sont vendus directement là où ils sont faits, au hameau de Saint-Claude.</p>
       <ul>
         <li>Lait de vache de l'exploitation</li>
@@ -376,7 +424,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
         <h3>Coordonnées</h3>
         <div class="coord">
           <span>176 chemin de Chaurion, Saint-Claude<br>42670 Belmont-de-la-Loire</span>
-          <a href="tel:+33477637029">04 77 63 70 29</a>
+          <a href="tel:+33477637029">04&nbsp;77&nbsp;63&nbsp;70&nbsp;29</a>
           <a href="mailto:gaecsaintclaude@wanadoo.fr">gaecsaintclaude@wanadoo.fr</a>
           <a href="https://www.google.com/maps/dir/?api=1&destination=46.174422,4.354062" target="_blank" rel="noopener">Lancer l'itinéraire</a>
         </div>
@@ -393,8 +441,8 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
 <footer>
   <div class="wrap">
     <b>GAEC de Saint-Claude</b>
-    <span>Fromages fermiers au lait de vache — 176 chemin de Chaurion, 42670 Belmont-de-la-Loire — 04 77 63 70 29</span>
-    <p class="mention">Maquette de démonstration réalisée sans engagement. Les informations (produits, horaires, coordonnées) proviennent des fiches publiques de l'Office de tourisme du Pays de Charlieu-Belmont et de Roannais Tourisme ; elles sont à confirmer par le GAEC. Aucun prix n'est affiché, la ferme n'en publiant pas. Les photos du pré et des vaches sont des photos d'illustration libres de droits (Unsplash) ; les photos de la ferme sont à fournir. Faute de site ou de logo existant, les couleurs et le pictogramme sont une proposition, ajustable en quelques minutes. Le formulaire de commande prépare un mail : il ne constitue pas une vente en ligne.</p>
+    <span>Fromages fermiers au lait de vache — 176 chemin de Chaurion, 42670 Belmont-de-la-Loire — 04&nbsp;77&nbsp;63&nbsp;70&nbsp;29</span>
+    <p class="mention">Maquette de démonstration réalisée sans engagement. Les informations (produits, horaires, coordonnées) proviennent des fiches publiques de l'Office de tourisme du Pays de Charlieu-Belmont et de Roannais Tourisme&nbsp;; elles sont à confirmer par le GAEC. Aucun prix n'est affiché, la ferme n'en publiant pas. Les photos du pré et des vaches sont des photos d'illustration libres de droits (Unsplash)&nbsp;; les photos de la ferme sont à fournir. Faute de site ou de logo existant, les couleurs et le pictogramme sont une proposition, ajustable en quelques minutes. Le formulaire de commande prépare un mail&nbsp;: il ne constitue pas une vente en ligne.</p>
   </div>
 </footer>
 
@@ -421,7 +469,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
   var tab=document.getElementById("tab-horaires"),auj=new Date().getDay();
   [1,2,3,4,5,6,0].forEach(function(j){
     var tr=document.createElement("tr");if(j===auj)tr.className="auj";
-    tr.innerHTML="<td>"+JOURS[j]+"</td><td>"+(ouvertLe(j)?"7h30 – 12h15 · 16h30 – 19h":"Fermé")+"</td>";
+    tr.innerHTML="<td>"+JOURS[j]+"</td><td>"+(ouvertLe(j)?"7h30\u00a0–\u2060\u00a012h15 · 16h30\u00a0–\u2060\u00a019h":"Fermé")+"</td>";
     tab.appendChild(tr);
   });
 
@@ -479,7 +527,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font
   var sel=document.getElementById("jour"),d=new Date();
   for(var k=0;sel.options.length<10&&k<20;k++){
     if(k>0)d.setDate(d.getDate()+1);
-    if(ouvertLe(d.getDay())){var o=document.createElement("option");
+    if(ouvertLe(d.getDay())&&![101,501,1225].includes((d.getMonth()+1)*100+d.getDate())){var o=document.createElement("option");
       o.textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});sel.appendChild(o)}
   }
   document.getElementById("envoyer").addEventListener("click",function(){

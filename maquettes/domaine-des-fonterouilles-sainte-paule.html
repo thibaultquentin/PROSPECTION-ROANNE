@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Domaine des Fonterouilles — Vigneron en Beaujolais des Pierres Dorées | Sainte-Paule</title>
 <meta name="description" content="Jean-Roland et Marie Pradel, vignerons à Sainte-Paule au Pays des Pierres Dorées : Beaujolais rouge, rosé, viognier, vente directe en carton de 6 et chambre d'hôtes.">
 <link rel="icon" href="https://www.beaujolais-jrpradel.com/images/logo.png">
@@ -32,8 +33,8 @@
   --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--gris);background:var(--fond);line-height:1.65;font-size:17px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--sans);color:var(--gris);background:var(--fond);line-height:1.65;font-size:17px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -67,11 +68,11 @@ nav.menu a{text-decoration:none;font-weight:600;font-size:.92rem;color:var(--noi
 nav.menu a.btn{color:#fff}
 nav.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--rouge);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav.menu a:not(.btn):hover::after{transform:scaleX(1)}
-.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger{display:none;position:relative;z-index:1;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:2px;background:var(--noir);margin:6px 8px;transition:.3s}
 @media(max-width:920px){
   .burger{display:block}
-  nav.menu{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);flex-direction:column;align-items:flex-start;padding:90px 30px;background:#fff;box-shadow:-20px 0 40px rgba(0,0,0,.1);transform:translateX(105%);transition:transform .4s,visibility .4s;visibility:hidden}
+  nav.menu{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);flex-direction:column;align-items:flex-start;padding:90px 30px;background:#fff;box-shadow:-20px 0 40px rgba(0,0,0,.1);transform:translateX(105%);transition:transform .4s,visibility .4s;visibility:hidden}
   nav.menu.open{transform:none;visibility:visible}
   .logo .p{display:none}
 }
@@ -258,6 +259,12 @@ footer .logo .n{color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--noir);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.9rem;z-index:80;transition:transform .4s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.show{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:921px) and (max-width:1099px){
+  .burger{display:block}
+  nav.menu{position:fixed;inset:0px 0px 0px auto;height:100dvh;overflow-y:auto;width:min(320px, 85vw);flex-direction:column;align-items:flex-start;padding:90px 30px;background:rgb(255, 255, 255);box-shadow:rgba(0, 0, 0, 0.1) -20px 0px 40px;transform:translateX(105%);transition:transform 0.4s, visibility 0.4s;visibility:hidden}
+  nav.menu.open{transform:none;visibility:visible}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -276,6 +283,42 @@ footer .logo .n{color:#fff}
  "areaServed":["Beaujolais des Pierres Dorées","Villefranche-sur-Saône","Lyon","France"],
  "sameAs":["https://m.facebook.com/jretmariepradel"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -312,7 +355,7 @@ footer .logo .n{color:#fff}
     <a href="#chambre" class="btn btn-ligne">Dormir au domaine</a>
    </div>
    <div class="faits rv d3">
-    <div><b>5 ha</b>de vignes à Sainte-Paule</div>
+    <div><b>5&nbsp;ha</b>de vignes à Sainte-Paule</div>
     <div><b>1996</b>premières mises en bouteille</div>
     <div><b>Port inclus</b>sur les cartons de 6</div>
    </div>
@@ -335,15 +378,15 @@ footer .logo .n{color:#fff}
    <img src="https://www.beaujolais-jrpradel.com/images/cheval_vigne.jpg" alt="Le cheval de trait dans les vignes du domaine" loading="lazy">
   </div>
   <div>
-   <p class="eyebrow rv">Qui sommes nous !</p>
+   <p class="eyebrow rv">Qui sommes nous&nbsp;!</p>
    <h2 class="rv d1">Un couple de viticulteurs amoureux de la vigne et du vin Beaujolais…</h2>
-   <p class="rv d2" style="margin:18px 0 34px">Jean-Roland, dit « J.R » ou « Zézé », est né en 1960 dans le vignoble de Sainte-Paule et y vit toujours, avec Marie, à la tête d'un domaine de 5 hectares. L'arrière-grand-père et le grand-père de Jean-Roland étaient déjà viticulteurs.</p>
+   <p class="rv d2" style="margin:18px 0 34px">Jean-Roland, dit «&nbsp;J.R&nbsp;» ou «&nbsp;Zézé&nbsp;», est né en 1960 dans le vignoble de Sainte-Paule et y vit toujours, avec Marie, à la tête d'un domaine de 5 hectares. L'arrière-grand-père et le grand-père de Jean-Roland étaient déjà viticulteurs.</p>
    <ol class="frise">
-    <li class="rv"><span class="an">1981</span><h3>3 hectares en métayage</h3><p>BEPA viticole en poche, Jean-Roland commence à 21 ans. Ses parents n'étant pas propriétaires, les vignes s'acquièrent petit à petit.</p></li>
+    <li class="rv"><span class="an">1981</span><h3>3 hectares en métayage</h3><p>BEPA viticole en poche, Jean-Roland commence à 21&nbsp;ans. Ses parents n'étant pas propriétaires, les vignes s'acquièrent petit à petit.</p></li>
     <li class="rv"><span class="an">1990</span><h3>Une rencontre aux vendanges</h3><p>Il rencontre Marie, qui deviendra sa femme en 2005.</p></li>
     <li class="rv"><span class="an">1996</span><h3>Premières bouteilles</h3><p>Un premier essai de mise en bouteille, sur un excellent millésime.</p></li>
     <li class="rv"><span class="an">1999</span><h3>Marie s'installe à Sainte-Paule</h3><p>Elle apprend à tailler la vigne et commercialise la production.</p></li>
-    <li class="rv"><span class="an">2000</span><h3>Naissance du Domaine des Fonterouilles</h3><p>La gamme s'élargit : rosé, vin élevé en fût de chêne.</p></li>
+    <li class="rv"><span class="an">2000</span><h3>Naissance du Domaine des Fonterouilles</h3><p>La gamme s'élargit&nbsp;: rosé, vin élevé en fût de chêne.</p></li>
     <li class="rv"><span class="an">2009</span><h3>Le viognier</h3><p>Plantation de viognier pour faire un vin blanc.</p></li>
    </ol>
    <div class="citation rv"><span class="script">De père en fils</span>L'amour de la vigne et du vin se transmet de père en fils.</div>
@@ -356,7 +399,7 @@ footer .logo .n{color:#fff}
   <div class="tete">
    <p class="eyebrow rv">Nos vins Beaujolais</p>
    <h2 class="rv d1">Acheter du vin Beaujolais, directement chez le producteur</h2>
-   <p class="rv d2">Vente en carton de 6 bouteilles de 75 cl ou en bag in box de 5 litres. Prix TTC, frais de port inclus, minimum de commande 50 €.</p>
+   <p class="rv d2">Vente en carton de 6 bouteilles de 75&nbsp;cl ou en bag in box de 5 litres. Prix TTC, frais de port inclus, minimum de commande 50&nbsp;€.</p>
   </div>
   <div class="filtres rv" role="group" aria-label="Filtrer les vins">
    <button class="on" data-f="tous">Tous</button>
@@ -366,7 +409,7 @@ footer .logo .n{color:#fff}
    <button data-f="bib">Bag in box</button>
   </div>
   <div class="grille-vins" id="grille"></div>
-  <p style="margin-top:24px;font-size:.85rem">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Pas de vente aux mineurs de moins de 18 ans.</p>
+  <p style="margin-top:24px;font-size:.85rem">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Pas de vente aux mineurs de moins de 18&nbsp;ans.</p>
  </div>
 </section>
 
@@ -381,18 +424,18 @@ footer .logo .n{color:#fff}
    <div class="lignes" id="lignes"></div>
    <aside class="recap rv" aria-live="polite">
     <h3>Votre commande</h3>
-    <p style="font-size:.85rem">Un carton = 6 bouteilles de 75 cl.</p>
+    <p style="font-size:.85rem">Un carton = 6 bouteilles de 75&nbsp;cl.</p>
     <div class="cartons" id="cartons"><span class="vide">Aucun carton pour l'instant</span></div>
-    <div class="total"><span>Total TTC, port inclus</span><b id="total">0 €</b></div>
+    <div class="total"><span>Total TTC, port inclus</span><b id="total">0&nbsp;€</b></div>
     <div class="jauge"><i id="jauge"></i></div>
-    <p class="etat" id="etat">Minimum de commande : 50 €</p>
+    <p class="etat" id="etat">Minimum de commande&nbsp;: 50&nbsp;€</p>
     <a class="btn btn-rouge" id="envoyer" href="#contact" aria-disabled="true">Envoyer ma commande</a>
-    <p class="mini">Ou par téléphone au domaine : <a href="tel:+33474712416" style="color:#fff">04 74 71 24 16</a></p>
+    <p class="mini">Ou par téléphone au domaine&nbsp;: <a href="tel:+33474712416" style="color:#fff">04&nbsp;74&nbsp;71&nbsp;24&nbsp;16</a></p>
    </aside>
   </div>
 
   <div class="accords rv">
-   <p class="eyebrow">Quel vin pour ce soir ?</p>
+   <p class="eyebrow">Quel vin pour ce soir&nbsp;?</p>
    <h3 style="font-size:1.6rem;margin-top:6px">Choisissez un plat, le domaine vous conseille une cuvée</h3>
    <div class="plats" id="plats"></div>
    <div class="reponse" id="reponse"></div>
@@ -410,18 +453,18 @@ footer .logo .n{color:#fff}
   <div>
    <p class="eyebrow rv">Chambre d'hôtes en Beaujolais</p>
    <h2 class="rv d1">Chez un vigneron, au cœur du Beaujolais viticole</h2>
-   <p class="rv d2" style="margin-top:16px">Accueil chaleureux, ambiance décontractée. Marie se fait un plaisir de vous mitonner un bon repas ; quant au patron, J.R vous fait découvrir les vins du domaine. Très beau panorama sur le vignoble, à 500 m du bourg de Sainte-Paule et tout près du GR 76.</p>
+   <p class="rv d2" style="margin-top:16px">Accueil chaleureux, ambiance décontractée. Marie se fait un plaisir de vous mitonner un bon repas&nbsp;; quant au patron, J.R vous fait découvrir les vins du domaine. Très beau panorama sur le vignoble, à 500 m du bourg de Sainte-Paule et tout près du GR 76.</p>
    <div class="infos-ch rv d2">
-    <div><b>2 à 8 pers.</b><span>Capacité d'accueil</span></div>
-    <div><b>29 € / nuit</b><span>Par personne, petit-déjeuner inclus</span></div>
-    <div><b>25 € le repas</b><span>Boisson comprise et dégustation</span></div>
+    <div><b>2 à 8&nbsp;pers.</b><span>Capacité d'accueil</span></div>
+    <div><b>29&nbsp;€ / nuit</b><span>Par personne, petit-déjeuner inclus</span></div>
+    <div><b>25&nbsp;€ le repas</b><span>Boisson comprise et dégustation</span></div>
     <div><b>Wifi, jardin</b><span>Terrasse, parking, salon de jardin</span></div>
    </div>
    <div class="estim rv d3">
     <label>Personnes<select id="pers"></select></label>
     <label>Nuits<select id="nuits"></select></label>
     <label>Repas du soir<select id="repas"><option value="1">Oui, chaque soir</option><option value="0">Non merci</option></select></label>
-    <div class="res"><b id="estim">0 €</b><small>Estimation indicative, tarifs du site actuel à confirmer</small></div>
+    <div class="res"><b id="estim">0&nbsp;€</b><small>Estimation indicative, tarifs du site actuel à confirmer</small></div>
    </div>
    <div class="cta-row" style="margin-top:20px"><a href="#contact" class="btn btn-rouge" id="demandeSejour">Demander une date</a></div>
   </div>
@@ -444,17 +487,17 @@ footer .logo .n{color:#fff}
  <div class="wrap">
   <div class="tete">
    <p class="eyebrow rv">Des villages en Beaujolais des Pierres Dorées</p>
-   <h2 class="rv d1">À 3 km du Bois-d'Oingt, tout près de Oingt</h2>
+   <h2 class="rv d1">À 3&nbsp;km du Bois-d'Oingt, tout près de Oingt</h2>
    <p class="rv d2">Situé au beau milieu des vignes, sur la commune de Sainte-Paule. Un point de départ idéal pour découvrir les villages de pierres dorées, les châteaux et les nombreuses randonnées à pied, à VTT ou à cheval.</p>
   </div>
   <div class="villages rv">
    <span>Sainte-Paule</span><span>Oingt</span><span>Ternand</span><span>Le Bois-d'Oingt</span><span>Châtillon</span><span>Chessy</span><span>Theizé</span><span>Saint-Vérand</span><span>Frontenas</span><span>Létra</span><span>Saint-Laurent-d'Oingt</span><span>Bagnols</span><span>Ville-sur-Jarnioux</span><span>Chamelet</span><span>Jarnioux</span><span>Légny</span><span>Le Breuil</span><span>Moiré</span>
   </div>
   <div class="distances">
-   <div class="rv"><b>3 km</b>Le Bois-d'Oingt</div>
-   <div class="rv d1"><b>12 km</b>Tarare</div>
-   <div class="rv d2"><b>15 km</b>Villefranche</div>
-   <div class="rv d3"><b>35 km</b>Lyon</div>
+   <div class="rv"><b>3&nbsp;km</b>Le Bois-d'Oingt</div>
+   <div class="rv d1"><b>12&nbsp;km</b>Tarare</div>
+   <div class="rv d2"><b>15&nbsp;km</b>Villefranche</div>
+   <div class="rv d3"><b>35&nbsp;km</b>Lyon</div>
   </div>
  </div>
 </section>
@@ -466,9 +509,9 @@ footer .logo .n{color:#fff}
    <h2 class="rv d1">Entrer en contact</h2>
    <div class="coord rv d2" style="margin-top:28px">
     <div><span class="lbl">Adresse</span><br>Jean-Roland &amp; Marie PRADEL<br>280 route des Vieux Chênes<br>69620 Sainte-Paule<br><a href="https://www.google.fr/maps/place/Pradel+Jean-Roland/@45.966329,4.565175,13z" target="_blank" rel="noopener" style="font-size:.9rem">Itinéraire Google Maps →</a></div>
-    <div><span class="lbl">Téléphone du domaine</span><br><a href="tel:+33474712416">04 74 71 24 16</a></div>
-    <div><span class="lbl">Jean-Roland</span><br><a href="tel:+33675632440">06 75 63 24 40</a></div>
-    <div><span class="lbl">Marie</span><br><a href="tel:+33670682215">06 70 68 22 15</a></div>
+    <div><span class="lbl">Téléphone du domaine</span><br><a href="tel:+33474712416">04&nbsp;74&nbsp;71&nbsp;24&nbsp;16</a></div>
+    <div><span class="lbl">Jean-Roland</span><br><a href="tel:+33675632440">06&nbsp;75&nbsp;63&nbsp;24&nbsp;40</a></div>
+    <div><span class="lbl">Marie</span><br><a href="tel:+33670682215">06&nbsp;70&nbsp;68&nbsp;22&nbsp;15</a></div>
     <div><span class="lbl">E-mail</span><br><a href="mailto:info@beaujolais-jrpradel.com">info@beaujolais-jrpradel.com</a></div>
     <div style="border:0"><span class="lbl">Facebook</span><br><a href="https://m.facebook.com/jretmariepradel" target="_blank" rel="noopener">jretmariepradel</a></div>
    </div>
@@ -479,7 +522,7 @@ footer .logo .n{color:#fff}
    <select name="objet" id="objet" aria-label="Objet"><option>Commande de vin</option><option>Chambre d'hôtes</option><option>Visite et dégustation</option><option>Autre demande</option></select>
    <textarea name="message" id="message" placeholder="Votre message" aria-label="Message"></textarea>
    <button class="btn btn-rouge" type="submit" style="justify-self:start">Envoyer le message</button>
-   <p style="font-size:.78rem;color:#888">Démonstration : le message ouvre votre messagerie, adressé au domaine.</p>
+   <p style="font-size:.78rem;color:#888">Démonstration&nbsp;: le message ouvre votre messagerie, adressé au domaine.</p>
   </form>
  </div>
 </section>
@@ -491,7 +534,7 @@ footer .logo .n{color:#fff}
    <a class="logo" href="#top"><img src="https://www.beaujolais-jrpradel.com/images/logo.png" alt=""><span><span class="n">Domaine des Fonterouilles</span><span class="p" style="color:#9a9a9a">Jean-Roland &amp; Marie PRADEL · Sainte-Paule</span></span></a>
    <span>© Domaine des Fonterouilles</span>
   </div>
-  <p class="evin">L'abus d'alcool est dangereux pour la santé. À consommer avec modération. Pas de vente aux mineurs de moins de 18 ans.</p>
+  <p class="evin">L'abus d'alcool est dangereux pour la santé. À consommer avec modération. Pas de vente aux mineurs de moins de 18&nbsp;ans.</p>
   <p class="note-demo">Maquette de démonstration réalisée à partir du site actuel du domaine. Toutes les photos sont celles déjà publiées par le domaine. Textes, cuvées et prix sont repris du site et de la boutique en ligne actuels (prix indicatifs, non contractuels, à mettre à jour). Couleurs reprises du logo et des étiquettes, ajustables. Conseils d'accords tirés des fiches de vins du domaine. Les tarifs de la chambre d'hôtes sont ceux affichés aujourd'hui, à confirmer.</p>
  </div>
 </footer>
@@ -531,7 +574,7 @@ const ACCORDS=[
  {plat:"Un apéro entre amis",vin:"brasier",txt:"Gouleyant, frais, léger : des tanins souples et des notes de fruits rouges, très agréable à boire."}
 ];
 const qte={};VINS.forEach(v=>qte[v.id]=0);
-const euro=n=>n.toLocaleString("fr-FR")+" €";
+const euro=n=>n.toLocaleString("fr-FR")+" €";
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)};
 
 /* grille des vins */

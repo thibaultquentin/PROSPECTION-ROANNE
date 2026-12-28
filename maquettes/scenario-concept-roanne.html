@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Scénario Concept — Cuisiniste et agenceur à Roanne | Cuisines sur mesure</title>
 <meta name="description" content="Créateur, cuisiniste et agenceur à Roanne depuis 2009 : cuisines, salles de bains, dressings et buanderies sur mesure, du dessin à la pose, dans un rayon de 100 km.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,8 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--texte);color:var(--noir);background:var(--blanc);line-height:1.65;font-weight:400;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--texte);color:var(--noir);background:var(--blanc);line-height:1.65;font-weight:400;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 .demo{background:var(--bois);color:#fff;text-align:center;font-size:.78rem;padding:.45rem 1rem;letter-spacing:.04em}
@@ -66,7 +67,7 @@ header.small .nav{padding:.6rem 0}
 .btn:active{transform:scale(.97)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;width:44px;height:44px}
 @media (max-width:980px){
-  .menu{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:var(--noir);flex-direction:column;padding:6rem 2rem;gap:1.4rem;transform:translateX(100%);transition:transform .5s var(--ease)}
+  .menu{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:var(--noir);flex-direction:column;padding:6rem 2rem;gap:1.4rem;transform:translateX(100%);transition:transform .5s var(--ease)}
   .menu.open{transform:none}
   .burger{display:block;z-index:60}
   .nav .btn{display:none}
@@ -227,6 +228,12 @@ footer .mono{color:#fff;font-size:1.6rem}
   .rv{opacity:1;transform:none}
   .porte-in{height:auto}.porte-sticky{position:relative}.vantail{display:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#univers{scroll-margin-top:80px}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.card .ct{flex:1;padding-top:72px;background:linear-gradient(transparent,rgba(0,0,0,.5) 66px,rgba(0,0,0,.6))}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+.plan-top{gap:4px 16px}.plan-top>span:last-child{text-align:right}
 </style>
 <script type="application/ld+json">
 {
@@ -243,6 +250,42 @@ footer .mono{color:#fff;font-size:1.6rem}
   "url":"https://www.scenario-concept.com",
   "areaServed":{"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","addressLocality":"Roanne"},"geoRadius":"100000"}
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -277,7 +320,7 @@ footer .mono{color:#fff;font-size:1.6rem}
     <p class="depuis">Depuis 2009 · Roanne</p>
     <div class="hero-cta">
       <a class="btn plein" href="#atelier">Esquisser mon projet</a>
-      <a class="btn" href="tel:+33477712198">04 77 71 21 98</a>
+      <a class="btn" href="tel:+33477712198">04&nbsp;77&nbsp;71&nbsp;21&nbsp;98</a>
     </div>
   </div>
   <div class="scroll" aria-hidden="true">Découvrir</div>
@@ -289,7 +332,7 @@ footer .mono{color:#fff;font-size:1.6rem}
       <p class="kicker rv">La maison</p>
       <h2 class="rv d1">Cuisines, salles de bains et dressings sur mesure à Roanne</h2>
       <p class="lead rv d2">Un seul et unique interlocuteur, du dessin à la réception de chantier.</p>
-      <p class="rv d2">Aymeric Girerd fonde Scénario Concept en 2009, après plusieurs années de métier de cuisiniste. Seul au départ, il s'entoure aujourd'hui d'une équipe qualifiée et d'un atelier de 300 m². Chaque projet part de vos esquisses et passe par des plans en 3D avant la fabrication et la pose, avec du mobilier sur mesure issu de collections européennes sélectionnées, notamment italiennes.</p>
+      <p class="rv d2">Aymeric Girerd fonde Scénario Concept en 2009, après plusieurs années de métier de cuisiniste. Seul au départ, il s'entoure aujourd'hui d'une équipe qualifiée et d'un atelier de 300&nbsp;m². Chaque projet part de vos esquisses et passe par des plans en 3D avant la fabrication et la pose, avec du mobilier sur mesure issu de collections européennes sélectionnées, notamment italiennes.</p>
       <div class="valeurs rv d3">
         <div><b>Écoute</b></div>
         <div><b>Créativité</b></div>
@@ -316,7 +359,7 @@ footer .mono{color:#fff;font-size:1.6rem}
       <a class="card big rv" href="#atelier" data-piece="Cuisine">
         <img src="https://lebruitquicourtenroannais.fr/wp-content/uploads/2025/09/IMG_20250710_143244-1024x461.jpg" alt="Cuisine à îlot exposée au showroom" loading="lazy">
         <span class="num">01</span>
-        <div class="ct"><h3>Cuisines</h3><p>Îlots, linéaires, cuisines ouvertes : conçues sur plans 3D et équipées de l'électroménager des marques que nous distribuons.</p></div>
+        <div class="ct"><h3>Cuisines</h3><p>Îlots, linéaires, cuisines ouvertes&nbsp;: conçues sur plans 3D et équipées de l'électroménager des marques que nous distribuons.</p></div>
       </a>
       <a class="card rv d1" href="#atelier" data-piece="Salle de bains">
         <img src="https://lebruitquicourtenroannais.fr/wp-content/uploads/2025/09/IMG_1768-modifiee-683x1024.jpg" alt="Meuble de salle de bains bois et plan noir" loading="lazy">
@@ -326,14 +369,14 @@ footer .mono{color:#fff;font-size:1.6rem}
       <a class="card wide rv" href="#atelier" data-piece="Dressing">
         <img src="https://lebruitquicourtenroannais.fr/wp-content/uploads/2025/09/IMG_1766-modifiee-1024x683.jpg" alt="Dressing ouvert avec penderies et tiroirs" loading="lazy">
         <span class="num">03</span>
-        <div class="ct"><h3>Dressings</h3><p>Penderies, tiroirs, étagères : chaque centimètre trouve son usage.</p></div>
+        <div class="ct"><h3>Dressings</h3><p>Penderies, tiroirs, étagères&nbsp;: chaque centimètre trouve son usage.</p></div>
       </a>
       <a class="card wide rv d1" href="#atelier" data-piece="Buanderie">
         <img src="https://lebruitquicourtenroannais.fr/wp-content/uploads/2025/09/SCENARIO_CONCEPT-101-768x1024.jpg" alt="Colonne de rangement ouverte, intérieur éclairé" loading="lazy">
         <span class="num">04</span>
         <div class="ct"><h3>Buanderies &amp; rangements</h3><p>Colonnes, placards et espaces techniques qui disparaissent une fois fermés.</p></div>
       </a>
-      <a class="card vide rv" href="#atelier" data-piece="Cuisine extérieure" style="grid-column:span 6;min-height:200px">
+      <a class="card vide rv" href="#atelier" data-piece="Cuisine extérieure" style="grid-column:1/-1;min-height:200px">
         <div class="af">Cuisines extérieures — notre dernier univers, mobilier Vondom et assises Midj<br>(photo de réalisation à fournir par le client)</div>
         <span class="num">05</span>
       </a>
@@ -346,7 +389,7 @@ footer .mono{color:#fff;font-size:1.6rem}
     <div class="atelier-head">
       <p class="kicker rv">L'atelier en ligne</p>
       <h2 class="rv d1">Esquissez votre projet, on le dessine avec vous</h2>
-      <p class="rv d2">Choisissez la pièce, la forme et vos cotes : le plan se trace en direct. Votre esquisse part ensuite chez nous pour préparer le premier rendez-vous au showroom.</p>
+      <p class="rv d2">Choisissez la pièce, la forme et vos cotes&nbsp;: le plan se trace en direct. Votre esquisse part ensuite chez nous pour préparer le premier rendez-vous au showroom.</p>
     </div>
     <div class="config rv">
       <div class="steps">
@@ -360,9 +403,9 @@ footer .mono{color:#fff;font-size:1.6rem}
         </div>
         <div class="step">
           <h4><span>3</span>Vos cotes</h4>
-          <div class="range"><label for="la">Mur A</label><input type="range" id="la" min="120" max="600" step="10" value="360"><output id="oa">360 cm</output></div>
-          <div class="range" id="rb"><label for="lb">Mur B</label><input type="range" id="lb" min="120" max="500" step="10" value="240"><output id="ob">240 cm</output></div>
-          <div class="range" id="rc"><label for="lc">Îlot</label><input type="range" id="lc" min="120" max="360" step="10" value="220"><output id="oc">220 cm</output></div>
+          <div class="range"><label for="la">Mur A</label><input type="range" id="la" min="120" max="600" step="10" value="360"><output id="oa">360&nbsp;cm</output></div>
+          <div class="range" id="rb"><label for="lb">Mur B</label><input type="range" id="lb" min="120" max="500" step="10" value="240"><output id="ob">240&nbsp;cm</output></div>
+          <div class="range" id="rc"><label for="lc">Îlot</label><input type="range" id="lc" min="120" max="360" step="10" value="220"><output id="oc">220&nbsp;cm</output></div>
         </div>
         <div class="step">
           <h4><span>4</span>L'ambiance</h4>
@@ -385,7 +428,7 @@ footer .mono{color:#fff;font-size:1.6rem}
         </div>
       </div>
     </div>
-    <p class="note">Esquisse indicative, sans prix : chaque projet est chiffré sur mesure après rendez-vous et plans 3D.</p>
+    <p class="note">Esquisse indicative, sans prix&nbsp;: chaque projet est chiffré sur mesure après rendez-vous et plans 3D.</p>
   </div>
 </section>
 
@@ -397,7 +440,7 @@ footer .mono{color:#fff;font-size:1.6rem}
         <div class="txt">
           <p class="kicker" style="justify-content:center">Signature</p>
           <h2 id="pt">Les portes dissimulées</h2>
-          <p>Un système de portes qui s'efface par aimants et contrepoids : la cuisine se montre ou disparaît, et la pièce change de visage selon le moment.</p>
+          <p>Un système de portes qui s'efface par aimants et contrepoids&nbsp;: la cuisine se montre ou disparaît, et la pièce change de visage selon le moment.</p>
         </div>
       </div>
       <div class="vantail g" id="vg"><span class="lbl">Fermé</span></div>
@@ -416,7 +459,7 @@ footer .mono{color:#fff;font-size:1.6rem}
       <div class="m rv"><div class="dot">01</div><h3>Écoute</h3><p>Vos usages, vos volumes, vos envies, au showroom ou chez vous.</p></div>
       <div class="m rv d1"><div class="dot">02</div><h3>Esquisses</h3><p>Premières pistes d'implantation et de matières.</p></div>
       <div class="m rv d2"><div class="dot">03</div><h3>Plans 3D</h3><p>Vous voyez votre pièce avant qu'elle n'existe.</p></div>
-      <div class="m rv d3"><div class="dot">04</div><h3>Atelier</h3><p>Préparation dans notre atelier de 300 m².</p></div>
+      <div class="m rv d3"><div class="dot">04</div><h3>Atelier</h3><p>Préparation dans notre atelier de 300&nbsp;m².</p></div>
       <div class="m rv d3"><div class="dot">05</div><h3>Pose</h3><p>Le même interlocuteur jusqu'à la réception de chantier.</p></div>
     </div>
     <p class="quote rv">L'interprétation moderne des espaces s'adapte à vous, et non l'inverse.<small>Le Bruit Qui Court en Roannais, septembre 2025</small></p>
@@ -437,11 +480,11 @@ footer .mono{color:#fff;font-size:1.6rem}
     <h2 class="rv d1">Venez voir, toucher, ouvrir les tiroirs</h2>
     <dl class="rv d2">
       <dt>Adresse</dt><dd>13 avenue de Paris<br>42300 Roanne<br><small style="color:#aaa">Parking clientèle dans la cour</small></dd>
-      <dt>Téléphone</dt><dd><a href="tel:+33477712198">04 77 71 21 98</a></dd>
-      <dt>E-mail</dt><dd><a href="mailto:contact@scenario-concept.com">contact@scenario-concept.com</a></dd>
-      <dt>Horaires</dt><dd>Lundi au vendredi : 10h–12h / 14h30–19h<br>Samedi : 10h–12h<br><small style="color:#aaa">Sur rendez-vous conseillé</small></dd>
+      <dt>Téléphone</dt><dd><a href="tel:+33477712198">04&nbsp;77&nbsp;71&nbsp;21&nbsp;98</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:contact@scenario-concept.com">contact@<wbr>scenario-concept.com</a></dd>
+      <dt>Horaires</dt><dd>Lundi au vendredi&nbsp;: 10h–&#8288;12h / 14h30–&#8288;19h<br>Samedi&nbsp;: 10h–&#8288;12h<br><small style="color:#aaa">Sur rendez-vous conseillé</small></dd>
     </dl>
-    <p class="zone rv d3">Nous intervenons dans un rayon de 100 km autour de Roanne, et étudions les projets de résidences secondaires partout en France.</p>
+    <p class="zone rv d3">Nous intervenons dans un rayon de 100&nbsp;km autour de Roanne, et étudions les projets de résidences secondaires partout en France.</p>
     <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem" class="rv d3">
       <a class="btn plein" href="mailto:contact@scenario-concept.com?subject=Demande%20de%20rendez-vous%20au%20showroom">Prendre rendez-vous</a>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=13+avenue+de+Paris+42300+Roanne" target="_blank" rel="noopener">Itinéraire</a>
@@ -453,7 +496,7 @@ footer .mono{color:#fff;font-size:1.6rem}
 <footer>
   <div class="wrap f">
     <div><span class="mono">SC</span><p style="margin-top:.6rem">Scénario Concept — SARL SCENARIO, 13 avenue de Paris, 42300 Roanne</p></div>
-    <p>Maquette de démonstration réalisée sans engagement. Couleurs et typographies reprises de la charte actuelle (fond noir #111111, Open Sans, capitales fines du logo) ; l'accent bois est une proposition. Photos : réalisations et showroom de Scénario Concept parues dans « Le Bruit Qui Court en Roannais » (sept. 2025), à remplacer par les fichiers originaux ; photo « cuisines extérieures » à fournir. Horaires à confirmer. L'outil d'esquisse ne fournit aucun prix : tout projet est chiffré sur devis.</p>
+    <p>Maquette de démonstration réalisée sans engagement. Couleurs et typographies reprises de la charte actuelle (fond noir #111111, Open Sans, capitales fines du logo)&nbsp;; l'accent bois est une proposition. Photos&nbsp;: réalisations et showroom de Scénario Concept parues dans «&nbsp;Le Bruit Qui Court en Roannais&nbsp;» (sept. 2025), à remplacer par les fichiers originaux&nbsp;; photo «&nbsp;cuisines extérieures&nbsp;» à fournir. Horaires à confirmer. L'outil d'esquisse ne fournit aucun prix&nbsp;: tout projet est chiffré sur devis.</p>
   </div>
 </footer>
 
@@ -535,7 +578,7 @@ function renderSteps(){
 [la,lb,lc].forEach(i=>i.addEventListener('input',()=>draw(false)));
 
 function draw(anim){
-  $('#oa').textContent=la.value+' cm';$('#ob').textContent=lb.value+' cm';$('#oc').textContent=lc.value+' cm';
+  $('#oa').textContent=la.value+' cm';$('#ob').textContent=lb.value+' cm';$('#oc').textContent=lc.value+' cm';
   const A=+la.value,B=+lb.value,C=+lc.value,f=st.forme,am=AMB[st.amb];
   const depth=st.piece==='Dressing'?60:st.piece==='Salle de bains'?50:62;
   const W=640,H=440,pad=60;
@@ -563,12 +606,12 @@ function draw(anim){
       for(let i=0;i<nB;i++)mods.push({x:ox+(A-depth)*s,y:oy+depth*s+i*wB*s,w:depth*s,h:wB*s,c:i%2?am.a:am.b});
       ml+=B-depth;
     }
-    g+=`<text x="${ox-30}" y="${oy+B*s/2}" font-size="12" fill="#777" text-anchor="middle" transform="rotate(-90 ${ox-30} ${oy+B*s/2})" font-family="Josefin Sans">${B} cm</text>`;
+    g+=`<text x="${ox-30}" y="${oy+B*s/2}" font-size="12" fill="#777" text-anchor="middle" transform="rotate(-90 ${ox-30} ${oy+B*s/2})" font-family="Josefin Sans">${B} cm</text>`;
   }
   if(f==='Avec îlot'){
     const iw=Math.min(C,A-40),iy=oy+(depth+110)*s,ix=ox+(A-iw)/2;
     mods.push({x:ix,y:iy,w:iw*s,h:90*s,c:am.b,ilot:1});
-    g+=`<text x="${ix+iw*s/2}" y="${iy+90*s+18}" font-size="12" fill="#777" text-anchor="middle" font-family="Josefin Sans">Îlot ${iw} cm</text>`;
+    g+=`<text x="${ix+iw*s/2}" y="${iy+90*s+18}" font-size="12" fill="#777" text-anchor="middle" font-family="Josefin Sans">Îlot ${iw} cm</text>`;
     g+=`<line x1="${ix}" y1="${iy-(110*s)/2}" x2="${ix+iw*s}" y2="${iy-(110*s)/2}" stroke="#ccc" stroke-dasharray="4 4"/>`;
     g+=`<text x="${ix+iw*s+8}" y="${iy-(110*s)/2+4}" font-size="10" fill="#999" font-family="Open Sans">passage 110 cm</text>`;
     ml+=iw;
@@ -587,14 +630,14 @@ function draw(anim){
   if(has('Portes dissimulées')){const m=mods[0];g+=`<rect x="${m.x-2}" y="${m.y-2}" width="${m.w*Math.min(2,nA)+4}" height="${m.h+4}" fill="none" stroke="#b48a5c" stroke-width="2" stroke-dasharray="6 4"/><text x="${m.x+4}" y="${m.y+m.h+16}" font-size="10" fill="#b48a5c" font-family="Open Sans">portes dissimulées</text>`}
   // cote A
   g+=`<line x1="${ox}" y1="${oy-30}" x2="${ox+A*s}" y2="${oy-30}" stroke="#999"/><line x1="${ox}" y1="${oy-36}" x2="${ox}" y2="${oy-24}" stroke="#999"/><line x1="${ox+A*s}" y1="${oy-36}" x2="${ox+A*s}" y2="${oy-24}" stroke="#999"/>`;
-  g+=`<text x="${ox+A*s/2}" y="${oy-38}" font-size="12" fill="#555" text-anchor="middle" font-family="Josefin Sans">${A} cm</text>`;
+  g+=`<text x="${ox+A*s/2}" y="${oy-38}" font-size="12" fill="#555" text-anchor="middle" font-family="Josefin Sans">${A} cm</text>`;
   $('#svg').innerHTML=g;
   const mlm=(ml/100).toFixed(1).replace('.',',');
   $('#ptitre').textContent=`${st.piece} · ${f}`;
   $('#pml').textContent=`≈ ${mlm} m linéaires`;
   const env=[...st.envies];
   $('#recap').innerHTML=`<strong>${st.piece} ${f.toLowerCase()}</strong>, ambiance ${am.n.toLowerCase()}, environ ${mlm} m de meubles${env.length?`, avec ${env.join(', ').toLowerCase()}`:''}.`;
-  const body=`Bonjour,%0D%0A%0D%0AVoici une première esquisse faite sur votre site :%0D%0A- Pièce : ${st.piece}%0D%0A- Implantation : ${f}%0D%0A- Mur A : ${A} cm${/L|U/.test(f)?`%0D%0A- Mur B : ${B} cm`:''}${f==='Avec îlot'?`%0D%0A- Îlot : ${C} cm`:''}%0D%0A- Ambiance : ${am.n}%0D%0A- Envies : ${env.join(', ')||'à définir'}%0D%0A%0D%0AJe souhaiterais prendre rendez-vous au showroom.%0D%0A`;
+  const body=`Bonjour,%0D%0A%0D%0AVoici une première esquisse faite sur votre site :%0D%0A- Pièce : ${st.piece}%0D%0A- Implantation : ${f}%0D%0A- Mur A : ${A} cm${/L|U/.test(f)?`%0D%0A- Mur B : ${B} cm`:''}${f==='Avec îlot'?`%0D%0A- Îlot : ${C} cm`:''}%0D%0A- Ambiance : ${encodeURIComponent(am.n)}%0D%0A- Envies : ${encodeURIComponent(env.join(', ')||'à définir')}%0D%0A%0D%0AJe souhaiterais prendre rendez-vous au showroom.%0D%0A`;
   $('#envoyer').href=`mailto:contact@scenario-concept.com?subject=${encodeURIComponent('Mon esquisse – '+st.piece)}&body=${body}`;
 }
 document.querySelectorAll('.card[data-piece]').forEach(c=>c.addEventListener('click',()=>{st.piece=c.dataset.piece;st.forme=FORMES[st.piece].includes(st.forme)?st.forme:FORMES[st.piece][0];st.envies.clear();renderSteps();draw(true)}));

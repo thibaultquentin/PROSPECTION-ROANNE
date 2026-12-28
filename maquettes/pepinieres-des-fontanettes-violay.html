@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Pépinières des Fontanettes — Pépiniériste à Violay (Loire) | Conifères, arbustes</title>
 <meta name="description" content="Pépinières des Fontanettes à Violay (Loire) : production de conifères et d'arbustes d'ornement, fruitiers, graminées et vivaces. Vente en gros et au détail, pros et particuliers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,7 +93,7 @@ nav a.cta:hover{background:var(--vert-2)}
 .eyebrow{text-shadow:0 1px 6px rgba(0,0,0,.4);display:inline-flex;align-items:center;gap:10px;font-family:var(--titre);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:7px 14px;border-radius:30px;border:1px solid rgba(255,255,255,.25)}
 .hero h1{font-size:clamp(2.4rem,1.4rem + 4.6vw,5.2rem);text-transform:uppercase;margin:18px 0 14px;max-width:14ch}
 .hero h1 .l{display:block;overflow:hidden}
-.hero h1 .l span{display:block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.hero h1 .l span{display:block;transform:translateY(135%);animation:up .9s var(--ease) forwards}
 .hero h1 .l:nth-child(2) span{animation-delay:.12s}
 .hero h1 .l:nth-child(3) span{animation-delay:.24s}
 @keyframes up{to{transform:none}}
@@ -136,8 +137,8 @@ h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem);color:var(--vert);text-transfor
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .photo:hover img{transform:scale(1.04)}
 .photo figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--vert);font-size:.8rem;font-style:italic;padding:5px 10px;border-radius:20px}
-.clip{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--ease)}
-.clip.in{clip-path:inset(0 0 0 0)}
+.clip img{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s var(--ease)}
+.clip.in img{clip-path:inset(0 0 0 0)}
 .faits{display:grid;gap:12px;margin-top:22px}
 .faits div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:var(--fond-2);border-radius:var(--rayon);border-left:3px solid var(--feuille)}
 .faits b{font-family:var(--titre);text-transform:uppercase;color:var(--vert);letter-spacing:.03em;display:block}
@@ -234,8 +235,10 @@ footer .logo-f img{height:52px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}.clip{clip-path:none}
+  .reveal{opacity:1;transform:none}.clip img{clip-path:none}
 }
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 .l{overflow:visible;clip-path:inset(-.09em -.05em -.10em)}
 </style>
 <script type="application/ld+json">
 {
@@ -257,6 +260,42 @@ footer .logo-f img{height:52px}
   "areaServed":["Violay","Loire","Monts du Lyonnais","Roannais"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -265,7 +304,7 @@ footer .logo-f img{height:52px}
 <div class="topbar">
   <div class="wrap">
     <span class="live"><span class="dot" id="dotTop"></span><span id="statutTop">Horaires</span></span>
-    <span><a href="tel:+33682484338">06 82 48 43 38</a> · <a href="mailto:pepinieres.fontanettes@orange.fr">pepinieres.fontanettes@orange.fr</a></span>
+    <span><a href="tel:+33682484338">06&nbsp;82&nbsp;48&nbsp;43&nbsp;38</a> · <a href="mailto:pepinieres.fontanettes@orange.fr">pepinieres.fontanettes@orange.fr</a></span>
   </div>
 </div>
 
@@ -305,7 +344,7 @@ footer .logo-f img{height:52px}
 <div class="wrap duo">
   <article class="reveal">
     <h3>Pour les particuliers</h3>
-    <p>Une haie à planter, un massif à composer, un fruitier pour le jardin : venez choisir vos plants sur place, en direct du producteur.</p>
+    <p>Une haie à planter, un massif à composer, un fruitier pour le jardin&nbsp;: venez choisir vos plants sur place, en direct du producteur.</p>
   </article>
   <article class="reveal">
     <h3>Pour les professionnels</h3>
@@ -316,8 +355,8 @@ footer .logo-f img{height:52px}
 <section id="pepiniere">
   <div class="wrap pep">
     <figure class="photo clip" style="aspect-ratio:16/10">
-      <img src="assets/pepinieres-des-fontanettes-violay/planches-ete.jpg" alt="Les planches de culture et les serres de la pépinière en été" loading="lazy">
-      <figcaption>« Vue d'ensemble des planches en été »</figcaption>
+      <img src="assets/pepinieres-des-fontanettes-violay/planches-ete.jpg" alt="Les planches de culture et les serres de la pépinière en été">
+      <figcaption>«&nbsp;Vue d'ensemble des planches en été&nbsp;»</figcaption>
     </figure>
     <div class="reveal">
       <span class="kicker">La Pépinière</span>
@@ -328,7 +367,7 @@ footer .logo-f img{height:52px}
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#044300" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h12"/></svg><p><b>Gros et détail</b>Aux professionnels comme aux particuliers.</p></div>
         <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#044300" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/></svg><p><b>Vente sur place</b>459 Route du Pin Bouchain, 42780 Violay.</p></div>
       </div>
-      <p class="afournir">Emplacement réservé à l'histoire de la pépinière (date de création, savoir-faire, surface cultivée) : texte à fournir par le client.</p>
+      <p class="afournir">Emplacement réservé à l'histoire de la pépinière (date de création, savoir-faire, surface cultivée)&nbsp;: texte à fournir par le client.</p>
     </div>
   </div>
 </section>
@@ -339,7 +378,7 @@ footer .logo-f img{height:52px}
       <div class="reveal">
         <span class="kicker">Nos productions</span>
         <h2>Quelques unes de nos productions…</h2>
-        <p class="intro">Touchez une famille de plantes pour l'ajouter à votre demande : la liste se prépare toute seule, plus bas.</p>
+        <p class="intro">Touchez une famille de plantes pour l'ajouter à votre demande&nbsp;: la liste se prépare toute seule, plus bas.</p>
       </div>
       <a class="btn btn--vert reveal" href="#demande">Ma demande <span id="cpt">(0)</span></a>
     </div>
@@ -397,7 +436,7 @@ footer .logo-f img{height:52px}
           <button class="chip" aria-pressed="false" data-v="Vivaces">Vivaces</button>
         </div>
 
-        <div class="etape"><i>3</i>Une haie à planter ?</div>
+        <div class="etape"><i>3</i>Une haie à planter&nbsp;?</div>
         <div class="haie">
           <div>
             <label for="lg">Longueur de la haie</label>
@@ -422,13 +461,13 @@ footer .logo-f img{height:52px}
 
       <aside class="resultat" aria-live="polite">
         <h3>Ma demande</h3>
-        <p style="opacity:.85;font-size:.92rem">Pour une haie de <span id="rL">20</span> m :</p>
+        <p style="opacity:.85;font-size:.92rem">Pour une haie de <span id="rL">20</span> m&nbsp;:</p>
         <div class="big" id="rN">40</div>
         <p style="opacity:.85">plants environ</p>
         <ul id="rList"><li><span>Aucune famille choisie</span><span>—</span></li></ul>
         <a class="btn btn--plein" id="send" href="#">Envoyer ma demande par mail</a>
-        <a class="btn btn--ligne" href="tel:+33682484338">Appeler le 06 82 48 43 38</a>
-        <p class="note">Densités données à titre de repère courant : la pépinière confirme le bon choix selon les essences et la hauteur voulue. Pas de prix affichés : tarifs et disponibilités sur demande.</p>
+        <a class="btn btn--ligne" href="tel:+33682484338">Appeler le 06&nbsp;82&nbsp;48&nbsp;43&nbsp;38</a>
+        <p class="note">Densités données à titre de repère courant&nbsp;: la pépinière confirme le bon choix selon les essences et la hauteur voulue. Pas de prix affichés&nbsp;: tarifs et disponibilités sur demande.</p>
       </aside>
     </div>
   </div>
@@ -442,12 +481,12 @@ footer .logo-f img{height:52px}
     </div>
     <div class="hotes">
       <figure class="photo clip">
-        <img src="assets/pepinieres-des-fontanettes-violay/moro-sphinx.jpg" alt="Un moro-sphinx butinant un buddleia" loading="lazy">
-        <figcaption><b>Moro Sphinx</b> — « Adore se nourrir sur le Buddleia »</figcaption>
+        <img src="assets/pepinieres-des-fontanettes-violay/moro-sphinx.jpg" alt="Un moro-sphinx butinant un buddleia">
+        <figcaption><b>Moro Sphinx</b> — «&nbsp;Adore se nourrir sur le Buddleia&nbsp;»</figcaption>
       </figure>
       <figure class="photo clip">
-        <img src="assets/pepinieres-des-fontanettes-violay/paon-de-jour.jpg" alt="Un papillon paon de jour" loading="lazy">
-        <figcaption><b>Paon de jour</b> — « que l'on peut apercevoir partout sur les pépinières »</figcaption>
+        <img src="assets/pepinieres-des-fontanettes-violay/paon-de-jour.jpg" alt="Un papillon paon de jour">
+        <figcaption><b>Paon de jour</b> — «&nbsp;que l'on peut apercevoir partout sur les pépinières&nbsp;»</figcaption>
       </figure>
     </div>
   </div>
@@ -457,7 +496,7 @@ footer .logo-f img{height:52px}
   <div class="bg" id="parallax"></div>
   <div class="wrap reveal">
     <span class="kicker" style="color:#bfe3b3">Saison de plantation</span>
-    <h2>« À la Sainte-Catherine, tout bois prend racine »</h2>
+    <h2>«&nbsp;À la Sainte-Catherine, tout bois prend racine&nbsp;»</h2>
     <p>L'automne et l'hiver sont la bonne période pour planter haies et arbres. La pépinière vous accueille aussi le samedi matin du 15 octobre au 15 avril.</p>
     <a class="btn btn--plein" href="#demande" style="margin-top:22px">Préparer ma demande</a>
   </div>
@@ -470,9 +509,9 @@ footer .logo-f img{height:52px}
       <h2>Nous rendre visite</h2>
       <div class="statut"><span class="dot" id="dot"></span><span id="statut">Horaires</span></div>
       <div class="jours" id="jours"></div>
-      <p class="horaire-source">Horaires tels qu'affichés sur le site actuel : « Ouvert du lundi au vendredi de 8h à 12h et de 13h30 à 17h00 et le samedi de 9h à 12h du 15 octobre au 15 avril. »</p>
+      <p class="horaire-source">Horaires tels qu'affichés sur le site actuel&nbsp;: «&nbsp;Ouvert du lundi au vendredi de 8h à 12h et de 13h30 à 17h00 et le samedi de 9h à 12h du 15 octobre au 15 avril.&nbsp;»</p>
       <div class="coord">
-        <a href="tel:+33682484338"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#044300" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>06 82 48 43 38</a>
+        <a href="tel:+33682484338"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#044300" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>06&nbsp;82&nbsp;48&nbsp;43&nbsp;38</a>
         <a href="mailto:pepinieres.fontanettes@orange.fr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#044300" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>pepinieres.fontanettes@orange.fr</a>
         <a href="https://www.google.com/maps/search/?api=1&query=P%C3%A9pini%C3%A8res+des+Fontanettes+Violay" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#044300" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/></svg>459 Route du Pin Bouchain, 42780 Violay</a>
       </div>
@@ -496,14 +535,14 @@ footer .logo-f img{height:52px}
       <div>
         <h4>Contact</h4>
         <p>459 Route du Pin Bouchain<br>42780 Violay</p>
-        <p><a href="tel:+33682484338">06 82 48 43 38</a><br><a href="mailto:pepinieres.fontanettes@orange.fr">pepinieres.fontanettes@orange.fr</a></p>
+        <p><a href="tel:+33682484338">06&nbsp;82&nbsp;48&nbsp;43&nbsp;38</a><br><a href="mailto:pepinieres.fontanettes@orange.fr">pepinieres.fontanettes@orange.fr</a></p>
       </div>
       <div>
         <h4>Horaires</h4>
-        <p>Lundi au vendredi : 8h–12h / 13h30–17h<br>Samedi : 9h–12h, du 15 octobre au 15 avril</p>
+        <p>Lundi au vendredi&nbsp;: 8h–&#8288;12h / 13h30–&#8288;17h<br>Samedi&nbsp;: 9h–&#8288;12h, du 15 octobre au 15 avril</p>
       </div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée sans engagement, non mise en ligne par l'entreprise. Photos réelles reprises du site actuel : vue sur la vallée, planches en été, panneau d'entrée sous la neige, moro-sphinx et paon de jour. Photos des familles de plantes : illustrations libres de droits (Unsplash), à remplacer par des photos de la production. Couleurs relevées sur le logo et le panneau d'entrée, ajustables. Les densités de haie sont des repères indicatifs ; aucun prix n'est affiché.</p>
+    <p class="mention">Maquette de démonstration réalisée sans engagement, non mise en ligne par l'entreprise. Photos réelles reprises du site actuel&nbsp;: vue sur la vallée, planches en été, panneau d'entrée sous la neige, moro-sphinx et paon de jour. Photos des familles de plantes&nbsp;: illustrations libres de droits (Unsplash), à remplacer par des photos de la production. Couleurs relevées sur le logo et le panneau d'entrée, ajustables. Les densités de haie sont des repères indicatifs&nbsp;; aucun prix n'est affiché.</p>
   </div>
 </footer>
 

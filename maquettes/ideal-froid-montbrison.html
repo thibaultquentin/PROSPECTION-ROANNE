@@ -211,6 +211,11 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
 .mobile-cta{display:none}
 @media(max-width:620px){.mobile-cta{display:flex;position:fixed;bottom:14px;left:16px;right:16px;z-index:60;justify-content:center}.nav .btn{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+.vide{min-width:0}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil{scroll-margin-top:72px}
+/* outil : la réponse passe sous le cadran sur petit téléphone */
+.anneau>div{min-width:0}@media(max-width:480px){.anneau{flex-direction:column;align-items:flex-start;gap:14px}}
 </style>
 <script type="application/ld+json">
 {
@@ -225,6 +230,42 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
   "areaServed":{"@type":"GeoCircle","geoMidpoint":{"@type":"GeoCoordinates","latitude":45.6075,"longitude":4.0653},"geoRadius":"30000"},
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:45","closes":"18:00"}]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -243,7 +284,7 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
       <li><a href="#zone">Zone d'intervention</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-plein" href="tel:+33477244089">04 77 24 40 89</a>
+    <a class="btn btn-plein" href="tel:+33477244089">04&nbsp;77&nbsp;24&nbsp;40&nbsp;89</a>
   </div>
 </header>
 
@@ -253,10 +294,10 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
     <div>
       <span class="kicker rev">Frigoriste à Montbrison depuis 2008</span>
       <h1 class="rev d1">Du <em id="motMode">frais</em> en été, de la chaleur en hiver.</h1>
-      <p class="lead rev d2">Idéal Froid installe, entretient et dépanne pompes à chaleur, climatisations et installations frigorifiques, dans un rayon de 30 km autour de Montbrison et Savigneux.</p>
+      <p class="lead rev d2">Idéal Froid installe, entretient et dépanne pompes à chaleur, climatisations et installations frigorifiques, dans un rayon de 30&nbsp;km autour de Montbrison et Savigneux.</p>
       <div class="actions rev d3">
         <a class="btn btn-plein" href="#contact">Demander une intervention</a>
-        <a class="btn btn-ligne" href="#entretien">Mon entretien est-il à jour ?</a>
+        <a class="btn btn-ligne" href="#entretien">Mon entretien est-il à jour&nbsp;?</a>
       </div>
       <div class="bascule-txt rev d3">
         <div class="bascule" role="group" aria-label="Changer de saison">
@@ -308,7 +349,7 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
   <div class="wrap">
     <div class="entete">
       <div><span class="kicker">Nos métiers</span><h2 style="margin-top:12px">Pompes à chaleur, climatisation et froid dans le Forez</h2></div>
-      <p>De l'étude à la mise en service, puis l'entretien et le dépannage : un seul interlocuteur pour vos équipements de chaud et de froid.</p>
+      <p>De l'étude à la mise en service, puis l'entretien et le dépannage&nbsp;: un seul interlocuteur pour vos équipements de chaud et de froid.</p>
     </div>
     <div class="services">
       <article class="carte rev">
@@ -320,7 +361,7 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
       <article class="carte rev d1">
         <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 18c0 1.5 1 2 2 2M12 17v4M18 18c0 1.5-1 2-2 2"/></svg></div>
         <h3>Climatisation</h3>
-        <p>Climatisation de maison réversible ou gainable : installation, mise en service et maintenance.</p>
+        <p>Climatisation de maison réversible ou gainable&nbsp;: installation, mise en service et maintenance.</p>
         <ul><li>Réversible</li><li>Gainable</li><li>Cave à vin</li></ul>
       </article>
       <article class="carte rev d2">
@@ -355,8 +396,8 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
 <section id="entretien" class="outil">
   <div class="wrap">
     <div class="entete">
-      <div><span class="kicker">Carnet d'entretien</span><h2 style="margin-top:12px">Votre équipement est-il à jour ?</h2></div>
-      <p>Depuis le décret du 28 juillet 2020, les pompes à chaleur et climatisations de 4 à 70 kW doivent être entretenues au moins tous les deux ans. Vérifiez en dix secondes.</p>
+      <div><span class="kicker">Carnet d'entretien</span><h2 style="margin-top:12px">Votre équipement est-il à jour&nbsp;?</h2></div>
+      <p>Depuis le décret du 28 juillet 2020, les pompes à chaleur et climatisations de 4 à 70&nbsp;kW doivent être entretenues au moins tous les deux ans. Vérifiez en dix secondes.</p>
     </div>
     <div class="outil-grille">
       <div class="panneau rev">
@@ -393,7 +434,7 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
             <a class="btn btn-plein" id="btnDemande" href="#contact">Demander mon entretien</a>
             <button type="button" class="btn btn-ligne" id="btnIcs" disabled>Ajouter à mon agenda (.ics)</button>
           </div>
-          <p class="note" id="noteRes">Échéance réglementaire : décret n° 2020-912 (entretien des systèmes thermodynamiques de 4 à 70 kW au moins tous les 2 ans). Pour les autres équipements, la périodicité affichée est une recommandation, à confirmer avec Idéal Froid.</p>
+          <p class="note" id="noteRes">Échéance réglementaire&nbsp;: décret n° 2020-912 (entretien des systèmes thermodynamiques de 4 à 70&nbsp;kW au moins tous les 2&nbsp;ans). Pour les autres équipements, la périodicité affichée est une recommandation, à confirmer avec Idéal Froid.</p>
         </div>
       </div>
     </div>
@@ -413,13 +454,13 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
         <g id="points"></g>
         <circle cx="200" cy="200" r="9" fill="var(--nuit)"/>
         <text x="200" y="228" text-anchor="middle" font-family="Sora" font-weight="700" font-size="13" fill="var(--nuit)">Montbrison</text>
-        <text x="200" y="22" text-anchor="middle" font-family="Inter" font-size="11" fill="#8a9aa8">30 km</text>
+        <text x="200" y="22" text-anchor="middle" font-family="Inter" font-size="11" fill="#8a9aa8">30&nbsp;km</text>
       </svg>
     </div>
     <div>
       <span class="kicker">Zone d'intervention</span>
-      <h2 style="margin:12px 0 14px">Montbrison, Savigneux et 30 km autour</h2>
-      <p style="color:var(--gris)">Choisissez votre commune : la distance à vol d'oiseau depuis l'atelier de la ZAC des Granges s'affiche, et le point apparaît sur la carte.</p>
+      <h2 style="margin:12px 0 14px">Montbrison, Savigneux et 30&nbsp;km autour</h2>
+      <p style="color:var(--gris)">Choisissez votre commune&nbsp;: la distance à vol d'oiseau depuis l'atelier de la ZAC des Granges s'affiche, et le point apparaît sur la carte.</p>
       <div class="verif">
         <label for="commune" class="sr" style="position:absolute;left:-9999px">Votre commune</label>
         <select id="commune"><option value="">Votre commune…</option></select>
@@ -449,7 +490,7 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
 
 <section id="realisations" style="padding-top:0">
   <div class="wrap">
-    <div class="entete"><div><span class="kicker">Réalisations</span><h2 style="margin-top:12px">Quelques chantiers récents</h2></div><p>Cet espace accueillera vos propres photos d'installations : aucune image n'a été inventée.</p></div>
+    <div class="entete"><div><span class="kicker">Réalisations</span><h2 style="margin-top:12px">Quelques chantiers récents</h2></div><p>Cet espace accueillera vos propres photos d'installations&nbsp;: aucune image n'a été inventée.</p></div>
     <div class="galerie">
       <div class="vide">Photo d'une installation de pompe à chaleur<br><b>à fournir par le client</b></div>
       <div class="vide">Climatisation réversible<br><b>à fournir</b></div>
@@ -464,12 +505,12 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
   <div class="wrap contact-grille">
     <div>
       <span class="kicker">Contact</span>
-      <h2 style="margin-top:12px">Un projet, une panne, un entretien ?</h2>
+      <h2 style="margin-top:12px">Un projet, une panne, un entretien&nbsp;?</h2>
       <div class="coord">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><a href="tel:+33477244089">04 77 24 40 89</a><small>Mobile : <a href="tel:+33642648261" style="font-weight:500">06 42 64 82 61</a></small></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><a href="tel:+33477244089">04&nbsp;77&nbsp;24&nbsp;40&nbsp;89</a><small>Mobile&nbsp;: <a href="tel:+33642648261" style="font-weight:500">06&nbsp;42&nbsp;64&nbsp;82&nbsp;61</a></small></div></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><div><a href="mailto:ideal-froid@orange.fr">ideal-froid@orange.fr</a></div></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><div>13 rue des Grands Chênes, ZAC des Granges<small>42600 Montbrison</small></div></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div>Du lundi au vendredi, 8 h 45 – 18 h<small>Fermé le week-end</small></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div>Du lundi au vendredi, 8&nbsp;h&nbsp;45&nbsp;–&#8288;&nbsp;18&nbsp;h<small>Fermé le week-end</small></div></div>
       </div>
     </div>
     <form class="panneau" id="formContact">
@@ -490,7 +531,7 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
 <footer>
   <div class="wrap">
     <div>© Idéal Froid — SARL · 13 rue des Grands Chênes, 42600 Montbrison · SIREN 508 990 306</div>
-    <p class="mention">Maquette de démonstration, non contractuelle. Idéal Froid n'ayant pas de site internet, aucune charte graphique n'a pu être relevée : logo, couleurs et typographie sont une proposition, ajustable en quelques lignes. Aucune photo n'est utilisée : les emplacements « à fournir » attendent vos propres images. Informations issues des annuaires publics (PagesJaunes / 118 712, Qualit'EnR, Effy) : horaires et qualification RGE QualiPAC à confirmer. Les distances de la zone d'intervention sont calculées à vol d'oiseau, à titre indicatif.</p>
+    <p class="mention">Maquette de démonstration, non contractuelle. Idéal Froid n'ayant pas de site internet, aucune charte graphique n'a pu être relevée&nbsp;: logo, couleurs et typographie sont une proposition, ajustable en quelques lignes. Aucune photo n'est utilisée&nbsp;: les emplacements «&nbsp;à fournir&nbsp;» attendent vos propres images. Informations issues des annuaires publics (PagesJaunes / 118 712, Qualit'EnR, Effy)&nbsp;: horaires et qualification RGE QualiPAC à confirmer. Les distances de la zone d'intervention sont calculées à vol d'oiseau, à titre indicatif.</p>
   </div>
 </footer>
 
@@ -601,8 +642,8 @@ footer .mention{font-size:.78rem;color:#7e98ae;max-width:900px}
     pts.append(l,p);
     if(c[0]==='Montbrison'){rep.innerHTML='Vous êtes à côté de l\'atelier : <span>bien dans la zone</span>.';return}
     rep.innerHTML = d<=30
-      ? `${c[0]} : environ <span>${d.toFixed(0)} km</span> — dans la zone d'intervention.`
-      : `${c[0]} : environ <span>${d.toFixed(0)} km</span> — hors du rayon habituel de 30 km, appelez pour en parler.`;
+      ? `${c[0]} : environ <span>${d.toFixed(0)} km</span> — dans la zone d'intervention.`
+      : `${c[0]} : environ <span>${d.toFixed(0)} km</span> — hors du rayon habituel de 30 km, appelez pour en parler.`;
   });
 
   /* formulaire → messagerie */

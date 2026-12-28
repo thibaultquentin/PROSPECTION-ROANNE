@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Pierre Brunelin — Occasions Mercedes à Roanne (Villerest) | Spécialiste indépendant depuis 1986</title>
 <meta name="description" content="Pierre et Cédric Brunelin, spécialistes occasions Mercedes indépendants à Villerest, près de Roanne, depuis 1986 : véhicules d'origine France, révisés et garantis.">
 <!--
@@ -265,6 +266,17 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv-s{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#historique{scroll-margin-top:84px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:761px) and (max-width:1023px){
+  nav.menu{position:fixed;inset:66px 0px auto;flex-direction:column;background:rgb(29, 29, 29);padding:18px;gap:14px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility .4s}
+  nav.menu.on{transform:none;visibility:visible}
+  .burger{display:block}
+  .tel-top{display:none}
+}
+/* lisibilité : petit titre détaché de la photo */
+.hero .k{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -288,6 +300,42 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
  "sameAs":["https://fr-fr.facebook.com/AutomobilesPierreBrunelin","https://www.youtube.com/channel/UCXtgI_e_Ir7WkrTbU2aeKQA"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 <div class="demo">Maquette de démonstration — <b>proposition de refonte</b> du site de Pierre Brunelin, occasions Mercedes à Villerest</div>
@@ -302,7 +350,7 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
       <a href="#demande">Demande personnalisée</a>
       <a href="#infos">Accès</a>
     </nav>
-    <div class="tel-top"><a class="btn btn-b" href="tel:+33477727111">04 77 72 71 11</a></div>
+    <div class="tel-top"><a class="btn btn-b" href="tel:+33477727111">04&nbsp;77&nbsp;72&nbsp;71&nbsp;11</a></div>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -322,7 +370,7 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
         <div class="stats">
           <div><b class="cnt" data-to="1986" data-plain="1">1986</b><small>Depuis</small></div>
           <div><b class="cnt nbv-c" data-to="12">12</b><small>Véhicules en stock</small></div>
-          <div><b>48 h</b><small>Réponse demande</small></div>
+          <div><b>48&nbsp;h</b><small>Réponse demande</small></div>
         </div>
       </div>
     </div>
@@ -337,7 +385,7 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
     <div class="bloc">
       <div class="sr-head">
         <div>
-          <h2 class="t">Showroom : <span>nos <span class="nbv">12</span> véhicules…</span></h2>
+          <h2 class="t">Showroom&nbsp;: <span>nos <span class="nbv">12</span> véhicules…</span></h2>
           <div class="sub">Trouvez le vôtre en quelques secondes</div>
         </div>
         <label style="min-width:220px"><span class="sr-only" style="font-size:.75rem;text-transform:uppercase;color:#666;font-weight:700;display:block;margin-bottom:6px">Trier par</span>
@@ -351,8 +399,8 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
       </div>
       <div class="filtres">
         <div><label>Carrosserie</label><div class="chips" id="f-type"></div></div>
-        <div><label>Budget max : <span class="rv" id="v-bud"></span></label><input type="range" id="f-bud" min="10000" max="60000" step="1000"></div>
-        <div><label>Kilométrage max : <span class="rv" id="v-km"></span></label><input type="range" id="f-km" min="20000" max="200000" step="10000"></div>
+        <div><label>Budget max&nbsp;: <span class="rv" id="v-bud"></span></label><input type="range" id="f-bud" min="10000" max="60000" step="1000"></div>
+        <div><label>Kilométrage max&nbsp;: <span class="rv" id="v-km"></span></label><input type="range" id="f-km" min="20000" max="200000" step="10000"></div>
         <div><label>Mise en circulation dès</label><select id="f-an"></select></div>
       </div>
       <p class="res" id="res" aria-live="polite"></p>
@@ -371,8 +419,8 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
         <p>Pierre et Cédric Brunelin, <b>spécialistes occasions Mercedes indépendants</b>, sont implantés à Roanne, au cœur de la région Rhône-Alpes, depuis 1986.</p>
         <p>En partenariat avec de nombreux concessionnaires MERCEDES, nous vous réservons un choix permanent de véhicules d'occasion MERCEDES, provenant exclusivement de FRANCE, avec carnet d'entretien, révisés et garantis.</p>
         <div class="duo">
-          <a class="pers" href="tel:+33613557016"><img src="https://www.brunelin.com/images/pierre.jpg" alt="Pierre Brunelin"><span><b>Pierre Brunelin</b><small>06 13 55 70 16</small></span></a>
-          <a class="pers" href="tel:+33630908401"><img src="https://www.brunelin.com/images/cedric.jpg" alt="Cédric Brunelin"><span><b>Cédric Brunelin</b><small>06 30 90 84 01</small></span></a>
+          <a class="pers" href="tel:+33613557016"><img src="https://www.brunelin.com/images/pierre.jpg" alt="Pierre Brunelin"><span><b>Pierre Brunelin</b><small>06&nbsp;13&nbsp;55&nbsp;70&nbsp;16</small></span></a>
+          <a class="pers" href="tel:+33630908401"><img src="https://www.brunelin.com/images/cedric.jpg" alt="Cédric Brunelin"><span><b>Cédric Brunelin</b><small>06&nbsp;30&nbsp;90&nbsp;84&nbsp;01</small></span></a>
         </div>
       </div>
     </div>
@@ -399,7 +447,7 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
     <div class="bloc dem">
       <div>
         <h2 class="t">Demande <span>personnalisée</span></h2>
-        <p style="margin-top:12px">Vous recherchez un véhicule qui ne figure pas dans notre stock actuellement ? Remplissez votre recherche personnalisée, nous vous répondrons sous 48H.</p>
+        <p style="margin-top:12px">Vous recherchez un véhicule qui ne figure pas dans notre stock actuellement&nbsp;? Remplissez votre recherche personnalisée, nous vous répondrons sous 48H.</p>
         <ol class="steps">
           <li>Vous décrivez le modèle, la finition, l'année et votre budget.</li>
           <li>Nous vous répondons sous 48H.</li>
@@ -440,7 +488,7 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
       <div>
         <h3>Coordonnées</h3>
         <p><b>SARL Pierre BRUNELIN</b><br>792, chemin de la Tuilerie<br>(rond point de la Mirandole)<br>42300 Villerest (Roanne)</p>
-        <p style="margin-top:8px">Tél : <a href="tel:+33477727111"><b>04 77 72 71 11</b></a><br>Fax : 04 77 72 39 38</p>
+        <p style="margin-top:8px">Tél&nbsp;: <a href="tel:+33477727111"><b>04&nbsp;77&nbsp;72&nbsp;71&nbsp;11</b></a><br>Fax&nbsp;: 04&nbsp;77&nbsp;72&nbsp;39&nbsp;38</p>
         <div class="soc">
           <a href="https://fr-fr.facebook.com/AutomobilesPierreBrunelin" style="background:#3b5998" aria-label="Facebook">f</a>
           <a href="https://www.youtube.com/channel/UCXtgI_e_Ir7WkrTbU2aeKQA" style="background:#e62117" aria-label="YouTube">▶</a>
@@ -448,20 +496,20 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
       </div>
       <div>
         <h3>Horaires</h3>
-        <p>du Lundi au Vendredi :<br>de 8H30-12H00 à 14H-19H</p>
-        <p style="margin-top:8px">le Samedi :<br>de 9H00-12H00 à 14H-18H</p>
+        <p>du Lundi au Vendredi&nbsp;:<br>de 8H30-12H00 à 14H-19H</p>
+        <p style="margin-top:8px">le Samedi&nbsp;:<br>de 9H00-12H00 à 14H-18H</p>
         <div class="open" id="open"><i></i><span>—</span></div>
       </div>
       <div>
         <h3>Contact</h3>
         <ul>
-          <li>Pierre Brunelin :<br><a href="tel:+33613557016"><b>06 13 55 70 16</b></a></li>
-          <li style="margin-top:8px">Cédric Brunelin :<br><a href="tel:+33630908401"><b>06 30 90 84 01</b></a></li>
+          <li>Pierre Brunelin&nbsp;:<br><a href="tel:+33613557016"><b>06&nbsp;13&nbsp;55&nbsp;70&nbsp;16</b></a></li>
+          <li style="margin-top:8px">Cédric Brunelin&nbsp;:<br><a href="tel:+33630908401"><b>06&nbsp;30&nbsp;90&nbsp;84&nbsp;01</b></a></li>
         </ul>
       </div>
       <div>
         <h3>Accès</h3>
-        <p><b>Paris &gt; Roanne :</b> en TGV = 3 heures<br><b>Lyon &gt; Roanne :</b> 80 Kms (A89)<br><b>St Etienne &gt; Roanne :</b> 80 Kms (A72)</p>
+        <p><b>Paris &gt; Roanne&nbsp;:</b> en TGV = 3 heures<br><b>Lyon &gt; Roanne&nbsp;:</b> 80 Kms (A89)<br><b>St Etienne &gt; Roanne&nbsp;:</b> 80 Kms (A72)</p>
         <a class="btn btn-a" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=792+chemin+de+la+Tuilerie+42300+Villerest">Voir le plan d'accès</a>
       </div>
     </div>
@@ -470,8 +518,8 @@ footer .mention{max-width:820px;margin:14px auto 0;font-size:.75rem;color:#888}
 
 <footer>
   <div class="wrap">
-    Informations légales : <b>SARL Pierre BRUNELIN - 792, chemin de la Tuilerie - 42300 VILLEREST</b> - Siren : <b>450 583 992 RCS Roanne</b>
-    <p class="mention">Maquette de démonstration non contractuelle, réalisée à titre de proposition. Toutes les photos (véhicules, showroom, logo, portraits) sont celles du site actuel brunelin.com. Le stock, les prix, kilométrages et équipements sont repris tels qu'affichés sur le site actuel au 08/12/2026 ; sur le futur site, ils seraient alimentés automatiquement par la même base de données. Couleurs et typographie reprises du site actuel, ajustables. Le formulaire ouvre la messagerie du visiteur avec une demande pré-remplie.</p>
+    Informations légales&nbsp;: <b>SARL Pierre BRUNELIN - 792, chemin de la Tuilerie - 42300 VILLEREST</b> - Siren&nbsp;: <b>450 583 992 RCS Roanne</b>
+    <p class="mention">Maquette de démonstration non contractuelle, réalisée à titre de proposition. Toutes les photos (véhicules, showroom, logo, portraits) sont celles du site actuel brunelin.com. Le stock, les prix, kilométrages et équipements sont repris tels qu'affichés sur le site actuel au 08/12/2026&nbsp;; sur le futur site, ils seraient alimentés automatiquement par la même base de données. Couleurs et typographie reprises du site actuel, ajustables. Le formulaire ouvre la messagerie du visiteur avec une demande pré-remplie.</p>
   </div>
 </footer>
 
@@ -490,7 +538,7 @@ const annee=v=>+v.mec.split('/')[1];
 const tsort=v=>annee(v)*100+ +v.mec.split('/')[0];
 const SAISIR="1321";
 const energie=v=>/300 De/i.test(v.v)?"Hybride rech. diesel":/( d |BlueTEC)/i.test(' '+v.v+' ')?"Diesel":"Essence";
-const prixTxt=v=>v.prix?fmt(v.prix)+" €":"Nous consulter";
+const prixTxt=v=>v.prix?fmt(v.prix)+" €":"Nous consulter";
 
 /* compteurs */
 document.querySelectorAll('.nbv').forEach(e=>e.textContent=STOCK.length);
@@ -498,7 +546,7 @@ $('.nbv-c').dataset.to=STOCK.length;
 
 /* à saisir */
 (()=>{const v=STOCK.find(x=>x.id===SAISIR);if(!v)return;const a=$('#saisir');
-a.innerHTML=`<h3>À saisir</h3><img src="${BASE+v.ph}" alt="Mercedes ${v.m} ${v.v}"><div class="i"><b>MERCEDES ${v.m}</b>${v.v}<div class="px"><span>${prixTxt(v)}</span><small>${v.mec} · ${fmt(v.km)} km</small></div></div>`;
+a.innerHTML=`<h3>À saisir</h3><img src="${BASE+v.ph}" alt="Mercedes ${v.m} ${v.v}"><div class="i"><b>MERCEDES ${v.m}</b>${v.v}<div class="px"><span>${prixTxt(v)}</span><small>${v.mec} · ${fmt(v.km)} km</small></div></div>`;
 a.addEventListener('click',e=>{e.preventDefault();openV(v.id)});})();
 
 /* ticker */
@@ -513,7 +561,7 @@ const maxP=Math.ceil(Math.max(...STOCK.map(v=>v.prix))/1000)*1000;$('#f-bud').ma
 const maxK=Math.ceil(Math.max(...STOCK.map(v=>v.km))/10000)*10000;$('#f-km').max=maxK;$('#f-km').value=maxK;st.km=maxK;
 const ans=[...new Set(STOCK.map(annee))].sort((a,b)=>a-b);
 $('#f-an').innerHTML='<option value="0">Toutes années</option>'+ans.map(a=>`<option value="${a}">${a}</option>`).join('');
-const upd=()=>{$('#v-bud').textContent=fmt(+$('#f-bud').value)+' €';$('#v-km').textContent=fmt(+$('#f-km').value)+' km'};
+const upd=()=>{$('#v-bud').textContent=fmt(+$('#f-bud').value)+' €';$('#v-km').textContent=fmt(+$('#f-km').value)+' km'};
 $('#f-bud').oninput=e=>{st.bud=+e.target.value;upd();render()};
 $('#f-km').oninput=e=>{st.km=+e.target.value;upd();render()};
 $('#f-an').onchange=e=>{st.an=+e.target.value;render()};
@@ -526,7 +574,7 @@ function card(v){
   <div class="ph"><img src="${BASE+v.ph}" alt="Mercedes ${v.m} ${v.v}" loading="lazy"><div class="badges">${b.join('')}</div>
   <button class="cmp" aria-pressed="${st.cmp.has(v.id)}" data-c="${v.id}">${st.cmp.has(v.id)?'✓ Comparé':'+ Comparer'}</button></div>
   <div class="bd2"><h3>Mercedes ${v.m}</h3><div class="ver">${v.v}</div>
-  <div class="specs"><span>📅 ${v.mec}</span><span>⏱ ${fmt(v.km)} km</span><span>⛽ ${energie(v)}</span></div>
+  <div class="specs"><span>📅 ${v.mec}</span><span>⏱ ${fmt(v.km)} km</span><span>⛽ ${energie(v)}</span></div>
   <div class="foot"><span class="prix ${v.prix?'':'nc'}">${prixTxt(v)}</span><button class="voir" data-v="${v.id}">Voir la fiche →</button></div></div></article>`;
 }
 function render(){
@@ -534,7 +582,7 @@ function render(){
   const s={rec:(a,b)=>tsort(b)-tsort(a),pa:(a,b)=>(a.prix||1e9)-(b.prix||1e9),pd:(a,b)=>(b.prix||0)-(a.prix||0),km:(a,b)=>a.km-b.km}[st.tri];L.sort(s);
   $('#res').innerHTML=`<b>${L.length}</b> véhicule${L.length>1?'s':''} sur ${STOCK.length} correspond${L.length>1?'ent':''} à vos critères`;
   $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="vide"><p><b>Aucun véhicule du stock actuel ne correspond.</b><br>Faites une demande personnalisée : nous vous répondrons sous 48H.</p><a class="btn btn-b" href="#demande" id="toDem">Lancer ma recherche personnalisée</a></div>`;
-  const td=$('#toDem');if(td)td.onclick=()=>{$('#d-bud').value=fmt(st.bud)+' € max';$('#d-km').value='moins de '+fmt(st.km)+' km';if(st.an)$('#d-an').value=st.an+' ou plus';if(st.type.size)$('#d-mod').value=[...st.type].join(' / ')};
+  const td=$('#toDem');if(td)td.onclick=()=>{$('#d-bud').value=fmt(st.bud)+' € max';$('#d-km').value='moins de '+fmt(st.km)+' km';if(st.an)$('#d-an').value=st.an+' ou plus';if(st.type.size)$('#d-mod').value=[...st.type].join(' / ')};
   document.querySelectorAll('#grid .card').forEach((c,i)=>{c.style.opacity=0;c.style.transform='translateY(18px)';setTimeout(()=>{c.style.opacity='';c.style.transform=''},40+i*60)});
 }
 render();
@@ -550,13 +598,13 @@ function openV(id){
   $('#dlgc').innerHTML=`<button class="x" aria-label="Fermer" onclick="dlg.close()">×</button><div class="md">
   <div class="ph"><img src="${BASE+v.ph}" alt="Mercedes ${v.m} ${v.v}"></div>
   <div class="in"><div class="sub">${v.type}${v.pm?' · 1re main':''}</div><h3>Mercedes ${v.m}</h3><div>${v.v}</div>
-  <div class="kv"><div>Mise en circ.<b>${v.mec}</b></div><div>Kilométrage<b>${fmt(v.km)} km</b></div><div>Prix<b>${prixTxt(v)}</b></div></div>
+  <div class="kv"><div>Mise en circ.<b>${v.mec}</b></div><div>Kilométrage<b>${fmt(v.km)} km</b></div><div>Prix<b>${prixTxt(v)}</b></div></div>
   ${v.note?`<p class="note">${v.note}</p>`:''}
   <div class="sub">Équipements</div><div class="opts">${v.opt.map(o=>`<span>${o}</span>`).join('')}</div>
   <div class="acts"><a class="btn btn-b" href="tel:+33477727111">Appeler le 04 77 72 71 11</a><button class="btn btn-a" id="ask">Demander des infos</button></div>
   </div></div>`;
   dlg.showModal();
-  $('#ask').onclick=()=>{dlg.close();$('#d-mod').value='Mercedes '+v.m;$('#d-fin').value=v.v;$('#d-an').value=annee(v);$('#d-km').value=fmt(v.km)+' km';$('#d-bud').value=prixTxt(v);$('#d-com').value='Bonjour, ce véhicule de votre showroom m\'intéresse (Mercedes '+v.m+' '+v.v+', '+v.mec+').';location.hash='demande';$('#d-nom').focus()};
+  $('#ask').onclick=()=>{dlg.close();$('#d-mod').value='Mercedes '+v.m;$('#d-fin').value=v.v;$('#d-an').value=annee(v);$('#d-km').value=fmt(v.km)+' km';$('#d-bud').value=prixTxt(v);$('#d-com').value='Bonjour, ce véhicule de votre showroom m\'intéresse (Mercedes '+v.m+' '+v.v+', '+v.mec+').';location.hash='demande';$('#d-nom').focus()};
 }
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
@@ -571,7 +619,7 @@ $('#cgo').onclick=()=>{
   <tr><th></th>${L.map(v=>`<td><img src="${BASE+v.ph}" alt=""><b style="display:block;margin-top:6px">Mercedes ${v.m}</b>${v.v}</td>`).join('')}</tr>
   ${row('Prix',prixTxt,v=>v.prix&&v.prix===mn(x=>x.prix))}
   ${row('Mise en circ.',v=>v.mec,v=>tsort(v)===Math.max(...L.map(tsort)))}
-  ${row('Kilométrage',v=>fmt(v.km)+' km',v=>v.km===mn(x=>x.km))}
+  ${row('Kilométrage',v=>fmt(v.km)+' km',v=>v.km===mn(x=>x.km))}
   ${row('Énergie',energie)}
   ${row('Carrosserie',v=>v.type)}
   ${row('Équipements listés',v=>v.opt.length+' équipements',v=>v.opt.length===Math.max(...L.map(x=>x.opt.length)))}

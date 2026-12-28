@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Terranature — Massages, soins et bain norvégien | Montagne Bourbonnaise</title>
 <meta name="description" content="Terranature au Mayet-de-Montagne, entre Vichy, Roanne et Lapalisse : massages bien-être, soins du corps et du visage, bain norvégien chauffé au feu de bois.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,8 +33,8 @@
   --ease:cubic-bezier(.22,.8,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.65;font-size:17px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--f-texte);color:var(--texte);background:var(--blanc);line-height:1.65;font-size:17px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:min(1180px,100% - 32px);margin-inline:auto}
@@ -284,6 +285,8 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
   .rv{opacity:1;transform:none}
 }
 :focus-visible{outline:3px solid var(--vert);outline-offset:3px;border-radius:6px}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#bon-cadeau,#composer,#massages,#produits,#soins{scroll-margin-top:74px}
 </style>
 <script type="application/ld+json">
 {
@@ -308,6 +311,42 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
  ],
  "priceRange":"€€"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -337,7 +376,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
     <div class="rv">
       <span class="manu">Terranature</span>
       <h1>Votre pause <span style="white-space:nowrap">bien-être</span></h1>
-      <p class="lead">Entre Vichy, Roanne et Lapalisse, au cœur de la Montagne Bourbonnaise : massages, soins du corps et du visage, et un bain norvégien chauffé au feu de bois, en plein air.</p>
+      <p class="lead">Entre Vichy, Roanne et Lapalisse, au cœur de la Montagne Bourbonnaise&nbsp;: massages, soins du corps et du visage, et un bain norvégien chauffé au feu de bois, en plein air.</p>
       <div class="ctas">
         <a class="btn" href="#composer">Composer ma pause</a>
         <a class="btn ghost" href="#bon-cadeau">Offrir un bon cadeau</a>
@@ -358,10 +397,10 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
   <div class="wrap">
     <div class="title rv"><span class="manu">Découvrez nos</span><h2>Activités bien-être</h2></div>
     <div class="acts">
-      <a class="act rv" href="#composer" data-pre="massage"><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9259-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Massage bien-être"><span class="price">dès 35 €</span><div class="in"><span class="manu">Les</span><h3>Massages bien-être</h3><span class="go">Composer <i>→</i></span></div></a>
-      <a class="act rv d1" href="#soins"><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9342-Jean-Pierre-Giraud-Photographies-600x900.jpg" alt="Enveloppement corps"><span class="price">dès 30 €</span><div class="in"><span class="manu">Corps et Visage</span><h3>Les Soins</h3><span class="go">Découvrir <i>→</i></span></div></a>
-      <a class="act rv d2" href="#bain"><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9374-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Le bain norvégien"><span class="price">20 € / h</span><div class="in"><span class="manu">Détendez-vous dans le</span><h3>Bain norvégien</h3><span class="go">Découvrir <i>→</i></span></div></a>
-      <a class="act rv d3" href="#sejour"><img src="https://terranature.fr/wp-content/uploads/2026/06/IMG_4206-1.jpeg" alt="Le studio du séjour bien-être"><span class="price">dès 50 € / nuit</span><div class="in"><span class="manu">Prolongez avec le</span><h3>Séjour bien-être</h3><span class="go">Découvrir <i>→</i></span></div></a>
+      <a class="act rv" href="#composer" data-pre="massage"><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9259-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Massage bien-être"><span class="price">dès 35&nbsp;€</span><div class="in"><span class="manu">Les</span><h3>Massages bien-être</h3><span class="go">Composer <i>→</i></span></div></a>
+      <a class="act rv d1" href="#soins"><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9342-Jean-Pierre-Giraud-Photographies-600x900.jpg" alt="Enveloppement corps"><span class="price">dès 30&nbsp;€</span><div class="in"><span class="manu">Corps et Visage</span><h3>Les Soins</h3><span class="go">Découvrir <i>→</i></span></div></a>
+      <a class="act rv d2" href="#bain"><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9374-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Le bain norvégien"><span class="price">20&nbsp;€ / h</span><div class="in"><span class="manu">Détendez-vous dans le</span><h3>Bain norvégien</h3><span class="go">Découvrir <i>→</i></span></div></a>
+      <a class="act rv d3" href="#sejour"><img src="https://terranature.fr/wp-content/uploads/2026/06/IMG_4206-1.jpeg" alt="Le studio du séjour bien-être"><span class="price">dès 50&nbsp;€ / nuit</span><div class="in"><span class="manu">Prolongez avec le</span><h3>Séjour bien-être</h3><span class="go">Découvrir <i>→</i></span></div></a>
     </div>
   </div>
 </section>
@@ -369,11 +408,11 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
 <!-- COMPOSEUR -->
 <section class="sec compose" id="composer">
   <div class="wrap">
-    <div class="title rv"><span class="manu">Composez votre</span><h2>Pause sur mesure</h2><p>Bain, massage, soin : choisissez, combinez, et voyez tout de suite le tarif et la durée de votre moment. Il ne reste plus qu'à réserver, ou à l'offrir.</p></div>
+    <div class="title rv"><span class="manu">Composez votre</span><h2>Pause sur mesure</h2><p>Bain, massage, soin&nbsp;: choisissez, combinez, et voyez tout de suite le tarif et la durée de votre moment. Il ne reste plus qu'à réserver, ou à l'offrir.</p></div>
     <div class="comp">
       <div class="panel rv">
         <div class="step">
-          <h3><span class="n">1</span>Vous venez à combien ?</h3>
+          <h3><span class="n">1</span>Vous venez à combien&nbsp;?</h3>
           <div class="people" style="margin-left:42px">
             <div class="stepper"><button type="button" data-p="-1" aria-label="Une personne de moins">−</button><output id="pers">2</output><button type="button" data-p="1" aria-label="Une personne de plus">+</button></div>
             <span id="persLbl" style="color:var(--gris);font-size:15px">personnes</span>
@@ -389,9 +428,9 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
           </div>
           <div class="sub show" id="bainDur" style="margin-left:42px">
             <div class="tabs" id="bainH">
-              <button class="pill" aria-pressed="true" data-h="1">1 h</button>
-              <button class="pill" aria-pressed="false" data-h="2">2 h</button>
-              <button class="pill" aria-pressed="false" data-h="3">3 h</button>
+              <button class="pill" aria-pressed="true" data-h="1">1&nbsp;h</button>
+              <button class="pill" aria-pressed="false" data-h="2">2&nbsp;h</button>
+              <button class="pill" aria-pressed="false" data-h="3">3&nbsp;h</button>
             </div>
             <p id="bainInfo" style="font-size:13px;color:var(--gris)"></p>
           </div>
@@ -421,12 +460,12 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
         <ul class="lines" id="lines"></ul>
         <div class="timeline" id="tl"></div>
         <div class="tl-leg"><span><i style="background:#5aa0c8"></i>Bain</span><span><i style="background:var(--vert)"></i>Massages</span><span><i style="background:var(--braise)"></i>Soins</span></div>
-        <div class="total"><span>Total estimé</span><b id="tot">0 €</b></div>
+        <div class="total"><span>Total estimé</span><b id="tot">0&nbsp;€</b></div>
         <p class="dur" id="dur"></p>
         <a class="btn" id="resa" href="#">Réserver ce programme</a>
         <button class="btn ghost" id="offrir" type="button">L'offrir en bon cadeau</button>
         <div class="gift" id="gift"></div>
-        <p class="note">Tarifs TTC repris du site actuel, à titre indicatif. Les massages et soins se suivent ; la durée du bain est libre en séance spa.</p>
+        <p class="note">Tarifs TTC repris du site actuel, à titre indicatif. Les massages et soins se suivent&nbsp;; la durée du bain est libre en séance spa.</p>
       </aside>
     </div>
   </div>
@@ -445,11 +484,11 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
       <p>Au Mayet-de-Montagne, entre Vichy et Roanne, plongez dans une eau chauffée au feu de bois et laissez les tensions s'évacuer tout en profitant du plein air. L'effet de la chaleur, les bulles de massage et les jeux de lumières vous amèneront à un état de détente profond…</p>
       <p>Seul, en amoureux, entre amis ou collègues, le spa accueille jusqu'à 8 personnes. Sans limite de temps, vous décidez de la durée de votre séance.</p>
       <div class="tarifs">
-        <div><b>20 €</b><small>de l'heure, 1 boisson offerte par personne</small></div>
-        <div><b>18 €</b><small>l'heure / pers. en famille, dès 3 membres</small></div>
-        <div><b>dès 80 €</b><small>la privatisation, 1 h à 2 personnes</small></div>
+        <div><b>20&nbsp;€</b><small>de l'heure, 1 boisson offerte par personne</small></div>
+        <div><b>18&nbsp;€</b><small>l'heure / pers. en famille, dès 3 membres</small></div>
+        <div><b>dès 80&nbsp;€</b><small>la privatisation, 1&nbsp;h à 2 personnes</small></div>
       </div>
-      <p class="infos">Baby spa le samedi (autres jours sur demande) : 30 min, 10 € pour 1 enfant et 1 adulte. Peignoir en location 7 €, tongs 2 €. Privatisation sur réservation, au moins 24 h à l'avance.</p>
+      <p class="infos">Baby spa le samedi (autres jours sur demande)&nbsp;: 30&nbsp;min, 10&nbsp;€ pour 1 enfant et 1 adulte. Peignoir en location 7&nbsp;€, tongs 2&nbsp;€. Privatisation sur réservation, au moins 24&nbsp;h à l'avance.</p>
       <p style="margin-top:22px"><a class="btn" href="#composer" data-pre="bain">Réserver le bain</a></p>
     </div>
   </div>
@@ -460,11 +499,11 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
   <div class="wrap">
     <div class="title rv"><span class="manu">Prendre soin de soi</span><h2>Les Soins</h2><p>Pour soulager les tensions, ou simplement se détendre, partez à la découverte des vertus de la terre et du savoir-faire de Terranature.</p></div>
     <div class="soins">
-      <article class="soin rv"><figure><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9346-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Gommage et enveloppement" loading="lazy"></figure><div class="b"><h3>Les Soins du corps</h3><p>Gommage bio, enveloppement chaud anti-douleurs, soins spécifiques des pieds, des mains ou du dos.</p><ul><li>Gommage bio, 30 min<b>30 €</b></li><li>Enveloppement, 30 min<b>45 €</b></li><li>Soin spécifique, 1 h<b>65 €</b></li></ul></div></article>
-      <article class="soin rv d1"><figure><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9326-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Soin du visage" loading="lazy"></figure><div class="b"><h3>Les Soins du visage</h3><p>Des protocoles sur mesure, avec une gamme entièrement bio, pour retrouver vitalité et éclat naturel.</p><ul><li>Éclat naturel, 45 min<b>50 €</b></li><li>Hydratation intense, 1 h<b>63 €</b></li><li>Anti-âge, 1 h<b>65 €</b></li></ul></div></article>
-      <article class="soin rv d2"><figure><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9276-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Pose de ventouses" loading="lazy"></figure><div class="b"><h3>Les Ventouses</h3><p>En complément d'un massage, pour optimiser le relâchement des tensions musculaires. La pose est indolore.</p><ul><li>Massage 30 min + ventouses<b>40 €</b></li><li>Massage 1 h + ventouses<b>55 €</b></li><li>Massage 1 h 30 + ventouses<b>85 €</b></li></ul></div></article>
+      <article class="soin rv"><figure><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9346-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Gommage et enveloppement" loading="lazy"></figure><div class="b"><h3>Les Soins du corps</h3><p>Gommage bio, enveloppement chaud anti-douleurs, soins spécifiques des pieds, des mains ou du dos.</p><ul><li>Gommage bio, 30&nbsp;min<b>30&nbsp;€</b></li><li>Enveloppement, 30&nbsp;min<b>45&nbsp;€</b></li><li>Soin spécifique, 1&nbsp;h<b>65&nbsp;€</b></li></ul></div></article>
+      <article class="soin rv d1"><figure><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9326-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Soin du visage" loading="lazy"></figure><div class="b"><h3>Les Soins du visage</h3><p>Des protocoles sur mesure, avec une gamme entièrement bio, pour retrouver vitalité et éclat naturel.</p><ul><li>Éclat naturel, 45&nbsp;min<b>50&nbsp;€</b></li><li>Hydratation intense, 1&nbsp;h<b>63&nbsp;€</b></li><li>Anti-âge, 1&nbsp;h<b>65&nbsp;€</b></li></ul></div></article>
+      <article class="soin rv d2"><figure><img src="https://terranature.fr/wp-content/uploads/2024/09/Lauryn_PINO_Terranature-9276-Jean-Pierre-Giraud-Photographies-768x512.jpg" alt="Pose de ventouses" loading="lazy"></figure><div class="b"><h3>Les Ventouses</h3><p>En complément d'un massage, pour optimiser le relâchement des tensions musculaires. La pose est indolore.</p><ul><li>Massage 30&nbsp;min + ventouses<b>40&nbsp;€</b></li><li>Massage 1&nbsp;h + ventouses<b>55&nbsp;€</b></li><li>Massage 1&nbsp;h&nbsp;30 + ventouses<b>85&nbsp;€</b></li></ul></div></article>
     </div>
-    <p class="rv" style="text-align:center;color:var(--gris);font-size:14px;margin-top:26px">Aussi pour les plus jeunes : massage parent/enfant dès 4 mois, « Mon 1er soin du corps » et « Mon 1er soin du visage » dès 6 ans (40 €).</p>
+    <p class="rv" style="text-align:center;color:var(--gris);font-size:14px;margin-top:26px">Aussi pour les plus jeunes&nbsp;: massage parent/enfant dès 4 mois, «&nbsp;Mon 1er soin du corps&nbsp;» et «&nbsp;Mon 1er soin du visage&nbsp;» dès 6&nbsp;ans (40&nbsp;€).</p>
   </div>
 </section>
 
@@ -477,9 +516,9 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
       <h2>Le Séjour bien-être</h2>
       <p>Une nuit ou plusieurs, pour 2 personnes, dans un studio tout équipé avec salle de bain, cuisine et chambre, avec accès au bain en journée et en privatisation en dehors des heures d'ouverture et la nuit.</p>
       <div class="nights">
-        <div><b>50 €</b><small>du lundi au jeudi</small></div>
-        <div><b>70 €</b><small>vendredi, samedi, dimanche</small></div>
-        <div><b>80 €</b><small>jours spéciaux</small></div>
+        <div><b>50&nbsp;€</b><small>du lundi au jeudi</small></div>
+        <div><b>70&nbsp;€</b><small>vendredi, samedi, dimanche</small></div>
+        <div><b>80&nbsp;€</b><small>jours spéciaux</small></div>
       </div>
       <p style="font-size:14px;color:var(--gris)">Tarifs par nuit pour 2 personnes, ménage, draps, serviettes, peignoirs et tongs inclus. Packs Zen, Peau douce, Détente absolue à 2 et pack romantique en option.</p>
     </div>
@@ -499,13 +538,13 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
   <div class="wrap">
     <div class="bon rv">
       <div>
-        <span class="manu">Envie de faire plaisir ?</span>
+        <span class="manu">Envie de faire plaisir&nbsp;?</span>
         <h2>Offrez un Bon cadeau</h2>
-        <p>Faites découvrir le savoir-faire de Terranature à un proche, pour toutes les occasions : un moment de bien-être intense au Mayet-de-Montagne.</p>
-        <div class="vals"><span>10 €</span><span>20 €</span><span>35 €</span><span>55 €</span><span>100 €</span></div>
+        <p>Faites découvrir le savoir-faire de Terranature à un proche, pour toutes les occasions&nbsp;: un moment de bien-être intense au Mayet-de-Montagne.</p>
+        <div class="vals"><span>10&nbsp;€</span><span>20&nbsp;€</span><span>35&nbsp;€</span><span>55&nbsp;€</span><span>100&nbsp;€</span></div>
         <a class="btn" href="#composer">Composer un cadeau</a>
       </div>
-      <div class="card"><img src="https://terranature.fr/wp-content/uploads/2023/12/terranature-logo.png" alt=""><span class="manu">Bon cadeau</span><div class="v">55 €</div><p style="color:var(--gris);font-size:14px">Valable sur l'ensemble des prestations</p></div>
+      <div class="card"><img src="https://terranature.fr/wp-content/uploads/2023/12/terranature-logo.png" alt=""><span class="manu">Bon cadeau</span><div class="v">55&nbsp;€</div><p style="color:var(--gris);font-size:14px">Valable sur l'ensemble des prestations</p></div>
     </div>
   </div>
 </section>
@@ -513,7 +552,7 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
 <!-- PRODUITS -->
 <section class="sec" id="produits" style="padding-top:20px">
   <div class="wrap">
-    <div class="title rv"><span class="manu">Retrouvez tous nos</span><h2>Produits bien-être</h2><p>Gel douche, huiles pour le corps, huiles essentielles, crème moussante, gelée démaquillante, et toute une gamme pour les hommes : corps, cheveux et barbe. À retrouver chez Terranature.</p></div>
+    <div class="title rv"><span class="manu">Retrouvez tous nos</span><h2>Produits bien-être</h2><p>Gel douche, huiles pour le corps, huiles essentielles, crème moussante, gelée démaquillante, et toute une gamme pour les hommes&nbsp;: corps, cheveux et barbe. À retrouver chez Terranature.</p></div>
   </div>
 </section>
 
@@ -531,8 +570,8 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
       <div class="cbox co rv d1">
         <h3>Contactez Terranature</h3>
         <p style="color:var(--gris);margin-bottom:20px">Terranature reste à votre écoute pour toutes questions ou pour la gestion de votre rendez-vous par téléphone ou mail.</p>
-        <a href="tel:+33635445551"><span>&#9742;</span>06 35 44 55 51</a>
-        <a href="mailto:lauryn.terranature@gmail.com"><span>&#9993;</span>lauryn.terranature@gmail.com</a>
+        <a href="tel:+33635445551"><span>&#9742;</span>06&nbsp;35&nbsp;44&nbsp;55&nbsp;51</a>
+        <a href="mailto:lauryn.terranature@gmail.com"><span>&#9993;</span><bdi>lauryn.terranature@<wbr>gmail.com</bdi></a>
         <a href="https://maps.google.com/?cid=11220393368365761771" target="_blank" rel="noopener"><span>&#9906;</span>37 rue de Ferrières, 03250 Le Mayet-de-Montagne</a>
         <p style="font-size:14px;color:var(--gris)">Parking sur place avec 1 place handicapée. Accès PMR.</p>
       </div>
@@ -550,16 +589,16 @@ footer .mention{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-
   <div class="wrap">
     <div class="top">
       <img src="https://terranature.fr/wp-content/uploads/2023/12/terranature-logo.png" alt="Terranature">
-      <div>Terranature · Lauryn Morand · 37 rue de Ferrières, 03250 Le Mayet-de-Montagne · 06 35 44 55 51</div>
+      <div>Terranature · Lauryn Morand · 37 rue de Ferrières, 03250 Le Mayet-de-Montagne · 06&nbsp;35&nbsp;44&nbsp;55&nbsp;51</div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée pour Terranature, non contractuelle. Textes, tarifs et horaires repris du site terranature.fr (décembre 2026) ; prix indicatifs à confirmer. Couleurs et typographies reprises du site actuel (vert #93C846, Quicksand, Dancing Script). Toutes les photos proviennent du site actuel de Terranature (dont les photographies de Jean-Pierre Giraud) ; aucune image extérieure n'a été ajoutée. Avis : extraits d'avis Google publics affichés sur le site actuel.</p>
+    <p class="mention">Maquette de démonstration réalisée pour Terranature, non contractuelle. Textes, tarifs et horaires repris du site terranature.fr (décembre 2026)&nbsp;; prix indicatifs à confirmer. Couleurs et typographies reprises du site actuel (vert #93C846, Quicksand, Dancing Script). Toutes les photos proviennent du site actuel de Terranature (dont les photographies de Jean-Pierre Giraud)&nbsp;; aucune image extérieure n'a été ajoutée. Avis&nbsp;: extraits d'avis Google publics affichés sur le site actuel.</p>
   </div>
 </footer>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const eur=n=>n.toLocaleString('fr-FR')+' €';
+const eur=n=>n.toLocaleString('fr-FR')+' €';
 
 /* header + menu */
 addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>20),{passive:true});
@@ -629,12 +668,12 @@ function bainPrice(){
  if(bain==='partage'){
    const fam=pers>=3, u=fam?18:20;
    $('#bainInfo').textContent=fam?'Prix famille dès 3 membres : 18 € de l\'heure par personne, boissons offertes.':'20 € de l\'heure par personne, 1 boisson offerte. Durée libre : ajustez selon votre envie.';
-   return {p:u*pers*bh,l:`Séance spa ${bh} h · ${pers} pers.`};
+   return {p:u*pers*bh,l:`Séance spa ${bh} h · ${pers} pers.`};
  }
  const key=pers<=2?2:pers<=4?4:pers<=6?6:null;
  $('#bainInfo').textContent=key?`Privatisation tarifée pour ${key} personnes, réservation au moins 24 h à l'avance.`:'Au-delà de 6 personnes ou de 2 h : tarif sur demande.';
- if(!key||bh>2)return {p:null,l:`Privatisation ${bh} h · ${pers} pers.`};
- return {p:PRIV[key][bh-1],l:`Privatisation ${bh} h · ${pers} pers.`};
+ if(!key||bh>2)return {p:null,l:`Privatisation ${bh} h · ${pers} pers.`};
+ return {p:PRIV[key][bh-1],l:`Privatisation ${bh} h · ${pers} pers.`};
 }
 
 function calc(){
@@ -648,7 +687,7 @@ function calc(){
  $('#tot').textContent=eur(tot)+(devis?' +':'');
  const bm=bain==='none'?0:bh*60, all=bm+mm+sm||1;
  $('#tl').innerHTML=`<span style="flex-grow:${bm};background:#5aa0c8"></span><span style="flex-grow:${mm};background:var(--vert)"></span><span style="flex-grow:${sm};background:var(--braise)"></span>`;
- const fmt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60):''):m+' min';
+ const fmt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60):''):m+' min';
  const parts=[];if(bm)parts.push('bain '+fmt(bm));if(mm)parts.push('massages '+fmt(mm));if(sm)parts.push('soins '+fmt(sm));
  $('#dur').textContent=parts.length?'Durée cumulée des prestations : '+parts.join(', '):'';
  const body=encodeURIComponent('Bonjour Lauryn,\n\nJe souhaiterais réserver le programme suivant :\n'+lines.map(l=>'- '+l[0]+' : '+l[1]).join('\n')+'\nTotal estimé : '+eur(tot)+'\n\nDate souhaitée : \n\nMerci !');
@@ -659,7 +698,7 @@ function gift(){
  const vals=[100,55,35,20,10];let r=window._tot||0;const out=[];
  for(const v of vals){while(r>=v){out.push(v);r-=v}} if(r>0)out.push(10);
  const sum=out.reduce((a,b)=>a+b,0);
- $('#gift').innerHTML=window._tot?`Pour offrir ce programme (${eur(window._tot)}), combinez ces bons cadeau :<div class="bons">${out.map(v=>'<span>'+v+' €</span>').join('')}</div><div style="margin-top:8px;color:#c4d1b5">Soit ${eur(sum)} au total.</div>`:'Ajoutez au moins une prestation pour calculer le bon cadeau.';
+ $('#gift').innerHTML=window._tot?`Pour offrir ce programme (${eur(window._tot)}), combinez ces bons cadeau :<div class="bons">${out.map(v=>'<span>'+v+' €</span>').join('')}</div><div style="margin-top:8px;color:#c4d1b5">Soit ${eur(sum)} au total.</div>`:'Ajoutez au moins une prestation pour calculer le bon cadeau.';
 }
 $('#offrir').onclick=()=>{$('#gift').classList.add('show');gift()};
 qty.m60=1;syncRows();calc();
@@ -673,7 +712,7 @@ const AV=[
  ['Massage bien-être aux huiles essentielles, un très agréable moment grâce à Lauryn, merci.','Isabelle P.'],
  ['Rééquilibrage du corps et massage très agréable. Et je ne parle pas du bain norvégien chauffé au bois : détente absolue.','Mick']
 ];
-const card=a=>`<div class="avi"><p>« ${a[0]} »</p><small>${a[1]} · Google</small></div>`;
+const card=a=>`<div class="avi"><p>« ${a[0]} »</p><small>${a[1]} · Google</small></div>`;
 $('#avis').innerHTML=AV.map(card).join('')+AV.map(card).join('');
 
 /* ---------- Horaires + ouvert maintenant ---------- */

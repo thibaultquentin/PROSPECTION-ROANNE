@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Vichy Fenêtres — Menuiseries bois, PVC, alu à Vichy et Moulins | Fourniture et pose</title>
 <meta name="description" content="Moulins et Vichy Fenêtres : fourniture et pose de fenêtres, portes, volets, portails, portes de garage et escaliers en bois, PVC, aluminium et mixte, à Creuzier-le-Vieux et Moulins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +99,7 @@ nav.menu a:hover::after{transform:scaleX(1)}
 .btn-ligne{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
 .burger{display:none;background:none;border:2px solid rgba(255,255,255,.6);color:#fff;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer}
 @media(max-width:940px){
-  nav.menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;padding:8px 16px 16px;display:none}
+  nav.menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;padding:8px 16px 16px;display:none;background:var(--pierre);box-shadow:0 14px 24px rgba(0,0,0,.25)}
   nav.menu.open{display:flex}
   nav.menu a{padding:12px}
   .burger{display:block}
@@ -283,7 +284,55 @@ footer a{color:#cfe8b0}
 .rev.vu{opacity:1;transform:none}
 .rev.d1{transition-delay:.08s}.rev.d2{transition-delay:.16s}.rev.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil{scroll-margin-top:68px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:941px) and (max-width:1099px){
+  nav.menu{position:absolute;left:0px;right:0px;top:100%;flex-direction:column;align-items:stretch;padding:8px 16px 16px;display:none;background:var(--pierre);box-shadow:rgba(0, 0, 0, 0.25) 0px 14px 24px}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:12px}
+  .burger{display:block}
+  .top-tel{display:none}
+}
+/* la légende passe devant le battant de la fenêtre */
+.fenetre .legende{z-index:3}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -304,7 +353,7 @@ footer a{color:#cfe8b0}
       <a href="#projet">Votre projet</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-blanc top-tel" href="tel:+33470977009">04 70 97 70 09</a>
+    <a class="btn btn-blanc top-tel" href="tel:+33470977009">04&nbsp;70&nbsp;97&nbsp;70&nbsp;09</a>
   </div>
 </header>
 
@@ -314,14 +363,14 @@ footer a{color:#cfe8b0}
     <div>
       <span class="surtitre rev">Menuiserie & isolation · Allier</span>
       <h1 class="rev d1">Bienvenue chez Moulins et <em>Vichy Fenêtres</em></h1>
-      <p class="lead rev d2">Fourniture et pose de vos menuiseries en bois, aluminium, PVC et mixte : fenêtres, portes, volets, portails, portes de garage et escaliers, avec nos équipes de poseurs qualifiés.</p>
+      <p class="lead rev d2">Fourniture et pose de vos menuiseries en bois, aluminium, PVC et mixte&nbsp;: fenêtres, portes, volets, portails, portes de garage et escaliers, avec nos équipes de poseurs qualifiés.</p>
       <div class="hero-cta rev d3">
         <a class="btn btn-blanc" href="#projet">Préparer ma demande de devis</a>
         <a class="btn btn-ligne" href="#produits">Voir nos produits</a>
       </div>
       <div class="faits rev d3">
         <span class="fait">Implanté depuis l'an 2000</span>
-        <span class="fait">2 sites : Moulins & Creuzier-le-Vieux</span>
+        <span class="fait">2 sites&nbsp;: Moulins & Creuzier-le-Vieux</span>
         <span class="fait">Produits fabriqués en France à vos mesures</span>
       </div>
     </div>
@@ -348,7 +397,7 @@ footer a{color:#cfe8b0}
       <p class="rev">Implanté depuis l'an 2000 au cœur du Bourbonnais, Moulins Fenêtres vous propose la fourniture et la pose de vos menuiseries, en bois, aluminium, PVC et mixte (bois/aluminium). En 2008, nous ouvrons notre deuxième site, Vichy Fenêtres.</p>
       <p class="rev">Nous vous proposons des produits fabriqués en France à vos mesures, installés par nos équipes de poseurs qualifiés, et également la fourniture seule, avec ou sans livraison effectuée par notre flotte de véhicules.</p>
       <p class="rev">Nous saurons vous conseiller dans votre choix afin de valoriser votre patrimoine, dans des gammes traditionnelles ou contemporaines, avec une démarche de qualité.</p>
-      <p class="but rev">Notre but : votre satisfaction.</p>
+      <p class="but rev">Notre but&nbsp;: votre satisfaction.</p>
       <div class="depuis rev">
         <div><strong data-compte="2000">2000</strong><span>ouverture à Moulins</span></div>
         <div><strong data-compte="2008">2008</strong><span>ouverture de Vichy Fenêtres</span></div>
@@ -377,7 +426,7 @@ footer a{color:#cfe8b0}
     <div class="onglets" role="tablist" aria-label="Catégories de produits" id="onglets"></div>
     <div id="panneaux"></div>
     <div class="aussi rev">
-      <strong>Et aussi :</strong>
+      <strong>Et aussi&nbsp;:</strong>
       <span>Stores extérieur et intérieur</span><span>Terrasses bois</span><span>Véranda</span><span>Pergolas bioclimatiques</span><span>Marquise</span><span>Fenêtres de toit (Velux©)</span><span>Caches coffre</span><span>Motorisations</span><span>Abri voiture et camping-car</span><span>Placards</span><span>Isolation de combles</span>
     </div>
   </div>
@@ -387,7 +436,7 @@ footer a{color:#cfe8b0}
   <div class="wrap">
     <div class="titre-sec rev">
       <span class="surtitre">Choisir le bon matériau</span>
-      <h2>Bois, PVC, aluminium ou mixte ?</h2>
+      <h2>Bois, PVC, aluminium ou mixte&nbsp;?</h2>
       <p>Touchez un matériau pour le présélectionner dans votre demande de devis.</p>
     </div>
     <div class="mat-grid">
@@ -410,7 +459,7 @@ footer a{color:#cfe8b0}
       <div class="carte">
         <div class="etapes" aria-hidden="true"><span class="ok"></span><span></span><span></span></div>
         <div class="etape actif" data-e="1">
-          <h3>1. Quel ouvrage ?</h3>
+          <h3>1. Quel ouvrage&nbsp;?</h3>
           <div class="choix" id="choixOuvrage"></div>
         </div>
         <div class="etape" data-e="2">
@@ -446,7 +495,7 @@ footer a{color:#cfe8b0}
           <label><input type="radio" name="ag" value="m">Agence de Moulins</label>
         </div>
         <button class="btn btn-blanc" id="envoyer" type="button" disabled>Envoyer ma demande</button>
-        <p class="note">La demande s'ouvre dans votre messagerie, prête à être envoyée. Aucun prix n'est affiché : chaque projet est chiffré sur mesure.</p>
+        <p class="note">La demande s'ouvre dans votre messagerie, prête à être envoyée. Aucun prix n'est affiché&nbsp;: chaque projet est chiffré sur mesure.</p>
       </aside>
     </div>
   </div>
@@ -463,7 +512,7 @@ footer a{color:#cfe8b0}
         <div class="bandeau">Vichy Fenêtres</div>
         <div class="corps">
           <p>3, rue des Ailes (Pont Boutiron)<br>03300 Creuzier-le-Vieux</p>
-          <p><a class="tel" href="tel:+33470977009">04 70 97 70 09</a></p>
+          <p><a class="tel" href="tel:+33470977009">04&nbsp;70&nbsp;97&nbsp;70&nbsp;09</a></p>
           <p><a href="mailto:vichy.fenetres@orange.fr">vichy.fenetres@orange.fr</a></p>
         </div>
         <iframe title="Plan d'accès Vichy Fenêtres" loading="lazy" src="https://maps.google.com/maps?q=3%20rue%20des%20Ailes%2C%2003300%20Creuzier-le-Vieux&output=embed"></iframe>
@@ -472,7 +521,7 @@ footer a{color:#cfe8b0}
         <div class="bandeau">Moulins Fenêtres</div>
         <div class="corps">
           <p>38, rue Régemortes<br>03000 Moulins</p>
-          <p><a class="tel" href="tel:+33470352738">04 70 35 27 38</a></p>
+          <p><a class="tel" href="tel:+33470352738">04&nbsp;70&nbsp;35&nbsp;27&nbsp;38</a></p>
           <p><a href="mailto:moulins-fenetres@orange.fr">moulins-fenetres@orange.fr</a></p>
         </div>
         <iframe title="Plan d'accès Moulins Fenêtres" loading="lazy" src="https://maps.google.com/maps?q=38%20rue%20R%C3%A9gemortes%2C%2003000%20Moulins&output=embed"></iframe>
@@ -495,10 +544,10 @@ footer a{color:#cfe8b0}
       </div>
       <div>
         <h4>Nous joindre</h4>
-        <p>Vichy : <a href="tel:+33470977009">04 70 97 70 09</a><br>Moulins : <a href="tel:+33470352738">04 70 35 27 38</a></p>
+        <p>Vichy&nbsp;: <a href="tel:+33470977009">04&nbsp;70&nbsp;97&nbsp;70&nbsp;09</a><br>Moulins&nbsp;: <a href="tel:+33470352738">04&nbsp;70&nbsp;35&nbsp;27&nbsp;38</a></p>
       </div>
     </div>
-    <p class="mention">Maquette de démonstration, non contractuelle. Textes et photos repris du site actuel vichyfenetres.fr (photos des produits, des deux magasins et logo RGE tels que publiés par l'entreprise) ; couleurs et typographie inspirées de son bandeau et de ses enseignes, ajustables. Logo officiel à fournir. Aucun prix n'est affiché. Moulins Fenêtres SARL — RCS Cusset 429 308 943 · Vichy Fenêtres SARL — RCS Cusset 505 017 129.</p>
+    <p class="mention">Maquette de démonstration, non contractuelle. Textes et photos repris du site actuel vichyfenetres.fr (photos des produits, des deux magasins et logo RGE tels que publiés par l'entreprise)&nbsp;; couleurs et typographie inspirées de son bandeau et de ses enseignes, ajustables. Logo officiel à fournir. Aucun prix n'est affiché. Moulins Fenêtres SARL — RCS Cusset 429 308 943 · Vichy Fenêtres SARL — RCS Cusset 505 017 129.</p>
   </div>
 </footer>
 
@@ -589,7 +638,7 @@ function montrer(n){etape=n;document.querySelectorAll('.etape').forEach(x=>x.cla
 document.getElementById('suiv').onclick=()=>{
   if(etape===1)montrer(2);
   else if(etape===2){const l=document.getElementById('larg').value,h=document.getElementById('haut').value;
-    projet.push({nom:choix.nom,mat:document.getElementById('selMat').value,qte,dim:(l&&h)?`${l} × ${h} cm`:'',opts:[...document.querySelectorAll('#opts input:checked')].map(i=>i.value),presta:document.querySelector('input[name=presta]:checked').value});
+    projet.push({nom:choix.nom,mat:document.getElementById('selMat').value,qte,dim:(l&&h)?`${l} × ${h} cm`:'',opts:[...document.querySelectorAll('#opts input:checked')].map(i=>i.value),presta:document.querySelector('input[name=presta]:checked').value});
     rendre();montrer(3);}
   else{choix=null;qte=1;document.getElementById('qte').textContent=1;document.getElementById('larg').value='';document.getElementById('haut').value='';cO.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));montrer(1);}};
 document.getElementById('prec').onclick=()=>montrer(1);

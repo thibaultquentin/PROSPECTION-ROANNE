@@ -298,6 +298,11 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
   .reveal{opacity:1;transform:none}
   .hero h1 .w{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#carton,#contact,#histoire{scroll-margin-top:104px}
+@media(max-width:760px){#accueil,#carton,#contact,#histoire{scroll-margin-top:156px}}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(2.3rem, 1.4rem + 4vw, 4.6rem),8.1vh)}}
 </style>
 <script type="application/ld+json">
 {
@@ -315,6 +320,42 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
   "sameAs":["https://www.facebook.com/Pressoir-du-pilat-1416956521887969/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -324,8 +365,8 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
   <div class="wrap">
     <div class="open"><span class="dot" id="dot"></span><span id="openTxt">Boutique ouverte le samedi de 9h à 12h</span></div>
     <div class="links">
-      <a href="tel:+33474565097">04 74 56 50 97</a>
-      <a href="tel:+33680345686">06 80 34 56 86</a>
+      <a href="tel:+33474565097">04&nbsp;74&nbsp;56&nbsp;50&nbsp;97</a>
+      <a href="tel:+33680345686">06&nbsp;80&nbsp;34&nbsp;56&nbsp;86</a>
       <a href="mailto:pressoirdupilat@orange.fr">pressoirdupilat@orange.fr</a>
     </div>
   </div>
@@ -358,7 +399,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
         <div class="hero-in">
           <span class="eyebrow">Maclas · Parc naturel régional du Pilat</span>
           <h1 id="h1">Jus de fruits et nectars artisanaux 100% naturels</h1>
-          <p class="lead">Des fruits frais de saison, cueillis à bonne maturité dans un rayon de 20 km autour de notre pressoir. Jamais de fruits congelés ni de concentrés.</p>
+          <p class="lead">Des fruits frais de saison, cueillis à bonne maturité dans un rayon de 20&nbsp;km autour de notre pressoir. Jamais de fruits congelés ni de concentrés.</p>
           <div class="btns">
             <a href="#carton" class="btn vert">Composer mon carton
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
@@ -404,7 +445,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
       <div class="title reveal"><h2>Fabrication artisanale</h2><div class="rule"></div><p>La fabrication de jus de fruits et nectars artisanaux et 100% naturels, au fil d'une journée à l'atelier de Maclas.</p></div>
       <div class="timeline" id="tl">
         <div class="track"><i></i></div>
-        <div class="step reveal"><span class="h">4h<small>30</small></span><h3>Tri, lavage et pressage</h3><p>La journée de travail commence très tôt : les fruits sont triés, lavés puis, si besoin, dénoyautés. Ils sont ensuite pressés pour donner du jus (comme la pomme) ou de la purée (comme la fraise).</p></div>
+        <div class="step reveal"><span class="h">4h<small>30</small></span><h3>Tri, lavage et pressage</h3><p>La journée de travail commence très tôt&nbsp;: les fruits sont triés, lavés puis, si besoin, dénoyautés. Ils sont ensuite pressés pour donner du jus (comme la pomme) ou de la purée (comme la fraise).</p></div>
         <div class="step reveal d1"><span class="h">7h<small>30</small></span><h3>Décantation ou affinage</h3><p>Le jus de fruits décante en cuve naturellement, sans aucun ajout, durant 5 à 7h. La purée, elle, est affinée puis additionnée d'eau et de sucre végétal pour donner le nectar.</p></div>
         <div class="step reveal d2"><span class="h">14h</span><h3>Pasteurisation et mise en bouteilles</h3><p>Jus et nectars sont chauffés à 80°C afin de supprimer les micro-organismes qui pourraient les altérer, notamment les levures. Ils sont ensuite mis en bouteilles.</p></div>
         <div class="step reveal d3"><span class="h">17h</span><h3>Nettoyage et remise en état</h3><p>En fin de journée, nettoyage du pasteurisateur et du groupe d'embouteillage, pour être prêts à redémarrer dès 4h30 le lendemain matin.</p></div>
@@ -416,7 +457,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
   <!-- PRODUITS -->
   <section id="produits">
     <div class="wrap">
-      <div class="title reveal"><h2>Nos Produits</h2><div class="rule"></div><p>Des jus de fruits et nectars issus de fruits frais locaux ! Tarifs 2026, directement lisibles, sans tableur à télécharger.</p></div>
+      <div class="title reveal"><h2>Nos Produits</h2><div class="rule"></div><p>Des jus de fruits et nectars issus de fruits frais locaux&nbsp;! Tarifs 2026, directement lisibles, sans tableur à télécharger.</p></div>
       <div class="filters" role="group" aria-label="Filtrer la gamme">
         <button class="chip on" data-f="all">Toute la gamme</button>
         <button class="chip" data-f="jus">Pur jus</button>
@@ -425,7 +466,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
         <button class="chip" data-f="bib">En BIB de 5&nbsp;l</button>
       </div>
       <div class="grid" id="grid"></div>
-      <p class="note">Panachage possible en carton de 6 ou 12 bouteilles · Le léger dépôt au fond des bouteilles est normal : il atteste du naturel de nos produits.</p>
+      <p class="note">Panachage possible en carton de 6 ou 12 bouteilles · Le léger dépôt au fond des bouteilles est normal&nbsp;: il atteste du naturel de nos produits.</p>
     </div>
   </section>
 
@@ -440,7 +481,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
             <div class="opt"><label>Carton</label><div class="seg" id="segSize"><button data-v="6">6</button><button class="on" data-v="12">12</button></div></div>
           </div>
           <div class="picker" id="picker" aria-label="Choisir les parfums"></div>
-          <p class="hint" style="margin-top:10px">Cliquez sur un parfum pour ajouter une bouteille, cliquez sur une bouteille dans la caisse pour la retirer. Produits grisés : indisponibles dans ce format ou en rupture.</p>
+          <p class="hint" style="margin-top:10px">Cliquez sur un parfum pour ajouter une bouteille, cliquez sur une bouteille dans la caisse pour la retirer. Produits grisés&nbsp;: indisponibles dans ce format ou en rupture.</p>
         </div>
         <div class="crate-wrap">
           <div class="crate" id="crate" aria-live="polite"></div>
@@ -448,14 +489,14 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
           <div class="sum">
             <div class="row"><span>Bouteilles</span><span id="sCount">0 / 12</span></div>
             <div class="prog"><i id="sBar"></i></div>
-            <div class="row"><span>Sous-total carton</span><span id="sCarton">0,00 €</span></div>
+            <div class="row"><span>Sous-total carton</span><span id="sCarton">0,00&nbsp;€</span></div>
             <div class="bib">
               <span>+ BIB 5&nbsp;l</span>
               <select id="bibSel" aria-label="Parfum du BIB"></select>
               <input type="number" id="bibQty" min="0" max="20" value="0" aria-label="Nombre de BIB">
             </div>
-            <div class="row" style="margin-top:6px"><span>BIB</span><span id="sBib">0,00 €</span></div>
-            <div class="row tot"><span>Total indicatif</span><span id="sTot">0,00 €</span></div>
+            <div class="row" style="margin-top:6px"><span>BIB</span><span id="sBib">0,00&nbsp;€</span></div>
+            <div class="row tot"><span>Total indicatif</span><span id="sTot">0,00&nbsp;€</span></div>
           </div>
           <div class="btns">
             <a class="btn vert" id="send" href="#">Envoyer ma commande au pressoir</a>
@@ -474,10 +515,10 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
       <div>
         <div class="title reveal" style="text-align:left;margin-bottom:22px"><h2>Coffrets Découverte ou Cadeaux</h2></div>
         <div class="box-list">
-          <div class="box reveal"><h3>Coffret Découverte</h3><p>12 bouteilles panachées de 0,25 l</p><div class="pr">15,50 €</div></div>
-          <div class="box reveal d1"><h3>« Le TOP du Pressoir »</h3><p>Pomme brut 3 pommes · Poire Williams · Abricot — 3 × 1 l</p><div class="pr">9,10 €</div></div>
-          <div class="box reveal d2"><h3>« Les Médaillés »</h3><p>Pomme-Cassis (or) · Pomme-Kiwi (argent) · Pomme-Coing (bronze) — 3 × 1 l</p><div class="pr">9,80 €</div></div>
-          <div class="box reveal d3"><h3>« Plaisir »</h3><p>Pomme bio · Fraise · Nashi-citron — 3 × 1 l</p><div class="pr">12,20 €</div></div>
+          <div class="box reveal"><h3>Coffret Découverte</h3><p>12 bouteilles panachées de 0,25 l</p><div class="pr">15,50&nbsp;€</div></div>
+          <div class="box reveal d1"><h3>«&nbsp;Le TOP du Pressoir&nbsp;»</h3><p>Pomme brut 3 pommes · Poire Williams · Abricot — 3 × 1 l</p><div class="pr">9,10&nbsp;€</div></div>
+          <div class="box reveal d2"><h3>«&nbsp;Les Médaillés&nbsp;»</h3><p>Pomme-Cassis (or) · Pomme-Kiwi (argent) · Pomme-Coing (bronze) — 3 × 1 l</p><div class="pr">9,80&nbsp;€</div></div>
+          <div class="box reveal d3"><h3>«&nbsp;Plaisir&nbsp;»</h3><p>Pomme bio · Fraise · Nashi-citron — 3 × 1 l</p><div class="pr">12,20&nbsp;€</div></div>
         </div>
       </div>
     </div>
@@ -488,12 +529,12 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
     <div class="wrap">
       <div class="facon reveal">
         <div>
-          <span class="eyebrow" style="color:#fff;opacity:.85">Vous avez des fruits ?</span>
+          <span class="eyebrow" style="color:#fff;opacity:.85">Vous avez des fruits&nbsp;?</span>
           <h2>Pressage à façon</h2>
           <p>Que vous souhaitiez passer une commande de produits de notre gamme, nous confier un pressage à façon de vos fruits ou visiter notre atelier (uniquement sur rendez-vous), n'hésitez pas à nous contacter.</p>
           <div class="btns" style="margin-top:20px">
             <a class="btn gris" href="mailto:pressoirdupilat@orange.fr?subject=Pressage%20%C3%A0%20fa%C3%A7on">Demander un pressage à façon</a>
-            <a class="btn verre" href="tel:+33680345686">06 80 34 56 86</a>
+            <a class="btn verre" href="tel:+33680345686">06&nbsp;80&nbsp;34&nbsp;56&nbsp;86</a>
           </div>
         </div>
         <div class="ph"><img src="assets/pressoir-du-pilat-maclas/nouveau-pressoir.jpg" alt="Le pressoir actuel à Maclas" loading="lazy" style="object-position:center"></div>
@@ -509,7 +550,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
         <div class="era reveal"><div class="img"><img src="assets/pressoir-du-pilat-maclas/img-1921-copie.jpg" alt="Le grand-père avec son cheval de trait" loading="lazy"></div><div class="tx"><span class="yr">1910</span><p>L'arrière-grand-père crée une activité de pépinière, qui s'arrête à son décès à la guerre en 1918.</p></div></div>
         <div class="era reveal d1"><div class="img"><img src="assets/pressoir-du-pilat-maclas/img-1916-copie.jpg" alt="Les vendanges des vignes familiales" loading="lazy"></div><div class="tx"><span class="yr">1960</span><p>Le grand-père développe la vigne (Gamay et Syrah). Les vendanges servent encore aujourd'hui au jus de raisin.</p></div></div>
         <div class="era reveal d2"><div class="img"><img src="assets/pressoir-du-pilat-maclas/ancien-pressoir.jpg" alt="Le pressoir dans la grange de la ferme en 2011" loading="lazy"></div><div class="tx"><span class="yr">2011</span><p>Après l'arboriculture lancée par ses parents dans les années 80, Thierry installe le pressoir dans l'ancienne grange.</p></div></div>
-        <div class="era reveal d3"><div class="img"><img src="assets/pressoir-du-pilat-maclas/img-1894.jpg" alt="Les locaux actuels du pressoir à Maclas" loading="lazy"></div><div class="tx"><span class="yr">2017</span><p>Séverine a rejoint l'aventure en 2014 ; installation dans de nouveaux locaux, à la pointe des normes agroalimentaires.</p></div></div>
+        <div class="era reveal d3"><div class="img"><img src="assets/pressoir-du-pilat-maclas/img-1894.jpg" alt="Les locaux actuels du pressoir à Maclas" loading="lazy"></div><div class="tx"><span class="yr">2017</span><p>Séverine a rejoint l'aventure en 2014&nbsp;; installation dans de nouveaux locaux, à la pointe des normes agroalimentaires.</p></div></div>
       </div>
     </div>
   </section>
@@ -520,14 +561,14 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
       <div class="title reveal"><h2 class="dark">Bon à savoir</h2><div class="rule"></div></div>
       <div class="acc reveal">
         <details open><summary>Conservation de nos produits</summary><div class="in">
-          <p>Notre gamme se conserve par pasteurisation et ne contient donc aucun conservateur. La date DDM est imprimée sur les capsules de tous nos jus de fruits et nectars : elle est de 36 mois après fabrication.</p>
+          <p>Notre gamme se conserve par pasteurisation et ne contient donc aucun conservateur. La date DDM est imprimée sur les capsules de tous nos jus de fruits et nectars&nbsp;: elle est de 36 mois après fabrication.</p>
           <p>Après ouverture, les bouteilles peuvent se conserver 2 à 3 jours au réfrigérateur. Les BIB de 5 l, eux, peuvent se conserver à température ambiante durant 6 à 7 semaines.</p></div></details>
         <details><summary>Dégustation et aspect</summary><div class="in">
-          <p>Le léger dépôt présent au fond des bouteilles est normal : il atteste du naturel de nos produits. Avant dégustation, nous vous conseillons de bien agiter la bouteille ou de retourner le BIB de 5 l afin de rééquilibrer le jus ou le nectar.</p>
+          <p>Le léger dépôt présent au fond des bouteilles est normal&nbsp;: il atteste du naturel de nos produits. Avant dégustation, nous vous conseillons de bien agiter la bouteille ou de retourner le BIB de 5 l afin de rééquilibrer le jus ou le nectar.</p>
           <p>Certains jus brunissent dans les heures qui suivent l'ouverture, comme le pur jus de poire Williams. Ce phénomène correspond à l'oxydation naturelle du fruit et ne modifie en rien ses qualités gustatives.</p></div></details>
         <details><summary>Actualités</summary><div class="in">
           <p>Les conditions météo impactent beaucoup les récoltes.</p>
-          <p>Le réemploi des bouteilles se prépare mais n'est pas encore en place, car trop onéreux et compliqué dans notre région. Le recyclage, par contre, est bien ancré dans notre territoire : nous adhérons à Adelphe pour contribuer au recyclage de nos emballages.</p></div></details>
+          <p>Le réemploi des bouteilles se prépare mais n'est pas encore en place, car trop onéreux et compliqué dans notre région. Le recyclage, par contre, est bien ancré dans notre territoire&nbsp;: nous adhérons à Adelphe pour contribuer au recyclage de nos emballages.</p></div></details>
       </div>
     </div>
   </section>
@@ -539,7 +580,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
       <div class="contact">
         <div class="cbox reveal"><h3>Nous contacter</h3>
           <p>1 ZA de Guilloron<br>42520 Maclas, France</p>
-          <p style="margin-top:10px">E-mail : <a href="mailto:pressoirdupilat@orange.fr">pressoirdupilat@orange.fr</a><br>Standard : <a href="tel:+33474565097">04 74 56 50 97</a><br>Portable : <a href="tel:+33680345686">06 80 34 56 86</a></p>
+          <p style="margin-top:10px">E-mail&nbsp;: <a href="mailto:pressoirdupilat@orange.fr">pressoirdupilat@orange.fr</a><br>Standard&nbsp;: <a href="tel:+33474565097">04&nbsp;74&nbsp;56&nbsp;50&nbsp;97</a><br>Portable&nbsp;: <a href="tel:+33680345686">06&nbsp;80&nbsp;34&nbsp;56&nbsp;86</a></p>
         </div>
         <div class="cbox reveal d1"><h3>Nous trouver</h3>
           <p>Atelier et boutique dans la ZA de Guilloron, route de Saint-Appolinard, à Maclas.</p>
@@ -563,7 +604,7 @@ footer .demo-note{background:#fff;border-radius:12px;padding:14px 16px;margin-to
     <div><img class="l" src="assets/pressoir-du-pilat-maclas/logo-pressoir-du-pilat.png" alt="Pressoir du Pilat"><img class="adel" src="assets/pressoir-du-pilat-maclas/adelphe-label-couleur.png" alt="Membre affilié Adelphe"></div>
     <div>
       <p>PRESSOIR DU PILAT — SARL unipersonnelle, RCS Saint-Étienne 533 069 944 — 1 ZA de Guilloron, 42520 Maclas.</p>
-      <div class="demo-note"><b>Maquette de démonstration</b>, non contractuelle. Textes, tarifs 2026, photos et étiquettes repris du site actuel pressoirdupilat.com ; couleurs et typographies relevées sur ce même site (logo, titres, menu). Le composeur de carton prépare un mail de commande : aucune commande n'est enregistrée en ligne. Prix indicatifs, à confirmer par le pressoir.</div>
+      <div class="demo-note"><b>Maquette de démonstration</b>, non contractuelle. Textes, tarifs 2026, photos et étiquettes repris du site actuel pressoirdupilat.com&nbsp;; couleurs et typographies relevées sur ce même site (logo, titres, menu). Le composeur de carton prépare un mail de commande&nbsp;: aucune commande n'est enregistrée en ligne. Prix indicatifs, à confirmer par le pressoir.</div>
     </div>
   </div>
 </footer>
@@ -592,7 +633,7 @@ const P=[
  {id:'kiwi',n:'Kiwi',k:'nectar',img:'label-kiwi-vierge.jpg',l1:2.80,cl25:1.30},
  {id:'fraise',n:'Fraise',k:'nectar',img:'label-fraise-vierge.jpg',l1:4.10,cl25:1.60}
 ];
-const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Titre héro mot par mot */

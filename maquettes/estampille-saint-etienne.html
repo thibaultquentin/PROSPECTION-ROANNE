@@ -200,6 +200,19 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .nav ul{display:none;position:absolute;top:100%;left:0px;right:0px;flex-direction:column;background:var(--chocolat);padding:1rem 1.2rem;gap:1rem;border-bottom:2px solid var(--ocre)}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+  .nav .btn.top{display:none}
+  .logo small{display:none}
+  .logo .cartouche{font-size:1.2rem;letter-spacing:0.16em}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .mur button span{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -212,6 +225,42 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
   "email":"estampille.ed@gmail.com",
   "areaServed":"Saint-Étienne"
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -250,7 +299,7 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
         <a href="#galerie" class="btn">Entrer dans la galerie</a>
         <a href="#atelier" class="btn ghost">Préparer un atelier</a>
       </div>
-      <p class="note">Ateliers thématiques ou à la carte · 06 84 47 37 47</p>
+      <p class="note">Ateliers thématiques ou à la carte · 06&nbsp;84&nbsp;47&nbsp;37&nbsp;47</p>
     </div>
     <div class="affiche">
       <img data-img="9" data-w="clip/900/1300" alt="Affiche sérigraphiée d'Estampille, Saint-Étienne : sérigraphie, édition d'art" width="600" height="850">
@@ -325,7 +374,7 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
         </svg>
       </div>
       <div class="reveal">
-        <p class="intro">En sérigraphie, chaque couleur a son propre écran. On pose l'encre, on tire la raclette, la couleur passe à travers les mailles. Puis on cale l'écran suivant, au millimètre. Essayez :</p>
+        <p class="intro">En sérigraphie, chaque couleur a son propre écran. On pose l'encre, on tire la raclette, la couleur passe à travers les mailles. Puis on cale l'écran suivant, au millimètre. Essayez&nbsp;:</p>
         <ol class="etapes" id="etapes">
           <li>Le fond bleu</li>
           <li>Les ors</li>
@@ -342,7 +391,7 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
   <div class="wrap">
     <p class="kicker reveal">Ateliers thématiques ou à la carte</p>
     <h2 class="reveal">Préparez votre atelier en une minute</h2>
-    <p class="intro reveal">Choisissez la formule, le nombre de participants et une date : votre demande est prête à partir, l'atelier vous répond avec les créneaux et le tarif.</p>
+    <p class="intro reveal">Choisissez la formule, le nombre de participants et une date&nbsp;: votre demande est prête à partir, l'atelier vous répond avec les créneaux et le tarif.</p>
     <div class="outil">
       <form class="form reveal" id="f" onsubmit="return false">
         <fieldset class="q">
@@ -388,7 +437,7 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
         </dl>
         <div class="ac">
           <a class="btn" id="envoyer" href="#">Envoyer la demande par mail</a>
-          <a class="btn ghost" href="tel:+33684473747">Appeler le 06 84 47 37 47</a>
+          <a class="btn ghost" href="tel:+33684473747">Appeler le 06&nbsp;84&nbsp;47&nbsp;37&nbsp;47</a>
         </div>
         <p class="fine">Le mail s'ouvre déjà rempli dans votre messagerie, à l'adresse de l'atelier. Rien n'est réservé tant que l'atelier n'a pas confirmé.</p>
       </aside>
@@ -413,7 +462,7 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
         <p>Du lundi au samedi, fermé le dimanche et certains jours fériés.</p>
         <p style="font-size:.85rem;color:#7a5a45">Horaires détaillés à confirmer par l'atelier.</p>
         <h3 style="margin-top:1.4rem">Contact</h3>
-        <p><a href="tel:+33684473747">06 84 47 37 47</a></p>
+        <p><a href="tel:+33684473747">06&nbsp;84&nbsp;47&nbsp;37&nbsp;47</a></p>
         <p><a href="mailto:estampille.ed@gmail.com">estampille.ed@gmail.com</a></p>
         <p style="margin-top:1rem"><a href="#atelier" class="btn" style="color:var(--chocolat-nuit)">Préparer un atelier</a></p>
       </div>
@@ -425,8 +474,8 @@ footer .mention{border-top:1px solid rgba(227,162,43,.3);padding-top:1.2rem;font
 <footer>
   <div class="wrap">
     <div class="marque">ESTAMPILLE</div>
-    <p>Sérigraphie · Édition d'art · 2-8 Arcades de l'Hôtel de Ville, 42000 Saint-Étienne · 06 84 47 37 47</p>
-    <p class="mention">Maquette de démonstration réalisée sans engagement, non publiée par Estampille. Les photos sont celles publiées par l'atelier sur sa fiche de l'office de tourisme (Loire Tourisme / Apidae) ; l'affiche est celle de l'atelier, signée Ben Hito. La photo de la devanture reste à fournir. Le site estampille-editions.com étant inaccessible lors de la réalisation, les couleurs et les polices sont reprises de l'affiche et restent ajustables. Les horaires détaillés et les tarifs des ateliers sont à confirmer par l'atelier ; aucun tarif n'est affiché. La simulation « Une couleur, un passage » est une illustration pédagogique, pas une œuvre de l'atelier.</p>
+    <p>Sérigraphie · Édition d'art · 2-8 Arcades de l'Hôtel de Ville, 42000 Saint-Étienne · 06&nbsp;84&nbsp;47&nbsp;37&nbsp;47</p>
+    <p class="mention">Maquette de démonstration réalisée sans engagement, non publiée par Estampille. Les photos sont celles publiées par l'atelier sur sa fiche de l'office de tourisme (Loire Tourisme / Apidae)&nbsp;; l'affiche est celle de l'atelier, signée Ben Hito. La photo de la devanture reste à fournir. Le site estampille-editions.com étant inaccessible lors de la réalisation, les couleurs et les polices sont reprises de l'affiche et restent ajustables. Les horaires détaillés et les tarifs des ateliers sont à confirmer par l'atelier&nbsp;; aucun tarif n'est affiché. La simulation «&nbsp;Une couleur, un passage&nbsp;» est une illustration pédagogique, pas une œuvre de l'atelier.</p>
   </div>
 </footer>
 

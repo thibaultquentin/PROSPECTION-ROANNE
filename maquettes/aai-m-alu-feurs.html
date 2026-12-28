@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>AAI M'Alu — Menuiserie aluminium et PVC autour de Feurs | Fabricant poseur</title>
 <meta name="description" content="Fabricant poseur de menuiseries aluminium et PVC à Feurs depuis 2003 : fenêtres, volets, portails, garde-corps, vérandas et pergolas, dans un rayon de 40 km.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +67,7 @@ header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:40px;border:0;cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
-.btn-jaune{background:var(--jaune);color:var(--anthracite);box-shadow:0 6px 20px rgba(240,229,18,.35)}
+.btn-jaune,.menu a.btn-jaune{background:var(--jaune);color:var(--anthracite);box-shadow:0 6px 20px rgba(240,229,18,.35)}
 .btn-vert{background:var(--vert);color:#fff}
 .btn-ligne{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
 .menu .btn{padding:10px 20px;margin-left:8px}
@@ -74,8 +75,8 @@ header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;width:44px;height:44px}
 @media(max-width:960px){
   .burger{display:block}
-  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:var(--anthracite);padding:20px;gap:8px;transform:translateY(-130%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:var(--anthracite);padding:20px;gap:8px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
 }
 
 /* Hero */
@@ -103,7 +104,7 @@ header.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .chiffres .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 0}
 .chiffres div{text-align:center}
 .chiffres strong{display:block;font-size:clamp(1.6rem,1.2rem + 1.5vw,2.4rem);font-weight:700;color:var(--jaune);line-height:1.1}
-.chiffres span{font-size:.88rem}
+.chiffres div>span{font-size:.88rem}
 @media(max-width:700px){.chiffres .wrap{grid-template-columns:repeat(2,1fr)}}
 
 section{padding:clamp(64px,8vw,110px) 0}
@@ -232,7 +233,7 @@ h2 .surligne{background:linear-gradient(transparent 62%,var(--jaune) 62%)}
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
 .contact .bloc{background:var(--anthracite);color:#fff;border-radius:20px;padding:clamp(24px,4vw,44px)}
-.contact .bloc a{color:var(--jaune);text-decoration:none;font-weight:600}
+.contact .bloc a:not(.btn){color:var(--jaune);text-decoration:none;font-weight:600}
 .contact .bloc p{margin:12px 0}
 .contact iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:20px;filter:grayscale(.3)}
 @media(max-width:900px){.contact{grid-template-columns:1fr}}
@@ -249,7 +250,55 @@ footer img{height:44px;width:auto}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.vu{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.line>span{transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#menuiseries,#projet,#realisations{scroll-margin-top:76px}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1099px){
+  .burger{display:block}
+  .menu{position:fixed;inset:76px 0px auto;flex-direction:column;background:var(--anthracite);padding:20px;gap:8px;transform:translateY(-130%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .galerie figure figcaption{opacity:1;transform:none}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -263,7 +312,7 @@ footer img{height:44px;width:auto}
       <li><a href="#menuiseries">Menuiserie</a></li>
       <li><a href="#menuiseries">Aménagement extérieur</a></li>
       <li><a href="#menuiseries">Protection solaire</a></li>
-      <li><a href="#entreprise">Qui sommes-nous ?</a></li>
+      <li><a href="#entreprise">Qui sommes-nous&nbsp;?</a></li>
       <li><a href="#realisations">Réalisations</a></li>
       <li><a class="btn btn-jaune" href="#projet">Contactez-nous</a></li>
     </ul>
@@ -276,10 +325,10 @@ footer img{height:44px;width:auto}
   <div class="wrap">
     <small>Fabricant installateur à Feurs | 42 Loire</small>
     <h1><span class="line"><span>Menuiseries,</span></span><span class="line"><span>aménagements extérieurs,</span></span><span class="line"><span class="j">protections solaires</span></span></h1>
-    <p>Aluminium et PVC, sur mesure. Fabriqués dans notre atelier de Feurs et posés par nos équipes, dans un rayon de 40 km.</p>
+    <p>Aluminium et PVC, sur mesure. Fabriqués dans notre atelier de Feurs et posés par nos équipes, dans un rayon de 40&nbsp;km.</p>
     <div class="hero-cta">
       <a href="#projet" class="btn btn-jaune">Préparer mon devis gratuit →</a>
-      <a href="tel:+33477265490" class="btn btn-ligne">04 77 26 54 90</a>
+      <a href="tel:+33477265490" class="btn btn-ligne">04&nbsp;77&nbsp;26&nbsp;54&nbsp;90</a>
     </div>
   </div>
   <div class="trait" aria-hidden="true"></div>
@@ -334,7 +383,7 @@ footer img{height:44px;width:auto}
     <h2 class="reveal">Le standard n'existe pas</h2>
     <div class="atouts-grid">
       <div class="atout reveal"><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Interlocuteur unique</h3><p>Les co-dirigeants se chargent eux-mêmes de leurs dossiers de A à Z, pas d'intermédiaire.</p></div>
-      <div class="atout reveal"><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div><h3>Devis gratuit</h3><p>Notre équipe se déplace à 40 km autour de Feurs et vous conseille selon votre besoin, votre style et votre budget.</p></div>
+      <div class="atout reveal"><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div><h3>Devis gratuit</h3><p>Notre équipe se déplace à 40&nbsp;km autour de Feurs et vous conseille selon votre besoin, votre style et votre budget.</p></div>
       <div class="atout reveal"><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l6-6M14 4l6 6-9 9-6-6z"/></svg></div><h3>Sur mesure</h3><p>Nous adaptons le produit à la configuration de votre chez-vous.</p></div>
       <div class="atout reveal"><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>SAV à vie garanti</h3><p>Nous assurons le SAV de vos installations pendant toute leur durée de vie.</p></div>
     </div>
@@ -344,7 +393,7 @@ footer img{height:44px;width:auto}
 <!-- ============ OUTIL CENTRAL : préparation de demande de devis ============ -->
 <section class="config" id="projet">
   <div class="wrap">
-    <p class="kicker reveal">Parlons de votre projet !</p>
+    <p class="kicker reveal">Parlons de votre projet&nbsp;!</p>
     <h2 class="reveal">Préparez votre demande de devis en 1 minute</h2>
     <p class="intro reveal">Choisissez votre produit, précisez quantité, matériau et teinte, et vérifiez que votre commune est dans notre zone. David ou François reçoivent une demande déjà complète et vous rappellent pour le rendez-vous.</p>
 
@@ -354,13 +403,13 @@ footer img{height:44px;width:auto}
 
         <div class="step actif" data-step="1">
           <h3>1. Votre projet</h3>
-          <p class="aide">Que souhaitez-vous installer ou remplacer ?</p>
+          <p class="aide">Que souhaitez-vous installer ou remplacer&nbsp;?</p>
           <div class="choix" id="produits"></div>
         </div>
 
         <div class="step" data-step="2">
           <h3>2. Quantité et matériau</h3>
-          <p class="aide" id="aide2">Combien d'éléments, et dans quelle matière ?</p>
+          <p class="aide" id="aide2">Combien d'éléments, et dans quelle matière&nbsp;?</p>
           <div class="ligne-qte">
             <span>Nombre</span>
             <div class="qte"><button type="button" id="moins" aria-label="Moins">−</button><output id="nb">1</output><button type="button" id="plus" aria-label="Plus">+</button></div>
@@ -379,7 +428,7 @@ footer img{height:44px;width:auto}
           <p class="aide">Quelques teintes courantes pour donner une première idée. Le choix complet se fait au rendez-vous.</p>
           <div class="teintes" id="teintes"></div>
           <p id="teinte-nom" style="font-weight:600">Gris anthracite</p>
-          <p class="aide" style="margin-top:12px">Laquage garanti 25 ans par Qualicoat sur nos menuiseries aluminium.</p>
+          <p class="aide" style="margin-top:12px">Laquage garanti 25&nbsp;ans par Qualicoat sur nos menuiseries aluminium.</p>
         </div>
 
         <div class="step" data-step="4">
@@ -432,8 +481,8 @@ footer img{height:44px;width:auto}
       <img loading="lazy" src="https://www.aai-m-alu.fr/wp-content/uploads/2025/06/Atelier-et-pose.webp" alt="Fabrication et pose">
     </div>
     <div>
-      <p class="kicker reveal">Qui sommes-nous ?</p>
-      <h2 class="reveal">Une entreprise familiale à votre service depuis plus de 20 ans</h2>
+      <p class="kicker reveal">Qui sommes-nous&nbsp;?</p>
+      <h2 class="reveal">Une entreprise familiale à votre service depuis plus de 20&nbsp;ans</h2>
       <p class="intro reveal">AAI M'Alu (Agencement Aménagement Installation Menuiserie Aluminium) fabrique vos menuiseries aluminium dans ses ateliers de Feurs, et pose aussi des menuiseries PVC et mixtes. Produits français, fiables et de qualité.</p>
       <ul class="frise reveal">
         <li><b>2003</b>Création par Michel Chalandon, au 6 rue Victor Hugo, en plein centre-ville de Feurs.</li>
@@ -467,7 +516,7 @@ footer img{height:44px;width:auto}
     <p class="kicker reveal">Ils nous ont fait confiance</p>
     <h2 class="reveal">Avis clients</h2>
     <div class="avis-track">
-      <blockquote class="reveal">Super boulot ! Très bonne réactivité et super rapport qualité/prix ! Deux chantiers (moustiquaires et porte sur mesure en alu) réalisés parfaitement<cite>Guillaume POULARD<span>Avril 2025</span></cite></blockquote>
+      <blockquote class="reveal">Super boulot&nbsp;! Très bonne réactivité et super rapport qualité/prix&nbsp;! Deux chantiers (moustiquaires et porte sur mesure en alu) réalisés parfaitement<cite>Guillaume POULARD<span>Avril 2025</span></cite></blockquote>
       <blockquote class="reveal">Du très bon travail, respect des délais et un résultat conforme à nos attentes. Des bons conseils, je recommande. Merci à toute l'équipe.<cite>Magalie QUESADA<span>Avril 2025</span></cite></blockquote>
       <blockquote class="reveal">Je recommande vivement cette entreprise. Professionnalisme, efficacité et amabilité.<cite>Christiane VACHER<span>Janvier 2025</span></cite></blockquote>
       <blockquote class="reveal">Intervention dans mon appartement pour un volet roulant qui ne voulait plus s'ouvrir. Très professionnel, rapidité d'intervention, très aimable. Je vous recommande fortement.<cite>Nathalie F.<span>Novembre 2023</span></cite></blockquote>
@@ -478,12 +527,12 @@ footer img{height:44px;width:auto}
 <section id="contact">
   <div class="wrap contact">
     <div class="bloc reveal">
-      <p class="kicker" style="color:var(--jaune)">Contactez-nous !</p>
+      <p class="kicker" style="color:var(--jaune)">Contactez-nous&nbsp;!</p>
       <h2>L'équipe d'AAI M'Alu vous conseille</h2>
       <p>4, impasse du Palatin<br>ZI du Forum — 42110 Feurs</p>
-      <p><a href="tel:+33477265490">04 77 26 54 90</a></p>
+      <p><a href="tel:+33477265490">04&nbsp;77&nbsp;26&nbsp;54&nbsp;90</a></p>
       <p><a href="mailto:accueil.aaimalu@gmail.com">accueil.aaimalu@gmail.com</a></p>
-      <p style="color:#ccc;font-size:.9rem">Zone d'intervention : 40 km autour de Feurs (42).</p>
+      <p style="color:#ccc;font-size:.9rem">Zone d'intervention&nbsp;: 40&nbsp;km autour de Feurs (42).</p>
       <a href="#projet" class="btn btn-jaune" style="margin-top:12px">Préparer mon devis</a>
     </div>
     <iframe class="reveal" title="Plan d'accès AAI M'Alu" loading="lazy" src="https://www.google.com/maps?q=4+impasse+du+Palatin+42110+Feurs&output=embed"></iframe>
@@ -493,10 +542,10 @@ footer img{height:44px;width:auto}
 
 <footer>
   <div class="wrap">
-    <div><img src="https://www.aai-m-alu.fr/wp-content/uploads/2025/03/cropped-LogoAaimAlu_VFinale_Plan-de-travail-1.png" alt="AAI M'Alu"><p style="margin-top:10px">AAI M'Alu — 4, impasse du Palatin, 42110 Feurs — 04 77 26 54 90</p></div>
+    <div><img src="https://www.aai-m-alu.fr/wp-content/uploads/2025/03/cropped-LogoAaimAlu_VFinale_Plan-de-travail-1.png" alt="AAI M'Alu"><p style="margin-top:10px">AAI M'Alu — 4, impasse du Palatin, 42110 Feurs — 04&nbsp;77&nbsp;26&nbsp;54&nbsp;90</p></div>
     <p>Fabricant poseur de menuiserie aluminium<br>Feurs · Loire · Auvergne-Rhône-Alpes</p>
   </div>
-  <div class="wrap"><p class="mention">Maquette de démonstration non contractuelle. Textes, avis clients et photos repris du site actuel aai-m-alu.fr ; couleurs et police reprises de la charte du site actuel. Les teintes du configurateur sont des exemples indicatifs. La vérification de zone se fait à vol d'oiseau depuis Feurs, à titre indicatif.</p></div>
+  <div class="wrap"><p class="mention">Maquette de démonstration non contractuelle. Textes, avis clients et photos repris du site actuel aai-m-alu.fr&nbsp;; couleurs et police reprises de la charte du site actuel. Les teintes du configurateur sont des exemples indicatifs. La vérification de zone se fait à vol d'oiseau depuis Feurs, à titre indicatif.</p></div>
 </footer>
 
 <a class="appel" href="tel:+33477265490" aria-label="Appeler AAI M'Alu"><svg width="26" height="26" fill="none" stroke="#353535" stroke-width="2.2"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg></a>
@@ -555,8 +604,8 @@ $('#commune').addEventListener('input',e=>{
   const key=Object.keys(COMMUNES).find(c=>norm(c)===norm(v));
   if(!key){z.className='zone-msg';return}
   const d=Math.round(dist(COMMUNES.Feurs,COMMUNES[key]));
-  if(d<=40){z.className='zone-msg in';z.textContent=`✓ ${key} est à environ ${d} km de Feurs : dans notre zone d'intervention, déplacement et devis gratuits.`}
-  else{z.className='zone-msg out';z.textContent=`${key} est à environ ${d} km de Feurs, au-delà de notre zone habituelle de 40 km. Appelez-nous au 04 77 26 54 90 pour en parler.`}
+  if(d<=40){z.className='zone-msg in';z.textContent=`✓ ${key} est à environ ${d} km de Feurs : dans notre zone d'intervention, déplacement et devis gratuits.`}
+  else{z.className='zone-msg out';z.textContent=`${key} est à environ ${d} km de Feurs, au-delà de notre zone habituelle de 40 km. Appelez-nous au 04 77 26 54 90 pour en parler.`}
 });
 
 const steps=[...document.querySelectorAll('.step')],bars=[...document.querySelectorAll('.etapes span')];

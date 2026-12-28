@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>La Vie en Roses — Fleuriste à Boën-sur-Lignon et Montbrison | Mariage, deuil</title>
 <meta name="description" content="Atelier fleuriste créateur à Boën-sur-Lignon : fleurs locales et de saison, mariages, deuil, cours d'art floral. Livraison à Boën, Montbrison et sur 30 km.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,6 +200,13 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
 .float-call{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--rose-fonce);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(227,100,106,.4);text-decoration:none;font-size:22px}
 @media(min-width:861px){.float-call{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.reveal-word{opacity:1;transform:none}}
+@media(max-width:400px){.engag div{padding:22px 12px}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#atelier,#boutique,#contact,#mariage{scroll-margin-top:80px}
+/* lisibilité : fond plus dense derrière le texte */
+.hero-in::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - min(50vw,560px));pointer-events:none;background:radial-gradient(closest-side,rgba(43,44,49,.5),rgba(43,44,49,0))}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.tile .tx{flex:1;padding-top:84px;background:linear-gradient(transparent,rgba(43,44,49,.5) 78px,rgba(43,44,49,.6))}
 </style>
 <script type="application/ld+json">
 {
@@ -218,6 +226,42 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
  ],
  "sameAs":[]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -255,8 +299,8 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
 </section>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>Bouquets de saison</span>✿<span>Mariages</span>✿<span>Deuil</span>✿<span>Cours d'art floral</span>✿<span>Fleurs séchées</span>✿<span>Abonnement fleurs</span>✿<span>Location évènementielle</span>✿<span>Livraison Boën · Montbrison · 30 km</span>✿
-  <span>Bouquets de saison</span>✿<span>Mariages</span>✿<span>Deuil</span>✿<span>Cours d'art floral</span>✿<span>Fleurs séchées</span>✿<span>Abonnement fleurs</span>✿<span>Location évènementielle</span>✿<span>Livraison Boën · Montbrison · 30 km</span>✿
+  <span>Bouquets de saison</span>✿<span>Mariages</span>✿<span>Deuil</span>✿<span>Cours d'art floral</span>✿<span>Fleurs séchées</span>✿<span>Abonnement fleurs</span>✿<span>Location évènementielle</span>✿<span>Livraison Boën · Montbrison · 30&nbsp;km</span>✿
+  <span>Bouquets de saison</span>✿<span>Mariages</span>✿<span>Deuil</span>✿<span>Cours d'art floral</span>✿<span>Fleurs séchées</span>✿<span>Abonnement fleurs</span>✿<span>Location évènementielle</span>✿<span>Livraison Boën · Montbrison · 30&nbsp;km</span>✿
 </div></div>
 
 <!-- L'ATELIER -->
@@ -264,7 +308,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
   <div class="wrap split">
     <div class="rv">
       <span class="kicker">L'Atelier</span>
-      <h2>Un événement à célébrer ou simplement le plaisir d'offrir ?</h2>
+      <h2>Un événement à célébrer ou simplement le plaisir d'offrir&nbsp;?</h2>
       <p>À Boën-sur-Lignon, Delphine Pont, fleuriste diplômée (CAP et BP Fleuriste), compose chaque création à l'atelier avec des fleurs choisies pour leur saison, leur fraîcheur et leur provenance. Une démarche éco-responsable, du bouquet du quotidien au décor de mariage.</p>
       <div class="badges">
         <img src="https://atelierlavieenroses.fr/wp-content/uploads/2025/03/Logo-du-Collectif-de-la-Fleur-Francaise-300x300.png" alt="Membre du Collectif de la Fleur Française" loading="lazy">
@@ -296,16 +340,16 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
       </div>
     </div>
     <div class="grid" id="grid">
-      <article class="card rv" data-c="bouquet"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Roses-multicolores-1-r1spfc4lbugio689n8a3y0l5b30uh7ov2cmi3bwbd4.jpg" alt="Bouquet rond de saison" loading="lazy"></div><div class="tx"><h3>Bouquets ronds d'hiver</h3><div class="price">de 32,95 € à 64,95 €</div></div></article>
-      <article class="card rv" data-c="bouquet"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/IMG_8884-scaled-r1s66uh1px2msc0olbuk52br6cftg2z8cprbuhmou0.jpg" alt="Bouquet de l'atelier" loading="lazy"></div><div class="tx"><h3>Bouquet linéaire amaryllis rouge</h3><div class="price">30,00 €</div></div></article>
-      <article class="card rv" data-c="noel"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Composition-florale-rustique-aux-hellebores-blancs-rx9ebwxpgfcu9jvhh5m6ok5cxgyyqzm7638y8v8308.png" alt="Panier d'hiver aux hellébores blancs" loading="lazy"></div><div class="tx"><h3>Panier d'hiver aux hellébores blancs</h3><div class="price">65,00 €</div></div></article>
-      <article class="card rv" data-c="noel"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Petite couronne de Noël personnalisée</h3><div class="price">31,00 €</div></div></article>
-      <article class="card rv" data-c="noel"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Bûche en bois et 2 jacinthes</h3><div class="price">16,00 €</div></div></article>
-      <article class="card rv" data-c="seche"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Cadre de fleurs pressées</h3><div class="price">35,00 €</div></div></article>
-      <article class="card rv" data-c="seche"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Miroir en fleurs séchées</h3><div class="price">de 32,00 € à 42,00 €</div></div></article>
-      <article class="card rv" data-c="cadeau"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Bon-Cadeau-Atelier-Floral-Enfants-rwtmmexh9ryjr0hf4fmm5e3ltst3hb5o9utrcg3y9k.png" alt="Bon cadeau atelier floral enfants" loading="lazy"></div><div class="tx"><h3>Bon cadeau</h3><div class="price">de 10,00 € à 100,00 €</div></div></article>
+      <article class="card rv" data-c="bouquet"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Roses-multicolores-1-r1spfc4lbugio689n8a3y0l5b30uh7ov2cmi3bwbd4.jpg" alt="Bouquet rond de saison" loading="lazy"></div><div class="tx"><h3>Bouquets ronds d'hiver</h3><div class="price">de 32,95&nbsp;€ à 64,95&nbsp;€</div></div></article>
+      <article class="card rv" data-c="bouquet"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/IMG_8884-scaled-r1s66uh1px2msc0olbuk52br6cftg2z8cprbuhmou0.jpg" alt="Bouquet de l'atelier" loading="lazy"></div><div class="tx"><h3>Bouquet linéaire amaryllis rouge</h3><div class="price">30,00&nbsp;€</div></div></article>
+      <article class="card rv" data-c="noel"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Composition-florale-rustique-aux-hellebores-blancs-rx9ebwxpgfcu9jvhh5m6ok5cxgyyqzm7638y8v8308.png" alt="Panier d'hiver aux hellébores blancs" loading="lazy"></div><div class="tx"><h3>Panier d'hiver aux hellébores blancs</h3><div class="price">65,00&nbsp;€</div></div></article>
+      <article class="card rv" data-c="noel"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Petite couronne de Noël personnalisée</h3><div class="price">31,00&nbsp;€</div></div></article>
+      <article class="card rv" data-c="noel"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Bûche en bois et 2 jacinthes</h3><div class="price">16,00&nbsp;€</div></div></article>
+      <article class="card rv" data-c="seche"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Cadre de fleurs pressées</h3><div class="price">35,00&nbsp;€</div></div></article>
+      <article class="card rv" data-c="seche"><div class="ph empty">Photo produit<br>à reprendre du site</div><div class="tx"><h3>Miroir en fleurs séchées</h3><div class="price">de 32,00&nbsp;€ à 42,00&nbsp;€</div></div></article>
+      <article class="card rv" data-c="cadeau"><div class="ph"><img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Bon-Cadeau-Atelier-Floral-Enfants-rwtmmexh9ryjr0hf4fmm5e3ltst3hb5o9utrcg3y9k.png" alt="Bon cadeau atelier floral enfants" loading="lazy"></div><div class="tx"><h3>Bon cadeau</h3><div class="price">de 10,00&nbsp;€ à 100,00&nbsp;€</div></div></article>
     </div>
-    <p class="rv" style="margin-top:26px;font:500 14px var(--f-ui);color:var(--nuit)">Livraison du mardi au dimanche midi à Boën, Montbrison et dans un rayon de 30 km · Click &amp; collect à l'atelier ou au marché de Montbrison le samedi matin.</p>
+    <p class="rv" style="margin-top:26px;font:500 14px var(--f-ui);color:var(--nuit)">Livraison du mardi au dimanche midi à Boën, Montbrison et dans un rayon de 30&nbsp;km · Click &amp; collect à l'atelier ou au marché de Montbrison le samedi matin.</p>
   </div>
 </section>
 
@@ -315,7 +359,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
     <div class="rv" style="max-width:760px">
       <span class="kicker">Mariage</span>
       <h2>Votre mariage, vos fleurs, votre histoire</h2>
-      <p>Des créations florales sur mesure pour un mariage qui vous ressemble. Composez ici votre demande en quelques clics : l'atelier reçoit d'emblée tout ce qu'il faut pour préparer votre devis personnalisé et gratuit.</p>
+      <p>Des créations florales sur mesure pour un mariage qui vous ressemble. Composez ici votre demande en quelques clics&nbsp;: l'atelier reçoit d'emblée tout ce qu'il faut pour préparer votre devis personnalisé et gratuit.</p>
     </div>
 
     <div class="composer" style="margin-top:40px">
@@ -359,7 +403,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
       <aside class="summary rv" aria-live="polite">
         <div class="script">Votre demande</div>
         <ul id="sumList"><li class="empty">Ajoutez vos premières créations…</li></ul>
-        <div class="meta" id="sumMeta">Ambiance : à choisir</div>
+        <div class="meta" id="sumMeta">Ambiance&nbsp;: à choisir</div>
         <div class="zone" id="zone">Indiquez la commune de réception pour vérifier la zone de livraison.</div>
         <div class="meta" id="delai"></div>
         <a class="btn" id="send" href="#">Envoyer ma demande à l'atelier</a>
@@ -402,7 +446,7 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
     </article>
     <article class="tile rv" id="cours">
       <img src="https://atelierlavieenroses.fr/wp-content/uploads/elementor/thumbs/Roses-multicolores-1-r1spfc4lbugio689n8a3y0l5b30uh7ov2cmi3bwbd4.jpg" alt="Atelier d'art floral" loading="lazy">
-      <div class="tx"><span class="kicker" style="color:var(--creme)">Cours d'art floral</span><h3>Adultes &amp; enfants</h3><p>Bons cadeaux de 36 € à 180 € pour les adultes, de 17 € à 85 € pour les enfants.</p><a class="btn ghost" href="#contact">Offrir un atelier</a></div>
+      <div class="tx"><span class="kicker" style="color:var(--creme)">Cours d'art floral</span><h3>Adultes &amp; enfants</h3><p>Bons cadeaux de 36&nbsp;€ à 180&nbsp;€ pour les adultes, de 17&nbsp;€ à 85&nbsp;€ pour les enfants.</p><a class="btn ghost" href="#contact">Offrir un atelier</a></div>
     </article>
   </div>
 </section>
@@ -414,10 +458,10 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
     <div class="contact">
       <div class="ci rv"><h3>L'atelier</h3><p>La Vie en Roses<br>9 chemin de la Volame<br>42130 Boën-sur-Lignon</p><p style="margin-top:10px">Et le samedi matin au marché de Montbrison (click &amp; collect).</p></div>
       <div class="ci rv"><h3>Horaires</h3><ul id="hours">
-        <li data-d="2">Mardi – samedi : 8h30 – 19h00</li>
-        <li data-d="0">Dimanche et jours fériés : 10h00 – 12h00</li>
+        <li data-d="2">Mardi – samedi&nbsp;: 8h30&nbsp;–&#8288;&nbsp;19h00</li>
+        <li data-d="0">Dimanche et jours fériés&nbsp;: 10h00&nbsp;–&#8288;&nbsp;12h00</li>
       </ul><p id="openNow" class="today" style="margin-top:10px"></p></div>
-      <div class="ci rv"><h3>Nous joindre</h3><p><a href="tel:+33673983936">06 73 98 39 36</a><br><a href="mailto:contact@atelierlavieenroses.fr">contact@atelierlavieenroses.fr</a></p><a class="btn" style="margin-top:16px" href="tel:+33673983936">Appeler</a></div>
+      <div class="ci rv"><h3>Nous joindre</h3><p><a href="tel:+33673983936">06&nbsp;73&nbsp;98&nbsp;39&nbsp;36</a><br><a href="mailto:contact@atelierlavieenroses.fr">contact@atelierlavieenroses.fr</a></p><a class="btn" style="margin-top:16px" href="tel:+33673983936">Appeler</a></div>
     </div>
   </div>
 </section>
@@ -426,8 +470,8 @@ footer .note{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-si
 <footer>
   <div class="wrap">
     <div class="script">La Vie en Roses</div>
-    <p>E.I. Delphine Pont · 9 chemin de la Volame, 42130 Boën-sur-Lignon · 06 73 98 39 36 · contact@atelierlavieenroses.fr</p>
-    <p class="note">Maquette de démonstration non contractuelle réalisée à partir du site public atelierlavieenroses.fr. Couleurs et typographies reprises des feuilles de style du site actuel. Toutes les photos sont celles publiées par La Vie en Roses sur son site ; les emplacements marqués « à reprendre du site » sont à compléter avec les visuels produits existants. Prix repris du site à la date de la maquette, indicatifs. Le contrôle de zone de livraison est calculé à vol d'oiseau, à titre indicatif.</p>
+    <p>E.I. Delphine Pont · 9 chemin de la Volame, 42130 Boën-sur-Lignon · 06&nbsp;73&nbsp;98&nbsp;39&nbsp;36 · contact@atelierlavieenroses.fr</p>
+    <p class="note">Maquette de démonstration non contractuelle réalisée à partir du site public atelierlavieenroses.fr. Couleurs et typographies reprises des feuilles de style du site actuel. Toutes les photos sont celles publiées par La Vie en Roses sur son site&nbsp;; les emplacements marqués «&nbsp;à reprendre du site&nbsp;» sont à compléter avec les visuels produits existants. Prix repris du site à la date de la maquette, indicatifs. Le contrôle de zone de livraison est calculé à vol d'oiseau, à titre indicatif.</p>
   </div>
 </footer>
 <a class="float-call" href="tel:+33673983936" aria-label="Appeler l'atelier">✆</a>
@@ -493,7 +537,7 @@ function render(){
  if(!v)z.textContent='Indiquez la commune de réception pour vérifier la zone de livraison.';
  else{const k=Object.keys(C).find(n=>norm(n)===norm(v));
   if(!k)z.textContent='Commune non référencée dans la maquette : l\'atelier vous confirmera la livraison.';
-  else{const d=Math.round(dist(BOEN,C[k]));z.innerHTML=d<=30?`✓ ${k} : environ ${d} km de l'atelier, dans la zone de livraison et d'installation.`:`${k} : environ ${d} km, au-delà du rayon habituel de 30 km — à voir directement avec l'atelier.`}}
+  else{const d=Math.round(dist(BOEN,C[k]));z.innerHTML=d<=30?`✓ ${k} : environ ${d} km de l'atelier, dans la zone de livraison et d'installation.`:`${k} : environ ${d} km, au-delà du rayon habituel de 30 km — à voir directement avec l'atelier.`}}
  const dv=$('date').value,de=$('delai');
  if(dv){const j=Math.round((new Date(dv)-new Date())/864e5);de.textContent=j<0?'Date passée : vérifiez la date saisie.':`Jour J dans ${j} jours${j>=0?' — '+new Date(dv).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}.`}else de.textContent='';
  const lines=ITEMS.map((it,i)=>q[i]>0?`- ${it[0]} : ${q[i]}`:null).filter(Boolean);

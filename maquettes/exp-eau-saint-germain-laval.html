@@ -86,7 +86,7 @@ header.scrolled{box-shadow:0 8px 30px rgba(10,44,70,.08)}
 .hero p.lead{font-size:clamp(1rem,.9rem + .5vw,1.2rem);max-width:56ch;opacity:.95}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .reveal-line{display:block;overflow:hidden}
-.reveal-line > span{display:block;transform:translateY(105%);animation:lineUp 1s var(--ease) forwards}
+.reveal-line > span{display:block;transform:translateY(135%);animation:lineUp 1s var(--ease) forwards}
 .reveal-line:nth-child(2) > span{animation-delay:.12s}
 .reveal-line:nth-child(3) > span{animation-delay:.24s}
 @keyframes lineUp{to{transform:none}}
@@ -287,6 +287,29 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#bien-etre,#contact,#destockage,#piscine,#qui,#renovation,#simulateur{scroll-margin-top:120px}
+@media(max-width:760px){#bien-etre,#contact,#destockage,#piscine,#qui,#renovation,#simulateur{scroll-margin-top:160px}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:981px) and (max-width:1099px){
+  .menu{position:fixed;inset:0px 0px auto;flex-direction:column;background:rgb(255, 255, 255);padding:90px 24px 30px;transform:translateY(-110%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;box-shadow:rgba(0, 0, 0, 0.12) 0px 20px 40px}
+  .menu.open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+  .menu a{font-size:1.1rem}
+  .burger{display:block;position:relative;z-index:60}
+  .nav .btn-primary{display:none}
+  .logo img{height:48px}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.reveal-line{overflow:visible;clip-path:inset(-.08em -.05em -.16em)}
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .g figcaption{transform:none;opacity:1}
+}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero__content{position:relative;z-index:1}
+.hero__content::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(6,40,66,.45) 38%,rgba(6,40,66,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero__content::before{background:rgba(6,40,66,.46)}}
+.hero .eyebrow,.hero h1 em{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -308,6 +331,42 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   "sameAs":["https://www.expeau.com/"]
 }
 </script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -315,7 +374,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <header id="top">
   <div class="topbar"><div class="wrap">
-    <a href="tel:+33477654853">04 77 65 48 53</a>
+    <a href="tel:+33477654853">04&nbsp;77&nbsp;65&nbsp;48&nbsp;53</a>
     <a href="mailto:contact@expeau.com">contact@expeau.com</a>
     <span>Riorges · Saint-Germain-Laval</span>
   </div></div>
@@ -323,11 +382,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <a class="logo" href="#top" aria-label="Exp'eau, accueil"><img src="https://www.expeau.com/wp-content/uploads/2024/01/Design-sans-titre-1.png" alt="Exp'eau Piscine, depuis 1996" width="335" height="239"></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <ul class="menu" id="menu">
-      <li><a href="#qui">Qui sommes-nous ?</a></li>
+      <li><a href="#qui">Qui sommes-nous&nbsp;?</a></li>
       <li><a href="#piscine">Piscine</a></li>
       <li><a href="#simulateur">Estimer mon projet</a></li>
       <li><a href="#bien-etre">Bien-être</a></li>
-      <li><a href="#destockage">Destockage</a></li>
+      <li><a href="#destockage">Déstockage</a></li>
       <li><a href="#contact">Contact/Devis</a></li>
     </ul>
     <a class="btn btn-primary" href="#contact">Devis gratuit</a>
@@ -345,7 +404,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <span class="reveal-line"><span>Exp'eau, c'est votre piscine</span></span>
       <span class="reveal-line"><span>&amp; votre bien-être.</span></span>
     </h1>
-    <p class="lead rv in">Basé à Roanne et à Saint-Germain-Laval, Exp'eau est votre partenaire Piscine et Bien-être en Auvergne-Rhône-Alpes et Saône-et-Loire : construction, rénovation, détection de fuite, spas, saunas et bains nordiques.</p>
+    <p class="lead rv in">Basé à Roanne et à Saint-Germain-Laval, Exp'eau est votre partenaire Piscine et Bien-être en Auvergne-Rhône-Alpes et Saône-et-Loire&nbsp;: construction, rénovation, détection de fuite, spas, saunas et bains nordiques.</p>
     <div class="hero__cta">
       <a class="btn btn-primary" href="#simulateur">Estimer mon projet piscine →</a>
       <a class="btn btn-ghost" href="#contact">Demander un devis gratuit</a>
@@ -359,7 +418,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="fact rv"><strong data-count="1996">1996</strong><span>année de création</span></div>
     <div class="fact rv d1"><strong><span data-count="30">30</span> ans</strong><span>de métier en 2026</span></div>
     <div class="fact rv d2"><strong>≈ <span data-count="20">20</span></strong><span>professionnels dans l'équipe</span></div>
-    <div class="fact rv d3"><strong data-count="2">2</strong><span>adresses : Riorges &amp; Saint-Germain-Laval</span></div>
+    <div class="fact rv d3"><strong data-count="2">2</strong><span>adresses&nbsp;: Riorges &amp; Saint-Germain-Laval</span></div>
   </div>
 </div>
 
@@ -367,7 +426,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">Nos univers</span>
-      <h2>Piscine, bien-être, professionnels : trois métiers, une même équipe.</h2>
+      <h2>Piscine, bien-être, professionnels&nbsp;: trois métiers, une même équipe.</h2>
       <p>Notre entreprise est composée d'une vingtaine de professionnels qui, avec leur savoir-faire, vous permettront de réaliser tous vos projets dans les meilleures conditions.</p>
     </div>
     <div class="univers">
@@ -406,7 +465,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="sec-head rv">
       <span class="eyebrow">Nouveau — estimer avant d'appeler</span>
       <h2>Votre projet piscine, chiffré en quelques clics.</h2>
-      <p>Choisissez le type de bassin, ses dimensions et vos options : une fourchette de budget s'affiche aussitôt, et votre projet part tout prêt chez Exp'eau pour la visite du commercial.</p>
+      <p>Choisissez le type de bassin, ses dimensions et vos options&nbsp;: une fourchette de budget s'affiche aussitôt, et votre projet part tout prêt chez Exp'eau pour la visite du commercial.</p>
     </div>
 
     <div class="sim">
@@ -469,11 +528,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <aside class="panel result rv d1" aria-live="polite">
         <h3>Fourchette indicative</h3>
         <div class="price" id="price">— €</div>
-        <div style="font-size:.85rem;opacity:.75;position:relative" id="surface">Surface d'eau : 32 m²</div>
+        <div style="font-size:.85rem;opacity:.75;position:relative" id="surface">Surface d'eau&nbsp;: 32&nbsp;m²</div>
         <ul class="recap" id="recap"></ul>
         <a class="btn btn-primary" id="send" href="#contact">Envoyer ce projet à Exp'eau →</a>
         <div class="visit"><span aria-hidden="true">🏠</span><span id="visitTxt">Notre commercial se déplace directement à votre domicile afin d'étudier au mieux votre projet. Devis gratuit.</span></div>
-        <p class="note">Estimation de marché (France, fourniture et pose, TTC), calculée à titre indicatif pour la maquette. Elle ne constitue pas un tarif Exp'eau : seul le devis établi après visite fait foi.</p>
+        <p class="note">Estimation de marché (France, fourniture et pose, TTC), calculée à titre indicatif pour la maquette. Elle ne constitue pas un tarif Exp'eau&nbsp;: seul le devis établi après visite fait foi.</p>
       </aside>
     </div>
   </div>
@@ -492,10 +551,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <div class="sec-head rv d1" style="margin:0">
       <span class="eyebrow">Rénovation de piscine</span>
-      <h2>Redécouvrez votre piscine grâce à la rénovation !</h2>
-      <p>Votre piscine a quelques années et a besoin d'un rafraîchissement ? Exp'eau vous accompagne : modification de la structure, revêtement, dallage… Faites glisser la poignée pour comparer.</p>
+      <h2>Redécouvrez votre piscine grâce à la rénovation&nbsp;!</h2>
+      <p>Votre piscine a quelques années et a besoin d'un rafraîchissement&nbsp;? Exp'eau vous accompagne&nbsp;: modification de la structure, revêtement, dallage… Faites glisser la poignée pour comparer.</p>
       <ul class="idea-list">
-        <li>Installation d'un abri</li><li>Changement de revêtement</li><li>Réhaussement de fond</li><li>Changement de dallage</li><li>Modification d'escaliers</li><li>Création de plage</li><li>Filtration connectée</li><li>Déplacement du local technique</li><li>Couverture de sécurité</li><li>Détection de fuite</li>
+        <li>Installation d'un abri</li><li>Changement de revêtement</li><li>Rehaussement de fond</li><li>Changement de dallage</li><li>Modification d'escaliers</li><li>Création de plage</li><li>Filtration connectée</li><li>Déplacement du local technique</li><li>Couverture de sécurité</li><li>Détection de fuite</li>
       </ul>
     </div>
   </div>
@@ -529,20 +588,20 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <div class="be-grid">
       <article class="be-card rv"><div class="ph"><img src="https://www.expeau.com/wp-content/uploads/2024/11/BANNER-HOT-SPOT-1280x640-1.webp" alt="Spa Hot Spring" loading="lazy"></div><div class="tx"><h3>Spa</h3><p>Des spas relaxants, dont la gamme Hot Spring.</p></div></article>
-      <article class="be-card rv d1"><div class="ph contain"><img src="https://www.expeau.com/wp-content/uploads/2024/05/Vignette-SAUNA-BARREL-1.jpg" alt="Sauna Barrel" loading="lazy"></div><div class="tx"><h3>Sauna</h3><p>Barrel, Classic, Cube, Kubik, Privilège : des saunas apaisants.</p></div></article>
+      <article class="be-card rv d1"><div class="ph contain"><img src="https://www.expeau.com/wp-content/uploads/2024/05/Vignette-SAUNA-BARREL-1.jpg" alt="Sauna Barrel" loading="lazy"></div><div class="tx"><h3>Sauna</h3><p>Barrel, Classic, Cube, Kubik, Privilège&nbsp;: des saunas apaisants.</p></div></article>
       <article class="be-card rv d2"><div class="ph"><img src="https://www.expeau.com/wp-content/uploads/2024/05/Kirami_Steady_Hazy_CB_2752_pic_17-scaled-1.jpg" alt="Bain nordique" loading="lazy"></div><div class="tx"><h3>Bain nordique</h3><p>Des bains nordiques traditionnels, en bois issu de forêts gérées durablement.</p></div></article>
       <article class="be-card rv d3"><div class="ph"><img src="https://www.expeau.com/wp-content/uploads/2024/05/Baignoire-balneo-Lorraine-DE.jpg" alt="Baignoire balnéo" loading="lazy"></div><div class="tx"><h3>Balnéo</h3><p>Des baignoires balnéo thérapeutiques, une ou deux places.</p></div></article>
     </div>
 
     <div id="destockage" class="sec-head rv" style="margin:70px 0 0">
-      <span class="eyebrow">Destockage</span>
-      <h2>Renouvellement de gamme : jusqu'à 37 % de remise.</h2>
+      <span class="eyebrow">Déstockage</span>
+      <h2>Renouvellement de gamme&nbsp;: jusqu'à 37&nbsp;% de remise.</h2>
       <p>Offres relevées sur expeau.com au 5 décembre 2026, dans la limite des unités restantes.</p>
     </div>
     <div class="destock">
-      <article class="ds rv"><span class="badge">-21%</span><h4>Spa Feeling</h4><p class="meta">3 places · 2,15 × 1,80 × 0,86 m · 24 jets</p><span class="old">6 290 €</span><span class="new">4 990 €</span><br><span class="left">1 unité restante</span></article>
-      <article class="ds rv d1"><span class="badge">-37%</span><h4>Spa Émotion 2</h4><p class="meta">2 places · 2,16 × 1,37 × 0,71 m · 37 jets</p><span class="old">7 250 €</span><span class="new">4 590 €</span><br><span class="left">1 unité restante</span></article>
-      <article class="ds rv d2"><span class="badge">-21%</span><h4>Spa Lounge Divine</h4><p class="meta">3 places · 2,20 × 1,90 × 0,80 m · 46 jets</p><span class="old">12 590 €</span><span class="new">9 990 €</span><br><span class="left">1 unité restante</span></article>
+      <article class="ds rv"><span class="badge">-21%</span><h4>Spa Feeling</h4><p class="meta">3 places · 2,15 × 1,80 × 0,86 m · 24 jets</p><span class="old">6&nbsp;290&nbsp;€</span><span class="new">4&nbsp;990&nbsp;€</span><br><span class="left">1 unité restante</span></article>
+      <article class="ds rv d1"><span class="badge">-37%</span><h4>Spa Émotion 2</h4><p class="meta">2 places · 2,16 × 1,37 × 0,71 m · 37 jets</p><span class="old">7&nbsp;250&nbsp;€</span><span class="new">4&nbsp;590&nbsp;€</span><br><span class="left">1 unité restante</span></article>
+      <article class="ds rv d2"><span class="badge">-21%</span><h4>Spa Lounge Divine</h4><p class="meta">3 places · 2,20 × 1,90 × 0,80 m · 46 jets</p><span class="old">12&nbsp;590&nbsp;€</span><span class="new">9&nbsp;990&nbsp;€</span><br><span class="left">1 unité restante</span></article>
     </div>
   </div>
 </section>
@@ -556,7 +615,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <div class="eco">
       <div class="eco-card rv"><div class="ic"><img src="https://www.expeau.com/wp-content/uploads/2024/12/goutte-deau.png" alt=""></div><h3>Eau</h3><p>Volets et couvertures isothermes contre l'évaporation, électrolyseur de sel basse consommation, désinfection UV ou ozone, régulation pH prédictive.</p></div>
-      <div class="eco-card rv d1"><div class="ic"><img src="https://www.expeau.com/wp-content/uploads/2024/12/ampoule-2.png" alt=""></div><h3>Énergie</h3><p>Pompes à vitesse et débit variables, couvertures isothermes : jusqu'à 50 % de temps de filtration et 60 % de consommation en moins.</p></div>
+      <div class="eco-card rv d1"><div class="ic"><img src="https://www.expeau.com/wp-content/uploads/2024/12/ampoule-2.png" alt=""></div><h3>Énergie</h3><p>Pompes à vitesse et débit variables, couvertures isothermes&nbsp;: jusqu'à 50&nbsp;% de temps de filtration et 60&nbsp;% de consommation en moins.</p></div>
       <div class="eco-card rv d2"><div class="ic"><img src="https://www.expeau.com/wp-content/uploads/2024/12/coeur.png" alt=""></div><h3>Impact</h3><p>Bois de forêts européennes gérées de façon éco-responsable, pin finlandais Thermo-Wood, produits fabriqués principalement en France et en Europe.</p></div>
     </div>
   </div>
@@ -567,10 +626,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <figure class="rv"><img src="https://www.expeau.com/wp-content/uploads/2024/11/20240802_125245-scaled-e1733911607436.jpg" alt="L'équipe Exp'eau devant le magasin" loading="lazy"></figure>
     <div class="sec-head rv d1" style="margin:0">
       <span class="eyebrow">L'équipe Exp'eau à votre disposition au quotidien</span>
-      <h2>Notre métier est avant tout une passion !</h2>
+      <h2>Notre métier est avant tout une passion&nbsp;!</h2>
       <p>Traduire vos envies, transmettre notre créativité, vous faire bénéficier de notre savoir-faire et mettre tout en œuvre pour répondre à vos attentes.</p>
-      <blockquote class="quote">« Installation de la piscine effectuée dans les règles de l'art. Toute l'équipe est très professionnelle et très sympathique. »<cite>Florent G. — avis Google affiché sur expeau.com</cite></blockquote>
-      <blockquote class="quote">« Un jacuzzi simple d'utilisation mais très complet. Des professionnels à votre écoute, je recommande cet établissement. »<cite>Alexandra V. — avis Google affiché sur expeau.com</cite></blockquote>
+      <blockquote class="quote">«&nbsp;Installation de la piscine effectuée dans les règles de l'art. Toute l'équipe est très professionnelle et très sympathique.&nbsp;»<cite>Florent G. — avis Google affiché sur expeau.com</cite></blockquote>
+      <blockquote class="quote">«&nbsp;Un jacuzzi simple d'utilisation mais très complet. Des professionnels à votre écoute, je recommande cet établissement.&nbsp;»<cite>Alexandra V. — avis Google affiché sur expeau.com</cite></blockquote>
     </div>
   </div>
 </section>
@@ -582,7 +641,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         <span class="eyebrow">Contact/Devis</span>
         <h2>Demandez un devis gratuit pour tout type de projet.</h2>
       </div>
-      <a class="big-link" href="tel:+33477654853">04 77 65 48 53</a>
+      <a class="big-link" href="tel:+33477654853">04&nbsp;77&nbsp;65&nbsp;48&nbsp;53</a>
       <a class="big-link" href="mailto:contact@expeau.com" style="font-size:1.1rem;font-weight:500">contact@expeau.com</a>
       <div class="addr">
         <div><h4>Riorges</h4><p>1267 rue Louise Michel<br>42153 Riorges — Loire</p></div>
@@ -623,10 +682,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </div>
       <div>
         <h5>Où nous trouver</h5>
-        <ul><li>1267 rue Louise Michel, 42153 Riorges</li><li>ZAC des Grandes Terres, 42260 Saint-Germain-Laval</li><li><a href="tel:+33477654853">04 77 65 48 53</a></li><li><a href="mailto:contact@expeau.com">contact@expeau.com</a></li></ul>
+        <ul><li>1267 rue Louise Michel, 42153 Riorges</li><li>ZAC des Grandes Terres, 42260 Saint-Germain-Laval</li><li><a href="tel:+33477654853">04&nbsp;77&nbsp;65&nbsp;48&nbsp;53</a></li><li><a href="mailto:contact@expeau.com">contact@expeau.com</a></li></ul>
       </div>
     </div>
-    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Exp'eau. Textes, coordonnées, offres de destockage et photos sont repris du site actuel expeau.com (toutes les photos sont celles de l'entreprise). Couleurs (#117abe) et police (Poppins) reprises du site actuel. Les fourchettes du simulateur sont des estimations de marché indicatives et non contractuelles, à remplacer par les tarifs réels d'Exp'eau. Horaires d'ouverture à fournir par le client.</p>
+    <p class="disclaimer">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Exp'eau. Textes, coordonnées, offres de déstockage et photos sont repris du site actuel expeau.com (toutes les photos sont celles de l'entreprise). Couleurs (#117abe) et police (Poppins) reprises du site actuel. Les fourchettes du simulateur sont des estimations de marché indicatives et non contractuelles, à remplacer par les tarifs réels d'Exp'eau. Horaires d'ouverture à fournir par le client.</p>
   </div>
 </footer>
 
@@ -670,7 +729,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   /* ===== Simulateur ===== */
   const fmt=n=>Math.round(n/100)*100;
-  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
   // Fourchettes de marché France 2026 (fourniture + pose, TTC), calibrées sur un 8×4 :
   // coque ≈ 15–30 k€, maçonnée ≈ 25–50 k€, hors sol bois posée ≈ 6–20 k€, débordement ≈ maçonnée +30 à 45 %.
   const BASE={
@@ -710,7 +769,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       shape.style.width=(L/12*78)+'%';shape.style.height=(W/6*80)+'%';
       lo=b.lo[0]+b.lo[1]*S;hi=b.hi[0]+b.hi[1]*S;
       lines.push([b.label,`${String(L).replace('.',',')} × ${String(W).replace('.',',')} m`]);
-      surf.textContent=`Surface d'eau : ${String(Math.round(S*10)/10).replace('.',',')} m²`;
+      surf.textContent=`Surface d'eau : ${String(Math.round(S*10)/10).replace('.',',')} m²`;
       document.querySelectorAll('#mode-neuf .opts input:checked').forEach(i=>{const o=OPT[i.value];lo+=o.lo;hi+=o.hi;lines.push([o.label,'inclus'])});
       $('visitTxt').textContent="Notre commercial se déplace directement à votre domicile afin d'étudier au mieux votre projet. Devis gratuit.";
       subject='Projet de construction de piscine';
@@ -718,11 +777,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       const L=+$('rlen').value,W=+$('rwid').value,D=+$('rdep').value;
       $('rlenO').textContent=String(L).replace('.',',')+' m';$('rwidO').textContent=String(W).replace('.',',')+' m';$('rdepO').textContent=String(D).replace('.',',')+' m';
       const S=Math.round((L*W+2*(L+W)*D)*10)/10; // surface à habiller : fond + parois
-      surf.textContent=`Surface à habiller (fond + parois) : ${String(S).replace('.',',')} m²`;
+      surf.textContent=`Surface à habiller (fond + parois) : ${String(S).replace('.',',')} m²`;
       lines.push(['Bassin existant',`${String(L).replace('.',',')} × ${String(W).replace('.',',')} m, prof. ${String(D).replace('.',',')} m`]);
       let fuite=false;
       document.querySelectorAll('#mode-reno .opts input:checked').forEach(i=>{
-        if(i.value==='membrane'){lo+=45*S;hi+=95*S;lines.push(['Revêtement PVC armé',`${String(S).replace('.',',')} m²`])}
+        if(i.value==='membrane'){lo+=45*S;hi+=95*S;lines.push(['Revêtement PVC armé',`${String(S).replace('.',',')} m²`])}
         else if(i.value==='fuite'){fuite=true;lines.push(['Recherche de fuite','sur devis'])}
         else{const o=OPT[i.value];lo+=o.lo;hi+=o.hi;lines.push([o.label,'inclus'])}});
       $('visitTxt').textContent=fuite?"Vous soupçonnez une fuite ? Nous trouvons son origine et réglons le problème. Profitez-en pour rénover votre bassin.":"Exp'eau vous accompagne dans votre projet de rénovation : structure, revêtement, dallage…";

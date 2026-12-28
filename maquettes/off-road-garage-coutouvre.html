@@ -257,7 +257,52 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
   .reveal{opacity:1;transform:none}
   .hero h1 .w{opacity:1;transform:none}
 }
+/* écran tactile : pas de survol, les légendes restent visibles */
+@media (hover:none){
+  .card figcaption{transform:none}
+}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero{min-height:calc(88vh - 44px)}}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero-c::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(14,14,14,.36) 38%,rgba(14,14,14,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero-c::before{background:rgba(14,14,14,.36)}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -269,8 +314,8 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
     <a href="#accueil" aria-label="Accueil Off Road Garage"><img class="logo" src="https://offroadgarage.fr/wp-content/uploads/2024/11/Design-sans-titre-1-e1781792180618-300x300.png" alt="Logo Off Road Garage — Auto et spécialiste 4×4"></a>
     <div class="coords">
       <div class="lines">
-        <a href="tel:+33624999132">06 24 99 91 32</a><br>
-        <a href="tel:+33477639397">04 77 63 93 97</a><br>
+        <a href="tel:+33624999132">06&nbsp;24&nbsp;99&nbsp;91&nbsp;32</a><br>
+        <a href="tel:+33477639397">04&nbsp;77&nbsp;63&nbsp;93&nbsp;97</a><br>
         <a href="mailto:contact@offroadgarage.fr">contact@offroadgarage.fr</a>
       </div>
       <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" id="burger"><span></span><span></span><span></span></button>
@@ -282,9 +327,9 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
       <li><a href="#prestations">Nos prestations</a></li>
       <li><a href="#expertise">Notre expertise 4×4</a></li>
       <li><a href="#galerie">Galerie photos</a></li>
-      <li><a href="#qui">Qui sommes nous ?</a></li>
+      <li><a href="#qui">Qui sommes nous&nbsp;?</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#projet" class="cta">Mon projet 4×4 →</a></li>
+      <li><a href="#projet" class="cta">Mon projet 4×4&nbsp;→</a></li>
     </ul>
   </nav>
 </header>
@@ -298,7 +343,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
     <p class="lead">À 15 minutes de Roanne et Charlieu, nous accueillons les passionnés de tout-terrain de toute la région.</p>
     <div class="btns">
       <a class="btn plein" href="#projet">Présenter mon projet 4×4</a>
-      <a class="btn vide" href="tel:+33477639397">Prendre rendez-vous · 04 77 63 93 97</a>
+      <a class="btn vide" href="tel:+33477639397">Prendre rendez-vous · 04&nbsp;77&nbsp;63&nbsp;93&nbsp;97</a>
     </div>
   </div>
   <div class="scroll-hint">DÉFILER ↓</div>
@@ -313,7 +358,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
     <div class="reveal">
       <div class="kicker">Bienvenue chez Off Road Garage</div>
       <h2 class="t">Votre expert 4×4 et mécanique automobile à Coutouvre</h2>
-      <blockquote>« Où passion et performance se rencontrent pour vous offrir des services sur mesure, adaptés à votre véhicule. »</blockquote>
+      <blockquote>«&nbsp;Où passion et performance se rencontrent pour vous offrir des services sur mesure, adaptés à votre véhicule.&nbsp;»</blockquote>
       <p class="intro" style="margin-top:20px">Situé au cœur de la Loire, notre garage automobile vous accompagne au quotidien pour l’entretien et la réparation de tous types de véhicules. Nous avons également un savoir-faire en préparation et équipement 4×4 (snorkel, rehausse, accessoires…), pour les passionnés qui aiment sortir des sentiers battus, et nous prenons le temps d’écouter chaque client pour répondre au mieux à ses besoins.</p>
     </div>
     <div class="ph reveal">
@@ -336,7 +381,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
     <div class="panel" id="p-ent" role="tabpanel" aria-labelledby="t-ent">
       <div class="ph"><img src="https://offroadgarage.fr/wp-content/uploads/2026/06/1000004878.jpg" alt="Véhicule sur pont à l'atelier" loading="lazy"></div>
       <div>
-        <p class="chapo">Pour durer dans le temps et rouler en toute sécurité, votre véhicule a besoin d’un entretien régulier :</p>
+        <p class="chapo">Pour durer dans le temps et rouler en toute sécurité, votre véhicule a besoin d’un entretien régulier&nbsp;:</p>
         <div class="chips">
           <div class="chip"><i>01</i>Vidange et filtres (huile, air, habitacle)</div>
           <div class="chip"><i>02</i>Pneumatiques (montage, équilibrage, géométrie)</div>
@@ -353,7 +398,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
     <div class="panel" id="p-rep" role="tabpanel" aria-labelledby="t-rep" hidden>
       <div class="ph"><img src="https://offroadgarage.fr/wp-content/uploads/2026/06/IMG_5028-600x600.jpeg" alt="Pièces moteur et injecteurs déposés sur l'établi" loading="lazy"></div>
       <div>
-        <p class="chapo">Qu’il s’agisse d’une panne ou d’un simple dysfonctionnement, nous serons présents pour vous conseiller et vous indiquer la solution la plus adaptée à vos besoins :</p>
+        <p class="chapo">Qu’il s’agisse d’une panne ou d’un simple dysfonctionnement, nous serons présents pour vous conseiller et vous indiquer la solution la plus adaptée à vos besoins&nbsp;:</p>
         <div class="chips">
           <div class="chip"><i>01</i>Diagnostic électronique</div>
           <div class="chip"><i>02</i>Courroie et chaîne de distribution</div>
@@ -449,7 +494,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
         </div>
 
         <div class="q" data-s="1">
-          <h3>Comment l’utilisez-vous ?</h3>
+          <h3>Comment l’utilisez-vous&nbsp;?</h3>
           <p class="h">Plusieurs choix possibles.</p>
           <div class="opts">
             <div class="opt"><input type="checkbox" name="usage" id="u1" value="Au quotidien"><label for="u1">Au quotidien<small>route, travail, famille</small></label></div>
@@ -461,7 +506,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
 
         <div class="q" data-s="2">
           <h3>Ce que vous aimeriez faire</h3>
-          <p class="h">Entretien, réparation ou équipement : cochez ce qui vous intéresse.</p>
+          <p class="h">Entretien, réparation ou équipement&nbsp;: cochez ce qui vous intéresse.</p>
           <div class="opts">
             <div class="opt"><input type="checkbox" name="eq" id="e1" value="snorkel"><label for="e1">Snorkel</label></div>
             <div class="opt"><input type="checkbox" name="eq" id="e2" value="rehausse"><label for="e2">Rehausse de suspension</label></div>
@@ -473,8 +518,8 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
         </div>
 
         <div class="q" data-s="3">
-          <h3>Où en est votre projet ?</h3>
-          <p class="h">Il n’y a pas de mauvaise réponse : l’équipe avance à votre rythme.</p>
+          <h3>Où en est votre projet&nbsp;?</h3>
+          <p class="h">Il n’y a pas de mauvaise réponse&nbsp;: l’équipe avance à votre rythme.</p>
           <div class="opts">
             <div class="opt"><input type="radio" name="stade" id="d1" value="Ce n’est encore qu’une idée" checked><label for="d1">Ce n’est encore qu’une idée</label></div>
             <div class="opt"><input type="radio" name="stade" id="d2" value="Je veux le faire évoluer petit à petit"><label for="d2">Je veux le faire évoluer petit à petit</label></div>
@@ -500,7 +545,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
 
         <div class="nav-q">
           <button type="button" class="btn sombre" id="prev" style="visibility:hidden">← Retour</button>
-          <button type="button" class="btn plein" id="next">Continuer →</button>
+          <button type="button" class="btn plein" id="next">Continuer&nbsp;→</button>
         </div>
       </form>
     </div>
@@ -540,12 +585,12 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
   <div class="wrap story">
     <div class="ph reveal">
       <img src="https://offroadgarage.fr/wp-content/uploads/2026/06/FB_IMG_1771941274194.jpg" alt="Un 4×4 équipé d'une tente de toit en montagne" loading="lazy">
-      <span class="tag">Là où tout a commencé : la tente de toit</span>
+      <span class="tag">Là où tout a commencé&nbsp;: la tente de toit</span>
     </div>
     <div class="reveal">
-      <div class="kicker">Qui sommes-nous ?</div>
+      <div class="kicker">Qui sommes-nous&nbsp;?</div>
       <h2 class="t">Audrey et Nathaniel, passionnés de 4×4</h2>
-      <p>Notre histoire avec le 4×4 a commencé il y a quelques années, quand Nathaniel a échangé sa BMW contre un Pajero 1. Puis on a installé notre première tente de toit, et tout a changé : partir le week-end, s’isoler en montagne ou en forêt, retrouver une vraie liberté loin du quotidien.</p>
+      <p>Notre histoire avec le 4×4 a commencé il y a quelques années, quand Nathaniel a échangé sa BMW contre un Pajero 1. Puis on a installé notre première tente de toit, et tout a changé&nbsp;: partir le week-end, s’isoler en montagne ou en forêt, retrouver une vraie liberté loin du quotidien.</p>
       <p>C’est cette passion qu’on a voulu partager en créant notre garage 4×4 à Coutouvre. De la vidange à la réparation, en passant par la vente de pièces détachées et les conseils personnalisés selon vos besoins et votre budget.</p>
       <div class="timeline">
         <div><b>Un Pajero 1</b>Le premier 4×4 de Nathaniel</div>
@@ -575,15 +620,15 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
           <tr data-d="6"><td>Samedi</td><td>Fermé</td></tr>
           <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
         </table>
-        <p class="note">Ouvert jusqu’à 20 h le jeudi et le vendredi : pratique pour déposer ou récupérer son véhicule après le travail.</p>
+        <p class="note">Ouvert jusqu’à 20&nbsp;h le jeudi et le vendredi&nbsp;: pratique pour déposer ou récupérer son véhicule après le travail.</p>
       </div>
       <div class="box reveal">
         <h3>Nous trouver</h3>
         <ul class="cl">
           <li>436 grande rue, 42460 COUTOUVRE</li>
-          <li>Téléphone : <a href="tel:+33477639397">04 77 63 93 97</a> · <a href="tel:+33624999132">06 24 99 91 32</a></li>
-          <li>Par mail : <a href="mailto:contact@offroadgarage.fr">contact@offroadgarage.fr</a></li>
-          <li><a href="https://www.google.com/search?q=Off+Road+Garage+Coutouvre+avis" target="_blank" rel="noopener">Les avis Google →</a></li>
+          <li>Téléphone&nbsp;: <a href="tel:+33477639397">04&nbsp;77&nbsp;63&nbsp;93&nbsp;97</a> · <a href="tel:+33624999132">06&nbsp;24&nbsp;99&nbsp;91&nbsp;32</a></li>
+          <li>Par mail&nbsp;: <a href="mailto:contact@offroadgarage.fr">contact@offroadgarage.fr</a></li>
+          <li><a href="https://www.google.com/search?q=Off+Road+Garage+Coutouvre+avis" target="_blank" rel="noopener">Les avis Google&nbsp;→</a></li>
         </ul>
         <iframe class="map" title="Plan d'accès Off Road Garage, Coutouvre" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=4.20%2C46.05%2C4.26%2C46.09&amp;layer=mapnik&amp;marker=46.0705%2C4.2290"></iframe>
       </div>
@@ -599,7 +644,7 @@ footer a{color:var(--fuchsia);text-decoration:none;font-family:var(--font-titre)
     <div><a href="https://www.facebook.com/profile.php?id=61578876131311" target="_blank" rel="noopener">Facebook</a><a href="#accueil">Accueil</a><a href="https://www.google.com/search?q=Off+Road+Garage+Coutouvre+avis" target="_blank" rel="noopener">Avis google</a></div>
   </div>
   <div class="wrap fnote">
-    Maquette de démonstration réalisée à titre de proposition, non officielle. Textes, horaires, coordonnées et prestations repris du site actuel offroadgarage.fr ; toutes les photos sont celles déjà publiées par le garage sur son site. Couleurs (noir, fuchsia, prune) et typographie (Alegreya SC) relevées sur le site actuel, la teinte prune est approchée et ajustable. L’outil « Mon projet 4×4 » n’affiche aucun prix : il prépare une demande à envoyer à l’atelier. Position de la carte approximative, à confirmer.
+    Maquette de démonstration réalisée à titre de proposition, non officielle. Textes, horaires, coordonnées et prestations repris du site actuel offroadgarage.fr&nbsp;; toutes les photos sont celles déjà publiées par le garage sur son site. Couleurs (noir, fuchsia, prune) et typographie (Alegreya SC) relevées sur le site actuel, la teinte prune est approchée et ajustable. L’outil «&nbsp;Mon projet 4×4&nbsp;» n’affiche aucun prix&nbsp;: il prépare une demande à envoyer à l’atelier. Position de la carte approximative, à confirmer.
   </div>
 </footer>
 

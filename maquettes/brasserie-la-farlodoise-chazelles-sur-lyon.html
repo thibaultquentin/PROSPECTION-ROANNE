@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Brasserie La Farlodoise — Brasserie bio à Chazelles-sur-Lyon | Pub, resto, épicerie</title>
 <meta name="description" content="Brasserie artisanale bio à Chazelles-sur-Lyon depuis 2013 : bières Nature &amp; Progrès en vente directe, pub, restaurant, épicerie locale, visites et prêt de tireuses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,8 @@
   --r:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--corps);color:var(--texte);background:var(--papier);line-height:1.6;font-size:17px;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--corps);color:var(--texte);background:var(--papier);line-height:1.6;font-size:17px;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--titre);text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
@@ -55,7 +56,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .burger{display:none;margin-left:auto;background:var(--noir);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-family:var(--titre);text-transform:uppercase;cursor:pointer}
 @media(max-width:1060px){
   .burger{display:block}
-  nav{position:fixed;inset:0 0 0 auto;width:min(320px,85vw);background:var(--noir);transform:translateX(100%);transition:transform .35s,visibility .35s;visibility:hidden;padding:80px 24px;margin:0;z-index:60}
+  nav{position:fixed;inset:0 0 0 auto;height:100vh;height:100dvh;overflow-y:auto;width:min(320px,85vw);background:var(--noir);transform:translateX(100%);transition:transform .35s,visibility .35s;visibility:hidden;padding:80px 24px;margin:0;z-index:60}
   nav.open{transform:none;visibility:visible}
   .burger{position:relative;z-index:70}
   nav ul{flex-direction:column}
@@ -223,6 +224,8 @@ footer{background:var(--noir);color:#cfcfcf;padding:44px 0;font-size:14.5px}
 footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
 :focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 span{opacity:1;transform:none}}
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#bieres,#brasserie,#contact,#epicerie,#evenements,#horaires,#restaurant,#tireuses,#visites{scroll-margin-top:92px}
 </style>
 <script type="application/ld+json">
 {
@@ -245,6 +248,42 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
   {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"19:30"}
  ]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -285,7 +324,7 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
    <span class="pill"><span class="dot" id="dMag"></span><span id="tMag">Magasin</span></span>
   </div>
   <div class="btns">
-   <a class="btn rouge" href="tel:+33973108472">Réserver une table · 09 73 10 84 72</a>
+   <a class="btn rouge" href="tel:+33973108472">Réserver une table · 09&nbsp;73&nbsp;10&nbsp;84&nbsp;72</a>
    <a class="btn blanc" href="#tireuses">Préparer ma tireuse</a>
    <a class="btn ligne" href="#bieres">Voir les bières</a>
   </div>
@@ -293,14 +332,14 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
 </section>
 
 <div class="ruban" aria-hidden="true"><div>
- <span>Matinées huîtres · samedis 5, 12 et 19 décembre</span><span>✦</span><span>Nouvelle bière : Crassière #3</span><span>✦</span><span>Bières Nature &amp; Progrès</span><span>✦</span><span>Ramenez vos bouteilles !</span><span>✦</span>
- <span>Matinées huîtres · samedis 5, 12 et 19 décembre</span><span>✦</span><span>Nouvelle bière : Crassière #3</span><span>✦</span><span>Bières Nature &amp; Progrès</span><span>✦</span><span>Ramenez vos bouteilles !</span><span>✦</span>
+ <span>Matinées huîtres</span><span>✦</span><span>Nouvelle bière&nbsp;: Crassière #3</span><span>✦</span><span>Bières Nature &amp; Progrès</span><span>✦</span><span>Ramenez vos bouteilles&nbsp;!</span><span>✦</span>
+ <span>Matinées huîtres</span><span>✦</span><span>Nouvelle bière&nbsp;: Crassière #3</span><span>✦</span><span>Bières Nature &amp; Progrès</span><span>✦</span><span>Ramenez vos bouteilles&nbsp;!</span><span>✦</span>
 </div></div>
 
 <!-- ÉVÈNEMENTS -->
 <section id="evenements">
  <div class="wrap">
-  <p class="kicker reveal">À l'affiche</p>
+  <p class="kicker reveal">À l'affiche · exemple avec décembre 2026</p>
   <h2 class="reveal">Évènements</h2>
   <div class="evts">
    <article class="evt reveal">
@@ -311,17 +350,17 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
    <article class="evt reveal">
     <span class="date">Samedis midis</span>
     <h3>Les samedis midis de décembre</h3>
-    <p>Des plats gourmands et traditionnels, servis en bonne portion, dessert compris. Menu enfant et option végé. Infos et réservations au 09 73 10 84 72.</p>
+    <p>Des plats gourmands et traditionnels, servis en bonne portion, dessert compris. Menu enfant et option végé. Infos et réservations au 09&nbsp;73&nbsp;10&nbsp;84&nbsp;72.</p>
    </article>
    <article class="evt reveal">
     <span class="date">Nouvelle bière</span>
     <h3>Crassière #3</h3>
-    <p>Brune de fermentation basse, façon « dark czech lager » : légère, désaltérante, notes de cacao. Sa couleur charbon rappelle les terrils de la proche capitale stéphanoise.</p>
+    <p>Brune de fermentation basse, façon «&nbsp;dark czech lager&nbsp;»&nbsp;: légère, désaltérante, notes de cacao. Sa couleur charbon rappelle les terrils de la proche capitale stéphanoise.</p>
    </article>
    <article class="evt reveal">
     <span class="date">Décembre 2026</span>
     <h3>Volet culturel en pause</h3>
-    <p>Des travaux sont en cours dans la structure : encore un peu de patience pour les concerts !</p>
+    <p>Des travaux sont en cours dans la structure&nbsp;: encore un peu de patience pour les concerts&nbsp;!</p>
    </article>
   </div>
  </div>
@@ -342,11 +381,11 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
   </div>
   <div class="gamme" id="gamme"></div>
   <div class="panier" aria-live="polite">
-   <div><small>Mon panier à préparer</small><br><strong id="pTotal">0 bouteille · 0,00 €</strong></div>
-   <small id="pDetail">Tarifs départ brasserie : 3,70 € l'unité · 21 € les 6 · 38 € le carton de 12. Le meilleur tarif s'applique tout seul.</small>
+   <div><small>Mon panier à préparer</small><br><strong id="pTotal">0 bouteille · 0,00&nbsp;€</strong></div>
+   <small id="pDetail">Tarifs départ brasserie&nbsp;: 3,70&nbsp;€ l'unité · 21&nbsp;€ les 6 · 38&nbsp;€ le carton de 12. Le meilleur tarif s'applique tout seul.</small>
    <a class="btn rouge" id="pMail" href="mailto:magasin@lafarlodoise.fr">Envoyer au magasin</a>
   </div>
-  <p class="note">Liste non exhaustive : les bières tournent en alternance au magasin selon les saisons et les disponibilités, avec des brassins éphémères de la gamme Experience.</p>
+  <p class="note">Liste non exhaustive&nbsp;: les bières tournent en alternance au magasin selon les saisons et les disponibilités, avec des brassins éphémères de la gamme Experience.</p>
  </div>
 </section>
 
@@ -355,11 +394,11 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
  <div class="wrap">
   <p class="kicker reveal">Anniversaires, mariages, concerts, associations</p>
   <h2 class="reveal">Préparer ma tireuse</h2>
-  <p class="intro reveal">Les tireuses sont prêtées sans coût de location, avec 2 têtes de perce pour brancher 2 fûts en même temps. La bière est facturée 4,20 € TTC le litre, quelle que soit la couleur, et les fûts non entamés sont repris.</p>
+  <p class="intro reveal">Les tireuses sont prêtées sans coût de location, avec 2 têtes de perce pour brancher 2 fûts en même temps. La bière est facturée 4,20&nbsp;€ TTC le litre, quelle que soit la couleur, et les fûts non entamés sont repris.</p>
   <div class="outil">
    <form class="carte" id="fTir" onsubmit="return false">
     <div class="champ"><label for="inv">Nombre d'invités <output id="oInv">60</output></label><input type="range" id="inv" min="10" max="300" step="5" value="60"></div>
-    <div class="champ"><label for="vr">Demis (25 cl) par personne <output id="oVr">3</output></label><input type="range" id="vr" min="1" max="8" step="1" value="3"></div>
+    <div class="champ"><label for="vr">Demis (25&nbsp;cl) par personne <output id="oVr">3</output></label><input type="range" id="vr" min="1" max="8" step="1" value="3"></div>
     <div class="champ"><label>Taille de fûts</label>
      <div class="choix" id="taille" style="--c:var(--rouge)">
       <label><input type="radio" name="t" value="auto" checked><span>Au mieux</span></label>
@@ -376,12 +415,12 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
     <div class="futs" id="rF"></div>
     <div>
      <div class="ligne-res"><span>Fûts</span><b id="rFt">—</b></div>
-     <div class="ligne-res"><span>Bière (4,20 €/L)</span><b id="rP">—</b></div>
+     <div class="ligne-res"><span>Bière (4,20&nbsp;€/L)</span><b id="rP">—</b></div>
      <div class="ligne-res"><span>Location de la tireuse</span><b>Offerte</b></div>
     </div>
     <p class="mini" id="rMsg"></p>
     <a class="btn rouge" id="rMail" href="#">Envoyer ma demande à tireuse@</a>
-    <p class="mini">Estimation indicative : le volume et les couleurs se calent ensemble avec la brasserie, qui vous recontacte le mardi de la semaine de l'évènement. Toutes les bières ne peuvent pas être garanties plusieurs mois à l'avance. Bières spéciales (Triple…) parfois un peu plus chères.</p>
+    <p class="mini">Estimation indicative&nbsp;: le volume et les couleurs se calent ensemble avec la brasserie, qui vous recontacte le mardi de la semaine de l'évènement. Toutes les bières ne peuvent pas être garanties plusieurs mois à l'avance. Bières spéciales (Triple…) parfois un peu plus chères.</p>
    </div>
   </div>
  </div>
@@ -397,11 +436,11 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
     <table>
      <thead><tr><th>Jour</th><th>Magasin</th><th>Bar &amp; restaurant</th></tr></thead>
      <tbody id="tH">
-      <tr data-j="2"><td>Mardi</td><td>15h – 19h30</td><td>11h30 – 15h · 17h – 23h</td></tr>
-      <tr data-j="3"><td>Mercredi</td><td>9h – 12h30 · 15h – 19h30</td><td>11h30 – 15h · 17h – 23h</td></tr>
-      <tr data-j="4"><td>Jeudi</td><td>9h – 12h30 · 15h – 19h30</td><td>11h30 – 15h · 17h – 00h</td></tr>
-      <tr data-j="5"><td>Vendredi</td><td>9h – 12h30 · 15h – 19h30</td><td>11h30 – 15h · 17h – 1h</td></tr>
-      <tr data-j="6"><td>Samedi</td><td>9h – 19h30</td><td>9h – 19h30</td></tr>
+      <tr data-j="2"><td>Mardi</td><td>15h&nbsp;–&#8288;&nbsp;19h30</td><td>11h30&nbsp;–&#8288;&nbsp;15h · 17h&nbsp;–&#8288;&nbsp;23h</td></tr>
+      <tr data-j="3"><td>Mercredi</td><td>9h&nbsp;–&#8288;&nbsp;12h30 · 15h&nbsp;–&#8288;&nbsp;19h30</td><td>11h30&nbsp;–&#8288;&nbsp;15h · 17h&nbsp;–&#8288;&nbsp;23h</td></tr>
+      <tr data-j="4"><td>Jeudi</td><td>9h&nbsp;–&#8288;&nbsp;12h30 · 15h&nbsp;–&#8288;&nbsp;19h30</td><td>11h30&nbsp;–&#8288;&nbsp;15h · 17h&nbsp;–&#8288;&nbsp;00h</td></tr>
+      <tr data-j="5"><td>Vendredi</td><td>9h&nbsp;–&#8288;&nbsp;12h30 · 15h&nbsp;–&#8288;&nbsp;19h30</td><td>11h30&nbsp;–&#8288;&nbsp;15h · 17h&nbsp;–&#8288;&nbsp;1h</td></tr>
+      <tr data-j="6"><td>Samedi</td><td>9h&nbsp;–&#8288;&nbsp;19h30</td><td>9h&nbsp;–&#8288;&nbsp;19h30</td></tr>
      </tbody>
     </table>
     <p class="note">Fermé le dimanche et le lundi. Aujourd'hui sur le site, ces horaires ne sont lisibles que dans une image.</p>
@@ -422,11 +461,11 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
     <p>On vous attend pour déguster la carte de Florent, Mathéo et Allan. Nouvelle carte pour cet hiver 2026 / 2027.</p>
     <ul>
      <li>Les midis du mardi au samedi, réservation conseillée</li>
-     <li>Les soirs du mardi au vendredi : carte du soir à l'intérieur, sur réservation jusqu'à 21h</li>
+     <li>Les soirs du mardi au vendredi&nbsp;: carte du soir à l'intérieur, sur réservation jusqu'à 21h</li>
      <li>Carte des tapas en terrasse sans réservation, dernière commande 21h30</li>
-     <li>Samedis midis : plats traditionnels, dessert compris, menu enfant et option végé</li>
+     <li>Samedis midis&nbsp;: plats traditionnels, dessert compris, menu enfant et option végé</li>
     </ul>
-    <div class="alerte"><b>Un seul numéro pour réserver : 09 73 10 84 72.</b> Ne pas laisser de réservation sur le répondeur, elle risque de ne pas être prise en compte.</div>
+    <div class="alerte"><b>Un seul numéro pour réserver&nbsp;: 09&nbsp;73&nbsp;10&nbsp;84&nbsp;72.</b> Ne pas laisser de réservation sur le répondeur, elle risque de ne pas être prise en compte.</div>
     <a class="btn rouge" href="tel:+33973108472">Appeler pour réserver</a>
    </div>
   </div>
@@ -437,7 +476,7 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
     <p class="kicker">Le petit marché de la Farlo</p>
     <h3>L'épicerie &amp; la Cabane à Bière</h3>
     <p>Des produits alimentaires de qualité originaires des Monts du Lyonnais, achetés en fixant collectivement une partie des prix avec les paysans, en grande partie bio.</p>
-    <p style="margin-top:10px">Au cœur de la brasserie, la Cabane à Bière : plus d'une centaine de références, près de 80 % issues de brasseries françaises, et un rayon d'une vingtaine de vins bio, biodynamiques ou nature. Laissez-vous guider par les fins palais de l'équipe.</p>
+    <p style="margin-top:10px">Au cœur de la brasserie, la Cabane à Bière&nbsp;: plus d'une centaine de références, près de 80&nbsp;% issues de brasseries françaises, et un rayon d'une vingtaine de vins bio, biodynamiques ou nature. Laissez-vous guider par les fins palais de l'équipe.</p>
     <a class="btn ligne" style="margin-top:18px" href="mailto:magasin@lafarlodoise.fr">magasin@lafarlodoise.fr</a>
    </div>
   </div>
@@ -445,16 +484,16 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
   <div class="lieu reveal" id="visites">
    <div class="visuel"><img src="https://www.lafarlodoise.fr/wp-content/uploads/2013/10/visite-JPO-1.jpg" alt="Visite de la brasserie" loading="lazy"><div class="vig"><img src="https://www.lafarlodoise.fr/wp-content/uploads/2013/11/brassage-en-long.jpg" alt="Le brassage" loading="lazy"></div></div>
    <div>
-    <p class="kicker">« L'histoire d'une bonne bière, c'est d'abord celle d'une rencontre »</p>
+    <p class="kicker">«&nbsp;L'histoire d'une bonne bière, c'est d'abord celle d'une rencontre&nbsp;»</p>
     <h3>Visites</h3>
     <p>Toutes les étapes de la création d'une bière, du choix des céréales jusqu'à la maturation finale.</p>
     <ul>
      <li>Groupes d'une dizaine de personnes, jour à caler ensemble</li>
      <li>Créneaux pour les individuels, sur inscription</li>
      <li>Environ une bonne heure et demie, dégustation comprise</li>
-     <li>Dégustation de 4 verres de 10 cl de Farlodoise</li>
+     <li>Dégustation de 4 verres de 10&nbsp;cl de Farlodoise</li>
     </ul>
-    <p class="chiffre" style="font-size:44px">7 €</p>
+    <p class="chiffre" style="font-size:44px">7&nbsp;€</p>
     <a class="btn rouge" style="margin-top:12px" href="mailto:visite@lafarlodoise.fr?subject=Visite%20de%20la%20brasserie&body=Jour%20souhait%C3%A9%20%3A%0ANombre%20de%20personnes%20%3A">S'inscrire à une visite</a>
    </div>
   </div>
@@ -467,15 +506,15 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
   <div>
    <p class="kicker reveal">Un peu d'histoire…</p>
    <h2 class="reveal">La brasserie</h2>
-   <p class="reveal">La bière tire son nom de l'industrie du chapeau de feutre à Chazelles-sur-Lyon : on comptait dans les années 1900 28 fabriques employant 2500 personnes. Les « Farlots », du nom du syndicat des chapeliers, étaient fiers de leur métier et libres d'organiser leur travail.</p>
-   <p class="citation reveal">« Farlots » : fiers et libres, en franco-provençal.</p>
+   <p class="reveal">La bière tire son nom de l'industrie du chapeau de feutre à Chazelles-sur-Lyon&nbsp;: on comptait dans les années 1900 28 fabriques employant 2500 personnes. Les «&nbsp;Farlots&nbsp;», du nom du syndicat des chapeliers, étaient fiers de leur métier et libres d'organiser leur travail.</p>
+   <p class="citation reveal">«&nbsp;Farlots&nbsp;»&nbsp;: fiers et libres, en franco-provençal.</p>
    <div class="frise reveal">
     <div><b>2013</b><span>La première bière sort des cuves en juillet, le pub ouvre en décembre.</span></div>
-    <div><b>2014</b><span>Un évènement par semaine : concerts, spectacles, débats, quiz, scènes ouvertes.</span></div>
+    <div><b>2014</b><span>Un évènement par semaine&nbsp;: concerts, spectacles, débats, quiz, scènes ouvertes.</span></div>
     <div><b>1200 L</b><span>Brassage en mono-palier, par gravité. Gardes à froid de 3 semaines, 8 pour la Triple.</span></div>
     <div><b>Bio</b><span>Malts de la malterie A Vos Malts (Drôme), malts spéciaux de la Malterie du Château, houblons de La Houf.</span></div>
    </div>
-   <p class="reveal" style="margin-top:16px">Après le vin puis 4 ans comme brasseur dans une autre brasserie de la région, Jérémy Séon a créé sa propre brasserie dans son village.</p>
+   <p class="reveal" style="margin-top:16px">Après le vin puis 4&nbsp;ans comme brasseur dans une autre brasserie de la région, Jérémy Séon a créé sa propre brasserie dans son village.</p>
    <div class="labels reveal"><span>Nature &amp; Progrès</span><span>Agriculture biologique</span></div>
   </div>
   <div class="galerie reveal">
@@ -492,7 +531,7 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
  <div class="wrap">
   <p class="kicker reveal">Nouvelles bouteilles, nouvelles étiquettes</p>
   <h2 class="reveal">Réemploi des bouteilles</h2>
-  <p class="intro reveal" style="color:#f1f6ea">Des bouteilles certifiées lavables, une étiquette hydrosoluble, et un casier à l'entrée du magasin accessible à tout moment. Pas de consigne financière : on tente le coup « sur le bon sens paysan ».</p>
+  <p class="intro reveal" style="color:#f1f6ea">Des bouteilles certifiées lavables, une étiquette hydrosoluble, et un casier à l'entrée du magasin accessible à tout moment. Pas de consigne financière&nbsp;: on tente le coup «&nbsp;sur le bon sens paysan&nbsp;».</p>
   <div class="etapes">
    <div class="reveal">Boire des Farlo (partie la plus simple du boulot).</div>
    <div class="reveal">Bien rincer la bouteille.</div>
@@ -505,18 +544,18 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
 <!-- OÙ TROUVER + CONTACT -->
 <section id="contact">
  <div class="wrap">
-  <p class="kicker reveal">Où trouver nos bières ?</p>
+  <p class="kicker reveal">Où trouver nos bières&nbsp;?</p>
   <h2 class="reveal">Contact</h2>
   <p class="intro reveal">Si vous n'avez pas la chance d'habiter à moins de 50 mètres de la Farlodoise, une bonne soixantaine de partenaires revendeurs (épiceries fines, bars, cafés associatifs, AMAP, magasins bio…) vous proposent la Farlo toute l'année.</p>
   <div class="contact" style="margin-top:30px">
    <div class="reveal">
     <p style="font-family:var(--titre);font-size:24px;text-transform:uppercase">Brasserie La Farlodoise / La Cabane à Bière</p>
     <p>3 avenue du 8 mai 1945<br>42140 Chazelles-sur-Lyon</p>
-    <p style="margin:10px 0 20px"><a href="tel:+33973108472"><b>09 73 10 84 72</b></a> (fixe)</p>
-    <p class="note" style="margin-bottom:12px">Le moyen le plus sûr et le plus direct reste le mail :</p>
+    <p style="margin:10px 0 20px"><a href="tel:+33973108472"><b>09&nbsp;73&nbsp;10&nbsp;84&nbsp;72</b></a> (fixe)</p>
+    <p class="note" style="margin-bottom:12px">Le moyen le plus sûr et le plus direct reste le mail&nbsp;:</p>
     <div class="mails">
      <a href="mailto:info@lafarlodoise.fr"><span>Questions générales</span><small>info@</small></a>
-     <a href="mailto:magasin@lafarlodoise.fr"><span>Magasin : bière, vin, produits</span><small>magasin@</small></a>
+     <a href="mailto:magasin@lafarlodoise.fr"><span>Magasin&nbsp;: bière, vin, produits</span><small>magasin@</small></a>
      <a href="mailto:tireuse@lafarlodoise.fr"><span>Location de tireuses</span><small>tireuse@</small></a>
      <a href="mailto:visite@lafarlodoise.fr"><span>Visiter la brasserie</span><small>visite@</small></a>
     </div>
@@ -529,23 +568,23 @@ footer .disc{margin-top:16px;font-size:13px;color:#9a9a9a;max-width:900px}
 
 <footer>
  <div class="wrap">
-  <p><b style="color:#fff">Brasserie La Farlodoise</b> · 3 avenue du 8 mai 1945, 42140 Chazelles-sur-Lyon · 09 73 10 84 72</p>
-  <p class="disc">Maquette de démonstration non contractuelle, réalisée à titre de proposition. Textes, tarifs (bouteilles, bière en fût à 4,20 €/L, visite à 7 €), horaires et photos repris du site actuel lafarlodoise.fr ; toutes les photos sont celles de la brasserie, aucune photo d'illustration. Couleurs relevées sur l'affiche des horaires et les étiquettes, approchées et ajustables. Le volume proposé par l'outil tireuse est une estimation indicative à caler avec la brasserie ; le panier ne vaut pas commande.</p>
+  <p><b style="color:#fff">Brasserie La Farlodoise</b> · 3 avenue du 8 mai 1945, 42140 Chazelles-sur-Lyon · 09&nbsp;73&nbsp;10&nbsp;84&nbsp;72</p>
+  <p class="disc">Maquette de démonstration non contractuelle, réalisée à titre de proposition. Textes, tarifs (bouteilles, bière en fût à 4,20&nbsp;€/L, visite à 7&nbsp;€), horaires et photos repris du site actuel lafarlodoise.fr&nbsp;; toutes les photos sont celles de la brasserie, aucune photo d'illustration. Couleurs relevées sur l'affiche des horaires et les étiquettes, approchées et ajustables. Le volume proposé par l'outil tireuse est une estimation indicative à caler avec la brasserie&nbsp;; le panier ne vaut pas commande.</p>
  </div>
 </footer>
 
 <script>
 /* ---------- Gamme (texte du site actuel) ---------- */
 const BIERES=[
- {n:"Blonde",d:"4,5 %",c:"var(--e-blonde)",f:"blonde",t:"Le classique de la brasserie. 100 % orge, une bière de soif en haute fermentation."},
- {n:"Pils",d:"4,5 %",c:"var(--e-pils)",f:"blonde",t:"Bière blonde de fermentation basse, légère et désaltérante."},
- {n:"I.P.A.",d:"5,5 %",c:"var(--e-ipa)",f:"blonde houblon",t:"100 % orge, malt « pale », houblonnée à cru. Florale et amère à la fois, aromatique et désaltérante."},
- {n:"Triple",d:"8 %",c:"var(--e-triple)",f:"blonde",t:"Trois fermentations et 8 semaines de garde en cuve. Blonde très maltée et pourtant très sèche en bouche."},
- {n:"Blanche",d:"4,5 %",c:"var(--e-blanche)",f:"blanche",t:"Orge et blé. Fraîche et désaltérante, avec une subtile amertume en fin de palais."},
- {n:"Double Blanche",d:"5,5 %",c:"var(--e-blanche)",f:"blanche houblon",t:"Orge et blé, houblonnée à froid comme une IPA. Plus maltée, plus florale et amère."},
- {n:"Ambrée",d:"5 %",c:"var(--e-ambree)",f:"brune",t:"Accents de malts grillés. Amertume relativement prononcée mais bien équilibrée."},
- {n:"Fumée",d:"5 %",c:"var(--e-fumee)",f:"brune",t:"Brune de caractère, brassée avec environ 20 % de malt fumé au bois de hêtre."},
- {n:"Noire",d:"4,5 %",c:"var(--e-noire)",f:"brune",t:"Bière noire légère, plusieurs malts torréfiés. Bière de soif sèche, douce amertume."}
+ {n:"Blonde",d:"4,5 %",c:"var(--e-blonde)",f:"blonde",t:"Le classique de la brasserie. 100 % orge, une bière de soif en haute fermentation."},
+ {n:"Pils",d:"4,5 %",c:"var(--e-pils)",f:"blonde",t:"Bière blonde de fermentation basse, légère et désaltérante."},
+ {n:"I.P.A.",d:"5,5 %",c:"var(--e-ipa)",f:"blonde houblon",t:"100 % orge, malt « pale », houblonnée à cru. Florale et amère à la fois, aromatique et désaltérante."},
+ {n:"Triple",d:"8 %",c:"var(--e-triple)",f:"blonde",t:"Trois fermentations et 8 semaines de garde en cuve. Blonde très maltée et pourtant très sèche en bouche."},
+ {n:"Blanche",d:"4,5 %",c:"var(--e-blanche)",f:"blanche",t:"Orge et blé. Fraîche et désaltérante, avec une subtile amertume en fin de palais."},
+ {n:"Double Blanche",d:"5,5 %",c:"var(--e-blanche)",f:"blanche houblon",t:"Orge et blé, houblonnée à froid comme une IPA. Plus maltée, plus florale et amère."},
+ {n:"Ambrée",d:"5 %",c:"var(--e-ambree)",f:"brune",t:"Accents de malts grillés. Amertume relativement prononcée mais bien équilibrée."},
+ {n:"Fumée",d:"5 %",c:"var(--e-fumee)",f:"brune",t:"Brune de caractère, brassée avec environ 20 % de malt fumé au bois de hêtre."},
+ {n:"Noire",d:"4,5 %",c:"var(--e-noire)",f:"brune",t:"Bière noire légère, plusieurs malts torréfiés. Bière de soif sèche, douce amertume."}
 ];
 const usine='<svg class="usine" width="42" height="22" viewBox="0 0 42 22" aria-hidden="true"><g fill="#fff"><rect x="2" y="2" width="4" height="20"/><rect x="9" y="6" width="4" height="16"/><rect x="16" y="2" width="4" height="20"/><path d="M22 22V10l6 4v-4l6 4v-4l6 4v8z"/></g></svg>';
 const g=document.getElementById('gamme');const q={};
@@ -553,7 +592,7 @@ BIERES.forEach((b,i)=>{q[i]=0;g.insertAdjacentHTML('beforeend',`<article class="
 document.querySelectorAll('.filtres button').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('.filtres button').forEach(x=>x.classList.remove('on'));bt.classList.add('on');const f=bt.dataset.f;document.querySelectorAll('.biere').forEach(c=>c.classList.toggle('cache',f!=='tout'&&!c.dataset.f.split(' ').includes(f)))});
 function prixMin(n){const c=Math.floor(n/12);let r=n%12;const s=Math.floor(r/6);r%=6;return c*38+s*21+r*3.7}
 g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.s);document.getElementById('q'+i).textContent=q[i];maj()});
-function maj(){const n=Object.values(q).reduce((a,b)=>a+b,0);const p=prixMin(n);document.getElementById('pTotal').textContent=`${n} bouteille${n>1?'s':''} · ${p.toFixed(2).replace('.',',')} €`;const l=BIERES.map((b,i)=>q[i]?`${q[i]} x ${b.n}`:'').filter(Boolean).join('%0A');document.getElementById('pMail').href=`mailto:magasin@lafarlodoise.fr?subject=Pr%C3%A9paration%20de%20commande&body=Bonjour%2C%0AJe%20souhaiterais%20pr%C3%A9parer%20%3A%0A${l}%0A%0AMerci%20!`}
+function maj(){const n=Object.values(q).reduce((a,b)=>a+b,0);const p=prixMin(n);document.getElementById('pTotal').textContent=`${n} bouteille${n>1?'s':''} · ${p.toFixed(2).replace('.',',')} €`;const l=BIERES.map((b,i)=>q[i]?`${q[i]} x ${b.n}`:'').filter(Boolean).join('%0A');document.getElementById('pMail').href=`mailto:magasin@lafarlodoise.fr?subject=Pr%C3%A9paration%20de%20commande&body=Bonjour%2C%0AJe%20souhaiterais%20pr%C3%A9parer%20%3A%0A${l}%0A%0AMerci%20!`}
 
 /* ---------- Outil tireuse ---------- */
 const coul=document.getElementById('coul');
@@ -572,11 +611,11 @@ function calc(){
  document.getElementById('rF').innerHTML=f.slice(0,12).map((x,i)=>`<div class="fut f${x}" style="animation-delay:${i*60}ms">${x}L</div>`).join('')+(f.length>12?`<span class="mini">+${f.length-12}</span>`:'');
  const n20=f.filter(x=>x===20).length,n30=f.filter(x=>x===30).length;
  document.getElementById('rFt').textContent=[n30?n30+' × 30 L':'',n20?n20+' × 20 L':''].filter(Boolean).join(' + ')+` = ${tot} L`;
- document.getElementById('rP').textContent=(tot*4.2).toFixed(2).replace('.',',')+' € TTC';
+ document.getElementById('rP').textContent=(tot*4.2).toFixed(2).replace('.',',')+' € TTC';
  const c=[...coul.querySelectorAll('input:checked')].map(x=>x.value);
  document.getElementById('rMsg').textContent=c.length?`Couleurs : ${c.join(' et ')}. ${tot-L>0?`Marge de ${tot-L} L : les fûts non entamés sont repris.`:''}`:'Choisissez une ou deux couleurs.';
  const d=document.getElementById('dt').value,nm=document.getElementById('nm').value;
- const body=`Bonjour,%0A%0AJe souhaiterais emprunter une tireuse.%0A- Date : ${d||'à préciser'}%0A- Invités : ${inv}%0A- Volume estimé : ${L} L (${encodeURIComponent(document.getElementById('rFt').textContent)})%0A- Couleurs : ${encodeURIComponent(c.join(', ')||'à définir')}%0A%0AMerci !%0A${encodeURIComponent(nm)}`;
+ const body=`Bonjour,%0A%0AJe souhaiterais emprunter une tireuse.%0A- Date : ${d?encodeURIComponent(new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})):'à préciser'}%0A- Invités : ${inv}%0A- Volume estimé : ${L} L (${encodeURIComponent(document.getElementById('rFt').textContent)})%0A- Couleurs : ${encodeURIComponent(c.join(', ')||'à définir')}%0A%0AMerci !%0A${encodeURIComponent(nm)}`;
  document.getElementById('rMail').href=`mailto:tireuse@lafarlodoise.fr?subject=Demande%20de%20tireuse&body=${body}`;
 }
 document.getElementById('fTir').addEventListener('input',calc);calc();

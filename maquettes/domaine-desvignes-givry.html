@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Domaine Desvignes — Vigneron à Givry, Côte Chalonnaise | Visite et dégustation</title>
 <meta name="description" content="Domaine familial depuis 1870 à Givry, hameau de Poncey : 11,5 ha de pinot noir et chardonnay, dont 5 ha en Premier cru. Visite et dégustation sur rendez-vous.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,8 +217,8 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
 .flottant.vu{opacity:1;transform:none;pointer-events:auto}
 
 @media (max-width:960px){
-  .nav ul{position:fixed;inset:78px 0 auto 0;background:rgba(33,33,33,.97);flex-direction:column;padding:24px 16px;gap:18px;transform:translateY(-130%);transition:transform .5s var(--ease)}
-  .nav ul.ouvert{transform:none}
+  .nav ul{position:absolute;inset:100% 0 auto 0;background:rgba(33,33,33,.97);flex-direction:column;padding:24px 16px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  .nav ul.ouvert{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn.entete{display:none}
   .duo,.outil{grid-template-columns:1fr}
@@ -239,6 +240,15 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:961px) and (max-width:1023px){
+  .nav ul{position:absolute;inset:100% 0px auto;background:rgba(33, 33, 33, 0.97);flex-direction:column;padding:24px 16px;gap:18px;transform:translateY(-130%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+  .nav ul.ouvert{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn.entete{display:none}
+}
+/* titre : lettres entières (g, p, y, É), sans déplacer le texte */
+.hero h1 span{overflow:visible;clip-path:inset(-.08em -.05em -.08em)}
 </style>
 <script type="application/ld+json">
 {
@@ -254,6 +264,42 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
   "foundingDate":"1870",
   "sameAs":["https://www.facebook.com/DomaineDesvignes.fr/","https://www.instagram.com/domainedesvignesgivry"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -303,9 +349,9 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
   <div class="wrap duo">
     <div class="reveal">
       <div class="titre-sec"><div class="sur" style="color:var(--bordeaux)">Le domaine</div><h2>Une histoire <em>de famille</em></h2></div>
-      <p>Nous sommes en Bourgogne, au cœur de la Côte Chalonnaise, sur la commune de Givry, plus précisément dans le hameau de Poncey. Notre essentiel : que notre travail de vigneron puisse refléter l’authenticité et la typicité des vins de Givry et de chacune de nos parcelles.</p>
+      <p>Nous sommes en Bourgogne, au cœur de la Côte Chalonnaise, sur la commune de Givry, plus précisément dans le hameau de Poncey. Notre essentiel&nbsp;: que notre travail de vigneron puisse refléter l’authenticité et la typicité des vins de Givry et de chacune de nos parcelles.</p>
       <p>Pour de grands vins, il faut de beaux raisins. Cela demande un travail dans nos vignes, consciencieux et exigeant, qui nécessite patience et rigueur, dans le respect de nos sols et de notre environnement. Nos vendanges sont faites à la main et nous trions les raisins pour n’en conserver que le meilleur.</p>
-      <p>En cave, nos choix de vinification et d’élevage s’adaptent à la récolte : à chaque millésime, nous composons avec ce que la nature nous offre.</p>
+      <p>En cave, nos choix de vinification et d’élevage s’adaptent à la récolte&nbsp;: à chaque millésime, nous composons avec ce que la nature nous offre.</p>
     </div>
     <div class="cadre reveal"><img class="para" src="https://domainedesvignesgivry.fr/wp-content/uploads/2023/02/DESIVGNES-IMAGE-VIGNES-01.jpg" alt="Les vignes du domaine à Givry" loading="lazy"></div>
   </div>
@@ -321,7 +367,7 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
     <div class="terroir reveal">
       <div><b>240 – 280 m</b><small>Altitude des coteaux</small></div>
       <div><b>Est · Sud-est · Sud</b><small>Expositions</small></div>
-      <div><b>≈ 300 ha</b><small>Appellation Givry</small></div>
+      <div><b>≈ 300&nbsp;ha</b><small>Appellation Givry</small></div>
     </div>
     <div class="sols reveal"><span>Sols bruns</span><span>Caillouteux</span><span>Argilo-calcaires</span><span>Marno-calcaires</span></div>
   </div>
@@ -331,7 +377,7 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
   <div class="wrap duo">
     <div>
       <div class="titre-sec reveal"><div class="sur" style="color:var(--bordeaux)">L'histoire du domaine</div><h2>De pères <em>en fils</em></h2></div>
-      <p class="reveal" style="color:var(--gris);margin-bottom:34px">Voilà un nom prédestiné à la viticulture ! Notre domaine se transmet de père en fils depuis 1870, soit 5 générations de Desvignes.</p>
+      <p class="reveal" style="color:var(--gris);margin-bottom:34px">Voilà un nom prédestiné à la viticulture&nbsp;! Notre domaine se transmet de père en fils depuis 1870, soit 5 générations de Desvignes.</p>
       <div class="frise" id="frise">
         <div class="prog" id="prog"></div>
         <div class="etape"><b>1870</b><p>Le domaine commence à se transmettre de père en fils.</p></div>
@@ -351,7 +397,7 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
 <section class="cuvees" id="cuvees">
   <div class="wrap">
     <div class="titre-sec reveal"><div class="sur">Appellations</div><h2 style="color:#fff">Nos vins, <em>nos millésimes</em></h2>
-      <p>Nos rouges sont issus uniquement de pinot noir et nos blancs, du chardonnay. Touchez une bouteille pour ouvrir sa fiche, ou le « + » pour l’ajouter à votre dégustation.</p></div>
+      <p>Nos rouges sont issus uniquement de pinot noir et nos blancs, du chardonnay. Touchez une bouteille pour ouvrir sa fiche, ou le «&nbsp;+&nbsp;» pour l’ajouter à votre dégustation.</p></div>
     <div class="filtres" role="group" aria-label="Filtrer les cuvées">
       <button class="on" data-f="tout">Toutes</button>
       <button data-f="rouge">Rouges</button>
@@ -371,8 +417,8 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
 
 <section class="visite" id="visite">
   <div class="wrap">
-    <div class="titre-sec reveal"><div class="sur" style="color:var(--bordeaux)">Passez-nous voir !</div><h2>Préparer votre <em>visite-dégustation</em></h2>
-      <p style="color:var(--gris);max-width:680px;margin-top:14px">Nous vous proposons une balade commentée au domaine : les vignes, le chai et la dégustation de nos vins. Visite uniquement sur rendez-vous : composez votre demande, le domaine vous recontacte pour confirmer le créneau.</p></div>
+    <div class="titre-sec reveal"><div class="sur" style="color:var(--bordeaux)">Passez-nous voir&nbsp;!</div><h2>Préparer votre <em>visite-dégustation</em></h2>
+      <p style="color:var(--gris);max-width:680px;margin-top:14px">Nous vous proposons une balade commentée au domaine&nbsp;: les vignes, le chai et la dégustation de nos vins. Visite uniquement sur rendez-vous&nbsp;: composez votre demande, le domaine vous recontacte pour confirmer le créneau.</p></div>
 
     <div class="outil reveal">
       <div class="gauche">
@@ -419,7 +465,7 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
         <div class="verres" id="verres" aria-hidden="true"></div>
         <div class="alerte" id="alerte" role="status" aria-live="polite"></div>
         <button class="btn plein" id="envoyer" type="button">Envoyer ma demande</button>
-        <a class="btn" href="tel:+33635549108">Appeler Gautier · 06 35 54 91 08</a>
+        <a class="btn" href="tel:+33635549108">Appeler Gautier · 06&nbsp;35&nbsp;54&nbsp;91&nbsp;08</a>
         <p class="note">La demande s’ouvre dans votre messagerie, adressée à contact@domainedesvignesgivry.fr. Rien n’est confirmé tant que le domaine ne vous a pas répondu.</p>
       </div>
     </div>
@@ -428,7 +474,7 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
 
 <section class="citation">
   <div class="wrap">
-    <blockquote class="reveal">« A l’heure où la rosée au soleil s’évapore,<br>Tous les volets fermés s’ouvraient à la chaleur,<br>Pour y laisser entrer, avec la tiède aurore,<br>Les nocturnes parfums de nos vignes en fleur… »<cite>Alphonse de Lamartine</cite></blockquote>
+    <blockquote class="reveal">«&nbsp;A l’heure où la rosée au soleil s’évapore,<br>Tous les volets fermés s’ouvraient à la chaleur,<br>Pour y laisser entrer, avec la tiède aurore,<br>Les nocturnes parfums de nos vignes en fleur…&nbsp;»<cite>Alphonse de Lamartine</cite></blockquote>
   </div>
 </section>
 
@@ -437,8 +483,8 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
     <div class="titre-sec reveal"><div class="sur" style="color:var(--bordeaux)">Coordonnées</div><h2>Domaine Desvignes <em>à Givry</em></h2></div>
     <div class="grille">
       <div class="carte reveal"><small>Adresse</small><p>Hameau de Poncey<br>D 170, 36 rue de Jambles<br>71640 Givry</p><p><a href="https://www.google.com/maps/search/?api=1&query=36+rue+de+Jambles+71640+Givry" target="_blank" rel="noopener">Itinéraire</a></p></div>
-      <div class="carte reveal"><small>Téléphone</small><p>Gautier Desvignes<br><a href="tel:+33635549108">06 35 54 91 08</a></p><p>Domaine<br><a href="tel:+33385445123">03 85 44 51 23</a></p></div>
-      <div class="carte reveal"><small>E-mail</small><p><a href="mailto:contact@domainedesvignesgivry.fr">contact@domainedesvignesgivry.fr</a></p><p style="font-size:14px;color:var(--gris)">Visite du domaine uniquement sur rendez-vous.</p></div>
+      <div class="carte reveal"><small>Téléphone</small><p>Gautier Desvignes<br><a href="tel:+33635549108">06&nbsp;35&nbsp;54&nbsp;91&nbsp;08</a></p><p>Domaine<br><a href="tel:+33385445123">03&nbsp;85&nbsp;44&nbsp;51&nbsp;23</a></p></div>
+      <div class="carte reveal"><small>E-mail</small><p><a href="mailto:contact@domainedesvignesgivry.fr">contact@<wbr>domainedesvignesgivry.fr</a></p><p style="font-size:14px;color:var(--gris)">Visite du domaine uniquement sur rendez-vous.</p></div>
     </div>
   </div>
 </section>
@@ -449,7 +495,7 @@ footer .mention{border-top:1px solid #3a3a3a;padding-top:22px;font-size:12px;col
       <img src="https://domainedesvignesgivry.fr/wp-content/uploads/2020/12/DESVIGNES-LOGO-BLANC.svg" alt="Domaine Desvignes">
       <div class="reseaux"><a href="https://www.facebook.com/DomaineDesvignes.fr/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/domainedesvignesgivry" target="_blank" rel="noopener">Instagram</a></div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée à partir du site actuel du Domaine Desvignes : textes, fiches techniques des cuvées, coordonnées, logo et photographies sont ceux publiés par le domaine (aucune photo d’illustration extérieure). Couleurs et polices reprises de la charte du site actuel, ajustables. Le formulaire de visite est fonctionnel en démonstration (il prépare un e-mail) ; aucun prix n’est affiché. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.<br>© Domaine Desvignes — Hameau de Poncey, 71640 Givry</p>
+    <p class="mention">Maquette de démonstration réalisée à partir du site actuel du Domaine Desvignes&nbsp;: textes, fiches techniques des cuvées, coordonnées, logo et photographies sont ceux publiés par le domaine (aucune photo d’illustration extérieure). Couleurs et polices reprises de la charte du site actuel, ajustables. Le formulaire de visite est fonctionnel en démonstration (il prépare un e-mail)&nbsp;; aucun prix n’est affiché. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.<br>© Domaine Desvignes — Hameau de Poncey, 71640 Givry</p>
   </div>
 </footer>
 

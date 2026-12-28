@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>GAEC de Bécajat — Fromages et yaourts de chèvre à la ferme | Saint-Forgeux-Lespinasse</title>
 <meta name="description" content="Fromages et yaourts de chèvre fermiers vendus directement à la ferme de Bécajat, à Saint-Forgeux-Lespinasse, dans le Roannais. Préparez votre passage en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,8 +80,8 @@ nav a:hover::after{transform:scaleX(1)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:2px;width:24px;background:var(--encre);margin:5px auto;transition:.3s}
 @media(max-width:860px){
-  nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--lait);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);transition:transform .4s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)}
-  nav ul.open{transform:none}
+  nav ul{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--lait);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:0 20px 30px rgba(0,0,0,.08)}
+  nav ul.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -230,7 +231,50 @@ footer a{color:#e7e9de}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.route{stroke-dashoffset:0}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:861px) and (max-width:1023px){
+  nav ul{position:fixed;inset:72px 0px auto;flex-direction:column;background:var(--lait);padding:1.5rem 16px;gap:1rem;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:rgba(0, 0, 0, 0.08) 0px 20px 30px}
+  nav ul.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
@@ -250,7 +294,7 @@ footer a{color:#e7e9de}
         <li><a href="#acces">Nous trouver</a></li>
       </ul>
     </nav>
-    <a class="btn" href="tel:+33632338509">06 32 33 85 09</a>
+    <a class="btn" href="tel:+33632338509">06&nbsp;32&nbsp;33&nbsp;85&nbsp;09</a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -311,7 +355,7 @@ footer a{color:#e7e9de}
         </div>
       </article>
     </div>
-    <p class="note rv">Variétés, affinages et tarifs à compléter par le GAEC : la maquette n'affiche que ce qui est publié aujourd'hui sur la ferme.</p>
+    <p class="note rv">Variétés, affinages et tarifs à compléter par le GAEC&nbsp;: la maquette n'affiche que ce qui est publié aujourd'hui sur la ferme.</p>
   </div>
 </section>
 
@@ -342,7 +386,7 @@ footer a{color:#e7e9de}
     <div class="s-head rv">
       <span class="eyebrow">Préparer ma venue</span>
       <h2>Prévenez la ferme avant de passer</h2>
-      <p>Choisissez vos produits et le jour de votre passage : le message est prêt, il ne reste qu'à l'envoyer par SMS ou par mail. Vous pouvez aussi l'ajouter à votre agenda.</p>
+      <p>Choisissez vos produits et le jour de votre passage&nbsp;: le message est prêt, il ne reste qu'à l'envoyer par SMS ou par mail. Vous pouvez aussi l'ajouter à votre agenda.</p>
     </div>
     <div class="tool">
       <div class="panel rv">
@@ -380,7 +424,7 @@ footer a{color:#e7e9de}
           <a class="btn ghost" id="mail" href="mailto:lysiane.millet@sfr.fr">Envoyer par mail</a>
           <button class="btn ghost" id="ics" type="button">Ajouter à mon agenda</button>
         </div>
-        <small>La ferme confirme la disponibilité : la production varie selon la saison et la lactation des chèvres.</small>
+        <small>La ferme confirme la disponibilité&nbsp;: la production varie selon la saison et la lactation des chèvres.</small>
       </aside>
     </div>
   </div>
@@ -406,7 +450,7 @@ footer a{color:#e7e9de}
       <h2>Venir à la ferme</h2>
       <div class="coord">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Adresse</b>2620 route de Lespinasse, Bécajat<br>42640 Saint-Forgeux-Lespinasse</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Téléphone</b><a href="tel:+33632338509">06 32 33 85 09</a></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Téléphone</b><a href="tel:+33632338509">06&nbsp;32&nbsp;33&nbsp;85&nbsp;09</a></span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>Mail</b><a href="mailto:lysiane.millet@sfr.fr">lysiane.millet@sfr.fr</a></span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Vente à la ferme</b>Tous les jours — horaires à préciser</span></div>
       </div>
@@ -428,11 +472,11 @@ footer a{color:#e7e9de}
   <div class="wrap">
     <div class="cols">
       <div><b>GAEC de Bécajat</b>Fromages et yaourts de chèvre — vente directe à la ferme.<br>2620 route de Lespinasse, Bécajat, 42640 Saint-Forgeux-Lespinasse</div>
-      <div><b>Contact</b><a href="tel:+33632338509">06 32 33 85 09</a><br><a href="mailto:lysiane.millet@sfr.fr">lysiane.millet@sfr.fr</a></div>
+      <div><b>Contact</b><a href="tel:+33632338509">06&nbsp;32&nbsp;33&nbsp;85&nbsp;09</a><br><a href="mailto:lysiane.millet@sfr.fr">lysiane.millet@sfr.fr</a></div>
       <div><b>Plan</b><a href="#produits">Nos produits</a><br><a href="#ferme">La ferme</a><br><a href="#venue">Préparer ma venue</a><br><a href="#acces">Nous trouver</a></div>
     </div>
     <div class="legal">
-      Maquette de démonstration réalisée sans commande, à titre de proposition. Informations reprises des sources publiques (guide des producteurs de Roannais Agglomération, registre des entreprises). Le GAEC n'ayant pas d'identité visuelle publiée, les couleurs et le logo sont des propositions, ajustables. Toutes les photos sont des photos d'illustration (Unsplash) : photos de la ferme, du troupeau et des produits à fournir par le client. Variétés, tarifs et horaires précis à compléter.
+      Maquette de démonstration réalisée sans commande, à titre de proposition. Informations reprises des sources publiques (guide des producteurs de Roannais Agglomération, registre des entreprises). Le GAEC n'ayant pas d'identité visuelle publiée, les couleurs et le logo sont des propositions, ajustables. Toutes les photos sont des photos d'illustration (Unsplash)&nbsp;: photos de la ferme, du troupeau et des produits à fournir par le client. Variétés, tarifs et horaires précis à compléter.
     </div>
   </div>
 </footer>

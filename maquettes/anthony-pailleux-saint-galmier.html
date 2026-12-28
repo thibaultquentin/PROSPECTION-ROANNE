@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Anthony Pailleux — Chocolatier à Saint-Galmier | Ballotins, glaces</title>
 <meta name="description" content="Maître Artisan chocolatier à Saint-Galmier depuis 2012 : bonbons chocolats, bouteilles Badoit en chocolat, tablettes pure plantation, confiseries et glaces maison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,8 +69,8 @@ section[id]{scroll-margin-top:70px}
 .menu a.actif{color:var(--bleu-clair)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
 @media(max-width:980px){
-  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100vh;background:rgba(10,10,10,.97);transform:translateY(-100%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-  .menu.ouvert{transform:none}
+  .menu{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;align-items:center;justify-content:center;gap:22px;height:100vh;background:rgba(10,10,10,.97);transform:translateY(-100%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
+  .menu.ouvert{transform:none;visibility:visible;transition-delay:0s}
   .menu a{font-size:1.2rem}
   .burger{display:block;position:relative;z-index:60}
   .nav .btn{display:none}
@@ -293,6 +294,11 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
 @media(max-width:700px){.flottant{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .mot{opacity:1;transform:none}}
+.nav>.btn{white-space:nowrap;padding:12px 18px;font-size:.8rem}
+/* lisibilité : le fond sombre monte aussi haut que le texte */
+.hist-photo figcaption{padding-top:52px;background:linear-gradient(transparent,rgba(0,0,0,.6) 45px,rgba(0,0,0,.86))}
+/* rangées : le libellé et la valeur ne se touchent plus, une valeur sur deux lignes reste alignée à droite */
+#horaires li{gap:4px 16px}#horaires li>span:first-child{white-space:nowrap}#horaires li>span:last-child{text-align:right}
 </style>
 <script type="application/ld+json">
 {
@@ -318,6 +324,42 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
   ],
   "sameAs":["https://www.facebook.com/chocolatieranthonypailleux","https://www.instagram.com/pailleuxanthony"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -348,11 +390,11 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
   <div class="hero-fond" id="heroFond"></div>
   <div class="hero-in wrap">
     <div class="logo-rond rv vu"><img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/logo.png" alt="AP Maître Chocolatier — Anthony Pailleux"></div>
-    <h1 id="baseline">À travers mes chocolats, mon seul désir est de vous offrir : <em>découverte, plaisir et émotion</em></h1>
+    <h1 id="baseline">À travers mes chocolats, mon seul désir est de vous offrir&nbsp;: <em>découverte, plaisir et émotion</em></h1>
     <p class="lieu">Chocolatier, confiseur et glacier · 5 bis place de la Devise, Saint-Galmier</p>
     <div class="ctas">
-      <a class="btn btn-bleu" href="#ballotin">Composer mon ballotin de Noël</a>
-      <a class="btn btn-ligne" href="tel:+33477358883">04 77 35 88 83</a>
+      <a class="btn btn-bleu" href="#ballotin">Composer mon ballotin</a>
+      <a class="btn btn-ligne" href="tel:+33477358883">04&nbsp;77&nbsp;35&nbsp;88&nbsp;83</a>
     </div>
   </div>
   <div class="defile">Découvrir<i></i></div>
@@ -373,7 +415,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
         <span class="date">15/11/2026</span>
         <h3>La magie de Noël commence avec nos calendriers de l'Avent</h3>
         <p>La magie de Noël s'invite à Saint-Galmier avec les calendriers de l'Avent de Maître Chocolatier Anthony Pailleux. Que vous soyez un enfant émerveillé ou un adulte en quête de douceurs, nos calendriers vous réservent une surprise gourmande chaque jour jusqu'à Noël.</p>
-        <p style="margin-top:18px"><a class="btn btn-bleu" href="#ballotin">Préparer ma commande de fêtes</a></p>
+        <p style="margin-top:18px"><a class="btn btn-bleu" href="#ballotin">Préparer ma commande</a></p>
       </div>
     </article>
   </div>
@@ -403,7 +445,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
   <div class="wrap forts">
     <div class="fort rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><b>Savoir-faire artisanal</b></div>
     <div class="fort rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Implantation locale</b></div>
-    <div class="fort rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>25 ans d'expérience</b></div>
+    <div class="fort rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>25&nbsp;ans d'expérience</b></div>
   </div>
 </section>
 
@@ -416,13 +458,13 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
     <div>
       <p class="eyebrow rv">Notre histoire</p>
       <h2 class="rv d1" style="font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;margin:10px 0 30px">Un rêve devenu chocolaterie</h2>
-      <p class="citation rv d1">« Fils de restaurateur, bercé depuis mon enfance dans l'univers des desserts et de la gourmandise, c'est tout naturellement que j'entreprends des études de pâtisserie. »</p>
+      <p class="citation rv d1">«&nbsp;Fils de restaurateur, bercé depuis mon enfance dans l'univers des desserts et de la gourmandise, c'est tout naturellement que j'entreprends des études de pâtisserie.&nbsp;»</p>
       <ol class="frise" id="frise">
         <span class="remplissage" id="remplissage"></span>
         <li class="rv"><span class="k">L'enfance</span><h4>Une famille de restaurateurs à Saint-Galmier</h4><p>Une immersion qui transmet la passion du goût et du travail bien fait.</p></li>
         <li class="rv"><span class="k">La formation</span><h4>Des études de pâtisserie</h4><p>Les bases d'un métier d'exigence, de précision et de gourmandise.</p></li>
         <li class="rv"><span class="k">L'expérience</span><h4>Nouvelle-Zélande, puis Metz</h4><p>Une expérience à l'étranger, puis responsable chocolatier aux côtés d'un MOF chocolatier à Metz.</p></li>
-        <li class="rv"><span class="k">2012</span><h4>L'ouverture de la chocolaterie</h4><p>« Je réalise mon rêve en 2012 en ouvrant ma propre chocolaterie à Saint-Galmier. »</p></li>
+        <li class="rv"><span class="k">2012</span><h4>L'ouverture de la chocolaterie</h4><p>«&nbsp;Je réalise mon rêve en 2012 en ouvrant ma propre chocolaterie à Saint-Galmier.&nbsp;»</p></li>
         <li class="rv"><span class="k">Aujourd'hui</span><h4>Le titre de Maître Artisan</h4><p>Des chocolats de saison, des circuits courts privilégiés, et un métier exercé avec passion.</p></li>
       </ol>
     </div>
@@ -438,7 +480,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
     </div>
     <div class="cartes">
       <a class="carte rv" href="#ballotin"><span class="n">01</span><img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/styles/type_de_contenu/public/2025-09/Bouteille%20de%20badoit%20en%20chocolat.jpg.webp?itok=B1YchL2u" alt="Bouteilles Badoit en chocolat"><div><h3>Spécialités</h3><p>La célèbre bouteille Badoit en chocolat — noir, lait, blanc ou vert — garnie de chocolats assortis.</p></div></a>
-      <a class="carte rv d1" href="#ballotin"><span class="n">02</span><img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/inline-images/img-1-bonbons-chocolats.jpg" alt="Bonbons chocolats en vitrine"><div><h3>Bonbons chocolats</h3><p>Pralinés, ganaches, créations de saison : en ballotin, en bocal ou à la pièce.</p></div></a>
+      <a class="carte rv d1" href="#ballotin"><span class="n">02</span><img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/inline-images/img-1-bonbons-chocolats.jpg" alt="Bonbons chocolats en vitrine"><div><h3>Bonbons chocolats</h3><p>Pralinés, ganaches, créations de saison&nbsp;: en ballotin, en bocal ou à la pièce.</p></div></a>
       <a class="carte rv d2" href="#galerie"><span class="n">03</span><img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/inline-images/img-1-petits-plaisirs.jpg" alt="Confiseries en boutique"><div><h3>Confiseries &amp; petits plaisirs</h3><p>Pâtes de fruits, nougats, guimauves maison, caramels, pavés baldomériens…</p></div></a>
       <a class="carte rv d3" href="#tablettes"><span class="n">04</span><img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/styles/type_de_contenu/public/2025-09/IMG_20250801_143848_1_2_preview_rev_1.jpeg.webp?itok=G1dJRV0g" alt="Tablette de chocolat Saint-Galmier"><div><h3>Tablettes de chocolat</h3><p>Des tablettes pure plantation, du Venezuela à la Papouasie-Nouvelle-Guinée.</p></div></a>
     </div>
@@ -449,7 +491,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
 <section class="atelier" id="ballotin">
   <div class="wrap">
     <div class="titre-sec">
-      <p class="eyebrow rv">Nouveau · Commande de fêtes</p>
+      <p class="eyebrow rv">Nouveau · Votre commande</p>
       <h2 class="rv d1">Composez votre ballotin, on le prépare pour vous</h2>
       <p class="rv d2">Parcourez la carte des bonbons, choisissez vos préférés, le format et le jour de retrait en boutique. Votre demande part directement à la chocolaterie, qui vous confirme la préparation.</p>
       <div class="sep"></div>
@@ -461,8 +503,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
           <button class="puce" data-f="ganache">Ganaches</button>
           <button class="puce" data-f="praline">Pralinés &amp; nougatine</button>
           <button class="puce" data-f="amande">Pâte d'amande</button>
-          <button class="puce" data-f="noir">Enrobage noir 70 %</button>
-          <button class="puce" data-f="lait">Enrobage lait 40 %</button>
+          <button class="puce" data-f="noir">Enrobage noir 70&nbsp;%</button>
+          <button class="puce" data-f="lait">Enrobage lait 40&nbsp;%</button>
         </div>
         <div class="bonbons" id="bonbons"></div>
       </div>
@@ -475,7 +517,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
           <div class="formats" id="formats">
             <button data-v="Petit ballotin (env. 100 g)" class="on">Petit ballotin<br><small>env. 100 g</small></button>
             <button data-v="Format intermédiaire (à préciser)">Format<br><small>intermédiaire</small></button>
-            <button data-v="Grand coffret (1 kg)">Grand coffret<br><small>1 kg</small></button>
+            <button data-v="Grand coffret (1 kg)">Grand coffret<br><small>1&nbsp;kg</small></button>
           </div>
         </div>
         <div class="champ">
@@ -500,7 +542,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
           <button class="btn btn-bleu" id="envoyer">Envoyer ma demande</button>
           <button class="btn btn-ligne" id="agenda">Ajouter le retrait à mon agenda</button>
         </div>
-        <p class="note">Les jours et créneaux proposés suivent les horaires de la boutique (fermée le mardi, dimanche matin uniquement). Demande sans engagement ni paiement en ligne : la chocolaterie confirme par téléphone ou par mail.</p>
+        <p class="note">Les jours et créneaux proposés suivent les horaires de la boutique (fermée le mardi, dimanche matin uniquement). Demande sans engagement ni paiement en ligne&nbsp;: la chocolaterie confirme par téléphone ou par mail.</p>
       </aside>
     </div>
   </div>
@@ -519,7 +561,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
       <button class="puce on" data-t="tous">Toutes les origines</button>
       <button class="puce" data-t="noir">Chocolat noir</button>
       <button class="puce" data-t="lait">Chocolat au lait</button>
-      <button class="puce" data-t="fort">73 % et plus</button>
+      <button class="puce" data-t="fort">73&nbsp;% et plus</button>
     </div>
     <div class="monde">
       <div class="carte-monde rv" id="carteMonde">
@@ -585,12 +627,12 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
       <div class="info rv d1">
         <h3>Chocolatier à Saint-Galmier</h3>
         <p>5 bis place de la Devise<br>42330 Saint-Galmier</p>
-        <p style="margin-top:12px"><a href="tel:+33477358883">04 77 35 88 83</a><br><a href="mailto:chocolaterieap@gmail.com">chocolaterieap@gmail.com</a></p>
+        <p style="margin-top:12px"><a href="tel:+33477358883">04&nbsp;77&nbsp;35&nbsp;88&nbsp;83</a><br><a href="mailto:chocolaterieap@gmail.com">chocolaterieap@gmail.com</a></p>
         <p style="margin-top:12px"><a href="https://maps.app.goo.gl/W3LBjs57DZFb3GSf7" target="_blank" rel="noopener">Itinéraire Google Maps →</a></p>
       </div>
       <div class="info rv d2">
         <h3>Nos secteurs</h3>
-        <p>Notre chocolaterie est située à Saint-Galmier ; nous accueillons aussi les gourmands des villes environnantes.</p>
+        <p>Notre chocolaterie est située à Saint-Galmier&nbsp;; nous accueillons aussi les gourmands des villes environnantes.</p>
         <div class="zones"><span>Saint-Galmier</span><span>Veauche</span><span>Chazelles-sur-Lyon</span><span>Andrézieux-Bouthéon</span></div>
         <p style="margin-top:16px"><a href="https://www.facebook.com/chocolatieranthonypailleux" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/pailleuxanthony" target="_blank" rel="noopener">Instagram</a></p>
       </div>
@@ -601,7 +643,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
 <section class="final">
   <div class="wrap">
     <p class="eyebrow rv">Pour offrir ou se faire plaisir</p>
-    <h2 class="rv d1">Votre ballotin de fêtes, prêt à emporter le jour choisi.</h2>
+    <h2 class="rv d1">Votre ballotin, prêt à emporter le jour choisi.</h2>
     <div class="ctas rv d2">
       <a class="btn btn-bleu" href="#ballotin">Composer mon ballotin</a>
       <a class="btn btn-ligne" href="tel:+33477358883">Appeler la boutique</a>
@@ -619,9 +661,9 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:44px 0 30px;font-size:
         <img src="https://www.chocolatier-anthony-pailleux.com/sites/7774cw0725/files/logo-bottom.png" alt="AP">
         <div><b style="color:#fff;font-family:var(--f-titre);font-weight:600">Anthony Pailleux, Maître Chocolatier</b><br>Chocolatier à Saint-Galmier</div>
       </div>
-      <div>5 bis place de la Devise, 42330 Saint-Galmier<br>04 77 35 88 83 · chocolaterieap@gmail.com</div>
+      <div>5 bis place de la Devise, 42330 Saint-Galmier<br>04&nbsp;77&nbsp;35&nbsp;88&nbsp;83 · chocolaterieap@gmail.com</div>
     </div>
-    <p class="mention">Maquette de démonstration non contractuelle, réalisée pour présenter une proposition de refonte du site de la chocolaterie. Textes, recettes des bonbons, origines des tablettes, parfums de glaces, horaires et coordonnées repris du site actuel et de la fiche de la commune de Saint-Galmier. Toutes les photos sont celles publiées par la chocolaterie sur son site actuel (aucune photo d'illustration). Les couleurs (noir et bleu du logo) et les polices (Playfair Display, Poppins) reprennent celles du site actuel. Le module de commande est une démonstration : aucune demande n'est réellement transmise tant que le site n'est pas mis en ligne, et les formats de ballotin restent à valider avec la chocolaterie.</p>
+    <p class="mention">Maquette de démonstration non contractuelle, réalisée pour présenter une proposition de refonte du site de la chocolaterie. Textes, recettes des bonbons, origines des tablettes, parfums de glaces, horaires et coordonnées repris du site actuel et de la fiche de la commune de Saint-Galmier. Toutes les photos sont celles publiées par la chocolaterie sur son site actuel (aucune photo d'illustration). Les couleurs (noir et bleu du logo) et les polices (Playfair Display, Poppins) reprennent celles du site actuel. Le module de commande est une démonstration&nbsp;: aucune demande n'est réellement transmise tant que le site n'est pas mis en ligne, et les formats de ballotin restent à valider avec la chocolaterie.</p>
   </div>
 </footer>
 
@@ -652,20 +694,20 @@ addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)fond.style.trans
 
 /* ---------- Carte des bonbons (reprise de la carte publiée par la chocolaterie) ---------- */
 const BONBONS=[
- {n:"Theisse",d:"Ganache tendre au thé de Casa Blanca, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#3b5bd6"},
- {n:"Fraîcheur",d:"Ganache menthe fraîche, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#3fa36b"},
- {n:"Automne",d:"Ganache marron, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"rond",c:"#8a5a3a"},
- {n:"Corsica",d:"Pâte d'amande clémentine de Corse, enrobée de chocolat noir 70 %",t:"amande",e:"noir",f:"barre",c:"#e08a2c"},
- {n:"Tendresse",d:"Praliné pistache, gelée de cassis, enrobé chocolat noir 70 %",t:"praline",e:"noir",f:"bulles",c:"#7aa35a"},
- {n:"Cacaoyer",d:"Nougatine fèves de cacao, praliné amande, enrobé chocolat noir 70 %",t:"praline",e:"noir",f:"eclats",c:"#6b4a33"},
- {n:"Cracoeur",d:"Praliné feuilletine, enrobé chocolat au lait 40 % ou chocolat noir 70 %",t:"praline",e:"lait noir",f:"carre",c:"#c0705a"},
- {n:"Amitié",d:"Ganache caramel, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#c9893a"},
- {n:"Canacel",d:"Ganache cannelle, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"stries",c:"#9a5b34"},
- {n:"Épure",d:"Ganache chocolat noir, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#444"},
- {n:"Alliance",d:"Praliné amande, note cacaotée, enrobé de chocolat noir 70 %",t:"praline",e:"noir",f:"barre",c:"#b0413a"},
- {n:"Passionnée",d:"Ganache fruit de la passion, enrobée chocolat au lait 40 %",t:"ganache",e:"lait",f:"barre",c:"#e0b23a"},
- {n:"Tonka",d:"Ganache fève de tonka, enrobée chocolat au lait 40 %",t:"ganache",e:"lait",f:"barre",c:"#a4744c"},
- {n:"Tokyo",d:"Ganache au sésame noir, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#222"}
+ {n:"Theisse",d:"Ganache tendre au thé de Casa Blanca, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#3b5bd6"},
+ {n:"Fraîcheur",d:"Ganache menthe fraîche, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#3fa36b"},
+ {n:"Automne",d:"Ganache marron, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"rond",c:"#8a5a3a"},
+ {n:"Corsica",d:"Pâte d'amande clémentine de Corse, enrobée de chocolat noir 70 %",t:"amande",e:"noir",f:"barre",c:"#e08a2c"},
+ {n:"Tendresse",d:"Praliné pistache, gelée de cassis, enrobé chocolat noir 70 %",t:"praline",e:"noir",f:"bulles",c:"#7aa35a"},
+ {n:"Cacaoyer",d:"Nougatine fèves de cacao, praliné amande, enrobé chocolat noir 70 %",t:"praline",e:"noir",f:"eclats",c:"#6b4a33"},
+ {n:"Cracoeur",d:"Praliné feuilletine, enrobé chocolat au lait 40 % ou chocolat noir 70 %",t:"praline",e:"lait noir",f:"carre",c:"#c0705a"},
+ {n:"Amitié",d:"Ganache caramel, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#c9893a"},
+ {n:"Canacel",d:"Ganache cannelle, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"stries",c:"#9a5b34"},
+ {n:"Épure",d:"Ganache chocolat noir, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#444"},
+ {n:"Alliance",d:"Praliné amande, note cacaotée, enrobé de chocolat noir 70 %",t:"praline",e:"noir",f:"barre",c:"#b0413a"},
+ {n:"Passionnée",d:"Ganache fruit de la passion, enrobée chocolat au lait 40 %",t:"ganache",e:"lait",f:"barre",c:"#e0b23a"},
+ {n:"Tonka",d:"Ganache fève de tonka, enrobée chocolat au lait 40 %",t:"ganache",e:"lait",f:"barre",c:"#a4744c"},
+ {n:"Tokyo",d:"Ganache au sésame noir, enrobée chocolat noir 70 %",t:"ganache",e:"noir",f:"barre",c:"#222"}
 ];
 function forme(b){const base=b.e==='lait'?'#7a4b2c':'#2b1a12',hi=b.e==='lait'?'#9a6440':'#432a1d';
  let deco='';
@@ -733,11 +775,11 @@ const TAB=[
  {nom:"Madong",p:70,t:"noir",pays:"Papouasie-Nouvelle-Guinée",x:84.9,y:60.6,d:"Un chocolat surprenant, presque animal, issu de terres volcaniques. Des saveurs d'herbes coupées et de cuir se combinent à des volutes de cigare.",n:["herbe coupée","cuir","cigare"],aussi:"Série limitée Orawa 70 % : puissant et persistant, notes fraîches et acidulées."}
 ];
 const carteM=document.getElementById('carteMonde'),fiche=document.getElementById('fiche');
-TAB.forEach((t,i)=>{const b=document.createElement('button');b.className='pin';b.style.left=t.x+'%';b.style.top=t.y+'%';b.setAttribute('aria-label',t.nom+' – '+t.pays);b.title=t.nom+' '+t.p+' %';b.onclick=()=>montre(i);carteM.appendChild(b)});
+TAB.forEach((t,i)=>{const b=document.createElement('button');b.className='pin';b.style.left=t.x+'%';b.style.top=t.y+'%';b.setAttribute('aria-label',t.nom+' – '+t.pays);b.title=t.nom+' '+t.p+' %';b.onclick=()=>montre(i);carteM.appendChild(b)});
 function montre(i){const t=TAB[i];document.querySelectorAll('.pin').forEach((p,k)=>p.classList.toggle('on',k===i));
- fiche.innerHTML=`<div class="fiche-anim"><span class="pays">${t.pays}</span><h3>${t.nom} ${t.p} %${t.bio?' <small style="font-size:.9rem;color:#7fd39a">BIO</small>':''}</h3>
- <span style="font-size:.85rem;color:#bbb">Chocolat ${t.t==='lait'?'au lait':'noir'} · ${t.p} % minimum</span>
- <div class="pct"><div class="jauge"><i id="jg"></i></div><b style="color:#fff">${t.p} %</b></div>
+ fiche.innerHTML=`<div class="fiche-anim"><span class="pays">${t.pays}</span><h3>${t.nom} ${t.p} %${t.bio?' <small style="font-size:.9rem;color:#7fd39a">BIO</small>':''}</h3>
+ <span style="font-size:.85rem;color:#bbb">Chocolat ${t.t==='lait'?'au lait':'noir'} · ${t.p} % minimum</span>
+ <div class="pct"><div class="jauge"><i id="jg"></i></div><b style="color:#fff">${t.p} %</b></div>
  <p class="desc">${t.d}</p>${t.aussi?`<p class="desc" style="margin-top:10px;color:var(--bleu-clair)">${t.aussi}</p>`:''}
  <div class="notes">${t.n.map(x=>`<span>${x}</span>`).join('')}</div>
  <div class="liste-tab">${TAB.map((u,k)=>`<button class="${k===i?'on':''}" data-k="${k}">${u.nom}</button>`).join('')}</div></div>`;
@@ -759,7 +801,7 @@ document.getElementById('filtresGlace').onclick=e=>{const b=e.target.closest('.p
 
 /* ---------- Horaires + ouvert maintenant ---------- */
 const hz=document.getElementById('horaires');const auj=new Date().getDay();
-[1,2,3,4,5,6,0].forEach(j=>{const pl=HOR[j];hz.insertAdjacentHTML('beforeend',`<li class="${j===auj?'auj':''}"><span>${JOURS[j]}</span><span>${pl.length?pl.map(p=>p.join(' – ').replace(/:/g,'h')).join(' / '):'Fermé'}</span></li>`)});
+[1,2,3,4,5,6,0].forEach(j=>{const pl=HOR[j];hz.insertAdjacentHTML('beforeend',`<li class="${j===auj?'auj':''}"><span>${JOURS[j]}</span><span>${pl.length?pl.map(p=>p.join('\u00a0–\u2060\u00a0').replace(/:/g,'h')).join(' / '):'Fermé'}</span></li>`)});
 (function(){const n=new Date(),m=n.getHours()*60+n.getMinutes();const o=HOR[n.getDay()].some(([a,b])=>{const[x,y]=a.split(':').map(Number),[X,Y]=b.split(':').map(Number);return m>=x*60+y&&m<X*60+Y});
  const e=document.getElementById('etat');e.classList.toggle('ouvert',o);e.querySelector('span').textContent=o?'Ouvert en ce moment':'Fermé en ce moment'})();
 </script>

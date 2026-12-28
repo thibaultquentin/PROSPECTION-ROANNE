@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Le Verger du Forez — Fruits et miels bio à Boën-sur-Lignon | Paniers en Forez</title>
 <meta name="description" content="Fruits rouges, pommes et miels bio cultivés à Boën-sur-Lignon : confitures, sirops, sorbets et paniers à retirer chaque semaine en Forez, de Feurs à Montbrison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +223,12 @@ footer a{color:#fff}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal,.split span,.contenu li{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#paniers,#produits{scroll-margin-top:72px}
+/* lisibilité : un voile qui suit le texte, quelle que soit la hauteur de l'écran */
+.hero .wrap::before{content:"";position:absolute;z-index:-1;top:-110px;bottom:-400px;left:calc(50% - 50vw);width:100vw;pointer-events:none;background:linear-gradient(90deg,rgba(53,22,60,.22) 38%,rgba(53,22,60,0) 82%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 110px);mask-image:linear-gradient(180deg,transparent,#000 110px)}
+@media (max-width:800px){.hero .wrap::before{background:rgba(53,22,60,.36)}}
+.hero .kicker{text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.35)}
 </style>
 <script type="application/ld+json">
 {
@@ -235,6 +242,42 @@ footer a{color:#fff}
   "url":"https://vergerduforez.jimdofree.com/",
   "areaServed":["Boën-sur-Lignon","Trelins","Sail-sous-Couzan","Saint-Germain-Laval","Feurs","Montbrison","Savigneux","Boisset-Saint-Priest"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -267,7 +310,7 @@ footer a{color:#fff}
     <p class="lead">Des paniers de fruits, des confitures, des sirops, des sorbets et des miels, cueillis et préparés par nos soins sur 3 hectares de coteaux, en agriculture biologique.</p>
     <div class="ctas">
       <a href="#paniers" class="btn btn-blanc">Trouver mon point de retrait →</a>
-      <a href="tel:+33477241865" class="btn btn-ligne" style="color:#fff;border-color:#fff">04 77 24 18 65</a>
+      <a href="tel:+33477241865" class="btn btn-ligne" style="color:#fff;border-color:#fff">04&nbsp;77&nbsp;24&nbsp;18&nbsp;65</a>
     </div>
   </div>
 </section>
@@ -281,8 +324,8 @@ footer a{color:#fff}
     <div class="reveal">
       <span class="kicker">De la fleur au fruit avec l'abeille</span>
       <h2>Notre exploitation</h2>
-      <p>Notre exploitation de 3 ha est située à Boën-sur-Lignon à flanc de coteaux. Nous produisons en agriculture biologique des pommes, fraises, framboises, cassis, groseilles, myrtilles…</p>
-      <p>Nous avons aussi des ruches que nous déplaçons dans un rayon de 50 km autour de Boën afin de produire différents miels. Les fruits sont vendus frais ou sont transformés par nos soins en confitures, purées, jus, sirops, sorbets.</p>
+      <p>Notre exploitation de 3&nbsp;ha est située à Boën-sur-Lignon à flanc de coteaux. Nous produisons en agriculture biologique des pommes, fraises, framboises, cassis, groseilles, myrtilles…</p>
+      <p>Nous avons aussi des ruches que nous déplaçons dans un rayon de 50&nbsp;km autour de Boën afin de produire différents miels. Les fruits sont vendus frais ou sont transformés par nos soins en confitures, purées, jus, sirops, sorbets.</p>
       <div class="couleurs" id="couleurs" aria-label="Les couleurs de la saison">
         <button style="background:#c8203a" data-txt="« …le rouge de la fraise… »" data-c="#c8203a">Fraise</button>
         <button style="background:#e0782a" data-txt="« …l'orangé du cynorrhodon… »" data-c="#e0782a">Cynorrhodon</button>
@@ -304,12 +347,12 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="outil-tete reveal">
       <div>
-        <span class="kicker">Les paniers : un rendez-vous avec le plaisir</span>
-        <h2>Où retirer mon panier ?</h2>
+        <span class="kicker">Les paniers&nbsp;: un rendez-vous avec le plaisir</span>
+        <h2>Où retirer mon panier&nbsp;?</h2>
       </div>
       <div>
-        <p>Choisissez votre jour ou votre commune : le lieu, l'horaire, les montants et la date du prochain retrait s'affichent. Un clic l'ajoute à votre agenda.</p>
-        <p style="margin-top:.6rem"><span class="semaine" id="semaine">Cette semaine : <b>…</b></span></p>
+        <p>Choisissez votre jour ou votre commune&nbsp;: le lieu, l'horaire, les montants et la date du prochain retrait s'affichent. Un clic l'ajoute à votre agenda.</p>
+        <p style="margin-top:.6rem"><span class="semaine" id="semaine">Cette semaine&nbsp;: <b>…</b></span></p>
       </div>
     </div>
 
@@ -333,12 +376,12 @@ footer a{color:#fff}
           <circle id="rayon" cx="0" cy="0" r="0" fill="none" stroke="#854262" stroke-dasharray="4 6" opacity=".5"/>
           <g id="points"></g>
         </svg>
-        <p class="legende">Plan schématique (positions approximatives des communes). Cercle : 30 km autour de la ferme.</p>
+        <p class="legende">Plan schématique (positions approximatives des communes). Cercle&nbsp;: 30&nbsp;km autour de la ferme.</p>
       </div>
       <div>
         <div class="liste" id="liste" aria-live="polite"></div>
-        <div class="vide" id="vide">Aucun point de retrait ne correspond — appelez-nous au 04 77 24 18 65, on trouvera une solution.</div>
-        <p class="note-outil">Points de retrait et montants repris de la page « Les paniers » du site actuel. Semaines paires/impaires selon le numéro de semaine du calendrier ; dates indicatives, à confirmer auprès du Verger (pause de fin d'année possible).</p>
+        <div class="vide" id="vide">Aucun point de retrait ne correspond — appelez-nous au 04&nbsp;77&nbsp;24&nbsp;18&nbsp;65, on trouvera une solution.</div>
+        <p class="note-outil">Points de retrait et montants repris de la page «&nbsp;Les paniers&nbsp;» du site actuel. Semaines paires/impaires selon le numéro de semaine du calendrier&nbsp;; dates indicatives, à confirmer auprès du Verger (pause de fin d'année possible).</p>
       </div>
     </div>
   </div>
@@ -349,16 +392,16 @@ footer a{color:#fff}
     <figure class="reveal"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/s8237bce8abae21a1/image/iac67cd897f70d8ff/version/1425574593/image.jpg" alt="Panier avec jus de pomme et confiture de fraises du Verger du Forez" loading="lazy"></figure>
     <div>
       <span class="kicker" style="color:#f1c9dc">Exemple de panier</span>
-      <h2>Dans un panier à 6,00 €</h2>
+      <h2>Dans un panier à 6,00&nbsp;€</h2>
       <p class="script">on trouve par exemple…</p>
       <ul class="contenu">
         <li><b>500 g</b> de fraises — ou 250 g de framboises et 350 g de fraises</li>
         <li><b>1</b> sirop de cassis</li>
         <li><b>1</b> purée pommes / fraises</li>
         <li><b>1</b> jus de pommes</li>
-        <li><b>1 kg</b> de pommes</li>
+        <li><b>1&nbsp;kg</b> de pommes</li>
       </ul>
-      <p class="mini">Le principe est simple : une famille s'engage à venir chercher son panier chaque semaine ou quinzaine pendant une année. Le contenu varie selon les saisons, et le temps du retrait est aussi un moment d'échange entre consommateurs et producteurs.</p>
+      <p class="mini">Le principe est simple&nbsp;: une famille s'engage à venir chercher son panier chaque semaine ou quinzaine pendant une année. Le contenu varie selon les saisons, et le temps du retrait est aussi un moment d'échange entre consommateurs et producteurs.</p>
     </div>
   </div>
 </section>
@@ -392,14 +435,14 @@ footer a{color:#fff}
         <h3>Les sirops</h3>
         <p>Élaborés à partir du jus des fruits et de sucre. Riches en fruits et en goût, les parfums sont variés.</p>
         <div class="parfums"><span>Cassis</span><span>Fraise</span><span>Framboise</span><span>Fruits rouges</span><span>Myrtille</span></div>
-        <span class="format">Bouteilles de 50 cl</span>
+        <span class="format">Bouteilles de 50&nbsp;cl</span>
       </div>
     </div>
     <div class="panneau" id="p-sorbets" role="tabpanel">
       <figure><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/s8237bce8abae21a1/image/i85bbdeee47421b75/version/1425562995/image.jpg" alt="Fraisiers en été" loading="lazy" style="object-position:center 60%"></figure>
       <div>
         <h3>Les sorbets</h3>
-        <p>Idéal pour se rafraîchir les jours d'été ! Élaborés dans notre atelier à partir de fruits mixés crus ou cuits, selon les parfums, pour le plaisir des grands et des petits…</p>
+        <p>Idéal pour se rafraîchir les jours d'été&nbsp;! Élaborés dans notre atelier à partir de fruits mixés crus ou cuits, selon les parfums, pour le plaisir des grands et des petits…</p>
         <div class="parfums"><span>Cassis</span><span>Fraise</span><span>Framboise</span><span>Fruits rouges</span><span>Mûre sauvage</span><span>Myrtille</span><span>Rhubarbe</span></div>
         <span class="format">Boîtes d'un demi-litre et d'un litre</span>
       </div>
@@ -408,7 +451,7 @@ footer a{color:#fff}
       <figure><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=640x10000:format=jpg/path/s8237bce8abae21a1/image/ie9bf3ea991c71cdd/version/1425576200/image.jpg" alt="Préparation d'une purée de fruits à l'atelier" loading="lazy"></figure>
       <div>
         <h3>Dans notre atelier</h3>
-        <p>Nous fabriquons nos différents produits au fil des saisons, principalement à partir des fruits frais : confitures, sirops, sorbets, et purées de fruits sans sucre ajouté.</p>
+        <p>Nous fabriquons nos différents produits au fil des saisons, principalement à partir des fruits frais&nbsp;: confitures, sirops, sorbets, et purées de fruits sans sucre ajouté.</p>
         <div class="parfums"><span>Purées de fruits</span><span>Jus de pommes</span><span>Pains d'épices sur commande</span></div>
         <span class="format">Fruits cueillis sur l'exploitation</span>
       </div>
@@ -422,7 +465,7 @@ footer a{color:#fff}
     <div class="reveal">
       <span class="kicker">Produit phare de la ruche</span>
       <h2>Les miels</h2>
-      <p style="color:#555;margin-top:.6rem">Notre miel est produit dans un rayon de 50 km autour de l'exploitation. Fleurs d'acacia, de bruyère, multiples fleurs de plaine, nombreuses fleurs de montagne : les abeilles élaborent des miels aux saveurs variées.</p>
+      <p style="color:#555;margin-top:.6rem">Notre miel est produit dans un rayon de 50&nbsp;km autour de l'exploitation. Fleurs d'acacia, de bruyère, multiples fleurs de plaine, nombreuses fleurs de montagne&nbsp;: les abeilles élaborent des miels aux saveurs variées.</p>
       <div class="miels">
         <div class="miel"><span class="goutte" style="background:#f4dc7a"></span><div><b>Acacia</b><small>au goût subtil de fleur blanche</small></div></div>
         <div class="miel"><span class="goutte" style="background:#e3a93a"></span><div><b>Toutes fleurs de plaine</b><small>au goût plus prononcé</small></div></div>
@@ -437,7 +480,7 @@ footer a{color:#fff}
 <section class="boutique" id="boutique">
   <div class="wrap">
     <div class="reveal" style="margin-bottom:2rem">
-      <span class="kicker">Venez nous voir !</span>
+      <span class="kicker">Venez nous voir&nbsp;!</span>
       <h2>La boutique de l'exploitation</h2>
     </div>
     <div class="bt-grid">
@@ -450,7 +493,7 @@ footer a{color:#fff}
           <div data-d="x"><span>Autres jours</span><span>fermé</span></div>
         </div>
         <p class="coord">570 rue de Saint Sixte<br>42130 Boën-sur-Lignon<br>
-          Tél. <a href="tel:+33477241865">04 77 24 18 65</a> · <a href="tel:+33679498480">06 79 49 84 80</a><br>
+          Tél. <a href="tel:+33477241865">04&nbsp;77&nbsp;24&nbsp;18&nbsp;65</a> · <a href="tel:+33679498480">06&nbsp;79&nbsp;49&nbsp;84&nbsp;80</a><br>
           <a href="mailto:vergerduforez@orange.fr">vergerduforez@orange.fr</a></p>
         <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem">
           <a class="btn btn-prune" href="https://www.google.com/maps/search/?api=1&query=570+rue+de+Saint+Sixte+42130+Boen-sur-Lignon" target="_blank" rel="noopener">Itinéraire</a>
@@ -458,8 +501,8 @@ footer a{color:#fff}
         </div>
       </div>
       <div class="bloc reveal">
-        <h3>Vous êtes intéressé ?</h3>
-        <p style="color:#555">Un panier, un pain d'épices sur commande, une question sur nos cultures : écrivez-nous.</p>
+        <h3>Vous êtes intéressé&nbsp;?</h3>
+        <p style="color:#555">Un panier, un pain d'épices sur commande, une question sur nos cultures&nbsp;: écrivez-nous.</p>
         <form id="form">
           <div><label for="nom">Nom</label><input id="nom" required autocomplete="name"></div>
           <div><label for="objet">Objet</label>
@@ -480,10 +523,10 @@ footer a{color:#fff}
       <p style="margin-top:1rem">Fruits, produits transformés et miels issus de l'agriculture biologique (certification FR-BIO-10).</p>
     </div>
     <div><b>Boutique</b><br>570 rue de Saint Sixte<br>42130 Boën-sur-Lignon<br>Jeudi toute la journée<br>Samedi matin sur rendez-vous</div>
-    <div><b>Contact</b><br><a href="tel:+33477241865">04 77 24 18 65</a><br><a href="tel:+33679498480">06 79 49 84 80</a><br><a href="mailto:vergerduforez@orange.fr">vergerduforez@orange.fr</a></div>
+    <div><b>Contact</b><br><a href="tel:+33477241865">04&nbsp;77&nbsp;24&nbsp;18&nbsp;65</a><br><a href="tel:+33679498480">06&nbsp;79&nbsp;49&nbsp;84&nbsp;80</a><br><a href="mailto:vergerduforez@orange.fr">vergerduforez@orange.fr</a></div>
   </div>
   <div class="wrap mention">
-    Maquette de démonstration réalisée à partir du site actuel du Verger du Forez : textes, produits, points de retrait et montants des paniers sont repris tels quels et restent à confirmer. Toutes les photos sont celles du site actuel ; aucune photo d'illustration n'a été ajoutée. Couleurs et polices reprises de la charte existante, ajustables. Le formulaire et l'export agenda sont des démonstrations.
+    Maquette de démonstration réalisée à partir du site actuel du Verger du Forez&nbsp;: textes, produits, points de retrait et montants des paniers sont repris tels quels et restent à confirmer. Toutes les photos sont celles du site actuel&nbsp;; aucune photo d'illustration n'a été ajoutée. Couleurs et polices reprises de la charte existante, ajustables. Le formulaire et l'export agenda sont des démonstrations.
   </div>
 </footer>
 
@@ -525,16 +568,16 @@ footer a{color:#fff}
 
   /* ===== Points de retrait (repris de la page « Les paniers ») ===== */
   const P=[
-    {v:"Boën-sur-Lignon",l:"magasin « Vival »",j:2,h:"16h00 – 19h30",f:"chaque",p:["Fruits et miels 6 €","12 €"],miel:1,lat:45.744,lon:4.006,deb:"16:00",fin:"19:30"},
-    {v:"Trelins",l:"magasin « La Luciole Forézienne »",j:2,h:"16h00 – 18h30",f:"chaque",p:["Fruits et miels 6 €","12 €"],miel:1,lat:45.725,lon:4.003,deb:"16:00",fin:"18:30"},
-    {v:"Sail-sous-Couzan",l:"bar « La fontaine de Couzan »",j:2,h:"16h15 – 19h00",f:"chaque",p:["Fruits et miels 6 €"],miel:1,lat:45.736,lon:3.962,deb:"16:15",fin:"19:00"},
-    {v:"Saint-Germain-Laval",l:"bistro « Le cheval blanc »",j:2,h:"17h00 – 18h00",f:"paire",p:["Fruits et miels 6 €"],miel:1,lat:45.833,lon:4.012,deb:"17:00",fin:"18:00"},
+    {v:"Boën-sur-Lignon",l:"magasin « Vival »",j:2,h:"16h00 – 19h30",f:"chaque",p:["Fruits et miels 6 €","12 €"],miel:1,lat:45.744,lon:4.006,deb:"16:00",fin:"19:30"},
+    {v:"Trelins",l:"magasin « La Luciole Forézienne »",j:2,h:"16h00 – 18h30",f:"chaque",p:["Fruits et miels 6 €","12 €"],miel:1,lat:45.725,lon:4.003,deb:"16:00",fin:"18:30"},
+    {v:"Sail-sous-Couzan",l:"bar « La fontaine de Couzan »",j:2,h:"16h15 – 19h00",f:"chaque",p:["Fruits et miels 6 €"],miel:1,lat:45.736,lon:3.962,deb:"16:15",fin:"19:00"},
+    {v:"Saint-Germain-Laval",l:"bistro « Le cheval blanc »",j:2,h:"17h00 – 18h00",f:"paire",p:["Fruits et miels 6 €"],miel:1,lat:45.833,lon:4.012,deb:"17:00",fin:"18:00"},
     {v:"Feurs",l:"Amap de Feurs, à la MJC",j:2,h:"horaire à confirmer",f:"impaire",p:["Fruits ou miel 11 €","15 €"],miel:1,lat:45.742,lon:4.226,deb:"17:00",fin:"19:00"},
     {v:"Boisset-Saint-Priest",l:"ferme Dubost",j:4,h:"17h30 – 18h30",f:"paire",p:["Fruits 11 €","15 €","18 €","Miel 8 €","15 €"],miel:1,lat:45.527,lon:4.112,deb:"17:30",fin:"18:30"},
-    {v:"Montbrison",l:"boutique « Plume d'amour »",j:4,h:"15h00 – 18h30",f:"paire",p:["Fruits et miels 12 €"],miel:1,lat:45.607,lon:4.065,deb:"15:00",fin:"18:30"},
+    {v:"Montbrison",l:"boutique « Plume d'amour »",j:4,h:"15h00 – 18h30",f:"paire",p:["Fruits et miels 12 €"],miel:1,lat:45.607,lon:4.065,deb:"15:00",fin:"18:30"},
     {v:"Montbrison",l:"avec l'Amap en Forez",j:4,h:"18h30 – 19h30",f:"impaire",p:["Fruits 11 €","15 €","18 €"],miel:0,lat:45.600,lon:4.052,deb:"18:30",fin:"19:30"},
-    {v:"Savigneux",l:"magasin « Forez bio »",j:4,h:"15h30 – 18h30",f:"paire",p:["Fruits et miels 12 €"],miel:1,lat:45.616,lon:4.083,deb:"15:30",fin:"18:30"},
-    {v:"Feurs",l:"magasin « AMA »",j:5,h:"16h30 – 18h30",f:"paire",p:["Fruits et miels 12 €"],miel:1,lat:45.750,lon:4.232,deb:"16:30",fin:"18:30"}
+    {v:"Savigneux",l:"magasin « Forez bio »",j:4,h:"15h30 – 18h30",f:"paire",p:["Fruits et miels 12 €"],miel:1,lat:45.616,lon:4.083,deb:"15:30",fin:"18:30"},
+    {v:"Feurs",l:"magasin « AMA »",j:5,h:"16h30 – 18h30",f:"paire",p:["Fruits et miels 12 €"],miel:1,lat:45.750,lon:4.232,deb:"16:30",fin:"18:30"}
   ];
   const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."], JL=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
   const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -564,7 +607,7 @@ footer a{color:#fff}
     return `<article class="point" data-i="${i}" data-j="${p.j}" data-v="${p.v}" data-miel="${p.miel}">
       <div class="jour">${JOURS[p.j]}<span>${p.j===2?'Ma':p.j===4?'Je':'Ve'}</span></div>
       <div><h4>${p.v} <span style="font-weight:400;color:#666">— ${p.l}</span></h4>
-      <div class="meta">${JL[p.j]} · ${p.h} · ${freq(p.f)}${km>1?` · à ${km} km de la ferme`:' · sur place, à Boën'}</div>
+      <div class="meta">${JL[p.j]} · ${p.h} · ${freq(p.f)}${km>1?` · à ${km} km de la ferme`:' · sur place, à Boën'}</div>
       <div class="prix">${p.p.map(x=>`<em>${x}</em>`).join('')}</div></div>
       <div class="prochain">Prochain retrait<strong>${d?`${JL[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`:'—'}</strong><button data-ics="${i}" aria-label="Ajouter le retrait de ${p.v} à mon agenda">+ Agenda</button></div>
     </article>`}).join('');

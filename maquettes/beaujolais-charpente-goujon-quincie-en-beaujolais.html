@@ -67,8 +67,8 @@ header.scrolled{box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;width:24px;height:2px;background:var(--encre);margin:5px auto;transition:.3s}
 @media (max-width:900px){
-  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--pierre);padding:8px 16px 20px;transform:translateY(-120%);transition:transform .4s var(--ease);box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
-  .menu.ouvert{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--pierre);padding:8px 16px 20px;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+  .menu.ouvert{transform:none;visibility:visible;transition-delay:0s}
   .menu a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07)}
   .burger{display:block}
   .tel-top{display:none}
@@ -241,6 +241,16 @@ footer b{color:#dfe5e1}
   .r{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1023px){
+  .menu{position:fixed;inset:72px 0px auto;flex-direction:column;gap:0px;background:var(--pierre);padding:8px 16px 20px;transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:rgba(0, 0, 0, 0.3) 0px 20px 30px -20px}
+  .menu.ouvert{transform:none;visibility:visible;transition-delay:0s}
+  .menu a{display:block;padding:14px 0px;border-bottom:1px solid rgba(0, 0, 0, 0.07)}
+  .burger{display:block}
+  .tel-top{display:none}
+}
+/* ordinateur portable : titre ajusté à la hauteur de l'écran, pour que le bouton reste visible sans défiler */
+@media (min-width:1000px) and (max-height:900px){.hero h1{font-size:min(clamp(2.4rem, 1.4rem + 4.2vw, 4.7rem),8.3vh)}}
 </style>
 <script type="application/ld+json">
 {
@@ -254,6 +264,42 @@ footer b{color:#dfe5e1}
   "areaServed":[{"@type":"AdministrativeArea","name":"Beaujolais"},{"@type":"AdministrativeArea","name":"Rhône"}],
   "knowsAbout":["Charpente traditionnelle","Structure bois","Couverture tuiles","Couverture bac acier","Menuiseries bois","Isolation de toiture"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -273,7 +319,7 @@ footer b{color:#dfe5e1}
       <li><a href="#entreprise">L'entreprise</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="tel-top" href="tel:+33474692448">04 74 69 24 48</a>
+    <a class="tel-top" href="tel:+33474692448">04&nbsp;74&nbsp;69&nbsp;24&nbsp;48</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -317,7 +363,7 @@ footer b{color:#dfe5e1}
   <div class="wrap">
     <div class="tete">
       <div><p class="eyebrow r">Nos savoir-faire</p><h2 class="r d1">Du bois de charpente à la dernière tuile</h2></div>
-      <p class="r d2">Charpente, couverture, menuiseries et isolation : un seul interlocuteur pour l'ensemble de votre toiture, de la structure jusqu'à l'étanchéité.</p>
+      <p class="r d2">Charpente, couverture, menuiseries et isolation&nbsp;: un seul interlocuteur pour l'ensemble de votre toiture, de la structure jusqu'à l'étanchéité.</p>
     </div>
     <div class="cartes">
       <article class="carte r">
@@ -330,7 +376,7 @@ footer b{color:#dfe5e1}
       </article>
       <article class="carte r d2">
         <figure><img loading="lazy" src="https://images.unsplash.com/photo-1676803210608-39cdef6a505c?w=800&q=70&auto=format" alt="Ouvrage en bois"><span class="legende">Photo d'illustration</span></figure>
-        <div class="corps"><span class="num">03</span><h3>Menuiseries bois</h3><p>Fourniture et pose de menuiseries en bois : portes, fenêtres et volets.</p><ul><li>Portes</li><li>Fenêtres</li><li>Volets</li></ul></div>
+        <div class="corps"><span class="num">03</span><h3>Menuiseries bois</h3><p>Fourniture et pose de menuiseries en bois&nbsp;: portes, fenêtres et volets.</p><ul><li>Portes</li><li>Fenêtres</li><li>Volets</li></ul></div>
       </article>
       <article class="carte r d3">
         <figure><img loading="lazy" src="https://images.unsplash.com/photo-1752852381113-7d93abc9d7ea?w=800&q=70&auto=format" alt="Combles isolés sous rampants"><span class="legende">Photo d'illustration</span></figure>
@@ -344,7 +390,7 @@ footer b{color:#dfe5e1}
   <div class="wrap">
     <div class="tete">
       <div><p class="eyebrow r">Estimation en ligne</p><h2 class="r d1">Combien coûte <em>votre toit</em>&nbsp;?</h2></div>
-      <p class="r d2">Quatre réponses, une fourchette de prix immédiate. Vous nous l'envoyez ensuite en un clic : on vous rappelle pour venir voir la charpente et chiffrer précisément.</p>
+      <p class="r d2">Quatre réponses, une fourchette de prix immédiate. Vous nous l'envoyez ensuite en un clic&nbsp;: on vous rappelle pour venir voir la charpente et chiffrer précisément.</p>
     </div>
 
     <div class="outil">
@@ -371,9 +417,9 @@ footer b{color:#dfe5e1}
           <h3><b>3</b> Surface de toiture</h3>
           <div class="surface">
             <input type="range" id="surf" min="20" max="300" step="5" value="100" aria-label="Surface de toiture en m²">
-            <output id="surfOut" for="surf">100 m²</output>
+            <output id="surfOut" for="surf">100&nbsp;m²</output>
           </div>
-          <p class="note" style="color:#b8c6bf">Repère : une maison de plain-pied de 90 m² au sol a souvent 110 à 130 m² de toiture.</p>
+          <p class="note" style="color:#b8c6bf">Repère&nbsp;: une maison de plain-pied de 90&nbsp;m² au sol a souvent 110 à 130&nbsp;m² de toiture.</p>
         </div>
         <div class="etape">
           <h3><b>4</b> Particularités</h3>
@@ -448,7 +494,7 @@ footer b{color:#dfe5e1}
       <p class="r d2">Vous avez affaire aux mêmes personnes du premier rendez-vous à la pose de la dernière tuile.</p>
       <div class="faits">
         <div class="fait r"><b>2005</b><span>création de l'entreprise</span></div>
-        <div class="fait r d1"><b>4</b><span>métiers : charpente, couverture, menuiserie, isolation</span></div>
+        <div class="fait r d1"><b>4</b><span>métiers&nbsp;: charpente, couverture, menuiserie, isolation</span></div>
         <div class="fait r d2"><b>69</b><span>basée dans le Beaujolais, Rhône</span></div>
       </div>
     </div>
@@ -459,9 +505,9 @@ footer b{color:#dfe5e1}
   <div class="wrap">
     <div class="tete"><div><p class="eyebrow r">Comment ça se passe</p><h2 class="r d1">De l'appel au chantier</h2></div></div>
     <div class="etapes" id="etapes">
-      <div class="etp r"><h3>Premier contact</h3><p>Par téléphone ou via l'estimation en ligne : vous décrivez votre toit.</p></div>
+      <div class="etp r"><h3>Premier contact</h3><p>Par téléphone ou via l'estimation en ligne&nbsp;: vous décrivez votre toit.</p></div>
       <div class="etp r d1"><h3>Visite</h3><p>On monte voir la charpente et la couverture pour un diagnostic sur place.</p></div>
-      <div class="etp r d2"><h3>Devis détaillé</h3><p>Matériaux, surfaces, délais : tout est écrit noir sur blanc.</p></div>
+      <div class="etp r d2"><h3>Devis détaillé</h3><p>Matériaux, surfaces, délais&nbsp;: tout est écrit noir sur blanc.</p></div>
       <div class="etp r d3"><h3>Chantier</h3><p>Taille, pose et finitions, avec un toit propre et étanche à la clé.</p></div>
     </div>
   </div>
@@ -473,8 +519,8 @@ footer b{color:#dfe5e1}
       <p class="eyebrow r">Contact</p>
       <h2 class="r d1">Parlons de votre toit</h2>
       <div class="coord">
-        <a href="tel:+33474692448" class="r"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Téléphone</small><strong>04 74 69 24 48</strong></span></a>
-        <a href="mailto:beaujolais.charpente@orange.fr" class="r d1"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>E-mail</small><strong>beaujolais.charpente@orange.fr</strong></span></a>
+        <a href="tel:+33474692448" class="r"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small>Téléphone</small><strong>04&nbsp;74&nbsp;69&nbsp;24&nbsp;48</strong></span></a>
+        <a href="mailto:beaujolais.charpente@orange.fr" class="r d1"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>E-mail</small><strong>beaujolais.charpente<wbr>@orange.fr</strong></span></a>
         <a href="https://www.google.com/maps/search/?api=1&query=6+rue+des+Artisans+69430+Quinci%C3%A9-en-Beaujolais" target="_blank" rel="noopener" class="r d2"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Adresse</small><strong>ZA Les Treilles, 6 rue des Artisans<br>69430 Quincié-en-Beaujolais</strong></span></a>
         <div class="r d3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><small>Horaires</small><strong>À compléter par l'entreprise</strong></span></div>
       </div>
@@ -496,8 +542,8 @@ footer b{color:#dfe5e1}
 
 <footer>
   <div class="wrap">
-    <p><b>Beaujolais Charpente Goujon Père et Fils</b> — SAS · ZA Les Treilles, 6 rue des Artisans, 69430 Quincié-en-Beaujolais · 04 74 69 24 48</p>
-    <p>Maquette de démonstration, non contractuelle. Les prix de l'estimateur sont indicatifs (moyennes de marché 2026) et ne remplacent pas un devis. Le site actuel de l'entreprise ne répondant plus, aucune charte graphique n'a pu être relevée : couleurs et logo sont proposés et ajustables. Toutes les photos sont des photos d'illustration (Unsplash) ; les photos de chantiers, de l'atelier et de l'équipe sont à fournir par le client.</p>
+    <p><b>Beaujolais Charpente Goujon Père et Fils</b> — SAS · ZA Les Treilles, 6 rue des Artisans, 69430 Quincié-en-Beaujolais · 04&nbsp;74&nbsp;69&nbsp;24&nbsp;48</p>
+    <p>Maquette de démonstration, non contractuelle. Les prix de l'estimateur sont indicatifs (moyennes de marché 2026) et ne remplacent pas un devis. Le site actuel de l'entreprise ne répondant plus, aucune charte graphique n'a pu être relevée&nbsp;: couleurs et logo sont proposés et ajustables. Toutes les photos sont des photos d'illustration (Unsplash)&nbsp;; les photos de chantiers, de l'atelier et de l'équipe sont à fournir par le client.</p>
   </div>
 </footer>
 
@@ -544,7 +590,7 @@ footer b{color:#dfe5e1}
   const $=s=>document.querySelector(s);
   const surf=$('#surf'),surfOut=$('#surfOut');
   const fmt=n=>Math.round(n/100)*100;
-  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
+  const eur=n=>fmt(n).toLocaleString('fr-FR')+' €';
   let resume='';
   let affiche=[0,0];
 
@@ -564,15 +610,15 @@ footer b{color:#dfe5e1}
     let [lo,hi]=BASE[t][m];
     if(charp && t!=='neuf'){lo+=50;hi+=100}
     if(acces){lo*=1.1;hi*=1.15}
-    surfOut.textContent=s+' m²';
+    surfOut.textContent=s+' m²';
     anime(lo*s,hi*s);
-    $('#parm2').textContent='soit '+Math.round(lo)+' à '+Math.round(hi)+' €/m²';
+    $('#parm2').textContent='soit '+Math.round(lo)+' à '+Math.round(hi)+' €/m²';
     $('#jauge').style.width=Math.min(100,(hi*s)/120000*100)+'%';
     $('#toit').setAttribute('fill','url(#p-'+m+')');
     $('#charpente-svg').style.opacity=(t==='neuf'||charp)?1:0;
     $('#toit').style.opacity=(t==='neuf'||charp)?.55:1;
     $('#isol').style.opacity=t==='isol'?1:0;
-    const lignes=[['Travaux',NOMS[t]],['Couverture',MATS[m]],['Surface',s+' m²'],['Charpente à reprendre',charp?'oui':'non'],['Accès difficile',acces?'oui':'non']];
+    const lignes=[['Travaux',NOMS[t]],['Couverture',MATS[m]],['Surface',s+' m²'],['Charpente à reprendre',charp?'oui':'non'],['Accès difficile',acces?'oui':'non']];
     $('#recap').innerHTML=lignes.map(([k,v])=>'<li>'+k+'<b>'+v+'</b></li>').join('');
     resume='Estimation en ligne — '+lignes.map(([k,v])=>k+' : '+v).join(' ; ')+' ; fourchette indicative : '+eur(lo*s)+' – '+eur(hi*s)+'.';
   }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Atelier 4A — Architecture intérieure et géobiologie dans le Roannais | Régny</title>
 <meta name="description" content="Atelier 4A, Sophie Monnet à Régny : rénovation, réhabilitation et extension d'habitations, et expertises de géobiologie avant construction ou dans l'existant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,8 +59,8 @@ header.scrolled{border-color:var(--trait);box-shadow:0 6px 24px rgba(30,42,44,.0
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .burger span{display:block;height:1.5px;background:var(--encre);margin:6px 10px;transition:.3s}
 @media (max-width:900px){
-  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--fond);padding:1.5rem 16px 2rem;gap:1.1rem;border-bottom:1px solid var(--trait);transform:translateY(-120%);transition:transform .4s var(--ease)}
-  .menu.open{transform:none}
+  .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:var(--fond);padding:1.5rem 16px 2rem;gap:1.1rem;border-bottom:1px solid var(--trait);transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
   .burger{display:block}
   .nav .btn{display:none}
 }
@@ -225,6 +226,16 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+/* menu : le titre s'arrête sous l'en-tête, pas derrière */
+#accueil,#carte,#contact,#projet{scroll-margin-top:80px}
+@media(max-width:480px){.pole h3{padding-right:3.4rem}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:901px) and (max-width:1099px){
+  .menu{position:fixed;inset:72px 0px auto;flex-direction:column;background:var(--fond);padding:1.5rem 16px 2rem;gap:1.1rem;border-bottom:1px solid var(--trait);transform:translateY(-120%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -238,6 +249,42 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
   "address":{"@type":"PostalAddress","streetAddress":"3 rue de Verdun","postalCode":"42630","addressLocality":"Régny","addressCountry":"FR"},
   "areaServed":["Régny","Roannais"]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -271,10 +318,10 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
         <span style="animation-delay:.05s">Rénover,</span> <span style="animation-delay:.15s">agrandir,</span><br>
         <span style="animation-delay:.3s">habiter</span> <span style="animation-delay:.4s">un</span> <em><span style="animation-delay:.5s">lieu</span> <span style="animation-delay:.6s">sain.</span></em>
       </h1>
-      <p class="lead rv">Atelier 4A, c'est l'architecture intérieure et la géobiologie réunies : Sophie Monnet accompagne la rénovation, la réhabilitation et l'extension de votre habitation, et peut expertiser un terrain ou un bâtiment avant les travaux.</p>
+      <p class="lead rv">Atelier 4A, c'est l'architecture intérieure et la géobiologie réunies&nbsp;: Sophie Monnet accompagne la rénovation, la réhabilitation et l'extension de votre habitation, et peut expertiser un terrain ou un bâtiment avant les travaux.</p>
       <div class="hero-cta rv d1">
         <a class="btn" href="#projet">Composer mon accompagnement →</a>
-        <a class="btn ghost" href="tel:+33674448060">06 74 44 80 60</a>
+        <a class="btn ghost" href="tel:+33674448060">06&nbsp;74&nbsp;44&nbsp;80&nbsp;60</a>
       </div>
       <div class="hero-meta rv d2">
         <div><b>Interventions à la carte</b>conseils, dossiers, esquisses, chantier</div>
@@ -311,7 +358,7 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
         <text class="cote" x="160" y="250">chambre</text>
         <text class="cote" x="275" y="250">bain</text>
       </svg>
-      <div class="plan-legend"><span id="plan-txt">Le relevé de l'existant : point de départ de toute rénovation.</span></div>
+      <div class="plan-legend"><span id="plan-txt">Le relevé de l'existant&nbsp;: point de départ de toute rénovation.</span></div>
     </div>
   </div>
 </section>
@@ -333,7 +380,7 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
       <article class="pole rv">
         <span class="num">01</span>
         <h3>Architecture intérieure</h3>
-        <p>Pour les habitations : redonner de la cohérence à une maison, la remettre en état ou l'agrandir.</p>
+        <p>Pour les habitations&nbsp;: redonner de la cohérence à une maison, la remettre en état ou l'agrandir.</p>
         <ul>
           <li><div>Rénovation<small>Repenser et remettre au goût du jour un intérieur existant.</small></div></li>
           <li><div>Réhabilitation<small>Redonner un usage d'habitation à un bâti existant.</small></div></li>
@@ -406,7 +453,7 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
         <div class="jauge"><i id="jauge"></i></div>
         <small id="r-count"></small>
         <a class="btn" id="send" href="#">Envoyer à Atelier 4A →</a>
-        <p class="note">Le bouton ouvre votre messagerie avec la demande déjà rédigée. Aucun tarif n'est affiché : chaque intervention est chiffrée selon votre projet.</p>
+        <p class="note">Le bouton ouvre votre messagerie avec la demande déjà rédigée. Aucun tarif n'est affiché&nbsp;: chaque intervention est chiffrée selon votre projet.</p>
       </aside>
     </div>
   </div>
@@ -417,7 +464,7 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
     <div>
       <span class="kicker rv">Géobiologie</span>
       <h2 class="rv d1">Ce que l'on ne voit pas, <em>avant de construire</em>.</h2>
-      <p class="rv d2" style="color:var(--encre-2);margin:1rem 0 1.6rem">L'expertise porte sur un terrain nu avant construction ou sur un bâtiment existant. Survolez chaque type de réseau pour le repérer sur le schéma.</p>
+      <p class="rv d2" style="color:var(--encre-2);margin:1rem 0 1.6rem">L'expertise porte sur un terrain nu avant construction ou sur un bâtiment existant. Survolez ou touchez chaque type de réseau pour le repérer sur le schéma.</p>
       <div class="reseaux rv d2">
         <button class="reseau actif" data-g="all" type="button"><i>◎</i><div><b>Vue d'ensemble</b><span>Tous les réseaux recherchés lors d'une expertise.</span></div></button>
         <button class="reseau" data-g="eau" type="button"><i>≈</i><div><b>Cours d'eau et failles</b><span>Réseaux cosmotelluriques naturels du sous-sol.</span></div></button>
@@ -456,7 +503,7 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
   <div class="wrap">
     <div class="sec-head">
       <div class="rv"><span class="kicker">Réalisations</span><h2>Avant, <em>après</em></h2></div>
-      <p class="rv d1">Cet espace accueillera les photos de vos chantiers. Aucune photo n'a été inventée : les emplacements restent vides tant que vous ne les avez pas fournies.</p>
+      <p class="rv d1">Cet espace accueillera les photos de vos chantiers. Aucune photo n'a été inventée&nbsp;: les emplacements restent vides tant que vous ne les avez pas fournies.</p>
     </div>
     <div class="galerie">
       <div class="vide-photo rv"><div><b>Rénovation</b>Photo à fournir par le client</div></div>
@@ -473,7 +520,7 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
       <h2>Parlons de <em>votre lieu</em></h2>
       <dl>
         <div><dt>Interlocutrice</dt><dd>Sophie Monnet</dd></div>
-        <div><dt>Téléphone</dt><dd><a href="tel:+33674448060">06 74 44 80 60</a></dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33674448060">06&nbsp;74&nbsp;44&nbsp;80&nbsp;60</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:atelier4a.concept@gmail.com">atelier4a.concept@gmail.com</a></dd></div>
         <div><dt>Adresse</dt><dd>3 rue de Verdun, 42630 Régny</dd></div>
       </dl>
@@ -495,9 +542,9 @@ footer .mention{margin-top:1.4rem;font-size:.78rem;line-height:1.6;color:#94a09d
   <div class="wrap">
     <div class="f-top">
       <div><b>Atelier 4A</b><br>Architecture intérieure · Géobiologie<br>3 rue de Verdun, 42630 Régny</div>
-      <div>06 74 44 80 60<br>atelier4a.concept@gmail.com</div>
+      <div>06&nbsp;74&nbsp;44&nbsp;80&nbsp;60<br>atelier4a.concept@gmail.com</div>
     </div>
-    <p class="mention">Maquette de démonstration réalisée sans engagement à partir des informations publiques d'Atelier 4A (fiche de la commune de Régny). Atelier 4A ne disposant pas de site ni de charte graphique publiée, le logo, les couleurs et les typographies sont une proposition, ajustable en quelques lignes. Aucune photo réelle n'était disponible : les plans et schémas sont des illustrations, et les emplacements « Réalisations » restent à fournir par le client. Aucun tarif, avis ni chiffre n'est affiché. Le schéma de géobiologie est illustratif et ne représente pas un relevé réel.</p>
+    <p class="mention">Maquette de démonstration réalisée sans engagement à partir des informations publiques d'Atelier 4A (fiche de la commune de Régny). Atelier 4A ne disposant pas de site ni de charte graphique publiée, le logo, les couleurs et les typographies sont une proposition, ajustable en quelques lignes. Aucune photo réelle n'était disponible&nbsp;: les plans et schémas sont des illustrations, et les emplacements «&nbsp;Réalisations&nbsp;» restent à fournir par le client. Aucun tarif, avis ni chiffre n'est affiché. Le schéma de géobiologie est illustratif et ne représente pas un relevé réel.</p>
   </div>
 </footer>
 

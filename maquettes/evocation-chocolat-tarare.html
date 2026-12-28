@@ -33,8 +33,8 @@
   --spring:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:var(--f-texte);color:var(--anthracite);background:var(--blanc);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body{font-family:var(--f-texte);color:var(--anthracite);background:var(--blanc);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--prune);outline-offset:3px;border-radius:4px}
@@ -263,6 +263,17 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
   body{padding-bottom:64px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* menu replié tant que le menu complet ne tient pas sur une ligne */
+@media(min-width:1021px) and (max-width:1099px){
+  .menu{position:fixed;inset:0px 0px 0px auto;width:min(320px, 86vw);background:rgb(255, 255, 255);flex-direction:column;padding:6rem 2rem;gap:1.4rem;font-size:1.05rem;transform:translateX(100%);transition:transform .45s var(--ease);box-shadow:rgba(0, 0, 0, 0.3) -20px 0px 40px -20px}
+  .menu{visibility:hidden}
+  .menu.open{transform:none;visibility:visible}
+  header{backdrop-filter:none;background:rgb(255, 255, 255)}
+  .burger{display:block;z-index:60}
+  .nav .etat{display:none}
+}
+/* haut de page : la marge générale des sections ne s'ajoute plus à la sienne */
+section.hero{padding-top:0;padding-bottom:0}
 </style>
 <script type="application/ld+json">
 {
@@ -278,6 +289,42 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
  "areaServed":[{"@type":"City","name":"Tarare"},{"@type":"Country","name":"France"}],
  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:30","closes":"12:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:00","closes":"18:45"}]
 }
+</script>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
 </script>
 </head>
 <body>
@@ -316,7 +363,7 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
     <div class="btns fade-in">
       <a class="btn btn-prune" href="#commande">Composer ma commande
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ligne" href="tel:+33474631324">04 74 63 13 24</a>
+      <a class="btn btn-ligne" href="tel:+33474631324">04&nbsp;74&nbsp;63&nbsp;13&nbsp;24</a>
     </div>
     <div class="hero-tag fade-in">
       <span><b>30 rue de la République</b> · Tarare</span>
@@ -333,8 +380,8 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
       <p class="kicker">Notre chocolaterie</p>
       <h2 id="t-choco">Entre tradition et innovation</h2>
       <p>Notre chocolaterie vous accueille et vous fait découvrir ses créations.</p>
-      <p>Laissez-vous tenter par nos associations de saveurs ; des plus classiques aux plus surprenantes.</p>
-      <p class="engagement">Evocation Chocolat participe au recyclage des emballages (réf. ADEME : IU FR31650001TKJN).</p>
+      <p>Laissez-vous tenter par nos associations de saveurs&nbsp;; des plus classiques aux plus surprenantes.</p>
+      <p class="engagement">Evocation Chocolat participe au recyclage des emballages (réf. ADEME&nbsp;: IU FR31650001TKJN).</p>
       <div style="margin-top:1.6rem;display:flex;gap:.7rem;flex-wrap:wrap">
         <a class="btn btn-brun" href="#specialites">Nos spécialités</a>
         <a class="btn btn-ligne" href="#contact" style="color:var(--brun)">Venir à la boutique</a>
@@ -357,8 +404,8 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
       <article class="card reveal">
         <figure><img src="https://primary.jwwb.nl/public/k/d/o/temp-rqqzgmwulhzijbzljtrd/sirdfb/mouseline-chocolat-chocolatier-specialite-tarare-meilleur-achat.jpg?enable-io=true&width=800" alt="Ballotins de Mousselines de Tarare" loading="lazy"></figure>
         <div class="txt"><h3>Les Mousselines de Tarare</h3>
-        <p>Deux coques de nougatine garnies de praliné à l'ancienne roulées dans du chocolat noir (60 % de cacao). Un petit chocolat arrondi qui rend hommage au « voile d'air » qui a fait de Tarare la capitale du voilage.</p>
-        <span class="tag">Dès 18,00 € · 240 g</span></div>
+        <p>Deux coques de nougatine garnies de praliné à l'ancienne roulées dans du chocolat noir (60&nbsp;% de cacao). Un petit chocolat arrondi qui rend hommage au «&nbsp;voile d'air&nbsp;» qui a fait de Tarare la capitale du voilage.</p>
+        <span class="tag">Dès 18,00&nbsp;€ · 240 g</span></div>
       </article>
       <article class="card reveal d1">
         <figure><img src="https://primary.jwwb.nl/public/k/d/o/temp-rqqzgmwulhzijbzljtrd/0vj6ti/chocolat-chocolatier-spcialit-tarare-300x258-1.png?enable-io=true&width=800" alt="Pierres Dorées et Grappillons du Beaujolais" loading="lazy"></figure>
@@ -370,12 +417,12 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
         <figure><img src="https://primary.jwwb.nl/public/k/d/o/temp-rqqzgmwulhzijbzljtrd/img_20250926_174005-high.jpg?enable-io=true&width=800" alt="Boîte en métal des trois spécialités" loading="lazy"></figure>
         <div class="txt"><h3>Les Grappillons</h3>
         <p>Les derniers raisins ramassés à la fin des vendanges. Enrobée de chocolat au lait, une gourmandise de praliné, nougatine et raisins parfumés d'extrait d'orange.</p>
-        <span class="tag">Les 3 en coffret métal · 27,50 €</span></div>
+        <span class="tag">Les 3 en coffret métal · 27,50&nbsp;€</span></div>
       </article>
     </div>
     <div class="histoire reveal">
-      <div class="num">5 ans</div>
-      <p>La Mousseline, ce tissu qualifié de « voile d'air », est mise en valeur tous les 5 ans par la fête des Mousselines de Tarare, et toute l'année par ce petit chocolat arrondi.</p>
+      <div class="num">5&nbsp;ans</div>
+      <p>La Mousseline, ce tissu qualifié de «&nbsp;voile d'air&nbsp;», est mise en valeur tous les 5&nbsp;ans par la fête des Mousselines de Tarare, et toute l'année par ce petit chocolat arrondi.</p>
     </div>
   </div>
 </section>
@@ -383,9 +430,9 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
 <section class="compo" id="commande" aria-labelledby="t-compo">
   <div class="wrap">
     <div class="reveal" style="max-width:720px">
-      <p class="kicker">Boutique · Commande des fêtes</p>
+      <p class="kicker">Boutique · Votre commande</p>
       <h2 id="t-compo">Composez votre commande, on la prépare pour vous</h2>
-      <p style="margin-top:1rem;color:#555">Choisissez vos chocolats, le format, la quantité : le total s'affiche tout de suite. Retrait à la boutique du mardi au samedi, ou envoi — pour garantir la fraîcheur des chocolats, nos envois se font du mardi au jeudi.</p>
+      <p style="margin-top:1rem;color:#555">Choisissez vos chocolats, le format, la quantité&nbsp;: le total s'affiche tout de suite. Retrait à la boutique du mardi au samedi, ou envoi — pour garantir la fraîcheur des chocolats, nos envois se font du mardi au jeudi.</p>
     </div>
     <div class="compo-grid">
       <div class="prods" id="prods"></div>
@@ -393,7 +440,7 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
         <h3>Votre commande</h3>
         <div class="ballotin" aria-hidden="true"><div class="tas" id="tas"></div><div class="boite">EVOCATION</div></div>
         <ul class="lignes" id="lignes"><li class="vide">Ajoutez un chocolat pour commencer.</li></ul>
-        <div class="total"><span>Total indicatif</span><b id="total">0,00 €</b></div>
+        <div class="total"><span>Total indicatif</span><b id="total">0,00&nbsp;€</b></div>
         <div class="mode" role="radiogroup" aria-label="Mode de remise">
           <label><input type="radio" name="mode" value="retrait" checked><span>Retrait en boutique</span></label>
           <label><input type="radio" name="mode" value="envoi"><span>Envoi</span></label>
@@ -402,10 +449,10 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
         <div class="info" id="info">Boutique ouverte du mardi au samedi.</div>
         <div class="champ"><label for="mot">Petit mot pour un cadeau (facultatif)</label><textarea id="mot" rows="2" placeholder="Joyeux Noël Mamie…"></textarea></div>
         <button class="btn btn-prune" id="envoyer" type="button">Envoyer ma demande</button>
-        <a class="btn btn-ligne" href="tel:+33474631324">Ou appeler le 04 74 63 13 24</a>
+        <a class="btn btn-ligne" href="tel:+33474631324">Ou appeler le 04&nbsp;74&nbsp;63&nbsp;13&nbsp;24</a>
       </aside>
     </div>
-    <p class="note-outil">Prix et formats repris de la boutique en ligne actuelle d'Evocation Chocolat. La demande part par mail à la chocolaterie, qui confirme la disponibilité : aucun paiement en ligne dans cette maquette.</p>
+    <p class="note-outil">Prix et formats repris de la boutique en ligne actuelle d'Evocation Chocolat. La demande part par mail à la chocolaterie, qui confirme la disponibilité&nbsp;: aucun paiement en ligne dans cette maquette.</p>
   </div>
 </section>
 
@@ -422,11 +469,11 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
       <div class="pays" aria-label="Origines proposées">
         <span>Pérou</span><span>Mexique</span><span>Équateur</span><span>Vietnam</span><span>Ouganda</span><span>…</span>
       </div>
-      <p style="color:#444;margin-bottom:1rem">Découvrez nos coffrets composés de palets de chocolats de 4 origines :</p>
+      <p style="color:#444;margin-bottom:1rem">Découvrez nos coffrets composés de palets de chocolats de 4 origines&nbsp;:</p>
       <div class="coffrets">
-        <div>Découverte<small>130 g · 17,50 €</small></div>
-        <div>Révélation<small>130 g · 17,50 €</small></div>
-        <div>Intense<small>130 g · 17,50 €</small></div>
+        <div>Découverte<small>130 g · 17,50&nbsp;€</small></div>
+        <div>Révélation<small>130 g · 17,50&nbsp;€</small></div>
+        <div>Intense<small>130 g · 17,50&nbsp;€</small></div>
       </div>
     </div>
   </div>
@@ -446,7 +493,7 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
       <p class="vide">Le calendrier des prochaines dates est à renseigner par la chocolaterie. Chaque soirée apparaîtra ici, avec son thème et le nombre de places.</p>
       <div class="slot" style="opacity:.55"><div class="date"><b>–</b>mois</div><p><b>Thème de la soirée</b><br>Accords chocolats d'origine &amp; vins — exemple d'affichage</p></div>
       <a class="btn btn-prune" href="mailto:evocation-chocolat@orange.fr?subject=Prochaines%20soir%C3%A9es%20d%C3%A9gustation&body=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20pr%C3%A9venu(e)%20des%20prochaines%20soir%C3%A9es%20vins%20et%20chocolats.">Être prévenu(e) des prochaines dates</a>
-      <a class="btn btn-ligne" href="tel:+33474631324">Renseignements : 04 74 63 13 24</a>
+      <a class="btn btn-ligne" href="tel:+33474631324">Renseignements&nbsp;: 04&nbsp;74&nbsp;63&nbsp;13&nbsp;24</a>
       <p class="mod">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
     </div>
   </div>
@@ -459,20 +506,20 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
       <p class="kicker">Savoir-faire</p>
       <h2 id="t-robe">Une robe en chocolat, pour un défilé</h2>
       <p style="margin-top:1rem;color:#444">Robe en chocolat réalisée pour un défilé (2018).</p>
-      <blockquote>« Merci de nous régaler depuis toutes ces années avec des produits fins et subtils qui embrasent nos papilles… »<cite>Témoignage publié sur le site d'Evocation Chocolat</cite></blockquote>
+      <blockquote>«&nbsp;Merci de nous régaler depuis toutes ces années avec des produits fins et subtils qui embrasent nos papilles…&nbsp;»<cite>Témoignage publié sur le site d'Evocation Chocolat</cite></blockquote>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="t-contact">
   <div class="wrap">
-    <div class="reveal"><p class="kicker">Contact</p><h2 id="t-contact">Contactez-nous !</h2></div>
+    <div class="reveal"><p class="kicker">Contact</p><h2 id="t-contact">Contactez-nous&nbsp;!</h2></div>
     <div class="contact-grid">
       <div class="bloc reveal">
         <h3>Boutique</h3>
         <p>ÉVOCATION CHOCOLAT<br>30 rue de la République<br>69170 Tarare</p>
-        <p>Téléphone : <a href="tel:+33474631324">04 74 63 13 24</a></p>
-        <p>Mail : <a href="mailto:evocation-chocolat@orange.fr">evocation-chocolat@orange.fr</a></p>
+        <p>Téléphone&nbsp;: <a href="tel:+33474631324">04&nbsp;74&nbsp;63&nbsp;13&nbsp;24</a></p>
+        <p>Mail&nbsp;: <a href="mailto:evocation-chocolat@orange.fr">evocation-chocolat@orange.fr</a></p>
         <ul class="horaires" id="horaires"></ul>
         <small style="display:block;color:var(--gris-logo);font-size:.75rem;margin-top:.6rem">Horaires à confirmer par la chocolaterie (non affichés sur le site actuel).</small>
         <p class="envois">Pour garantir la fraîcheur des chocolats, nos envois se font du mardi au jeudi.</p>
@@ -488,8 +535,8 @@ footer .mentions{border-top:1px solid #333;padding-top:1.2rem;color:#8f8f8f;font
 <footer>
   <div class="wrap">
     <div class="bandeau" aria-hidden="true"></div>
-    <p><strong style="color:#fff">Evocation Chocolat</strong> — 30 rue de la République, 69170 Tarare · <a href="tel:+33474631324">04 74 63 13 24</a> · <a href="mailto:evocation-chocolat@orange.fr">evocation-chocolat@orange.fr</a></p>
-    <p class="mentions">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Evocation Chocolat. Toutes les photos, textes, produits et prix sont repris du site actuel evocationchocolat.fr ; prix indicatifs, non contractuels. Couleurs relevées sur le bandeau et le logo du site actuel, ajustables. Horaires et dates des soirées dégustation à confirmer par la chocolaterie. Médiation de la consommation, CGV et mentions légales : à reprendre du site actuel.</p>
+    <p><strong style="color:#fff">Evocation Chocolat</strong> — 30 rue de la République, 69170 Tarare · <a href="tel:+33474631324">04&nbsp;74&nbsp;63&nbsp;13&nbsp;24</a> · <a href="mailto:evocation-chocolat@orange.fr">evocation-chocolat@orange.fr</a></p>
+    <p class="mentions">Maquette de démonstration réalisée à titre de proposition, non mise en ligne par Evocation Chocolat. Toutes les photos, textes, produits et prix sont repris du site actuel evocationchocolat.fr&nbsp;; prix indicatifs, non contractuels. Couleurs relevées sur le bandeau et le logo du site actuel, ajustables. Horaires et dates des soirées dégustation à confirmer par la chocolaterie. Médiation de la consommation, CGV et mentions légales&nbsp;: à reprendre du site actuel.</p>
   </div>
 </footer>
 
@@ -510,7 +557,7 @@ const P=[
  {id:"tabg",nom:"Tablettes gourmandes",img:"dizir8/tablette_choc_parfum.jpg",f:[["Noir amandes 100 g",3.7],["Lait amandes 100 g",3.7],["Noir noisettes 100 g",3.7],["Lait noisettes 100 g",3.7],["Noir orange 100 g",3.7],["Lait feuilletine 100 g",3.7]],c:"n"},
  {id:"tabn",nom:"Tablettes noir",img:"vs872o/tablette_choc.jpg",f:[["Noir 100 g",3.2]],c:"n"}
 ];
-const eur=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const eur=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const st={};
 const box=document.getElementById("prods");
 P.forEach(p=>{

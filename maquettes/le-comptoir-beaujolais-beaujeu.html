@@ -256,12 +256,50 @@ footer .legal p{margin-bottom:6px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+.tool>*,.wine{min-width:0}
+@media(max-width:400px){.wine{padding:12px 10px}.wine .row{flex-wrap:wrap;gap:6px}.wine .pr{white-space:nowrap}}
 </style>
+<!-- arrivée : la page se montre en fondu, dès que les polices du premier écran sont là (1,8 s au plus) -->
+<style>
+.arr-attend body{opacity:0}
+.arr-montre body{animation:arr-fondu .55s ease}
+@keyframes arr-fondu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.arr-montre body{animation:none}}
+</style>
+<script>
+(function(d){
+  var h=d.documentElement,fait=false;
+  function montre(){
+    if(fait)return;fait=true;
+    h.classList.remove('arr-attend');h.classList.add('arr-montre');
+    setTimeout(function(){h.classList.remove('arr-montre')},900);
+  }
+  if(!d.fonts||!d.fonts.load)return;
+  h.classList.add('arr-attend');
+  setTimeout(montre,1800);
+  d.addEventListener('DOMContentLoaded',function(){
+    try{
+      var polices={};
+      d.body.querySelectorAll('*').forEach(function(e){
+        var texte='',r,s;
+        e.childNodes.forEach(function(n){if(n.nodeType===3)texte+=n.data.trim()});
+        if(!texte)return;
+        r=e.getBoundingClientRect();
+        if(!r.width||r.bottom<0||r.top>innerHeight)return;
+        s=getComputedStyle(e);
+        s=s.fontStyle+' '+s.fontWeight+' 16px '+s.fontFamily;
+        polices[s]=(polices[s]||'')+texte;
+      });
+      Promise.all(Object.keys(polices).map(function(p){return d.fonts.load(p,polices[p]).catch(function(){})})).then(montre,montre);
+    }catch(x){montre()}
+  });
+})(document);
+</script>
 </head>
 <body>
 
 <div class="demo">Maquette de démonstration — proposition de refonte pour Le Comptoir Beaujolais, non officielle.</div>
-<div class="topbar"><div class="wrap"><span>Bienvenue sur notre site le comptoir du Beaujolais !</span><span>Contactez-nous au <a href="tel:+33474048118">04.74.04.81.18</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>Bienvenue sur notre site le comptoir du Beaujolais&nbsp;!</span><span>Contactez-nous au <a href="tel:+33474048118">04.74.04.81.18</a></span></div></div>
 
 <header class="site" id="top">
   <div class="wrap head">
@@ -293,7 +331,7 @@ footer .legal p{margin-bottom:6px}
   <div class="in">
     <div class="kick">Cave de vignerons depuis 1956 · Beaujeu</div>
     <h1><span>Découverte au cœur</span><br><span style="animation-delay:.18s">du Beaujolais</span></h1>
-    <p>Beaujolais-Villages rouge, blanc et rosé, Crus du Beaujolais et Crémant de Bourgogne : les vins de 15 vignerons, à déguster dans notre caveau ou à recevoir chez vous, en carton panaché.</p>
+    <p>Beaujolais-Villages rouge, blanc et rosé, Crus du Beaujolais et Crémant de Bourgogne&nbsp;: les vins de 15 vignerons, à déguster dans notre caveau ou à recevoir chez vous, en carton panaché.</p>
     <div class="ctas">
       <a class="btn" href="#carton">Composer mon carton de 6</a>
       <a class="btn ghost" href="#caveau">Venir déguster</a>
@@ -305,8 +343,8 @@ footer .legal p{margin-bottom:6px}
 <div class="reassur">
   <div class="wrap grid">
     <div class="it rv"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><b>Envoi sur la France</b><small>Packaging adapté</small></div></div>
-    <div class="it rv"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Paiement 100 % sécurisé</b><small>Sécurité SSL avec notre banque</small></div></div>
-    <div class="it rv"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9"/></svg><div><b>Spécial cadeau</b><small>Faites-vous plaisir !</small></div></div>
+    <div class="it rv"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>Paiement 100&nbsp;% sécurisé</b><small>Sécurité SSL avec notre banque</small></div></div>
+    <div class="it rv"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9"/></svg><div><b>Spécial cadeau</b><small>Faites-vous plaisir&nbsp;!</small></div></div>
     <div class="it rv"><svg viewBox="0 0 24 24"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><rect x="2" y="13" width="4" height="7" rx="1.5"/><rect x="18" y="13" width="4" height="7" rx="1.5"/></svg><div><b>Service client</b><small>Appel au 04.74.04.81.18</small></div></div>
   </div>
 </div>
@@ -315,7 +353,7 @@ footer .legal p{margin-bottom:6px}
   <div class="wrap">
     <div class="eyebrow rv">Salutations beaujolaises</div>
     <h2 class="rv">Une cave de vignerons à Beaujeu,<br>capitale historique du Beaujolais</h2>
-    <p class="lead rv">Cave de vignerons depuis 1956, Le Comptoir Beaujolais est une association de vignerons passionnés qui vous invitent à découvrir le Beaujolais à travers leurs vins. Des domaines familiaux et des vignerons indépendants dont les produits sont à l'image de leur région : authentiques, charmeurs et ouverts au partage.</p>
+    <p class="lead rv">Cave de vignerons depuis 1956, Le Comptoir Beaujolais est une association de vignerons passionnés qui vous invitent à découvrir le Beaujolais à travers leurs vins. Des domaines familiaux et des vignerons indépendants dont les produits sont à l'image de leur région&nbsp;: authentiques, charmeurs et ouverts au partage.</p>
     <div class="figs">
       <div class="fig rv"><div class="n" data-count="1956">1956</div><p>Création du caveau par les vignerons des Beaujolais-Villages</p></div>
       <div class="fig rv"><div class="n" data-count="15">15</div><p>vignerons réunis au Comptoir</p></div>
@@ -334,11 +372,11 @@ footer .legal p{margin-bottom:6px}
       <div class="verres rv">
         <h3>Au verre</h3>
         <ul>
-          <li><span>Beaujolais-Villages rouge ou rosé</span><b>1,80 €</b></li>
-          <li><span>Beaujolais blanc</span><b>2,00 €</b></li>
-          <li><span>Crémant de Bourgogne</span><b>2,50 €</b></li>
-          <li><span>Dégustation comparative 3 × 3 cl au choix</span><b>4,00 €</b></li>
-          <li><span>Jus de raisin</span><b>1,50 €</b></li>
+          <li><span>Beaujolais-Villages rouge ou rosé</span><b>1,80&nbsp;€</b></li>
+          <li><span>Beaujolais blanc</span><b>2,00&nbsp;€</b></li>
+          <li><span>Crémant de Bourgogne</span><b>2,50&nbsp;€</b></li>
+          <li><span>Dégustation comparative 3 × 3&nbsp;cl au choix</span><b>4,00&nbsp;€</b></li>
+          <li><span>Jus de raisin</span><b>1,50&nbsp;€</b></li>
         </ul>
         <small>Tarifs relevés sur la fiche de l'office de tourisme du Beaujolais — à confirmer par le Comptoir.</small>
       </div>
@@ -364,7 +402,7 @@ footer .legal p{margin-bottom:6px}
   <div class="wrap">
     <div class="eyebrow rv">Nouveau</div>
     <h2 class="rv">Composez votre carton de 6, panaché à votre goût</h2>
-    <p class="lead rv">Nous expédions les bouteilles par cartons de 6, et le panachage est possible. Choisissez vos vins, regardez le carton se remplir : le prix se calcule au fur et à mesure, et votre sélection part directement au Comptoir.</p>
+    <p class="lead rv">Nous expédions les bouteilles par cartons de 6, et le panachage est possible. Choisissez vos vins, regardez le carton se remplir&nbsp;: le prix se calcule au fur et à mesure, et votre sélection part directement au Comptoir.</p>
 
     <div class="tool">
       <div>
@@ -377,9 +415,9 @@ footer .legal p{margin-bottom:6px}
           <button class="chip" data-c="cremant">Crémant</button>
           <button class="chip" data-c="nouveau">Beaujolais Nouveau</button>
         </div>
-        <div class="presets">Idées de cartons :
+        <div class="presets">Idées de cartons&nbsp;:
           <button class="preset" data-p="crus">Tour des crus</button> ·
-          <button class="preset" data-p="villages">100 % Beaujolais-Villages</button> ·
+          <button class="preset" data-p="villages">100&nbsp;% Beaujolais-Villages</button> ·
           <button class="preset" data-p="couleurs">Rouge, blanc, rosé & bulles</button>
         </div>
         <div class="list" id="list" aria-live="polite"></div>
@@ -393,7 +431,7 @@ footer .legal p{margin-bottom:6px}
         <div class="bar"><i id="bar"></i></div>
         <div class="status" id="status">Ajoutez une première bouteille pour commencer.</div>
         <ul class="recap" id="recap"></ul>
-        <div class="total"><span>Total vins</span><b id="total">0,00 €</b></div>
+        <div class="total"><span>Total vins</span><b id="total">0,00&nbsp;€</b></div>
         <a class="btn" id="send" href="#" aria-disabled="true">Envoyer ma sélection au Comptoir</a>
         <button class="clear" id="clear">Vider le carton</button>
         <p class="note">Hors frais d'expédition. Prix relevés sur la boutique en ligne actuelle. Livraison en France métropolitaine (UE sur demande). Vente interdite aux mineurs.</p>
@@ -423,16 +461,16 @@ footer .legal p{margin-bottom:6px}
         <div class="open-now" id="openNow"><i></i><span>Horaires</span></div>
         <h3>Ouvert tous les jours</h3>
         <ul class="hours">
-          <li><span>Lundi – vendredi</span><b>10h – 12h30 · 14h – 18h30</b></li>
+          <li><span>Lundi – vendredi</span><b>10h&nbsp;–&#8288;&nbsp;12h30 · 14h&nbsp;–&#8288;&nbsp;18h30</b></li>
           <li><span>Samedi – dimanche</span><b>fermeture à 19h</b></li>
         </ul>
-        <p style="font-size:.75rem;color:#777;margin-top:10px">Horaires indiqués sur le site actuel ; les horaires d'été diffèrent selon l'office de tourisme — à confirmer.</p>
+        <p style="font-size:.75rem;color:#777;margin-top:10px">Horaires indiqués sur le site actuel&nbsp;; les horaires d'été diffèrent selon l'office de tourisme — à confirmer.</p>
       </div>
       <div class="card coord rv">
         <h3>Informations de contact</h3>
         <p>24 Square du Temple de Bacchus<br>Place de l'Hôtel de Ville, 69430 Beaujeu</p>
-        <p>Téléphone : <a href="tel:+33474048118">04 74 04 81 18</a><br><small>(commandes : 10h-12h30 / 14h30-18h30)</small></p>
-        <p>Email : <a href="mailto:caveaubeaujolaisvillage@orange.fr">caveaubeaujolaisvillage@orange.fr</a></p>
+        <p>Téléphone&nbsp;: <a href="tel:+33474048118">04&nbsp;74&nbsp;04&nbsp;81&nbsp;18</a><br><small>(commandes&nbsp;: 10h-&#8288;12h30 / 14h30-&#8288;18h30)</small></p>
+        <p>Email&nbsp;: <a href="mailto:caveaubeaujolaisvillage@orange.fr">caveaubeaujolaisvillage@<wbr>orange.fr</a></p>
         <a class="btn" href="tel:+33474048118">Appeler le Comptoir</a>
       </div>
     </div>
@@ -453,7 +491,7 @@ footer .legal p{margin-bottom:6px}
     </div>
     <div class="legal">
       <p>L'abus d'alcool est dangereux pour la santé. À consommer avec modération. La vente d'alcool est interdite aux mineurs.</p>
-      <p><b>Maquette de démonstration</b> réalisée à partir du site comptoirbeaujolais.fr — non officielle, non contractuelle. Toutes les photos (caveau, bouteilles, logo) proviennent du site actuel du Comptoir. Couleurs et typographie (Poppins) reprises de la charte en ligne, ajustables. Prix et millésimes relevés sur la boutique en ligne en décembre 2026, indicatifs ; les tarifs au verre proviennent de l'office de tourisme et restent à confirmer.</p>
+      <p><b>Maquette de démonstration</b> réalisée à partir du site comptoirbeaujolais.fr — non officielle, non contractuelle. Toutes les photos (caveau, bouteilles, logo) proviennent du site actuel du Comptoir. Couleurs et typographie (Poppins) reprises de la charte en ligne, ajustables. Prix et millésimes relevés sur la boutique en ligne en décembre 2026, indicatifs&nbsp;; les tarifs au verre proviennent de l'office de tourisme et restent à confirmer.</p>
     </div>
   </div>
 </footer>
@@ -461,7 +499,7 @@ footer .legal p{margin-bottom:6px}
 <script>
 const WINES=[{"id": 0, "c": "bv-rouge", "w": "Beaujolais-Villages AOP 2024", "d": "Domaine Béroujon", "p": 8.5, "i": "https://comptoirbeaujolais.fr/280-home_default/beaujolais-villages-aop-2024-domaine-beroujon.jpg"}, {"id": 1, "c": "bv-rouge", "w": "Beaujolais-Villages AOC 2024", "d": "Domaine Pardon & Fils", "p": 8.5, "i": "https://comptoirbeaujolais.fr/62-home_default/beaujolais-villages-aoc-2024-domaine-pardon-fils.jpg"}, {"id": 2, "c": "bv-rouge", "w": "Beaujolais-Villages AOC 2024", "d": "Domaine de Fontalognier", "p": 8.5, "i": "https://comptoirbeaujolais.fr/72-home_default/beaujolais-villages-aoc-2024-domaine-de-fontalognier.jpg"}, {"id": 3, "c": "bv-rouge", "w": "Beaujolais-Villages AOC 2023", "d": "Domaine Le Bourlay", "p": 9.0, "i": "https://comptoirbeaujolais.fr/82-home_default/beaujolais-villages-aoc-2023-domaine-le-bourlay.jpg"}, {"id": 4, "c": "bv-rouge", "w": "Beaujolais-Villages nature AOC 2022", "d": "Domaine Fabien Duchampt", "p": 9.0, "i": "https://comptoirbeaujolais.fr/291-home_default/beaujolais-villages-nature-aoc-2022-domaine-fabien-duchampt.jpg"}, {"id": 5, "c": "bv-rouge", "w": "Beaujolais-Villages AOC 2025", "d": "Domaine Blandin", "p": 8.5, "i": "https://comptoirbeaujolais.fr/96-home_default/beaujolais-villages-aoc-2025-domaine-blandin.jpg"}, {"id": 6, "c": "bv-rouge", "w": "Beaujolais-Villages AOP 2024", "d": "Domaine des Treilles", "p": 8.5, "i": "https://comptoirbeaujolais.fr/303-home_default/beaujolais-villages-aop-2024-domaine-des-treilles.jpg"}, {"id": 7, "c": "bv-rouge", "w": "Beaujolais-Villages AOP 2023", "d": "Domaine des Chopins", "p": 8.5, "i": "https://comptoirbeaujolais.fr/293-home_default/beaujolais-villages-aop-2023-domaine-des-chopins.jpg"}, {"id": 8, "c": "bv-rouge", "w": "Beaujolais-Villages vieilles vignes \"Le Désert\" AOC 2022", "d": "Domaine des Chopins", "p": 13.0, "i": "https://comptoirbeaujolais.fr/302-home_default/beaujolais-villages-vieilles-vignes-le-desert-aoc-2022-domaine-des-chopins.jpg"}, {"id": 9, "c": "bv-rouge", "w": "Beaujolais-Villages AOP 2024", "d": "Domaine de Vavril", "p": 8.5, "i": "https://comptoirbeaujolais.fr/159-home_default/beaujolais-villages-aop-2024-domaine-de-vavril.jpg"}, {"id": 10, "c": "bv-rouge", "w": "Beaujolais-Villages AOC 2023", "d": "Domaine Chassagne", "p": 9.0, "i": "https://comptoirbeaujolais.fr/121-home_default/beaujolais-villages-aoc-2023-domaine-chassagne.jpg"}, {"id": 11, "c": "bv-rouge", "w": "Beaujolais-Villages AOP 2024", "d": "Domaine Coteaux des Oliviers", "p": 8.5, "i": "https://comptoirbeaujolais.fr/137-home_default/beaujolais-villages-aop-2024-domaine-coteaux-des-oliviers.jpg"}, {"id": 12, "c": "bv-rouge", "w": "Beaujolais-Villages AOP 2020 \"45, Coteaux d'exception\"", "d": "Domaine Coteaux des Oliviers", "p": 13.0, "i": "https://comptoirbeaujolais.fr/139-home_default/beaujolais-villages-aop-2020-45-coteaux-d-exception-domaine-coteaux-des-oliviers.jpg"}, {"id": 13, "c": "bv-rouge", "w": "Beaujolais-Villages AOC 2020 \"Terrasses de Pierreux\" cuvée parcellaire", "d": "Domaine Bulliat", "p": 18.0, "i": "https://comptoirbeaujolais.fr/335-home_default/beaujolais-villages-aoc-2020-terrasses-de-pierreux-cuvee-parcellaire-domaine-bulliat.jpg"}, {"id": 14, "c": "bv-rouge", "w": "Beaujolais-Villages vieilles vignes AOC 2025", "d": "Domaine Jambon Marc", "p": 8.5, "i": "https://comptoirbeaujolais.fr/221-home_default/beaujolais-villages-vieilles-vignes-aoc-2025-domaine-jambon-marc.jpg"}, {"id": 15, "c": "bv-rouge", "w": "Beaujolais-Villages \"Montmelas\" AOP 2023", "d": "Domaine Maud Mathieu", "p": 8.5, "i": "https://comptoirbeaujolais.fr/322-home_default/beaujolais-villages-montmelas-aop-2023-domaine-maud-mathieu.jpg"}, {"id": 16, "c": "bv-rouge", "w": "Beaujolais-Villages BIO \"Beaujeu\" AOP 2024", "d": "Domaine Bulliat", "p": 9.0, "i": "https://comptoirbeaujolais.fr/327-home_default/beaujolais-villages-bio-beaujeu-aop-2024-domaine-bulliat.jpg"}, {"id": 17, "c": "cru", "w": "Fleurie AOP 2024", "d": "Domaine Pardon & Fils", "p": 11.0, "i": "https://comptoirbeaujolais.fr/60-home_default/fleurie-aop-2024-domaine-pardon-fils.jpg"}, {"id": 18, "c": "cru", "w": "Côte de Brouilly AOP 2024", "d": "Domaine de Vavril", "p": 11.5, "i": "https://comptoirbeaujolais.fr/161-home_default/cote-de-brouilly-aop-2024-domaine-de-vavril.jpg"}, {"id": 19, "c": "cru", "w": "Regnié AOP 2023", "d": "Domaine de Fontalognier", "p": 11.0, "i": "https://comptoirbeaujolais.fr/329-home_default/regnie-aop-2023-domaine-de-fontalognier.jpg"}, {"id": 20, "c": "cru", "w": "Juliénas AOC 2024", "d": "Domaine Le Bourlay", "p": 11.5, "i": "https://comptoirbeaujolais.fr/77-home_default/julienas-aoc-2024-domaine-le-bourlay.jpg"}, {"id": 21, "c": "cru", "w": "Chiroubles \"Prestige\" AOC 2025", "d": "Domaine Blandin", "p": 11.0, "i": "https://comptoirbeaujolais.fr/94-home_default/chiroubles-prestige-aoc-2025-domaine-blandin.jpg"}, {"id": 22, "c": "cru", "w": "Saint Amour AOP 2025", "d": "Domaine des Treilles", "p": 11.0, "i": "https://comptoirbeaujolais.fr/158-home_default/saint-amour-aop-2025-domaine-des-treilles.jpg"}, {"id": 23, "c": "cru", "w": "Moulin à Vent AOP 2025", "d": "Domaine des Treilles", "p": 11.5, "i": "https://comptoirbeaujolais.fr/157-home_default/moulin-a-vent-aop-2025-domaine-des-treilles.jpg"}, {"id": 24, "c": "cru", "w": "Juliénas vieilles vignes AOC 2024", "d": "Domaine Chassagne", "p": 11.5, "i": "https://comptoirbeaujolais.fr/196-home_default/julienas-vieilles-vignes-aoc-2024-domaine-chassagne.jpg"}, {"id": 25, "c": "cru", "w": "Brouilly AOP 2025", "d": "Domaine David Béroujon", "p": 11.0, "i": "https://comptoirbeaujolais.fr/279-home_default/brouilly-aop-2025-domaine-david-beroujon.jpg"}, {"id": 26, "c": "cru", "w": "Moulin à Vent AOP 2024", "d": "Domaine Daniel Bulliat", "p": 12.0, "i": "https://comptoirbeaujolais.fr/152-home_default/moulin-a-vent-aop-2024-domaine-daniel-bulliat.jpg"}, {"id": 27, "c": "cru", "w": "Morgon \"Les Charmes\" AOP 2025", "d": "Domaine Jambon Marc", "p": 11.0, "i": "https://comptoirbeaujolais.fr/281-home_default/morgon-les-charmes-aop-2025-domaine-jambon-marc.jpg"}, {"id": 28, "c": "cru", "w": "Brouilly \"La Font Curé\" AOP 2022", "d": "Domaine Fabien Duchampt", "p": 11.0, "i": "https://comptoirbeaujolais.fr/260-home_default/brouilly-la-font-cure-aop-2022-domaine-fabien-duchampt.jpg"}, {"id": 29, "c": "cru", "w": "Saint Amour \"Côte de Besset\" AOP 2023", "d": "Domaine Fabien Duchampt", "p": 11.0, "i": "https://comptoirbeaujolais.fr/188-home_default/saint-amour-cote-de-besset-aop-2023-domaine-fabien-duchampt.jpg"}, {"id": 30, "c": "cru", "w": "Fleurie AOP 2025 \"Poncié\"", "d": "Domaine Jambon Marc", "p": 11.0, "i": "https://comptoirbeaujolais.fr/286-home_default/fleurie-aop-2025-poncie-domaine-jambon-marc.jpg"}, {"id": 31, "c": "cru", "w": "Brouilly \"Bel air\" AOP 2024", "d": "Domaine Maud Mathieu", "p": 11.0, "i": "https://comptoirbeaujolais.fr/323-home_default/brouilly-bel-air-aop-2024-domaine-maud-mathieu.jpg"}, {"id": 32, "c": "blanc", "w": "Beaujolais Blanc AOP 2025", "d": "Domaine de Vavril", "p": 10.5, "i": "https://comptoirbeaujolais.fr/198-home_default/beaujolais-blanc-aop-2025-domaine-de-vavril.jpg"}, {"id": 33, "c": "blanc", "w": "Beaujolais Blanc AOC 2025", "d": "Domaine de Fontalognier", "p": 9.0, "i": "https://comptoirbeaujolais.fr/71-home_default/beaujolais-blanc-aoc-2025-domaine-de-fontalognier.jpg"}, {"id": 34, "c": "blanc", "w": "Beaujolais-Villages Blanc AOC 2025", "d": "Domaine Le Bourlay", "p": 9.5, "i": "https://comptoirbeaujolais.fr/86-home_default/beaujolais-villages-blanc-aoc-2025-domaine-le-bourlay.jpg"}, {"id": 35, "c": "blanc", "w": "Beaujolais Blanc AOC 2024", "d": "Domaine Blandin", "p": 9.0, "i": "https://comptoirbeaujolais.fr/97-home_default/beaujolais-blanc-aoc-2024-domaine-blandin.jpg"}, {"id": 36, "c": "blanc", "w": "Beaujolais-Villages Blanc AOC 2025", "d": "Domaine Chassagne \"Appagnié\"", "p": 10.5, "i": "https://comptoirbeaujolais.fr/124-home_default/beaujolais-villages-blanc-aoc-2025-domaine-chassagne-appagnie.jpg"}, {"id": 37, "c": "rose", "w": "Beaujolais-Villages Rosé AOP 2024", "d": "Domaine Béroujon", "p": 7.5, "i": "https://comptoirbeaujolais.fr/288-home_default/beaujolais-villages-rose-aop-2024-domaine-beroujon.jpg"}, {"id": 38, "c": "rose", "w": "Beaujolais-Villages Rosé AOP 2023", "d": "Domaine Pardon & Fils", "p": 8.0, "i": "https://comptoirbeaujolais.fr/61-home_default/beaujolais-villages-rose-aop-2023-domaine-pardon-fils.jpg"}, {"id": 39, "c": "rose", "w": "Beaujolais-Villages Rosé AOC 2023", "d": "Domaine des Chopins", "p": 7.5, "i": "https://comptoirbeaujolais.fr/324-home_default/beaujolais-villages-rose-aoc-2023-domaine-des-chopins.jpg"}, {"id": 40, "c": "cremant", "w": "Crémant de Bourgogne AOP Le Comptoir Beaujolais", "d": "Le Comptoir Beaujolais", "p": 12.0, "i": "https://comptoirbeaujolais.fr/284-home_default/cremant-de-bourgogne-aop-le-comptoir-beaujolais.jpg"}, {"id": 41, "c": "nouveau", "w": "Beaujolais Nouveaux 2026", "d": "Le Comptoir Beaujolais", "p": 8.5, "i": "https://comptoirbeaujolais.fr/336-home_default/beaujolais-nouveaux-2026.jpg"}];
 const CAT={'cru':'Cru du Beaujolais','bv-rouge':'Beaujolais-Villages rouge','blanc':'Blanc','rose':'Rosé','cremant':'Crémant','nouveau':'Beaujolais Nouveau'};
-const fmt=n=>n.toFixed(2).replace('.',',')+' €';
+const fmt=n=>n.toFixed(2).replace('.',',')+' €';
 const sel=new Map(); // id -> qty
 let filter='all', crateView=0;
 const $=s=>document.querySelector(s);
