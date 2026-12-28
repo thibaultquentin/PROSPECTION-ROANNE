@@ -1,0 +1,355 @@
+/* Cheminées CPR. Un seul mur, deux encres : la lumière choisit le mot.
+   Chaque section est un étage de la maison : un mur (froid, puis au feu), une plinthe, un parquet, et la dalle sombre où l'on écrit. */
+@font-face{font-family:Besley;src:url(../polices/besley-romain.woff2) format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:Besley;src:url(../polices/besley-italique.woff2) format('woff2');font-weight:400 800;font-style:italic;font-display:swap}
+:root{
+  --froid:#8aa6dc;--chaud:#f4a33c;--encre-froid:#212842;--encre-chaud:#4a1f0a;--encre:#1d130e;
+  --creme:#fbeed9;--sable:#d8bf9f;--braise:#ff9a3d;--nuit:#12131c;--suie:#180f0a;
+  --bord:clamp(20px,4.2vw,84px);--doux:cubic-bezier(.3,.1,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--suie)}
+body{margin:0;background:var(--suie);color:var(--creme);font:400 18px/1.5 Besley,Georgia,'Times New Roman',serif;font-feature-settings:'lnum' 1;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,fieldset,form{margin:0;padding:0}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+p,li{text-wrap:pretty}
+ul{list-style:none}
+img,svg,canvas{display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a,button,label{-webkit-tap-highlight-color:transparent}
+i{font-style:normal}
+.uni{white-space:nowrap}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:3px}
+.evite{position:fixed;left:12px;top:-80px;z-index:60;background:var(--creme);color:var(--encre);padding:12px 18px}
+.evite:focus{top:12px}
+h2,.h2{font-size:clamp(29px,3.15vw,52px);line-height:1.1;letter-spacing:-.012em;font-weight:500}
+.bouton{min-height:52px;padding:13px 26px 14px;border-radius:3px;background:var(--creme);color:var(--encre);font-weight:600;font-size:18px;line-height:1.3;transition:background-color .2s,color .2s}
+.bouton:active{background:var(--braise)}
+@media (hover:hover){.bouton:hover{background:var(--braise)}}
+
+/* ---- l'en-tête : à l'encre sur le mur de l'arrivée, en crème dans le feu, puis sur une bande de nuit */
+.tete{position:fixed;z-index:40;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(14px,2vw,30px);padding:7px var(--bord);color:var(--encre);font-size:17px;font-weight:600;transition:color .25s,opacity .25s;pointer-events:none}
+/* pendant que l'on avance vers la vitre, les lettres du mur passent sous l'en-tête : il s'efface */
+.approche:not(.menu-ouvert) .tete:not(:focus-within){opacity:0}
+.tete::before{content:'';position:absolute;z-index:-1;inset:0;background:var(--suie);opacity:0;transition:opacity .35s}
+.dans-le-feu .tete,.passe .tete,.sans-js .tete{color:var(--creme)}
+/* pas tout à fait opaque : sinon Chrome rogne la toile qui passe dessous et laisse une bande noire en bas */
+.passe .tete::before,.sans-js .tete::before{opacity:.996}
+.tete>*{pointer-events:auto;min-height:44px;display:flex;align-items:center;text-decoration:none}
+.tete a:active,.tete button:active{text-decoration:underline;text-decoration-thickness:1px}
+@media (hover:hover){.tete a:hover,.tete button:hover{text-decoration:underline;text-decoration-thickness:1px}}
+.tete .nom,.tete .maquette{white-space:nowrap}
+.tete .nom{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.tete .maquette{margin-right:auto;font-size:14px;font-weight:400;min-height:0;padding-top:4px;line-height:1.2}
+.tete .menu,.tete .inter{min-width:44px;justify-content:center}
+.inter span{display:none}
+.inter[aria-pressed=true] .oui,.inter[aria-pressed=false] .non{display:inline}
+.sans-js .inter,.sans-js .menu{display:none}
+.tete nav{position:absolute;right:calc(var(--bord) - 22px);top:60px;flex-direction:column;align-items:flex-start;gap:0;padding:14px 22px 18px;min-width:250px;background:var(--creme);color:var(--encre);border-radius:3px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;font-size:20px;font-weight:500}
+.tete nav a{display:flex;align-items:center;min-height:46px;width:100%;text-decoration:none}
+.tete nav .appel{display:none}
+.menu-ouvert .tete nav{visibility:visible;opacity:1}
+
+/* ---- l'arrivée */
+.accueil{position:relative;height:250vh;height:250svh;background:#1a0d06;color:var(--encre-froid)}
+.cadre{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--froid) url(../img/pieces/mur-froid.webp) 50% 0/calc(2.2*min(46vh,34vw))}
+.cadre>canvas,.scene>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s linear}
+.toile-prete .cadre>canvas,.toile-prete .scene>canvas{opacity:1}
+.lettres{position:absolute;inset:0;width:100%;height:100%}
+.encre0{fill:var(--encre-froid)}.encre1{fill:#7f9ad0;opacity:.35;mix-blend-mode:multiply}
+.au-feu .encre1{fill:var(--encre-chaud);opacity:1;mix-blend-mode:normal}.au-feu .encre0{fill:#e0902f;opacity:.35}
+.texte{position:absolute;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}
+.texte a,.texte button{pointer-events:auto}
+.dit{font-weight:500;line-height:1.32}
+.phrase{position:absolute;left:var(--px0,var(--bord));bottom:calc(.036*var(--ppm,380px));width:calc(var(--ix,60vw) - .56*var(--ppm,380px) - var(--px0,var(--bord)));color:var(--creme);font-size:clamp(17px,calc(.064*var(--ppm,380px)),30px)}
+.quoi{position:absolute;right:var(--px1,var(--bord));bottom:calc(.036*var(--ppm,380px));width:calc(100% - var(--ix,60vw) - .49*var(--ppm,380px) - var(--px1,var(--bord)));text-align:right;color:var(--creme);font-size:clamp(14px,calc(.046*var(--ppm,380px)),21px);text-wrap:balance}
+.phrase span{opacity:0;transition:opacity .9s .5s}
+.au-feu .phrase span{opacity:1}
+/* la bûche */
+.buche{position:absolute;inset:0;color:var(--creme);visibility:hidden;opacity:0}
+.b1,.b2{position:absolute;left:var(--px0,var(--bord));top:50%;transform:translateY(-50%);width:min(38vw,640px)}
+.b2{opacity:0;visibility:hidden}
+.b1 p,.b2 p:not(.h2){margin-top:1em;max-width:27em}
+.ete{display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,26px)}
+.buche .ete{margin-top:clamp(20px,4vh,44px)}
+#annee{height:clamp(64px,min(15.5vh,8.2vw),190px);width:auto;fill:var(--creme);overflow:visible;flex:none}
+.t{font-size:clamp(24px,2.3vw,38px);line-height:1;font-weight:500;padding-bottom:.05em}
+.t b{font-weight:500}
+.t{flex:none}
+.t small{display:block;font-size:15px;line-height:1.35;font-weight:400;margin-top:.5em;width:10.2em}
+@media (max-width:760px){.t{flex:0 1 auto}.t small{width:auto;max-width:10.2em}}
+.buche .toi{font-style:italic;margin-top:clamp(18px,3.4vh,34px)}
+
+/* sans WebGL : le même poêle en images, à la même place */
+.secours,.fond{position:absolute;inset:0;display:none}
+.sans-toile .secours,.sans-toile .fond,.cadre .secours{display:block}
+/* le temps que la toile soit prête, le poêle froid est déjà là ; il s'en va une fois couvert */
+.toile-prete .cadre .secours{visibility:hidden;transition:visibility 0s .4s}
+.sans-toile canvas:not(.flammes):not(.vapeur){display:none}
+.fond{background:url(../img/pieces/mur-chaud.webp) 50% 0/calc(2.2*min(46vh,34vw));opacity:0;transition:opacity 1.4s}
+.au-feu .fond{opacity:1}
+.secours img,.secours i{position:absolute;max-width:none;transition:opacity 1.4s}
+.secours .c{opacity:0}.au-feu .secours .c{opacity:1}
+.secours .bas{left:0;right:0;background:50% 0/auto 100%}
+.secours .suite{clip-path:inset(94% 0 0)}
+/* la bûche immobile : animations coupées, pas de WebGL, ou pas de script */
+.a-plat .accueil,.sans-js .accueil{height:auto}
+.a-plat .cadre{position:relative;height:100vh;height:100svh}
+.a-plat .buche,.sans-js .buche{position:relative;inset:auto;visibility:visible;opacity:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(40px,7vh,80px);padding:90px var(--bord) 60px;background:#1a0d06 url(../img/pieces/buche-large.webp) 100% 50%/cover}
+.a-plat .b1,.a-plat .b2,.sans-js .b1,.sans-js .b2{position:static;transform:none;opacity:1;visibility:visible}
+.a-plat .toi,.sans-js .toi{display:none}
+@media (max-aspect-ratio:43/50){.a-plat .buche,.sans-js .buche{justify-content:flex-start;padding-bottom:104vw;background:#46200b url(../img/pieces/buche-haut.webp) 50% 100%/100% auto no-repeat}}
+/* sans script : des images fixes, et tous les textes */
+.sans-js .cadre,.sans-js .texte{position:static;height:auto;overflow:visible}
+.fixe{display:block}.fixe img{width:100%;height:100vh;height:100svh;object-fit:cover;object-position:50% 100%}
+@media (min-aspect-ratio:43/50){.sans-js .dit{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh}}
+.sans-js .phrase span{opacity:1}
+.sans-js #annee{display:none}.sans-js .ete .lu{position:static;width:auto;height:auto;clip-path:none}
+.sans-js .lettre{visibility:hidden}
+.sans-js .salon .mur,.sans-js .regles .mur{padding:0}.sans-js .salon .mur::after,.sans-js .regles .mur::after{display:none}
+.sans-js .cartel{background:var(--suie);padding-left:18px}
+.sans-js .objet{margin-bottom:calc(-.15*var(--m))}
+.sans-js .faute,.sans-js .si-froid,.sans-js .rang,.sans-js .choix,.sans-js .fin{display:none}
+.sans-js .passage .si-chaud{position:static;opacity:1;visibility:visible}
+/* pas de lettres sans script : les murs ne gardent que la hauteur de leurs objets, et le mur vide du magasin s'en va */
+.sans-js .case{display:flex;flex-direction:column}.sans-js .cartel{flex:1}.sans-js .magasin .mur,.sans-js .geste{display:none}
+@media (min-width:761px){.sans-js .piece .vue{height:auto;min-height:0;padding-top:clamp(40px,7vh,80px)}.sans-js .salon .vue{grid-template-rows:0 calc(1.32*var(--m)) calc(.09*var(--m))}.sans-js .regles .vue{grid-template-rows:0 calc(1.14*var(--m)) calc(.09*var(--m))}}
+@media (max-aspect-ratio:43/50){.sans-js .dit{--b2:calc(100svh - max(105.4vw,50.4svh));--ix:calc(50vw + max(14.5vw,6.93svh));--ppm:max(87.9vw,42svh)}}
+
+/* ---- une pièce : le mur en deux lumières, puis la dalle */
+.piece{position:relative}
+.mur{position:relative;--m:min(15vw,27vh);--m:min(15vw,27svh);color:var(--encre);background:var(--chaud)}
+.avec-js .mur{background:var(--froid)}
+.pan{position:absolute;left:0;right:0;overflow:hidden;contain:strict}
+.pan>div{position:absolute;inset:0;overflow:hidden}
+.froid{background:var(--froid) url(../img/pieces/mur-froid.webp) 50% 0/calc(2.4*var(--m))}
+.chaud{background:var(--chaud) url(../img/pieces/mur-chaud.webp) 50% 0/calc(2.4*var(--m))}
+/* la rue vient de la gauche ; le plafond fait une ombre fine */
+.froid::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,60,.30),transparent 26px),linear-gradient(101deg,rgba(214,226,255,.30),transparent 46%,rgba(28,38,96,.30))}
+.chaud::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,30,0,.34),transparent 26px),linear-gradient(0deg,transparent 40%,rgba(196,84,10,.20))}
+.pan .bas{position:absolute;left:0;right:0;bottom:calc(-.01*var(--mm));height:calc(.32*var(--mm));background:50% 0/calc(9.2*var(--mm)) 100% no-repeat}
+.froid .bas{background-image:url(../img/pieces/bas-froid.webp)}.chaud .bas{background-image:url(../img/pieces/bas-chaud.webp)}
+.pan .mot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.froid .e0{fill:var(--encre-froid);fill-opacity:.955}.froid .e1{fill:#4a62a6;fill-opacity:.13}
+.chaud .e1{fill:var(--encre-chaud);fill-opacity:.955}.chaud .e0{fill:#c96a12;fill-opacity:.16}
+.pan .o{position:absolute;max-width:none}
+.pan .ombre{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(10,8,18,.62),rgba(10,8,18,.34) 55%,transparent)}
+.chaud .ombre{background:radial-gradient(closest-side,rgba(48,12,0,.72),rgba(48,12,0,.36) 55%,transparent)}
+.froid .o{filter:drop-shadow(calc(.055*var(--mm)) calc(.018*var(--mm)) calc(.045*var(--mm)) rgba(20,28,82,.50))}
+.pan .flammes{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.pan .lueur{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,120,.62),rgba(255,205,84,.34) 34%,rgba(255,180,60,.12) 66%,transparent)}
+.pan .vapeur{position:absolute}
+.case{position:relative;z-index:1;min-width:0}
+.vue{position:relative;display:block;width:100%;text-align:left}
+.lettre,.objet{display:block}
+.objet{position:relative;width:calc(var(--l)*var(--m));height:calc(var(--h)*var(--m))}
+.objet>img{width:100%;height:100%}
+.avec-js .objet>img{display:none}
+.lettre.m{display:none}
+.vue:focus-visible{outline-offset:-10px}
+.cartel{position:relative;color:var(--creme)}
+.cartel h3{font-size:20px;line-height:1.25;font-weight:600;text-wrap:balance}
+.cartel p{margin-top:.35em;font-size:17px;line-height:1.45;color:var(--sable)}
+.dalle{position:relative;background:var(--nuit);transition:background-color 1.4s;padding:clamp(44px,8vh,92px) var(--bord) clamp(56px,11vh,120px)}
+.chaude .dalle,.chaude .cartels,.sans-js .dalle{background:var(--suie)}
+.source{font-size:15px;line-height:1.45;color:var(--sable)}
+
+/* salon, foyer : cinq appareils sous cinq lettres */
+.salon .mur{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 var(--bord)}
+.salon .vue{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) calc(1.32*var(--m)) calc(.09*var(--m));justify-items:center;align-items:end;height:84vh;height:84svh;min-height:500px;max-height:900px;padding-top:max(72px,9.5svh)}
+.salon .lettre{width:calc(100% - 12px);height:calc(100% - .10*var(--m))}
+.salon .lettre{align-self:start}
+.salon .mur::after,.regles .mur::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--hc,150px);background:var(--nuit);transition:background-color 1.4s}
+.salon.chaude .mur::after,.regles.chaude .mur::after{background:var(--suie)}
+.cartel{z-index:2;padding:22px 16px 0 6px}
+.salon .dalle{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,7vw,120px);padding-top:clamp(56px,11vh,120px)}
+.poses h3{font-size:18px;font-weight:600;color:var(--sable)}
+.poses ul{margin-top:10px}
+.poses li{padding:14px 0 15px 9.4em;position:relative;border-top:1px solid rgba(251,238,217,.18);font-size:19px;line-height:1.4}
+.poses li:first-child{border-top:0}
+.poses time{position:absolute;left:0;color:var(--braise);font-weight:600;white-space:nowrap}
+
+/* avant, après : la cheminée est la lettre du milieu */
+.passage .mur{--m:min(19vw,40vh);--m:min(19vw,40svh);padding:0 var(--bord)}
+.passage .vue{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:calc(.05*var(--m));height:min(90vh,calc(2.30*var(--m) + 70px));height:min(90svh,calc(2.30*var(--m) + 70px));padding-bottom:calc(.05*var(--m))}
+.passage .lettre{height:min(calc(1.72*var(--m)),58vh);margin-bottom:calc(.20*var(--m))}
+.passage .dalle{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(30px,6vw,110px);align-items:start}
+.passage .mots p{margin-top:1.1em;max-width:31em;color:var(--sable)}
+.rang{position:relative;aspect-ratio:2.2/.32;width:100%}
+.rang::after{content:'';position:absolute;left:-1.5%;right:-1.5%;top:calc(100% - .055*100%);top:86%;height:13px;border-radius:2px;background:linear-gradient(180deg,#6d4526 0,#4b2d17 34%,#2a170b 36%,#1d0f07);box-shadow:0 10px 16px -6px rgba(0,0,0,.6);z-index:-1}
+.rang{z-index:0}
+.rang i{position:absolute;top:0;height:100%;background-size:auto 100%;transition:opacity .7s var(--doux)}
+.combien{position:relative;margin-top:30px;min-height:1.7em;font-size:20px}
+.combien b{font-weight:600;color:var(--braise)}
+.combien .si-chaud{position:absolute;left:0;top:0}
+.combien span{transition:opacity .4s}
+.passage:not(.chaude) .si-chaud,.passage.chaude .si-froid{opacity:0;visibility:hidden}
+.choix{display:inline-flex;margin-top:22px;border:1px solid rgba(251,238,217,.45);border-radius:3px}
+.choix button{min-height:48px;min-width:108px;padding:10px 20px 11px;font-weight:600;transition:background-color .2s,color .2s}
+.choix [aria-pressed=true]{background:var(--creme);color:var(--encre)}
+.compte .source{margin-top:22px;max-width:30em}
+
+/* salade, ragoût */
+.cuisine .mur{--m:min(33vw,56vh);--m:min(33vw,56svh);padding:0 var(--bord)}
+.cuisine .vue{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(.10*var(--m));align-items:end;height:min(88vh,calc(1.66*var(--m) + 70px));height:min(88svh,calc(1.66*var(--m) + 70px));padding-bottom:calc(.09*var(--m))}
+.cuisine .objet{margin-left:calc(-.05*var(--m))}
+.cuisine .lettre{height:min(calc(.86*var(--m)),46vh);margin-bottom:calc(.175*var(--m))}
+.cuisine .dalle h2{max-width:21em}
+
+/* interdit, conforme */
+.regles .mur{--m:min(21vw,30vh);--m:min(21vw,30svh);--hv:clamp(520px,88svh,960px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--bord)}
+.regles .vue{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) calc(1.14*var(--m)) calc(.09*var(--m));justify-items:center;align-items:end;height:var(--hv);padding-top:max(72px,9.5svh)}
+.regles .mur>.lettre{position:absolute;left:var(--bord);right:var(--bord);top:max(72px,9.5svh);height:calc(var(--hv) - max(72px,9.5svh) - 1.35*var(--m))}
+.regles .vue .lettre{visibility:hidden}
+.regles .cartel{padding-right:26px}
+.regles .cartel h3{display:grid;font-size:21px}
+.regles .cartel h3>span{grid-area:1/1;transition:opacity .5s}
+.regles .cartel p{transition:opacity .5s}
+.avec-js .regles .case:not(.allume) .regle,.avec-js .regles .case.allume .faute{opacity:0;visibility:hidden}
+.avec-js .regles .case:not(.allume) .cartel p{opacity:0;visibility:hidden}
+.regles .dalle{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,6vw,110px);align-items:start;padding-top:clamp(56px,11vh,120px)}
+.regles .dalle p{color:var(--sable);max-width:30em;padding-top:.4em}
+
+/* passez, entrez */
+.magasin .mur{--m:min(19vw,40svh);padding:0 var(--bord)}
+.magasin .vue{height:74vh;height:74svh;min-height:420px;max-height:800px;padding:max(84px,12svh) 0 calc(.36*var(--m))}
+.magasin .lettre{height:100%}
+.magasin .dalle{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,110px);align-items:start}
+.magasin h2{font-size:clamp(27px,2.72vw,46px);line-height:1.2}
+.magasin h2 span{display:block}
+.ou,.joindre{margin-top:1.5em;font-size:22px;line-height:1.45}
+.ou a,.joindre a{display:inline-block;padding:3px 0;white-space:nowrap}
+.heures{margin-top:1.8em;max-width:30em}
+.heures div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:1px solid rgba(251,238,217,.18)}
+.heures div:first-child{border-top:0}
+.heures dd{text-align:right}
+.magasin .source{margin-top:10px}
+.carte{background:var(--creme);color:var(--encre);padding:clamp(24px,2.6vw,42px);border-radius:3px}
+.carte h3{font-size:26px;line-height:1.2;margin-bottom:.7em}
+.champ{margin-top:16px}
+.champ label,.carte legend{display:block;font-size:16px;font-weight:600;margin-bottom:6px;padding:0}
+.champ input,.champ textarea{display:block;width:100%;min-height:50px;padding:11px 13px;background:#fff9ee;border:1px solid #8d7460;border-radius:3px}
+.champ textarea{resize:vertical}
+.carte fieldset{border:0;margin-top:18px;min-width:0}
+.carte fieldset label{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}
+.carte input[type=radio]{accent-color:#a8420b;width:20px;height:20px;margin:0;flex:none}
+.carte .bouton{background:var(--encre);color:var(--creme);margin-top:20px}
+.carte .bouton:active{background:#a8420b}
+@media (hover:hover){.carte .bouton:hover{background:#a8420b}}
+.retour{min-height:1.5em;margin-top:14px;font-weight:600}
+.carte .faux{border-color:#a8210b;box-shadow:0 0 0 1px #a8210b}
+
+/* ---- la fin : le même mur, la même toile */
+.fin{position:relative}
+.scene{position:relative;height:100vh;height:100svh;min-height:300px;overflow:hidden;background:var(--chaud) url(../img/pieces/mur-chaud.webp) 50% 0/calc(2.2*min(46vh,34vw))}
+.adieu{position:absolute;left:var(--px0,var(--bord));bottom:calc(.02*var(--ppm,380px));white-space:nowrap;display:flex;align-items:center;gap:26px;color:#fffaf2;font-size:clamp(18px,calc(.058*var(--ppm,380px)),26px);font-weight:500}
+.etat{display:grid;white-space:nowrap}
+.etat span{grid-area:1/1;transition:opacity .5s,visibility .5s}
+.toile-bas:not(.feu-bas) .etat span{transition-delay:1.2s}
+.toile-bas:not(.feu-bas) .etat .si-feu,.feu-bas .etat .si-nuit,html:not(.toile-bas) .etat .si-nuit,.etat .si-repris,.repris.feu-bas .etat .si-feu{opacity:0;visibility:hidden}
+.repris.feu-bas .etat .si-repris{opacity:1;visibility:visible}
+.pied{background:var(--suie);padding:clamp(40px,7vh,76px) var(--bord) clamp(40px,7vh,76px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(24px,6vw,110px);font-size:17px}
+.pied .nom{font-size:clamp(29px,3.15vw,52px);line-height:1.1;font-weight:600;letter-spacing:-.012em;grid-row:span 2}
+.pied .petit{font-size:15px;color:var(--sable);max-width:44em}
+
+/* ---- très grand écran : le texte grandit avec le mur */
+@media (min-width:2100px) and (min-height:1000px){
+  body{font-size:22px}
+  .tete{font-size:20px;padding-top:10px;padding-bottom:10px}.tete .nom{font-size:25px}.tete .maquette{font-size:16px}
+  h2,.h2{font-size:60px}.t small{font-size:18px}
+  .cartel h3{font-size:25px}.cartel p{font-size:21px}.source,.pied .petit{font-size:18px}.bouton{font-size:21px}.pied{font-size:20px}.poses li,.combien{font-size:23px}.regles .cartel h3{font-size:26px}
+}
+/* ---- plus étroit : les cartels prennent moins de place */
+@media (max-width:1100px) and (min-width:761px){
+  .cartel h3{font-size:18px}.cartel p{font-size:15.5px}
+  .salon .dalle,.passage .dalle,.regles .dalle{grid-template-columns:minmax(0,1fr)}
+  .magasin .dalle{grid-template-columns:minmax(0,1fr)}
+  .carte{max-width:620px}
+}
+@media (max-width:1060px){.tete .tel{display:none}.tete nav .appel{display:flex;font-weight:600}}
+
+/* ---- debout : chaque appareil a son étage */
+@media (max-width:760px){
+  body{font-size:17px}
+  .tete{padding:5px var(--bord);font-size:16px;gap:14px}
+  html:not(.passe) .inter{visibility:hidden}
+  .tete .nom{font-size:19px;min-height:44px;padding-bottom:12px}
+  .tete .maquette{position:absolute;left:var(--bord);top:31px;font-size:12px;padding:0}
+  .tete .inter{margin-left:auto}
+  .tete nav{top:54px;right:0;left:0;border-radius:0;padding:12px var(--bord) 18px}
+  h2,.h2{font-size:clamp(27px,7.6vw,38px)}
+  .salon .mur,.regles .mur{display:block;padding:0}
+  .salon .mur::after,.regles .mur::after{display:none}
+  .salon .mur{--m:min(38vw,190px)}
+  .salon .vue{height:auto;min-height:0;grid-template-rows:auto;grid-template-columns:23vw minmax(0,1fr);gap:0 3vw;padding:30px var(--bord) calc(.09*var(--m))}
+  .case.une .vue{padding-top:84px}
+  .salon .lettre{width:100%;height:calc(1.22*var(--m));align-self:end;margin-bottom:calc(.16*var(--m))}
+  .salon .objet{justify-self:center}
+  .salon .objet[data-objet=cheminee]{justify-self:end;margin-right:-10px}
+  .cartel{padding:16px var(--bord) 22px;background:var(--nuit);transition:background-color 1.4s}
+  .chaude .cartel,.allume .cartel{background:var(--suie)}
+  .cartel p{font-size:17px}
+  .salon .dalle,.passage .dalle,.regles .dalle,.magasin .dalle{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px}
+  .poses li{padding:12px 0 13px;font-size:18px}
+  .poses time{position:static;display:block}
+  .passage .mur{--m:min(46vw,34svh)}
+  .passage .vue{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:auto;min-height:0;max-height:none;padding-top:84px;gap:18px;padding-bottom:calc(.05*var(--m))}
+  .passage .lettre.g,.passage .lettre.d{display:none}
+  .passage .lettre.m{display:block;width:100%;height:min(44vw,24svh);margin:0;order:-1}
+  .cuisine .mur{--m:min(74vw,46svh)}
+  .cuisine .vue{display:flex;flex-direction:column;align-items:center;height:auto;min-height:0;max-height:none;padding-top:84px;gap:22px}
+  .cuisine .objet{margin:0}
+  .cuisine .lettre{order:-1;width:100%;height:min(44vw,24svh);margin:0}
+  .regles .mur{--m:min(50vw,240px)}
+  .regles .mur>.lettre{display:none}.regles .vue .lettre{visibility:visible}
+  .regles .vue{height:auto;min-height:0;max-height:none;grid-template-rows:auto;grid-template-columns:minmax(0,38vw) minmax(0,1fr);gap:0 3vw;padding:30px var(--bord) calc(.09*var(--m))}
+  .regles .lettre{width:100%;height:calc(.92*var(--m));align-self:end;margin-bottom:calc(.16*var(--m))}
+  .regles .cartel h3{font-size:20px}
+  .magasin .mur{--m:min(46vw,34svh)}
+  .magasin .vue{height:54svh;min-height:330px;padding-top:88px}
+  .pied{grid-template-columns:minmax(0,1fr);gap:18px}
+  .choix button{min-width:120px}
+}
+/* debout, l'arrivée : la phrase est peinte à gauche du poêle */
+@media (max-aspect-ratio:43/50){
+  .dit{position:absolute;left:var(--px0,20px);top:calc(var(--b2,46svh) + 2.2svh);width:calc(var(--ix,62vw) - .315*var(--ppm,340px) - var(--px0,20px))}
+  .phrase,.quoi{position:static;display:block;width:auto;text-align:left;color:var(--encre-froid);transition:color 1.6s .4s;text-wrap:wrap}
+  .phrase{font-size:clamp(15.5px,calc(.050*var(--ppm,340px)),26px);line-height:1.3}
+  .quoi{font-size:clamp(14px,calc(.0405*var(--ppm,340px)),21px);line-height:1.35;margin-top:1em;font-weight:400}
+  .au-feu .phrase,.au-feu .quoi,.sans-js .phrase,.sans-js .quoi{color:var(--encre-chaud)}
+  .b1,.b2{top:max(74px,10svh);transform:none;width:auto;right:var(--px1,20px)}
+  .b1 p,.b2 p:not(.h2){margin-top:.7em}
+  .b1 .ete{margin-top:.9em}
+  #annee{height:clamp(56px,10.5svh,120px)}
+  .buche .toi{margin-top:.8em}
+  .adieu{flex-direction:column;align-items:flex-start;white-space:normal;gap:14px;bottom:auto;top:calc(var(--b2,46svh) + 3svh);width:calc(var(--ix,62vw) - .335*var(--ppm,340px) - var(--px0,20px));color:var(--encre-chaud);transition:color 1.2s;font-size:17px;line-height:1.3}
+  .toile-bas:not(.feu-bas) .adieu{color:var(--encre-froid)}
+  .adieu .etat{white-space:normal}
+  .adieu .bouton{padding:10px clamp(9px,2.2vw,12px) 11px;font-size:clamp(15px,2.7vw,16px);line-height:1.25;text-align:left}
+}
+/* petite fenêtre plus large que haute : les deux phrases s'approchent du poêle, sinon elles prennent trois ou quatre lignes et montent sur le mur clair */
+@media (max-width:899px) and (min-aspect-ratio:43/50){.phrase{width:calc(var(--ix,60vw) - .36*var(--ppm,380px) - var(--px0,var(--bord)))}.quoi{width:calc(100% - var(--ix,60vw) - .32*var(--ppm,380px) - var(--px1,var(--bord)))}}
+@media (max-width:365px) and (min-height:700px){.adieu .etat{font-size:15px}.adieu .bouton{padding:9px 7px 10px;font-size:14px}}
+@media (max-width:350px){.tete{gap:9px}.tete .nom{font-size:17.5px}.tete .maquette{font-size:11.5px}.tete .inter,.tete .menu{font-size:14px;min-width:0}}
+/* couché sur un téléphone : peu de hauteur */
+@media (max-height:520px) and (min-aspect-ratio:43/50){
+  .tete{padding-top:2px;padding-bottom:2px}
+  .b1 .toi{display:none}
+  .adieu{gap:14px;font-size:16px;bottom:8px}.adieu .bouton{min-height:44px;padding:8px 14px 9px;font-size:15px}
+  .phrase{font-size:15px;line-height:1.28;bottom:9px}.quoi{font-size:14px;line-height:1.28;bottom:9px}
+  .buche .ete{margin-top:12px}
+  .b1 p,.b2 p:not(.h2){margin-top:.6em;font-size:15.5px;line-height:1.4}
+  .b1,.b2{width:46vw}
+  .salon .vue,.magasin .vue{min-height:300px}.regles .mur{--hv:max(300px,92svh)}
+  h2,.h2{font-size:25px}
+}
+@media (max-width:709px) and (min-aspect-ratio:43/50){.quoi{font-size:13px;width:calc(100% - var(--ix,60vw) - .30*var(--ppm,380px) - var(--px1,var(--bord)))}}
+@media (max-width:639px) and (min-aspect-ratio:43/50){.quoi{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
+  .accueil{height:auto}.cadre{position:relative;height:100svh}
+}
