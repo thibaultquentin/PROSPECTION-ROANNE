@@ -1,0 +1,210 @@
+/* WH Création. Les couleurs sont celles d'une pastèque, de la peau au coeur. */
+@font-face{font-family:Piazzolla;src:url(../fontes/piazzolla-titre.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Piazzolla;src:url(../fontes/piazzolla-texte.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Piazzolla;src:url(../fontes/piazzolla-gras.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--peau:#123f27;--vert:#a9cf72;--blanc:#f4f6e2;--rose:#ff9fa6;--rouge:#d5152f;--pepin:#1c1210;--nuit:#08160f;--bord:clamp(20px,3.2vw,56px);--barre:0px}
+@supports (height:1svh){@media (max-width:1100px) and (hover:none){:root{--barre:calc(100lvh - 100svh)}}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 clamp(17px,1.28vw,21px)/1.42 Piazzolla,Georgia,serif;color:var(--peau);background:var(--rose);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+h2,.titre{font-weight:900;letter-spacing:-.022em;word-spacing:.05em;line-height:.92;text-wrap:balance}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.07em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:2px}
+i{font-style:normal}
+.nb{white-space:nowrap}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:var(--bord);top:-80px;z-index:20;background:var(--peau);color:var(--blanc);padding:.6em 1em}
+.saut:focus{top:12px}
+.tel{display:none}
+
+/* l'en-tête */
+.tete{position:absolute;z-index:10;left:0;right:0;top:0;padding:clamp(16px,2.3svh,26px) var(--bord);display:flex;justify-content:space-between;align-items:baseline;gap:2em}
+.nom{font-weight:900;font-size:1.28em;letter-spacing:-.01em;text-decoration:none}
+.menu{display:flex;gap:1.7em}
+.menu a{text-decoration:none;font-weight:700}
+.menu a:hover{text-decoration:underline}
+.bouton-menu{display:none;font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:.55em 0 .55em 1em;margin:-.55em 0;cursor:pointer}
+
+/* l'accueil : la pastèque sur la table, le titre derrière elle */
+.accueil{height:320vh;height:calc(100lvh + 210svh);background:var(--rose)}
+.plan{position:sticky;top:0;height:100vh;height:100lvh;padding-bottom:var(--barre);overflow:hidden}
+.titre{position:absolute;left:var(--bord);right:0;top:calc(clamp(58px,9.2svh,96px));font-size:min(10.12vw,23.5svh);white-space:nowrap;text-wrap:nowrap}
+.verbe{position:relative;display:inline-block}
+.est{position:absolute;left:0;top:0;opacity:0}
+.moitie{position:absolute;left:0;top:0;visibility:hidden}
+.moitie.h{clip-path:polygon(-9% -30%,120% -30%,120% 40%,-9% 72%)}
+.moitie.b{clip-path:polygon(-9% 72%,120% 40%,120% 140%,-9% 140%)}
+.js .titre:not(.fait):not(.coupe) .est{position:relative;opacity:1}
+.js .titre:not(.fait):not(.coupe) .etait{position:absolute;left:0;top:0;opacity:0}
+.reste{display:inline-block;margin-left:.235em}
+.titre.coupe .est{opacity:1;color:transparent}
+.titre.coupe .moitie{visibility:visible;color:var(--peau)}
+.pose{position:absolute;width:min(65svh,44vw);aspect-ratio:1;left:59%;bottom:calc(var(--barre) + 12.5svh);margin-left:calc(min(65svh,44vw)*-.5);visibility:hidden}
+/* les photos : la pastèque entière en attendant la 3D, et les autres pour les appareils qui n'en ont pas */
+.photo{position:absolute;display:block;max-width:none;height:auto;visibility:visible}
+.p-accueil-avant{left:-63.18%;top:-5.80%;width:240.91%}
+.p-accueil{left:-48.52%;top:-6.02%;width:199.77%}
+.p-fetes{left:-25.11%;top:-16.02%;width:148.75%}
+.p-savons{left:-20.57%;top:13.75%;width:182.16%}
+.p-fromages{left:-9.32%;top:4.43%;width:153.86%}
+.p-cours{left:-28.86%;top:-5.34%;width:178.30%}
+.p-histoire{left:-16.36%;top:-3.41%;width:132.61%}
+.p-fin{left:-6.14%;top:46.82%;width:149.43%}
+.dessinee .attente,html:not(.js) .attente,.perdu .attente,.calme .attente{display:none}
+.sans .p-accueil{opacity:0;transition:opacity .5s}
+.sans .attente{transition:opacity .5s .1s}
+.sans.taillee .p-accueil{opacity:1}
+.sans.taillee .attente{opacity:0}
+.sans .scene,.perdu .scene{visibility:hidden}
+.sans .mode,.sans .grave,html:not(.js) .mode,html:not(.js) .grave{display:none}
+.perdu .mode,.perdu .grave{visibility:hidden}
+.scene{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.toile{position:absolute;left:0;top:0}
+html.js:not(.dessinee) #accueil .toile{opacity:0}   /* la 3D et la photo se remplacent d'un coup : ensemble, leurs ombres s'ajouteraient */
+.chapo{position:absolute;left:var(--bord);bottom:calc(var(--barre) + clamp(20px,5svh,52px));width:min(17.5em,24vw)}
+.chapo .petit{font-size:.86em;margin-top:.7em}
+.bouton{display:inline-block;margin-top:1.15em;padding:.72em 1.15em .66em;background:var(--peau);color:var(--blanc);font-weight:700;text-decoration:none;border-radius:.3em}
+.bouton:hover{background:#0b2d1b}
+.rouge{position:absolute;left:0;top:0;right:0;bottom:0;background:var(--rouge);opacity:0;pointer-events:none}
+
+/* sans 3D, ou pour qui préfère que rien ne bouge : on ne plonge pas dans la pastèque */
+.calme .accueil,.sans .accueil,html:not(.js) .accueil{height:100vh;height:100lvh}
+
+/* on remonte du coeur à la peau : le fond est la pastèque en coupe */
+.couleurs{position:relative;height:236vh;height:max(236vh,144vw);background:var(--rouge);color:var(--blanc);overflow:hidden}
+.couleurs img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.couleurs h2,.couleurs p{position:absolute}
+.couleurs h2{left:var(--bord);top:4.5%;width:min(11.2em,90%);font-size:min(8.4vw,17svh)}
+.note{right:var(--bord);top:max(16.4%,calc(4.5% + min(8.4vw,17svh)*1.84 + 1.5em));width:min(19em,34vw);font-size:1.08em;font-weight:600;color:#fffef2;text-shadow:0 0 .5em rgba(196,8,34,.6),0 0 .2em rgba(196,8,34,.35)}
+.c{font-weight:900;font-size:min(5.6vw,11svh);line-height:.98;letter-spacing:-.018em;word-spacing:.09em;left:var(--bord);white-space:nowrap}
+.c1{top:33.4%;text-shadow:0 0 .5em rgba(196,8,34,.6),0 0 .2em rgba(196,8,34,.35)}   /* la chair pâlit juste là : un peu de rouge derrière les lettres */
+.c2{top:47%;left:auto;right:var(--bord);color:var(--peau)}
+.c3{top:63%;color:var(--peau)}
+.c4{top:86%;left:auto;right:var(--bord)}
+
+/* les parties : un aplat, un objet, une phrase qui se conjugue. L'objet passe devant la phrase */
+.partie{--haut:clamp(58px,10.5svh,116px);--f:min(8.9vw,18.4svh);position:relative;min-height:100vh;min-height:max(100svh,620px);padding:var(--haut) var(--bord) clamp(36px,6.5svh,72px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:clamp(26px,6svh,64px);overflow:hidden}
+.partie h2{position:relative;font-size:var(--f)}
+/* --d : la taille de l'objet ; son centre est à left et top */
+.partie .pose{width:var(--d);height:var(--d);left:70%;top:50%;bottom:auto;margin:calc(var(--d)*-.5) 0 0 calc(var(--d)*-.5)}
+.texte{position:relative;z-index:2;width:min(26em,34vw);display:grid;gap:.85em}
+.texte p{text-wrap:pretty}
+.phrase{display:grid}
+.phrase>span{grid-area:1/1;transition:clip-path .62s cubic-bezier(.6,0,.2,1)}
+.avant{clip-path:polygon(-6% -30%,130% -30%,130% 140%,-6% 140%)}
+.apres{clip-path:polygon(-40% -30%,-6% -30%,-40% 140%,-40% 140%)}
+.fait .avant,html:not(.js) .fromages .avant,html:not(.js) .fin .avant{clip-path:polygon(164% -30%,164% -30%,164% 140%,130% 140%)}
+.fait .apres,html:not(.js) .fromages .apres,html:not(.js) .fin .apres{clip-path:polygon(-40% -30%,164% -30%,130% 140%,-40% 140%)}
+@media (prefers-reduced-motion:reduce){.phrase>span{transition:none}}
+
+.fetes{background:var(--blanc)}
+.fetes h2{width:6.4em}
+.fetes .pose{--d:min(108svh,60vw);left:73%;top:50.5%}
+.fetes .scene,.cours .scene{pointer-events:auto;touch-action:manipulation}
+
+.savons{background:var(--rose)}
+/* le savon commence juste sous le titre, et tient jusqu'en bas */
+.savons .pose{--d:min(47vw,(max(100svh,620px) - var(--haut) - var(--f)*1.84)/.87);left:34%;top:calc(var(--haut) + var(--f)*1.84 + var(--d)*.355)}
+.savons .texte{align-self:flex-end;width:min(24em,31vw)}
+
+.fromages{background:var(--peau);color:var(--blanc)}
+.fromages h2{width:6em}
+.fromages .pose{--d:min(82svh,47vw);left:72%;top:54%}
+.grave{display:block;margin-top:.5em;font-weight:700}
+.grave input{display:block;width:min(100%,11em);margin-top:.35em;padding:.42em .6em .34em;font:900 1.7em/1.1 Piazzolla,Georgia,serif;letter-spacing:-.01em;color:var(--peau);background:var(--blanc);border:0;border-radius:.2em}
+.grave input::placeholder{color:#7f9378;opacity:1}
+.grave input:focus{outline:3px solid var(--rose);outline-offset:3px}
+
+.cours{background:var(--vert)}
+.cours h2{align-self:flex-end;width:min(26em,40vw)}
+.cours .texte{align-self:flex-end;width:min(26em,40vw)}
+.cours .pose{--d:min(76svh,46vw);left:29%;top:51%}
+.mode{font-weight:700;font-size:1.12em}
+.neuve{font:inherit;font-weight:400;color:inherit;background:none;border:0;padding:.3em 0;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.07em;cursor:pointer}
+
+.histoire{background:var(--nuit);color:var(--blanc)}
+.histoire{--f:min(8vw,17svh)}
+.histoire h2{white-space:nowrap}
+.histoire .pose{--d:min(66svh,39vw);left:74.5%;top:calc(var(--haut) + var(--f)*.86 + var(--d)*.5)}
+.histoire .texte{width:min(27em,37vw)}
+
+.fin{background:var(--rose);min-height:max(100svh,680px)}
+.fin{--f:min(10.12vw,23.5svh)}
+.fin .pose{--d:min(104svh,59vw);left:66.5%;top:36%}
+.quand{font-weight:900;font-size:min(3.4vw,6.4svh);letter-spacing:-.02em;word-spacing:.05em;line-height:1}
+.fort{font-weight:700;font-size:1.5em;line-height:1.2;display:flex;flex-wrap:wrap;gap:.1em 1.1em}
+.fort a{text-decoration:none;white-space:nowrap}
+.fort a:hover{text-decoration:underline}
+address{font-style:normal}
+.mention{font-size:.86em}
+.texte p>a{display:inline-block;padding:.34em 0;margin:-.34em 0}
+
+/* le menu replié : sur téléphone, debout ou couché */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .bouton-menu{display:block;position:relative;z-index:2}
+  .menu{display:none}
+  html:not(.js) .menu{display:flex}
+  html:not(.js) .menu a:not(.appel),html:not(.js) .bouton-menu{display:none}
+  .ouverte .nom{position:relative;z-index:2}
+  .ouverte{color:var(--blanc)}
+  .ouverte .menu{display:flex;flex-direction:column;align-items:flex-start;gap:.1em;position:absolute;left:0;right:0;top:0;padding:clamp(76px,11svh,110px) var(--bord) 34px;background:var(--peau);font-size:min(11.5vw,7svh);line-height:1.12;letter-spacing:-.02em}
+  .ouverte .menu a{font-weight:900}
+  .ouverte .menu .appel{margin-top:.45em;color:var(--rose)}
+}
+
+/* un écran plus haut que large : une seule colonne */
+@media (max-aspect-ratio:1/1){
+  .tel{display:inline}
+  .plan{--h:clamp(56px,10svh,96px);--f:min(18.4vw,13.6svh);--t:222px;--d:min(84vw,46svh,100svh - var(--h) - var(--f)*1.61 - var(--t))}
+  .titre{font-size:var(--f);top:var(--h);line-height:.9}
+  .reste:last-child{margin-left:0}
+  .pose{width:var(--d);left:50%;margin-left:calc(var(--d)*-.5);bottom:auto;top:calc(var(--h) + var(--f)*1.61)}
+  .p-accueil{left:-29.77%;top:-6.02%;width:174.32%}
+  .chapo{width:auto;right:var(--bord)}
+  .couleurs h2{font-size:min(14.4vw,10svh)}
+  .note{right:auto;left:var(--bord);top:max(15.2%,calc(4.5% + min(14.4vw,10svh)*2.76 + 1.2em));width:min(17em,84%)}
+  .c{font-size:min(10.6vw,7.6svh);white-space:normal;width:min(8.6em,88%)}
+  .c1{top:34%}.c2,.c4{right:auto;left:var(--bord)}
+  .partie{display:block;min-height:0;padding:clamp(56px,10svh,92px) var(--bord) clamp(48px,8svh,76px)}
+  .partie,.histoire,.fin{--f:min(15.2vw,11.4svh)}
+  .partie h2{width:auto;white-space:normal}
+  .fetes .apres{letter-spacing:-.036em;word-spacing:.11em}
+  .nb-tel{white-space:nowrap}
+  .grave{order:-1;margin:0 0 .5em}   /* juste sous la mimolette : on voit son nom s'y tailler, même clavier ouvert */
+  .partie .pose{position:relative;display:block;left:50%;top:0;margin:0 0 0 calc(var(--d)*-.5)}
+  .partie .texte{width:auto;max-width:32em}
+  .fetes .pose{--d:122vw;margin-top:-1vw;margin-bottom:7vw}
+  .savons .pose{--d:88vw;margin-top:-4vw;margin-bottom:2vw}
+  .fromages .pose{--d:84vw;margin-top:7vw;margin-bottom:9vw}
+  .cours .pose{--d:84vw;margin-top:7vw;margin-bottom:9vw}
+  .histoire .pose{--d:80vw;margin-top:9vw;margin-bottom:44vw}
+  .fin .pose{--d:90vw;margin-top:-34vw;margin-bottom:13vw}
+  .quand{font-size:9.4vw}
+}
+
+/* téléphone court : un texte un peu plus petit laisse de la place à la pastèque */
+@media (max-aspect-ratio:1/1) and (max-height:610px){
+  .plan{--t:178px;--h:52px}
+  .chapo{font-size:15px;bottom:calc(var(--barre) + 16px)}
+  .bouton{margin-top:.8em}
+}
+/* téléphone couché, fenêtre très basse */
+@media (min-aspect-ratio:1/1) and (max-height:480px){
+  body{font-size:14.5px}
+  .titre{font-size:min(9vw,21svh);top:clamp(40px,12svh,58px)}
+  .chapo{width:min(19em,30vw);bottom:14px}
+  .chapo .petit{margin-top:.4em}
+  .bouton{margin-top:.7em}
+  .pose{width:min(62svh,40vw);margin-left:calc(min(62svh,40vw)*-.5);bottom:9svh}
+  .partie,.fin{min-height:max(100svh,430px)}
+}
+/* fenêtre basse d'un portable : les deux titres de trois lignes laissent la place au texte */
+@media (min-aspect-ratio:1/1) and (min-height:481px) and (max-height:720px){
+  .fetes,.fromages{--f:min(8.4vw,15.6svh)}
+}
+@media (min-aspect-ratio:1/1) and (max-height:340px){
+  body{font-size:13px}
+  .chapo{width:33vw}
+  .chapo .petit{display:none}
+}
