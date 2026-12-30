@@ -1,0 +1,300 @@
+/* Chapellerie Traclet. Besley pour l'enseigne et les titres, Jost pour le reste. */
+
+@font-face { font-family: Besley; src: url(../polices/besley.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: Jost; src: url(../polices/jost.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --encre: #17120f;
+  --blanc: #fff;
+  --rouge: #b32c25;
+  --sarcelle: #1b6266;
+  --marge: max(clamp(20px, 3.4vw, 60px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));     /* et l'encoche d'un téléphone couché */
+  --encoche: env(safe-area-inset-top, 0px);
+  --bond: cubic-bezier(.2, .8, .3, 1);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.anime { scroll-behavior: smooth; }
+body { margin: 0; color: var(--encre); background: var(--blanc); font: 400 clamp(17px, .32vw + 13.6px, 21px)/1.45 Jost, "Century Gothic", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, address { margin: 0; padding: 0; font-style: normal; }
+ul, ol { list-style: none; }
+img, canvas, svg { display: block; }
+p { text-wrap: pretty; }
+h1, h2 { font-family: Besley, Georgia, serif; font-weight: 900; letter-spacing: -.028em; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.35rem, 4.7vw, 5.6rem); }
+a { color: inherit; text-decoration-thickness: .09em; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+[id] { scroll-margin-top: 0; }
+
+.evitement { position: absolute; left: var(--marge); top: -80px; z-index: 30; padding: 12px 18px; background: var(--encre); color: var(--blanc); }
+.evitement:focus { top: calc(12px + var(--encoche)); }
+
+/* Toutes les flèches du site sont un accent circonflexe couché. */
+.chevron { display: inline-block; width: .39em; height: .66em; margin-left: .42em; fill: currentColor; vertical-align: -.03em; transition: transform .2s; }
+.lien { display: inline-block; padding: 10px 0; font-weight: 600; text-decoration-line: underline; }
+.lien.bas .chevron { transform: rotate(90deg); margin-left: .58em; }
+@media (hover: hover) {
+  .lien:hover .chevron { transform: translateX(.22em); }
+  .lien.bas:hover .chevron { transform: translateY(.16em) rotate(90deg); }
+}
+
+/* L'entête */
+.entete { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: calc(clamp(14px, 1.7vw, 26px) + var(--encoche)) var(--marge) clamp(14px, 1.7vw, 26px); color: var(--blanc); }
+.enseigne { font: 800 clamp(20px, 1.6vw, 26px)/1.1 Besley, Georgia, serif; letter-spacing: -.02em; }
+.enseigne a { text-decoration: none; }
+.enseigne span { display: block; margin-top: 5px; font: 400 13px/1.2 Jost, sans-serif; letter-spacing: .01em; }
+.liens { display: flex; gap: clamp(18px, 2.3vw, 40px); font-weight: 500; }
+.liens a { text-decoration: none; padding: 3px 0; }
+.liens a:hover { text-decoration: underline; }
+.ouvrir { display: none; min-height: 44px; margin: -10px -8px 0 0; padding: 0 8px; font-weight: 600; text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .2em; }
+.entete.revient { position: fixed; background: var(--blanc); color: var(--encre); padding-block: calc(12px + var(--encoche)) 12px; animation: entete .25s var(--bond); }
+.entete.revient .enseigne span { display: none; }
+.entete.revient .ouvrir { margin-top: -8px; margin-bottom: -8px; }
+@keyframes entete { from { transform: translateY(-100%); } }
+
+.menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; padding: calc(14px + var(--encoche)) var(--marge) calc(32px + env(safe-area-inset-bottom, 0px)); background: var(--rouge); color: var(--blanc); }
+.menu[open] { display: flex; flex-direction: column; }
+.menu::backdrop { background: var(--rouge); }
+.menu form { display: flex; justify-content: space-between; align-items: flex-start; }
+.menu button { min-height: 44px; margin: -10px -8px 0 0; padding: 0 8px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.menu nav { display: grid; justify-items: start; gap: 2px; margin: auto 0; }
+.menu nav a { padding: 6px 0; font: 900 clamp(2.1rem, 10.4vw, 3.6rem)/1.1 Besley, Georgia, serif; letter-spacing: -.028em; text-decoration: none; }
+.menu > p a { display: inline-block; padding: 10px 0; }
+
+/* L'accueil */
+.tete { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: var(--rouge); color: var(--blanc); }
+.plateau { position: absolute; inset: 0; isolation: isolate; background: var(--attente-haut) center / cover; }
+@media (min-aspect-ratio: 1/1) { .plateau { background-image: var(--attente-large); } }
+.plateau img, .plateau canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plateau .coiffe { transition: opacity .35s; }
+.adieu .plateau.joue:not(.fini) .coiffe { transition: none; }
+.plateau canvas { visibility: hidden; }
+.plateau.joue canvas { visibility: visible; }
+.anime .plateau:not(.fini) .coiffe { opacity: 0; }
+.court .plateau::before { content: ""; position: absolute; z-index: 1; inset: 76% 0 -2px; background: linear-gradient(transparent, var(--rouge) 88%); }     /* téléphone court : le sol se fond dans la page */
+.court .plateau canvas { z-index: 2; }
+.tete-texte { position: absolute; inset: auto 0 0; isolation: isolate; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; padding: 20px var(--marge) clamp(20px, 3.4vh, 44px); }
+.tete-texte::before { content: ""; position: absolute; z-index: -1; inset: -70px 0 0; background: linear-gradient(transparent, rgb(112 12 6 / .16) 60%); }
+h1 { flex: 1 1 auto; font-size: clamp(2.5rem, 5.15vw, 6.6rem); }
+.tete-texte > div { flex: none; font-size: 1.08em; }
+.tete-texte .lien { margin-bottom: -10px; }
+
+/* L'accent du titre tombe en même temps que le chapeau. */
+.accent { position: relative; }
+.arrive .accent { color: transparent; }
+.arrive .accent::before, .arrive .accent::after { content: "ê"; content: "ê" / ""; position: absolute; left: 0; top: .3375em; color: var(--blanc); }
+.arrive .accent::after { clip-path: inset(.3515em -.2em -.3em -.2em); }
+.arrive .accent::before { clip-path: inset(-.4em -.2em calc(100% - .3515em) -.2em); opacity: 0; }
+.arrive.touche .accent::before { opacity: 1; animation: accent .42s; }
+@keyframes accent { 0% { transform: translateY(-.62em) rotate(-14deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 45% { transform: none; animation-timing-function: cubic-bezier(.1, .6, .5, 1); } 66% { transform: translateY(-.045em) rotate(3deg); animation-timing-function: cubic-bezier(.5, 0, .9, .5); } 100% { transform: none; } }
+
+/* Un même grain de pellicule sur tous les décors. */
+.plateau::after, .scene::after, .feutre::after, .plan::after { content: ""; position: absolute; inset: 0; background: url(../images/grain.png) 0 0 / 200px; pointer-events: none; }
+@media (min-resolution: 1.5dppx) { .plateau::after, .scene::after, .feutre::after, .plan::after { background-size: 100px; } }
+
+/* Les mots */
+.rangee { display: flex; height: max(31.4vw, 384px); }
+.case { position: relative; flex: var(--l) 1 0; min-width: 0; overflow: hidden; }
+.propos { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: clamp(24px, 3vw, 56px) var(--marge); }
+.propos h2 { font-size: clamp(2.2rem, 4.3vw, 5.2rem); }
+.propos > div { max-width: 31em; }
+.propos p + p { margin-top: .6em; }
+.mot { container-type: size; margin: -1px 0 0 -1px; }          /* pas de filet blanc entre deux couleurs */
+.rangee:first-child .mot { margin-top: 0; }
+/* la couleur de chaque photo, le temps qu'elle arrive : sans elle, la case reste blanche sur un réseau lent */
+.aout { background: linear-gradient(#fbc332, #fee23f); }
+.tot { background: linear-gradient(#9893bf, #aca3cb); }
+.patre { background: linear-gradient(#668c3e, #7fab4d); }
+.ane { background: linear-gradient(#969187, #b7b2a8); }
+.pole { background: linear-gradient(#abc3d0, #c9e0ed); }
+.reve { background: linear-gradient(#5c97c6, #75b8eb); }
+.fete { background: linear-gradient(#d34072, #f75990); }
+.scene { --h: max(31.4vw, 384px); position: absolute; left: 50%; top: 64%; width: calc(max(100%, var(--h) * var(--r)) + 4px); aspect-ratio: var(--r); transform: translate(-50%, -64%); }
+@supports (width: 1cqh) { .scene { width: calc(max(100cqw, 100cqh * var(--r)) + 4px); } }     /* sans ces unités (iPhone resté sous iOS 15), on compte avec --h, la hauteur de la case à cette taille d'écran */
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene .ombre { inset: auto; transition: opacity .3s ease-in; }
+.scene .coiffe { inset: auto; transform-origin: 50% 90%; transition: transform .28s cubic-bezier(.6, 0, .9, .7); }
+.legende { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 0 28px; padding: 0 clamp(18px, 2vw, 34px) clamp(8px, 1vw, 18px); }
+.legende > div { max-width: 27em; padding-bottom: 9px; line-height: 1.32; }
+.legende h3, .legende p { display: inline; font-size: inherit; }
+.legende h3 { font-weight: 700; }
+.legende i { margin-right: .35em; }
+.legende .lien { flex: none; }
+.ensemble { white-space: nowrap; }
+.legende .lien::after { content: ""; position: absolute; inset: 0; }
+.mot:has(.lien:focus-visible) { outline: 3px solid var(--encre); outline-offset: -6px; }     /* au clavier seulement : un clic ne laisse pas de cadre */
+.mot:has(.lien:focus-visible) .lien { outline: 0; }
+
+/* Le chapeau tombe à l'entrée du mot dans l'écran ; à l'approche du doigt, il salue. */
+.anime .mot.attend .coiffe { transform: translateY(-72cqh) rotate(-12deg); transition: none; }
+.anime .mot.attend .ombre { opacity: 0; transition: none; }
+.anime .mot.pose .coiffe { animation: pose .8s var(--retard, 0s) backwards; }
+.anime .mot.pose .ombre { animation: ombre .8s var(--retard, 0s) backwards; }
+@keyframes pose {
+  0% { transform: translateY(-72cqh) rotate(-12deg); animation-timing-function: cubic-bezier(.42, 0, .86, .62); }
+  50% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.1, .7, .5, 1); }
+  66% { transform: translateY(-2.4cqh) rotate(1.8deg); animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
+  80% { transform: rotate(-.7deg); }
+  100% { transform: none; }
+}
+@keyframes ombre { 0%, 22% { opacity: 0; } 50% { opacity: 1; } 66% { opacity: .8; } 80%, 100% { opacity: 1; } }
+@media (hover: hover) {
+  .anime .mot:hover .coiffe { transform: translate(1.5cqh, -11cqh) rotate(11deg); transition: transform .34s var(--bond); }
+  .anime .mot:hover .ombre { opacity: .22; transition: opacity .3s ease-out; }
+  .anime .mot:has(.lien:focus-visible) .coiffe { transform: translate(1.5cqh, -11cqh) rotate(11deg); transition: transform .34s var(--bond); }
+  .anime .mot:has(.lien:focus-visible) .ombre { opacity: .22; transition: opacity .3s ease-out; }
+}
+
+/* Les formes */
+.formes { position: relative; margin-top: -1px; background: var(--sarcelle); color: var(--blanc); }
+html:not(.anime) .formes { overflow: hidden; }
+.formes .feutre { display: none; }
+.formes h2 { padding: clamp(48px, 6vw, 90px) var(--marge) 0; }
+.noms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px var(--marge); padding: 24px var(--marge) clamp(48px, 6vw, 90px); }
+.noms img { width: 112%; max-width: none; height: auto; margin: 0 -6% -3%; --fondu: linear-gradient(90deg, transparent 1%, #000 11%, #000 89%, transparent 99%), linear-gradient(transparent 3%, #000 18%, #000 66%, transparent 98%); -webkit-mask-image: var(--fondu); -webkit-mask-composite: source-in; mask-image: var(--fondu); mask-composite: intersect; }
+.noms h3 { font: 900 clamp(2.2rem, 3.4vw, 3.4rem)/1 Besley, Georgia, serif; letter-spacing: -.028em; }
+.noms p { max-width: 25em; margin-top: .55em; }
+/* au téléphone, la scène passe sous la barre d'adresse et les mots restent au-dessus ; le bas de l'image s'y fond dans sa propre couleur */
+.anime .formes { --adresse: 0px; --ecran: 100vh; height: calc(2.5 * var(--ecran) + var(--adresse)); }
+@supports (height: 100lvh) { .anime .formes { --adresse: calc(100lvh - 100svh); --ecran: 100svh; } }
+.anime .scene-formes { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 320px; overflow: hidden; background: #348c8f; }
+.anime .formes .feutre { --fin: linear-gradient(#000 calc(100% - var(--adresse) * .9), transparent); display: block; position: absolute; -webkit-mask-image: var(--fin); mask-image: var(--fin); }
+.anime .feutre img { width: 100%; height: 100%; }
+.anime .feutre canvas { position: absolute; }
+.anime .scene-formes::before { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(transparent, rgb(6 40 42 / .42) 60%); }
+.anime .formes h2, .anime .noms { z-index: 2; }
+.anime .formes h2 { position: relative; max-width: 11em; padding-top: calc(clamp(26px, 3.4vw, 60px) + var(--encoche)); font-size: clamp(1.8rem, 3vw, 3.7rem); }
+.anime .noms { position: absolute; inset: auto 0 var(--adresse); display: block; padding: 0; }
+.anime .noms li { position: absolute; inset: auto 0 0; padding: 0 var(--marge) clamp(20px, 3.4vh, 44px); opacity: 0; pointer-events: none; }
+.anime .noms li.la { opacity: 1; pointer-events: auto; }
+.anime .noms li > img { display: none; }
+.anime .noms h3 { margin: 0 0 .19em -.03em; font-size: clamp(3.6rem, min(10.2vw, 21vh), 12rem); line-height: .92; white-space: nowrap; }
+.anime .noms p { max-width: 24em; margin-top: 0; }
+.anime .noms .lien { margin-bottom: -10px; }
+
+/* La taille */
+.taille { background: linear-gradient(#d3d8d8, #fff 60%); }
+/* la place du chapeau et du ruban, que le script affine ensuite */
+.metre { --chiffre: clamp(5.4rem, 13.4vw, 17rem); --plan: max(113vw, 201vh); --haut-ruban: calc(56% - var(--plan) * .0084); --bas-ruban: calc(56% + var(--plan) * .0366); position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1180px; overflow: hidden; }
+.photo { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.photo.tire { cursor: grabbing; }
+.plan { position: absolute; left: calc(var(--plan) * -.03); top: min(0px, 56% - var(--plan) * .315); width: var(--plan); aspect-ratio: 16 / 9; transform-origin: 28% 66%; pointer-events: none; }
+.plan img { width: 100%; height: 100%; }
+.plan canvas, .plan .chiffres { position: absolute; }
+.metre h2 { position: absolute; left: var(--marge); top: clamp(30px, 4.2vw, 80px); pointer-events: none; }
+.methode { position: absolute; left: var(--marge); bottom: clamp(24px, 3.4vw, 60px); max-width: 27em; pointer-events: none; }
+.tour { position: absolute; right: var(--marge); bottom: calc(100% - var(--haut-ruban) + clamp(4px, 1.4vw, 24px)); display: flex; align-items: baseline; font: 900 var(--chiffre)/.8 Besley, Georgia, serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.unite { position: relative; margin-left: .3em; font-size: .3em; letter-spacing: -.02em; }
+.unite i { position: absolute; left: 0; bottom: .87em; font-style: normal; font-size: 1.5em; line-height: 1; }
+.tour, .verdict { pointer-events: none; }                      /* le mètre se tire aussi à travers les chiffres */
+.tour button, .verdict a { pointer-events: auto; }
+.tour button { align-self: center; padding: .1em .16em; font-size: .4em; line-height: 1; }
+.tour .chevron { display: block; margin: 0; }
+html:not(.js) .tour button, html:not(.js) .ouvrir { display: none; }
+html:not(.js) .tour { justify-content: flex-start; }
+.chevron.gauche { transform: scaleX(-1); }
+.verdict { position: absolute; right: var(--marge); top: calc(var(--bas-ruban) + clamp(14px, 2.6vw, 44px)); width: calc(var(--chiffre) * 2.17); }
+.verdict p { font-size: 1.16em; font-weight: 500; }
+.curseur { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.metre:has(.curseur:focus-visible) .tour { outline: 3px solid var(--encre); outline-offset: 10px; }
+
+/* La boutique */
+.boutique { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); background: #f3b9ae; }
+.boutique-texte { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(30px, 4.2vw, 80px) var(--marge) clamp(24px, 3vw, 52px); }
+.rayon { width: 100%; height: auto; clip-path: inset(0 0 .27% 0); }     /* sans le trait sombre des deux dernières lignes de l'image */
+.chapo { max-width: 20em; font-size: 1.16em; }
+.boutique h3 { font-size: inherit; font-weight: 700; }
+.boutique h3 + * { margin-top: .15em; }
+.infos { display: grid; gap: 22px; }
+.boutique .lien { font-weight: 500; padding: 5px 0; }
+.boutique dl div { display: flex; flex-wrap: wrap; gap: 0 .5em; }
+.boutique dt { min-width: 8.6em; }
+.soins { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); padding: clamp(30px, 4.2vw, 76px) 0; }     /* les colonnes de .boutique, écrites en clair : subgrid manque aux navigateurs d'avant 2023 */
+.atelier { padding: 0 var(--marge); }
+.atelier p { max-width: 25em; }
+.pardon { padding-right: var(--marge); }
+.pardon li + li { margin-top: .3em; }
+.pardon b { font-weight: 600; }
+
+/* À bientôt */
+.adieu { position: relative; background: var(--rouge); color: var(--blanc); overflow: hidden; }
+.adieu .plateau { position: relative; inset: auto; width: 100%; aspect-ratio: 2600 / 1150; background: none; }
+.adieu .plateau::before { content: ""; position: absolute; z-index: 1; inset: 62% 0 -2px; background: linear-gradient(transparent, var(--rouge) 90%); }
+.pied { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1.4fr); gap: 20px clamp(24px, 4vw, 72px); padding: 0 var(--marge) clamp(20px, 2.4vw, 44px); }
+.pied a { text-decoration-thickness: 1px; }
+.mention { font-size: .84em; }
+
+@media (max-width: 1100px) {
+  .liens { display: none; }
+  .ouvrir { display: block; }
+  .pied { position: relative; grid-template-columns: repeat(2, auto); margin-top: -4vw; z-index: 2; }
+}
+@media (max-width: 899px) {
+  .mots { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(42.4vw, auto); }
+  .rangee { display: contents; }
+  .scene { --h: 42.4vw; }
+  .propos { gap: 16px; padding-block: 26px 22px; font-size: 16px; }
+  .legende { display: block; padding: 0 var(--marge) 6px; }
+  .legende > div { max-width: none; padding-bottom: 0; font-size: 15px; }
+  .boutique { display: block; }
+  .soins { display: grid; grid-template-columns: none; gap: 30px; }
+  .pardon { padding-left: var(--marge); }
+}
+@media (min-width: 560px) and (max-width: 899px) { .infos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .mots { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .mot { height: 84.7vw; }              /* une vraie hauteur : avec une proportion, Safari écrase la case ; avec un minimum, Chrome compte cqh = 0 */
+  .scene { --h: 84.7vw; }
+  .propos { gap: 28px; padding-block: 40px 36px; font-size: inherit; }
+  .legende > div { font-size: clamp(15px, 4.1vw, 17px); }
+}
+@media (min-width: 480px) and (max-width: 767px) { .mot { height: 62.5vw; } .scene { --h: 62.5vw; } }
+/* petits téléphones : la légende prend trois lignes. La case s'allonge d'autant, et le sol continue sous l'image (son bas, en miroir) */
+@media (max-width: 389px) {
+  .mot { height: calc(61vw + 118px); }
+  .scene { top: 54.2vw; width: calc(max(100%, 84.7vw * var(--r)) + 4px); }
+  .scene::before { content: ""; position: absolute; inset: calc(100% - 3px) 0 -60px; background: center bottom / 100% auto; transform: scaleY(-1); }
+  .scene::after { bottom: -60px; }
+  .aout .scene::before { background-image: url(../images/aout-p.webp); }
+  .tot .scene::before { background-image: url(../images/tot-p.webp); }
+  .patre .scene::before { background-image: url(../images/patre-p.webp); }
+  .ane .scene::before { background-image: url(../images/ane-p.webp); }
+  .pole .scene::before { background-image: url(../images/pole-p.webp); }
+  .reve .scene::before { background-image: url(../images/reve-p.webp); }
+  .fete .scene::before { background-image: url(../images/fete-p.webp); }
+}
+/* sur un écran étroit ou debout, le mètre se lit de haut en bas */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .metre { --plan: 222vw; height: auto; min-height: 0; max-height: none; padding: 40px 0 44px; display: grid; }
+  .plan { left: calc(var(--plan) * -.092); top: calc(50% - var(--plan) * .287); }
+  .metre h2, .tour, .verdict, .methode { position: static; margin: 0 var(--marge); }
+  .tour { justify-content: space-between; margin-top: 26px; --chiffre: clamp(6rem, 34vw, 15rem); font-size: var(--chiffre); }
+  .photo { order: 1; position: relative; inset: auto; aspect-ratio: 1.32; margin-top: -4px; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 88%, transparent); }
+  .verdict { order: 2; width: auto; }
+  .methode { order: 3; margin-top: 14px; max-width: 34em; }
+}
+@media (max-width: 760px) {
+  .pied { grid-template-columns: none; margin-top: -9vw; }
+  .adieu .plateau { aspect-ratio: 1400 / 1500; }
+  .adieu .plateau::before { inset: 74% 0 -2px; }
+}
+@media (max-width: 340px) { h1 { font-size: min(2.2rem, 11.2vw); } .enseigne { font-size: 18px; } }
+@media (max-aspect-ratio: 1/1), (max-width: 640px) {
+  .tete-texte { display: block; }
+  .tete-texte > div { margin-top: 12px; }
+  .tete-texte::before { background: linear-gradient(transparent, rgb(112 12 6 / .28) 60%); }
+}
+@media (max-height: 540px) and (max-aspect-ratio: 1/1) { .tete { min-height: 420px; } }
+/* téléphone couché */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .menu nav a { padding: 3px 0; font-size: 1.75rem; }
+  .tete { min-height: 300px; }
+  h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  .enseigne span { margin-top: 2px; }
+  .tete-texte { display: flex; padding-bottom: 14px; }
+  .anime .noms p { max-width: 21em; font-size: 15px; line-height: 1.3; }
+  .metre { min-height: 480px; }
+  .methode { max-width: 24em; font-size: 15px; line-height: 1.35; }
+}
