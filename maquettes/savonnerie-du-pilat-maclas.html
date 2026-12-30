@@ -617,18 +617,20 @@ document.querySelectorAll(".format button").forEach(b=>b.onclick=()=>{document.q
 rendre();
 
 /* ---------- stages : dates publiées sur le site ---------- */
-const stages={demi:{nom:"Mon premier savon (½ journée)",prix:49,dates:["2026-10-10","2026-11-14","2027-01-23","2027-02-20","2027-04-17","2027-05-29"]},
+const stages={demi:{nom:"Mon premier savon (½ journée)",prix:49,dates:["2026-10-10","2026-11-14","2027-01-23","2027-02-20","2027-04-17","2027-05-21"]},
               jour:{nom:"Savons de A à Z (1 journée)",prix:98,dates:["2026-09-19","2027-03-13"]}};
+const heures={"2027-05-21":"14h-17h"}; /* seule séance de l’après-midi */
 let stage="demi",date=null,nb=1;
+const jours=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 const mois=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 function rendreDates(){const auj=new Date();auj.setHours(0,0,0,0);
  const ds=stages[stage].dates.filter(d=>new Date(d)>=auj);date=ds[0]||null;
- $("#dates").innerHTML=ds.length?ds.map(d=>{const x=new Date(d);return `<button class="date" data-d="${d}" aria-pressed="${d===date}">sam.<b>${x.getDate()}</b>${mois[x.getMonth()]} ${x.getFullYear()}</button>`}).join(""):"<small>Prochaines dates à venir — dates à la carte sur demande</small>";
+ $("#dates").innerHTML=ds.length?ds.map(d=>{const x=new Date(d);return `<button class="date" data-d="${d}" aria-pressed="${d===date}">${jours[x.getDay()]}<b>${x.getDate()}</b>${mois[x.getMonth()]} ${x.getFullYear()}${heures[d]?`<br>${heures[d]}`:""}</button>`}).join(""):"<small>Prochaines dates à venir — dates à la carte sur demande</small>";
  document.querySelectorAll(".date").forEach(b=>b.onclick=()=>{date=b.dataset.d;document.querySelectorAll(".date").forEach(x=>x.setAttribute("aria-pressed",x===b));majResa();});
  majResa();}
 function majResa(){$("#nb").textContent=nb;$("#totStage").textContent=(stages[stage].prix*nb)+" €";
  const d=date?new Date(date).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"date à convenir";
- const corps=`Bonjour,\n\nJe souhaite réserver ${nb} place${nb>1?"s":""} pour le stage « ${stages[stage].nom} » du ${d}.\n\nNom :\nTéléphone :\n\nMerci !`;
+ const corps=`Bonjour,\n\nJe souhaite réserver ${nb} place${nb>1?"s":""} pour le stage « ${stages[stage].nom} » du ${d}${heures[date]?" ("+heures[date]+")":""}.\n\nNom :\nTéléphone :\n\nMerci !`;
  $("#btnResa").href="mailto:contact@savonneriedupilat.fr?subject="+encodeURIComponent("Réservation stage – "+stages[stage].nom)+"&body="+encodeURIComponent(corps);}
 document.querySelectorAll(".formule-stage").forEach(b=>b.onclick=()=>{document.querySelectorAll(".formule-stage").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");stage=b.dataset.stage;rendreDates();});
 $("#plus").onclick=()=>{if(nb<7){nb++;majResa();}else toast("7 stagiaires maximum par stage");};
