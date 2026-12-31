@@ -190,6 +190,7 @@ section{padding:clamp(70px,8vw,130px) 0}
 .day{aspect-ratio:1;border:1px solid var(--line);background:#fff;font-family:var(--sans);font-size:.9rem;cursor:pointer;position:relative;transition:all .2s;min-height:40px}
 .day::after{content:"";position:absolute;left:50%;bottom:6px;width:5px;height:5px;border-radius:50%;transform:translateX(-50%);background:var(--ink)}
 .day.rdv::after{background:transparent;border:1px solid var(--wine)}
+.day.sln::after{background:var(--wine);border-color:var(--wine)}
 .day.past{color:#ccc;cursor:not-allowed;background:var(--paper-2)}
 .day.past::after{display:none}
 .day:not(.past):hover{border-color:var(--ink)}
@@ -198,6 +199,7 @@ section{padding:clamp(70px,8vw,130px) 0}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.78rem;color:var(--grey);margin:12px 0 4px}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:6px}
 .legend i.r{background:transparent;border:1px solid var(--wine)}
+.legend i.s{background:var(--wine)}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .slot{padding:10px 14px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--sans);font-size:.88rem;min-height:44px}
 .slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -246,7 +248,7 @@ section{padding:clamp(70px,8vw,130px) 0}
 .salon h3{font-family:var(--sans);font-weight:500;font-size:1rem;letter-spacing:.04em;text-transform:uppercase}
 .salon p{font-size:.86rem;color:var(--grey)}
 .salon .st{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line);color:var(--grey)}
-@media(max-width:640px){.salon{grid-template-columns:1fr}}
+@media(max-width:640px){.salon{grid-template-columns:1fr auto;gap:8px 14px;padding:18px 0}.salon>div:nth-child(2){grid-column:1/-1;grid-row:2}}
 
 /* labels */
 .labels{display:flex;gap:clamp(20px,4vw,60px);align-items:center;justify-content:center;flex-wrap:wrap;padding:50px 0;border-top:1px solid var(--line)}
@@ -449,7 +451,7 @@ footer b{color:#ddd;font-weight:500}
           <button id="next" aria-label="Mois suivant">›</button>
         </div>
         <div class="cal" id="cal"></div>
-        <div class="legend"><span><i></i>Ouvert 10h&nbsp;–&#8288;&nbsp;18h30</span><span><i class="r"></i>Sur rendez-vous</span></div>
+        <div class="legend"><span><i></i>Ouvert 10h&nbsp;–&#8288;&nbsp;18h30</span><span><i class="r"></i>Sur rendez-vous</span><span><i class="s"></i>En salon</span></div>
         <div id="slotsWrap" hidden>
           <div class="field"><label>Heure d'arrivée</label></div>
           <div class="slots" id="slots"></div>
@@ -546,7 +548,7 @@ footer b{color:#ddd;font-weight:500}
 <footer>
   <div class="wrap">
     <p><b>Maquette de démonstration</b> réalisée pour le Domaine des Chaffangeons — non contractuelle. Les textes, horaires, prix et coordonnées sont repris du site actuel du domaine&nbsp;; les prix sont indicatifs.</p>
-    <p>Photos et visuels&nbsp;: tous issus du site actuel du domaine (bouteilles, famille, vignes, cave, illustrations gravées, labels). Couleurs reprises du site (noir et blanc) avec un accent rouge relevé sur les étiquettes, ajustable. Les dates de salons sont celles publiées pour novembre 2026.</p>
+    <p>Photos et visuels&nbsp;: tous issus du site actuel du domaine (bouteilles, famille, vignes, cave, illustrations gravées, labels). Couleurs reprises du site (noir et blanc) avec un accent rouge relevé sur les étiquettes, ajustable. Les dates de salons sont celles publiées par le domaine pour 2027.</p>
     <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
   </div>
 </footer>
@@ -568,11 +570,17 @@ const WINES = [
   {id:'bulle', n:'La Bulle en Rose', t:'rose', l:'Rosé pétillant', p:null, img:'https://static.wixstatic.com/media/273130_de286e7564ee46c8a2c14f5515ab5b7b~mv2.jpg/v1/fill/w_400,h_600,al_c,q_80/bulle.jpg'}
 ];
 const SALONS = [
-  {d:'13 – 15 nov. 2026', n:'Salon des vins et de la gastronomie', l:'Parc des Expositions, Le Mans (72)', s:'2026-11-13', e:'2026-11-15'},
-  {d:'19 – 22 nov. 2026', n:'Beaujolais Nouveau', l:'Au domaine, 73 rue du Millésime, Fleurie', s:'2026-11-19', e:'2026-11-22', home:true},
-  {d:'21 – 22 nov. 2026', n:'Salon de la gastronomie et des produits du terroir', l:'Le Scarabée, Riorges (42)', s:'2026-11-21', e:'2026-11-22'},
-  {d:'27 – 29 nov. 2026', n:'La Foire des Cousins', l:'Saint-Julien-les-Villas (10)', s:'2026-11-27', e:'2026-11-29'},
-  {d:'28 – 29 nov. 2026', n:'Salon de Passy', l:'Passy (74)', s:'2026-11-28', e:'2026-11-29'}
+  {d:'16 – 17 janv. 2027', n:"Salon d'Orléans", l:'Orléans (45)', s:'2027-01-16', e:'2027-01-17'},
+  {d:'5 – 8 févr. 2027', n:'Salon Vinidôme', l:"Grande Halle d'Auvergne, Cournon-d'Auvergne (63)", s:'2027-02-05', e:'2027-02-08'},
+  {d:'19 – 21 févr. 2027', n:'Salon des vins et de la gastronomie', l:'Quai de la Réunion, Le Havre (76)', s:'2027-02-19', e:'2027-02-21'},
+  {d:'26 – 28 févr. 2027', n:'Salon des vins et de la gastronomie', l:'Le Quai, Saint-Malo (35)', s:'2027-02-26', e:'2027-02-28'},
+  {d:'6 – 7 mars 2027', n:'Salon de Brive-la-Gaillarde', l:'Espace des Trois Provinces, Brive-la-Gaillarde (19)', s:'2027-03-06', e:'2027-03-07'},
+  {d:'12 – 14 mars 2027', n:'Salon Les Tablées du Rheu', l:'Le Rheu (35)', s:'2027-03-12', e:'2027-03-14'},
+  {d:'20 – 21 mars 2027', n:"Salon d'Auxerre", l:'Auxerrexpo, Auxerre (89)', s:'2027-03-20', e:'2027-03-21'},
+  {d:'2 – 4 avr. 2027', n:'Salon des vins et de la gastronomie', l:'Parc des Expositions de Penvillers, Quimper (29)', s:'2027-04-02', e:'2027-04-04'},
+  {d:'3 – 4 avr. 2027', n:'Salon des vins de Magland', l:'Magland (74)', s:'2027-04-03', e:'2027-04-04'},
+  {d:'9 – 11 avr. 2027', n:'Salon de Cognac', l:'Espace 3000, Cognac (16)', s:'2027-04-09', e:'2027-04-11'},
+  {d:'22 – 23 mai 2027', n:'Portes ouvertes', l:'Au domaine, 73 rue du Millésime, Fleurie', s:'2027-05-22', e:'2027-05-23', home:true}
 ];
 const euro = v => v.toFixed(2).replace('.',',')+' €';
 const state = {date:null, slot:null, qty:{}, taste:new Set(['madone','morgon'])};
@@ -614,8 +622,9 @@ function renderCal(){
     const b=document.createElement('button');b.className='day';b.textContent=d;
     if(dt<today){b.classList.add('past');b.disabled=true}
     if(wd===0||wd===6)b.classList.add('rdv');
+    if(salonOn(dt))b.classList.add('sln');
     if(state.date&&iso(state.date)===iso(dt))b.classList.add('sel');
-    b.setAttribute('aria-label',dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+    b.setAttribute('aria-label',dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(salonOn(dt)?', en salon':''));
     b.onclick=()=>{state.date=dt;state.slot=null;renderCal();renderSlots()};cal.appendChild(b)}
   $('#prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
 }
@@ -625,7 +634,7 @@ function renderSlots(){
   const hours=wd===0?['10h00','11h00','15h00','16h00']:wd===6?['10h00','11h00','14h00','15h00','16h00']:['10h00','11h00','12h00','14h00','15h00','16h00','17h00','18h00'];
   hours.forEach(h=>{const b=document.createElement('button');b.className='slot'+(state.slot===h?' sel':'');b.textContent=h;b.onclick=()=>{state.slot=h;renderSlots()};s.appendChild(b)});
   const sal=salonOn(state.date);
-  $('#dayInfo').textContent=sal?`Attention : le domaine est au ${sal.n} (${sal.l}) ce jour-là. Choisissez plutôt un autre jour.`:
+  $('#dayInfo').textContent=sal?`Attention : le domaine est au ${sal.n}, ${sal.l}, ce jour-là. Choisissez plutôt un autre jour.`:
     wd===0?'Le dimanche, uniquement sur rendez-vous : votre demande sera confirmée par le domaine.':
     wd===6?'Le samedi, de préférence sur rendez-vous : le domaine est souvent en salon le week-end.':
     'Ouvert de 10h à 18h30 non-stop. Dégustation gratuite.';
