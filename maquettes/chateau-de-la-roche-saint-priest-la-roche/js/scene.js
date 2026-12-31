@@ -130,7 +130,7 @@
     crue.dessiner({ cadre: [cadre.x, cadre.y, W / cadre.e, H / cadre.e], k: e.k, nuit: e.nuit, lampe: e.lampe, t: horloge, agit: e.agit, flou: e.flou, vraie: e.vraie, pres: e.pres, vitre: e.vitre, nombre: n });
   }
 
-  var pause = 0, allumee = true;
+  var pause = 0, allumee = true, ici = false;
   function image(maintenant) {
     requestAnimationFrame(image);
     var dt = dernier ? maintenant - dernier : 16; dernier = maintenant;
@@ -143,10 +143,13 @@
     if (O.ouvert && O.t < 1e6) { O.t += pas; if (O.t > 2300 && !O.dit) { O.dit = true; sortie.dispatchEvent(new Event('dehors')); } if (O.t > 5000) O.t = 1e6; }
 
     if (!aLaFin) chambrer(p);
-    var bouge = A.t < 1e6 || (p > 0 && p < 1 && auDebut) || (O.ouvert && O.t < 1e6) || roulent();
+    // au cadenas, le défilement fait paraître ou disparaître le texte et les chiffres : une machine lente, arrêtée sur son image fine, doit repartir pour cela
+    var la = sortie.classList.contains('la'), passe = aLaFin && (la !== (hautSortie < S * .10) || !la && montee > 0);
+    var bouge = A.t < 1e6 || (p > 0 && p < 1 && auDebut) || (O.ouvert && O.t < 1e6) || roulent() || passe;
     // derrière les pages pleines la toile s'éteint : leur fond laisse passer un rien de ce qu'il couvre (opacity .999, site.css)
     if (utile !== allumee) { allumee = utile; decor.style.visibility = utile ? '' : 'hidden'; if (utile) vide = true; }
     if (!utile) return;
+    if (aLaFin !== ici) { ici = aLaFin; vide = true; }                         // d'un bout à l'autre de la page sans passer par le milieu
     // une machine vraiment lente : dès que tout s'arrête, une seule image, mais à pleine finesse
     arret = bouge ? 0 : arret + dt;
     if (nette !== (dens < .7 && arret > 350)) { nette = !nette; tailler(nette); }
